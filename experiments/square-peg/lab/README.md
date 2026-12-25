@@ -91,6 +91,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which observer components occur along a side loop? | `python3 itinerary.py examples/itinerary.json` | [Crossing lists](ITINERARY.md) · exact regular polygon test |
 | Do any strict half-gap chords satisfy the chart alignment? | `python3 strip.py examples/strip.json` | [Ordered alignment](STRIP.md) · exact cubic root counts |
 | At which cut levels can both arms be excluded? | `python3 tandem.py examples/tandem.json --witness` | [Simultaneous comparisons](TANDEM.md) · exact intervals and square witness |
+| Can side and diagonal degrees coexist without a distinguished square? | `python3 balance.py examples/balance.json` | [Balance law](BALANCE.md) · directed incidences and integer matrix check |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -185,6 +186,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L91](../../../lemmas/topology/L91-itinerary.md) · Proof draft | [A68 · Reading the observer cycles along a moving side](notes/itinerary.md) | A square-free curve forces a common crossing word on every winding-one side loop, retaining both observer cycles. | Letters may merge in a boundary limit. |
 | [L92](../../../lemmas/topology/L92-strip.md) · Proof draft | [A69 · Equal harmonic measures in a prescribed order](notes/strip.md) | A square-free curve forces a spanning family with equal harmonic measures and a prescribed order in a conformal disk. | An aligned half-gap chord alone is inconclusive. |
 | [L93](../../../lemmas/geometry/L93-tandem.md) · Proof draft | [A70 · Simultaneous prefix comparisons at two pointed ends](notes/tandem.md) | At one pointed tip every common first cut needs a large enough height reversal on at least one arm if there is no positive cyclic square. | The arms can supply deficits at different levels. |
+| [L94](../../../lemmas/topology/L94-balance.md) · Proof draft | [A71 · The quarter-turn surface and a balance law on strict diagonals](notes/balance.md) | Vanishing of both side degree lists forces a signed matrix on strict diagonals in the absence of a distinguished square. | The balance law is conditional on side vanishing. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
