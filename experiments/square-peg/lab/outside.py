@@ -123,10 +123,16 @@ def _summary(rows):
     H = total(r for r in xi if not r["triangle"][0] and not r["t"]
               and not (r["P_ok"] and r["U_ok"]))
     K = total(r for r in yi if not r["t"] and not r["P_ok"])
-    if S+T+H or D+J-K:
+    # A109 separates the two side corrections by direction.
+    X = total(r for r in xi if not r["t"] and not r["P_ok"])
+    Z = total(r for r in rows if r["inside"] and r["gap"] == "z" and not r["t"]
+              and not r["P_ok"])
+    W = -total(r for r in xo if not r["t"]) - total(
+        r for r in rows if not r["inside"] and r["gap"] == "z" and r["t"])
+    if S+T+H or D+J-K or S-W+X-Z:
         raise ArithmeticError("signed comparison failed")
     return dict(x_inside=total(xi), x_outside=total(xo), S=S, D=D,
-                S_out=outer_S, D_out=outer_D, T=T, J=J, H=H, K=K)
+                S_out=outer_S, D_out=outer_D, T=T, J=J, H=H, K=K, X=X, Z=Z, W=W)
 
 
 def _controls():
@@ -161,6 +167,7 @@ def _controls():
         flagged_z = sum(r["entry"] for r in events
                         if not r["inside"] and r["gap"] == "z" and r["flag_P"])
         checks["exterior_transfer"] = sums["x_outside"] == sums["S_out"]-sums["D_out"]-2*flagged_z
+        checks["two_corrections"] = sums["K"]+sums["X"]+sums["Z"] == 0
         checks["interior_parity"] = (sums["S"]+sums["D"]) % 2 == 1
         checks["exterior_parity"] = (sums["S_out"]+sums["D_out"]) % 2 == 1
         if not all(checks.values()):
@@ -183,6 +190,8 @@ def check(data, details=False):
     if not all(checks.values()):
         raise ArithmeticError(str(checks))
     sums = _summary(rows)
+    if three and sums["K"]+sums["X"]+sums["Z"]:
+        raise ArithmeticError("signed three-gap comparison failed")
     out.update(regular=True, signed=sums, mod_two={k: v % 2 for k, v in sums.items()},
                loop_checks=checks, three_gaps_on_this_loop=three, contacts=len(rows))
     if details:

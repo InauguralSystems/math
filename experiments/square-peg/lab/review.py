@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108–A109. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -105,6 +105,19 @@ def render_chapter(work, name):
     body = subprocess.check_output(
         ["pandoc","-f","markdown+tex_math_dollars","-t","latex","--wrap=none"],
         input=source, text=True)
+    if name == "aperture":
+        body += r"""
+\subsection{Reproducing the tests}
+\begin{verbatim}
+python3 aperture.py examples/aperture.json
+python3 outside.py examples/outside.json
+python3 -m unittest -v test_aperture test_outside
+\end{verbatim}
+The gap from vertex 8 to vertex 29 on the nested octagons passes the
+size and disk tests. Only the negative sign survives at all the tested
+support vertices. Four alternate vertices of the outer octagon form
+a square, so this example tests the geometry only.
+"""
     if name == "outside":
         body = body.replace(r"\href{../examples/outside.json}{example polygon}", "example polygon")
         for start in (r"\subsection{4. Exact", "For a failure of triangle transfer"):
@@ -1990,7 +2003,8 @@ def tips_cover(c, starts):
 
 
 
-OUTSIDE = (("outside", "The fourth corner outside"),)
+OUTSIDE = (("outside", "The fourth corner outside"),
+           ("aperture", "When the exterior determines both parities"))
 
 
 def outside_cover(c, starts):
@@ -1999,7 +2013,7 @@ def outside_cover(c, starts):
     from json import loads
     import outside
 
-    frame(c, "A108", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A108 – A109", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "The fourth corner outside", 26, "Helvetica-Bold")
     line(c, 66, 664, "What the two counts tell us about S and D", 17, "Times-Italic", TEAL)
     line(c, 66, 628, "Moving R outside preserves the odd side count. It loses the number of full turns", 13,
@@ -2060,7 +2074,8 @@ def outside_cover(c, starts):
          12, "Times-Roman")
     line(c, 66, 104, "The two polygons above illustrate local contacts and have squares elsewhere.",
          12, "Times-Roman")
-    line(c, 66, 75, "The independent equality of S and D modulo two remains open.", 13, "Times-Italic", RUST)
+    line(c, 66, 75, f"On page {starts[1]}, a geometric test rules out table 1 when all gaps are small enough.",
+         13, "Times-Italic", RUST)
 
 
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
@@ -2173,6 +2188,6 @@ if __name__ == "__main__":
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
-    volumes.add_argument("--outside", action="store_true", help="Typeset A108")
+    volumes.add_argument("--outside", action="store_true", help="Typeset A108–A109")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside)
