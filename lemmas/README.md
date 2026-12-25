@@ -51,5 +51,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L43 | [Signed area at complementary variation exponents](analysis/L43-variation.md) | Proof draft | — |
 | L44 | [Squares on thin elliptical turns](geometry/L44-elliptic.md) | Proof draft | — |
 | L45 | [Nested ellipses with moving centers and axes](analysis/L45-nested.md) | Proof draft | [L44](geometry/L44-elliptic.md) |
+| L46 | [Replacing the end graph condition by areas of returns](analysis/L46-returncost.md) | Proof draft | [L42](analysis/L42-passages.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
