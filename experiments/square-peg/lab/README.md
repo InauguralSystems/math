@@ -26,6 +26,7 @@ For your own data, use one or more input files in the same command. The renderer
 |---|---|---|
 | Which segments contain a square? | `python3 search.py --either-order examples/transverse.json` | [Exact solver](SEARCH.md) with degenerate cases and family samples |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
+| Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 
 Each tool in the table writes JSON. Use a file name or a dash for standard input. The sufficient-condition checkers return exit status 1 for inconclusive and 2 for malformed input. Their positive results certify the hypotheses of the corresponding proof draft. The direct solver gives a separate way to check polygonal examples.
 
@@ -36,7 +37,7 @@ Start with [winding.json](examples/winding.json) or [transverse.json](examples/t
 Use a positive radius $r$ and a thickness $0<d\le r/10$. The path T must stay between radii $1.3r$ and $1.6r$ and have one endpoint at each of these two radii. A middle path must stay between $r$ and $r+d$. Each middle path needs at least $7/6$ turn more angular range than T. The range is the difference between maximum and minimum of a continuous lift in turns, allowing backtracking.
 
 - **Winding mode** uses one middle path P. The inner path Q stays within $[2d,r/2]$ and has at least $2/3$ turn more angular range than T.
-- **Transverse mode** takes P or the pair P1 and P2. Q stays within radius $r/2$. Write $D=(r+d)^2-r^2$. At one endpoint $X$ of Q require $2\det(Y,X)>D$ for all points $Y$ of T, in coordinates relative to the origin. At the other require $2\det(Y,X)<-D$ throughout. Alternatively, one endpoint may be the origin if the two middle paths have strictly disjoint radial ranges and the opposite endpoint meets one of the strict determinant tests. These tests use the whole outer path. The determinant check is conservative.
+- **Transverse mode** takes P or the pair P1 and P2. Q stays within radius $r/2$. Write $D=(r+d)^2-r^2$. At one endpoint $X$ of Q require $2\det(Y,X)>D$ for all points $Y$ of T, in coordinates relative to the origin. At the other require $2\det(Y,X)<-D$ throughout. Alternatively, one endpoint may be the origin if the two middle paths have strictly disjoint radial ranges and the opposite endpoint meets one of the strict determinant tests. These tests use the whole outer path. The [argument](notes/transverse.md) allows a smaller subset.
 
 The tool computes minimum radii including interior orthogonal projections. Angular extrema occur at segment endpoints when the segment misses the origin. Rational determinants track crossings of the positive ray. Taking complex angle differences first lets the code compare the residual angle with 30° and 60° by squaring slopes. The field named floor_12_times_excess_turns is the floor of twelve times the difference from the range on T. Values of 14 and 8 meet the respective thresholds exactly. The reported side bound $29r/50$ rounds the proved lower bound down.
 
@@ -47,6 +48,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | Record | Lab note | Claim and dependencies | What remains |
 |---|---|---|---|
 | [L24](../../../lemmas/geometry/L24-three-annuli.md) · Proof draft | [A1 · Three annuli](notes/cross-scale.md) | Square completion and Poincaré–Miranda give a count and size bound and a necessary restriction on radial arms with rapidly growing angles. | The inner and middle windings may occur on widely separated scales. |
+| [L25](../../../lemmas/geometry/L25-transverse-displacement.md) · Proof draft | [A2 · Transverse displacement](notes/transverse.md) | The same completion and a corrected face sign allow a straight inner path. | An inner arc can remain close to the line of the outer crossing. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

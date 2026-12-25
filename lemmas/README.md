@@ -30,5 +30,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L22 | [Coupled winding of the four corners](topology/L22-coupled-winding.md) | Proof draft | [L16](topology/L16-contact-winding.md) |
 | L23 | [Two-observer reconstruction](topology/L23-two-observers.md) | Proof draft | — |
 | L24 | [Squares forced by winding in three annuli](geometry/L24-three-annuli.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
+| L25 | [A transverse inner crossing in place of winding](geometry/L25-transverse-displacement.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
