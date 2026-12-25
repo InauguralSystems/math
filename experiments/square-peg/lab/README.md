@@ -105,6 +105,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can three fixed right angles force a square? | `python3 split.py examples/split.json` | [Exact rectangle degrees](SPLIT.md) |
 | Can two bad vertices share a charged component? | `python3 confined.py examples/confined.json` | [Charge and support tests](CONFINED.md) |
 | Which squares wind around the arc labels? | `python3 arcindex.py examples/arcindex.json` | [Walk winding and exact witnesses](ARCINDEX.md) |
+| Where must the opposite supports exchange contacts? | `python3 faces.py examples/faces.json --witness` | [Face moves and exact size bound](FACES.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -213,6 +214,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L105](../../../lemmas/topology/L105-split.md) · Proof draft | [A82 · Three fixed right angles and a diameter](notes/split.md) | On a square-free curve three marks chosen using a diameter force odd total degree of split contacts. | An odd total by itself is inconclusive. |
 | [L106](../../../lemmas/topology/L106-confined.md) · Proof draft | [A83 · One charged component over two buried arcs](notes/confined.md) | Two bad vertices with a nonzero count force one charged component confined in both coordinates and a strict diameter bound. | One bad vertex may still contribute. |
 | [L107](../../../lemmas/topology/L107-arcindex.md) · Proof draft | [A84 · Locating a square from the split counts](notes/arcindex.md) | An even split sum forces a square winding around the regular polygon of arc labels, with a positive size bound. | The sum can be odd. |
+| [L108](../../../lemmas/geometry/L108-faces.md) · Proof draft | [A85 · Sweeping opposite faces of the hull](notes/faces.md) | A square-free traversal must have two rotated copies of a single subarc meeting opposite boundary conditions at a fixed extreme point. | The signed sum of these switches may still be odd. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
