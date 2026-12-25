@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88 or A89–A93. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88 or A89–A94. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -647,7 +647,7 @@ python3 farthest.py examples/farthest.json --witness
 \end{verbatim}
 """
 
-    if name == "limitmap":
+    if name == "armdegree":
         body += r"""
 \subsection{Reproducing the examples}
 Run from the square peg lab directory.
@@ -657,11 +657,16 @@ python3 color.py examples/color.json --witness
 python3 onearm.py examples/onearm.json --witness
 python3 shear.py examples/shear.json
 python3 limitmap.py examples/limitmap.json
+python3 armdegree.py examples/armdegree.json --witness
 \end{verbatim}
 """
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "armdegree":
+        body = body.replace("If (2) fails", r"\clearpage If (2) fails")
+        body = body.replace("Close each long leg", r"\clearpage Close each long leg")
+        body = body.replace(r"\subsection{5. A cycle", r"\clearpage\subsection{5. A cycle")
     if name == "onearm":
         body = body.replace(r"\subsection{4. A graph", r"\clearpage\subsection{4. A graph")
     if name == "shear":
@@ -1694,7 +1699,8 @@ EXCHANGE = (("crossarms", "Exchanging two endpoints along complementary arcs"),
             ("color", "Changing color on each arm of a diameter"),
             ("onearm", "Two marks with information on just one arm"),
             ("shear", "A square from one graph at each of two marks"),
-            ("limitmap", "Graph arms at the closed 45-degree bound"))
+            ("limitmap", "Graph arms at the closed 45-degree bound"),
+            ("armdegree", "Counting right angles on each arm separately"))
 
 
 def exchange_cover(c, starts):
@@ -1703,7 +1709,7 @@ def exchange_cover(c, starts):
     from json import loads
     import crossarms
 
-    frame(c, "A89 – A93", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A89 – A94", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 696, "Exchanging the ends of a chord", 27, "Helvetica-Bold")
     line(c, 66, 666, "A sufficient condition at two marked points", 16, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"crossarms.json").read_text())
@@ -1760,7 +1766,8 @@ def exchange_cover(c, starts):
         "Compare the signed counts on the two arms and on cycles of marked chords.",
         "Use limiting directions or a straight segment at each of two marks.",
         "Use an area-preserving map for a Lipschitz graph on one arm at each mark.",
-        "Extend the graph argument to equality when inverse images can be intervals."])
+        "Extend the graph argument to equality when inverse images can be intervals.",
+        "Count the contacts on each arm and cancel those between different arms."])
 
 
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
@@ -1861,6 +1868,6 @@ if __name__ == "__main__":
     volumes.add_argument("--diagonals", action="store_true", help="Typeset A68 through A75")
     volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
-    volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A93")
+    volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A94")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange)
