@@ -44,5 +44,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L36 | [Summing passage costs against radial variation](analysis/L36-summing-passages.md) | Proof draft | [L34](analysis/L34-radial-returns.md), [L35](analysis/L35-inner-passages.md) |
 | L37 | [Angular spread on individual circles](analysis/L37-equal-radii.md) | Proof draft | [L35](analysis/L35-inner-passages.md), [L36](analysis/L36-summing-passages.md) |
 | L38 | [Controlling area by winding at the ends of a chord](analysis/L38-endpoint-winding.md) | Proof draft | — |
+| L39 | [A square test using circles at prescribed radii](analysis/L39-boundary-circles.md) | Proof draft | [L38](analysis/L38-endpoint-winding.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

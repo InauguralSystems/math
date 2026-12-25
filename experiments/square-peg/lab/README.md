@@ -36,6 +36,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Where is the narrow burst? | `python3 concentrate.py examples/concentrate.json` | [Subdivision](RADIAL.md#locating-a-burst) and finite comparisons |
 | How far apart are visits to one circle? | `python3 fibres.py examples/fibres.json` | [Equal-radius spreads](RADIAL.md#equal-radii) and first-visit oscillation |
 | What is the winding of a chord closure? | `python3 endpoint.py examples/endpoint.json` | [Visible point and endpoint angles](ENDPOINT.md) compared to a direct count |
+| How many points can one circle meet? | `python3 circles.py examples/circles.json` | [Maximum over all boundary centers](CIRCLES.md) at a specified radius |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -75,6 +76,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L36](../../../lemmas/analysis/L36-summing-passages.md) · Proof draft | [A13 · Summing costs](notes/summation.md) | Concentration and variation control the sum of passage costs for return exponents below one. | Requires weighted radial variation. |
 | [L37](../../../lemmas/analysis/L37-equal-radii.md) · Proof draft | [A14 · Equal radii](notes/fibres.md) | Control spread on each circle or use a square-integrable upper bound on visits. | Arbitrary curves can have many visits on small scales. |
 | [L38](../../../lemmas/analysis/L38-endpoint-winding.md) · Proof draft | [A15 · Endpoint winding](notes/endpoint.md) | An endpoint identity and conformal approximation give a summability test on all Jordan curves. | Requires uniform angular bounds over boundary centers. |
+| [L39](../../../lemmas/analysis/L39-boundary-circles.md) · Proof draft | [A16 · Individual circles](notes/circles.md) | Move the center to replace annular oscillation by single-circle readings at dyadic radii. | The estimates still range over all centers. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
