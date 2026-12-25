@@ -118,5 +118,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L110 | [Both arms at the support separating two buried vertices](topology/L110-buried.md) | Proof draft | [L84](geometry/L84-supportarc.md), [L91](topology/L91-itinerary.md), [L97](topology/L97-bridge.md), [L104](topology/L104-route.md), [L106](topology/L106-confined.md) |
 | L111 | [Two winding counts at changes of farthest point](geometry/L111-farthest.md) | Proof draft | [L83](topology/L83-orders.md), [L108](geometry/L108-faces.md) |
 | L112 | [Exchanging two endpoints along complementary arcs](topology/L112-crossarms.md) | Proof draft | [L83](topology/L83-orders.md) |
+| L113 | [Changing color on each arm of a diameter](topology/L113-color.md) | Proof draft | [L83](topology/L83-orders.md), [L105](topology/L105-split.md), [L108](geometry/L108-faces.md), [L111](geometry/L111-farthest.md), [L112](topology/L112-crossarms.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
