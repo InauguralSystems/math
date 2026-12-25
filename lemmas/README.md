@@ -71,5 +71,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L63 | [Three strip crossings and a sharp angle condition](geometry/L63-folds.md) | Proof draft | — |
 | L64 | [Open paths winding near a nonconvex loop](topology/L64-lifts.md) | Proof draft | [L5](topology/L05-isolated-parity.md), [L6](topology/L06-chord-history.md), [L8](topology/L08-separating-families.md), [L28](topology/L28-square-multiplicity.md) |
 | L65 | [Winding in two annuli with different centers](geometry/L65-offsets.md) | Proof draft | [L55](analysis/L55-convex.md) |
+| L66 | [Detours in disjoint annuli and two fixed starting points](analysis/L66-anchored.md) | Proof draft | [L51](analysis/L51-depth.md), [L53](analysis/L53-crosscuts.md), [L61](analysis/L61-gates.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
