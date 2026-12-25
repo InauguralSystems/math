@@ -130,5 +130,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L122 | [Where the charged components meet the diagonal](topology/L122-diagtimes.md) | Proof draft | [L83](topology/L83-orders.md), [L90](topology/L90-observer.md), [L94](topology/L94-balance.md), [L95](topology/L95-prism.md), [L101](topology/L101-localize.md), [L102](topology/L102-charged.md), [L104](topology/L104-route.md), [L121](topology/L121-potential.md) |
 | L123 | [Outward hits above a strict side](topology/L123-outward.md) | Proof draft | [L84](geometry/L84-supportarc.md), [L88](topology/L88-common.md), [L97](topology/L97-bridge.md), [L104](topology/L104-route.md) |
 | L124 | [Pure powers on the two boundary arcs](topology/L124-slitmarks.md) | Proof draft | [L78](topology/L78-marked.md), [L88](topology/L88-common.md), [L92](topology/L92-strip.md), [L97](topology/L97-bridge.md), [L104](topology/L104-route.md), [L123](topology/L123-outward.md) |
+| L125 | [A balanced family of inscribed parallelograms](topology/L125-halfturn.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
