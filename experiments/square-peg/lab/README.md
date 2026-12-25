@@ -38,6 +38,7 @@ For your own data, use one or more input files in the same command. The renderer
 | What is the winding of a chord closure? | `python3 endpoint.py examples/endpoint.json` | [Visible point and endpoint angles](ENDPOINT.md) compared to a direct count |
 | How many points can one circle meet? | `python3 circles.py examples/circles.json` | [Maximum over all boundary centers](CIRCLES.md) at a specified radius |
 | How large is the winding sum at one point? | `python3 tails.py examples/tails.json` | [Rational bounds on the infinite tail](TAILS.md) at a specified boundary point |
+| Do two passages force a square? | `python3 passages.py examples/passages.json` | [Gaps and corner positions](PASSAGES.md) for two polygonal arcs |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -80,6 +81,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L39](../../../lemmas/analysis/L39-boundary-circles.md) · Proof draft | [A16 · Individual circles](notes/circles.md) | Move the center to replace annular oscillation by single-circle readings at dyadic radii. | The estimates still range over all centers. |
 | [L40](../../../lemmas/analysis/L40-fixed-center.md) · Proof draft | [A17 · Fixed center](notes/tails.md) | A conformal energy estimate permits a single center throughout each tail sum. | The tails must tend to zero uniformly over centers. |
 | [L41](../../../lemmas/analysis/L41-harmonic-measure.md) · Proof draft | [A18 · Harmonic measure](notes/modulus.md) | Integral bounds on boundary displacement give the winding criterion. | The parametrization uses harmonic measure from one or both sides. |
+| [L42](../../../lemmas/analysis/L42-passages.md) · Proof draft | [A19 · Two passages](notes/passages.md) | Forces a square by comparing vertical separation in three slabs, even for arcs that double back. | The possible corner positions in the two end tests need single vertical fibers. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
