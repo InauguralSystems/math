@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117–A119. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117–A120. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,49 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def third_diagram(path):
+    """A120. The same normalized triangle on three confocal levels."""
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from thirdtime import check
+
+    data = loads((ROOT/"examples"/"thirdtime.json").read_text())
+    report = check(data)
+    assert report["square_degree"] == 2 and report["exponent"] == -1
+    a = complex(*report["side"])
+    p, u = report["cuts"]
+    c = Canvas(str(path), pagesize=(468, 263))
+    c.setLineJoin(1)
+    for k, b in enumerate((complex(*p["rotation"]), -1, complex(*u["rotation"]))):
+        d = -(b-a-1j*(a-1))/(1/b-1/a-1j*(1/a-1))
+        x0 = 42+156*k
+
+        def xy(z):
+            return x0+72*z.real, 106+72*z.imag
+
+        def image(z):
+            return xy((z+d/z-1-d)/(a+d/a-1-d))
+
+        outline = [image(complex(cos(tau*j/480), sin(tau*j/480))) for j in range(480)]
+        _closed_shape(c, outline, "#DDF0ED", TEAL)
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.5)
+        c.rect(x0, 106, 72, 72, stroke=1, fill=0)
+        for z, name, dx, dy in [(0, "R", -14, -6), (1, "X", 7, -6), (1+1j, "Y", 7, 2), (1j, "H", -14, 2)]:
+            x, y = xy(z)
+            c.setFillColor(RUST)
+            c.circle(x, y, 2.8, fill=1, stroke=0)
+            line(c, x+dx, y+dy, name, 10, "Helvetica-Bold", RUST)
+        c.setFillColor(INK)
+        c.setFont(EMBED.get("Helvetica-Bold", "Helvetica-Bold"), 11)
+        c.drawCentredString(x0+36, 24, ("H inside", "H on the ellipse", "H outside")[k])
+        c.setFillColor(TEAL)
+        c.setFont(EMBED.get("Helvetica", "Helvetica"), 10)
+        c.drawCentredString(x0+36, 8, ("Initial cut", "Half a lap", "Final cut")[k])
+    c.save()
+
 
 
 def sight_diagram(path):
@@ -837,6 +880,36 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "thirdtime":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        third_diagram(work/"third-example.pdf")
+        body += r"""
+\subsection{5. Crossing a square between two time cuts}
+Use the exterior map $f(z)=z+1/(2z)$. Fix $A=E_q=(-3+4i)/5$.
+Let $B=E_s$ move from $(-99+20i)/101$ to $(-99-20i)/101$
+through $-1$. The equation $Y=f(Bz)$ gives
+\[
+           \frac{1}{2z^2}=
+      -\frac{B-A-i(A-1)}{B^{-1}-A^{-1}-i(A^{-1}-1)} .
+\]
+The right side has modulus strictly between zero and $1/2$ throughout.
+Thus every third time in this strip has two exterior roots and there are
+no entries on the original boundary.
+
+\noindent\includegraphics[width=\linewidth]{third-example.pdf}
+
+Each picture uses a direct similarity taking $R$ to zero and $X$ to one.
+The two roots are related by central symmetry and have identical normalized
+pictures. At the middle time $|z|^2=3/2$. The two cuts give $N^+=2$ and
+$N^+=0$. Equation (2) counts $+2$ labelled squares, both from the same
+geometric square. The tool uses rational bounds over the whole time strip
+and verifies the two endpoint windings by certified chord replacements.
+
+\begin{verbatim}
+python3 thirdtime.py examples/thirdtime.json
+python3 -m unittest -v test_thirdtime
+\end{verbatim}
+"""
     if name == "levelgap":
         body += r"""
 \subsection{6. Check on a polygonal annulus}
@@ -2597,7 +2670,8 @@ def area_cover(c, starts):
 
 PHASE = (("phasevolume", "A degree that needs no observer"),
          ("smallturn", "The degree at every small side length"),
-         ("levelgap", "Counting squares between two curves"))
+         ("levelgap", "Counting squares between two curves"),
+         ("thirdtime", "The order of the third corner"))
 
 
 def phase_cover(c, starts):
@@ -2610,7 +2684,7 @@ def phase_cover(c, starts):
     data = loads((ROOT/"examples"/"phasevolume.json").read_text())
     report = phasevolume.check(data, details=True)
     poly = [tuple(map(F, p)) for p in data["polygon"]]
-    frame(c, "A117 – A119", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A117 – A120", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "A degree that needs no observer", 26, "Helvetica-Bold")
     line(c, 66, 661, "Three distance fractions and one lifted angle", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2642,13 +2716,15 @@ def phase_cover(c, starts):
     line(c, 66, 227, "The complete comparison", 14, "Helvetica-Bold")
     line(c, 66, 202, "Nine contacts on the first face and seven on the second give the same sums.", 13, "Times-Roman")
     line(c, 66, 182, "The principal triple contributes -2. All other triples together contribute +1.", 13, "Times-Roman")
-    line(c, 66, 149, "This example tests one gap. The global parity comparison remains open.", 13, "Times-Italic")
-    rule(c, 128)
-    line(c, 66, 107, f"Page {starts[0]}    /    The angle, the signed volume and the two contact counts", 11.4,
+    line(c, 66, 156, "This example tests one gap. The global parity comparison remains open.", 13, "Times-Italic")
+    rule(c, 139)
+    line(c, 66, 119, f"Page {starts[0]}    /    The angle, the signed volume and the two contact counts", 11.4,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 87, f"Page {starts[1]}    /    A local winding at fixed length and a square size bound", 11.4,
+    line(c, 66, 100, f"Page {starts[1]}    /    A local winding at fixed length and a square size bound", 11.4,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 67, f"Page {starts[2]}    /    Comparing signed squares on the two sides of a curve", 11.4,
+    line(c, 66, 81, f"Page {starts[2]}    /    Comparing signed squares on the two sides of a curve", 11.4,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 62, f"Page {starts[3]}    /    Which contact comes first on the two conformal clocks", 11.4,
          "Helvetica-Bold", TEAL)
 
 
@@ -2771,6 +2847,6 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--phase", action="store_true", help="Typeset A117–A119")
+    volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase)
