@@ -49,6 +49,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How much do same-side excursions cancel? | `python3 cancellation.py examples/cancellation.json` | [Exact integral of the signed bound](CANCELLATION.md) over all vertical slices |
 | How deep are the nested excursions? | `python3 depth.py examples/depth.json` | [Layer areas and signed depths](DEPTH.md) for a vertical return |
 | How much winding cancels on a line? | `python3 sections.py examples/sections.json` | [Signed section integrals](SECTIONS.md) for vertical returns |
+| Do different crosscuts give the same increment? | `python3 crosscuts.py examples/crosscuts.json` | [Compare exact integrals and loop areas](CROSSCUTS.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -102,6 +103,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L50](../../../lemmas/analysis/L50-cancellation.md) · Proof draft | [A27 · Signed jumps](notes/cancellation.md) | Uses partial sums of signed height changes on each side of a vertical line. | Variation on individual lines must still be finite almost everywhere. |
 | [L51](../../../lemmas/analysis/L51-depth.md) · Proof draft | [A28 · Nested excursions](notes/depth.md) | Forces signed areas bounded away from zero in every direction near one point of any square-free curve. | The nested excursion domains may be very thin. |
 | [L52](../../../lemmas/analysis/L52-sections.md) · Proof draft | [A29 · Signed sections](notes/sections.md) | Bounds signed areas by counting jumps past each height before integrating. | A common integrable bound over levels is required. |
+| [L53](../../../lemmas/analysis/L53-crosscuts.md) · Proof draft | [A30 · Interior crosscuts](notes/crosscuts.md) | Characterizes Liouville regularity on null traces by a countable family of interior crosscuts. | The integrals on small crosscuts must tend uniformly to zero. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
