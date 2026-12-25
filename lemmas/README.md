@@ -64,5 +64,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L56 | [Thin nested convex bodies without a common axis](analysis/L56-width.md) | Proof draft | [L55](analysis/L55-convex.md) |
 | L57 | [Square directions on limiting convex bodies](analysis/L57-directions.md) | Proof draft | [L56](analysis/L56-width.md) |
 | L58 | [A signed criterion on conformal radial tails](analysis/L58-geodesics.md) | Proof draft | [L53](analysis/L53-crosscuts.md) |
+| L59 | [Sharp reach for four paths through a neck](geometry/L59-neck.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

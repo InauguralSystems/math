@@ -56,6 +56,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How thin are the nested polygons in a common frame? | `python3 width.py examples/width.json` | [Widths and vertical sections](WIDTH.md) from finite snapshots |
 | Which square directions occur in a convex polygon? | `python3 directions.py examples/directions.json` | [Exact intervals](DIRECTIONS.md) including families of squares |
 | How do radial integrals recover a sector area? | `python3 geodesics.py examples/geodesics.json` | [Exact sector calculations](GEODESICS.md) for polynomial maps |
+| How far must paths extend on each side of a narrow gap? | `python3 neck.py examples/neck.json --witness` | [Sharp cone reach](NECK.md) and a direct square search |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -115,6 +116,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L56](../../../lemmas/analysis/L56-width.md) · Proof draft | [A33 · Moving frames](notes/width.md) | Removes reflection symmetry for sufficiently thin nested convex bodies. | The diameter must be at least a billion times the minimum width. |
 | [L57](../../../lemmas/analysis/L57-directions.md) · Proof draft | [A34 · Square directions](notes/directions.md) | Forces a square near a convex boundary missing a square direction and bounds the aspect ratio of the exceptions. | The nested result still needs actual boundary tracking. |
 | [L58](../../../lemmas/analysis/L58-geodesics.md) · Proof draft | [A35 · Conformal radii](notes/geodesics.md) | Characterizes regularity on null traces by signed integrals along images of radii. | Control must be uniform over rays. |
+| [L59](../../../lemmas/geometry/L59-neck.md) · Proof draft | [A36 · Four paths through a neck](notes/neck.md) | Gives a sharp reach for two pairs of paths departing from opposite tips. | The opening cones or the separate tip comparisons are hypotheses. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
