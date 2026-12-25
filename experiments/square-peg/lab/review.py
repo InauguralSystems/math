@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108–A111. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,18 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "areaprofile":
+        body += r"""
+\subsection{Reproducing the recursion}
+\begin{verbatim}
+python3 areaprofile.py examples/areaprofile.json --details
+python3 -m unittest -v test_areaprofile
+\end{verbatim}
+The inputs are the closed area divided by $\pi$ and rational upper
+bounds on squared circumradius on twelve equal angular cells.
+The missing cells cover angles from 75 to 105 degrees.
+The output is a conditional bound somewhere in this interval.
+"""
     if name == "sight":
         sight_diagram(work/"observer-sides.pdf")
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
@@ -2242,8 +2254,58 @@ def outside_cover(c, starts):
          13, "Times-Italic", RUST)
 
 
+AREA = (("areaprofile", "An area bound from angles away from the square"),)
+
+
+def area_cover(c, starts):
+    """Proof draft. Retained angular bounds of A112 section 4."""
+    from math import atan, pi, tan
+
+    frame(c, "A112", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 694, "Area and the square angle", 27, "Helvetica-Bold")
+    line(c, 66, 663, "What can be proved without assuming a square?", 17, "Times-Italic", TEAL)
+    rule(c, 638)
+    line(c, 66, 607, "A112    /    Remove an interval around 90 degrees", 14, "Helvetica-Bold")
+    line(c, 66, 582, "Use only rectangles away from the square angle. If the retained data cannot", 13, "Times-Roman")
+    line(c, 66, 565, "account for the area, the discarded interval must contain a rectangle.", 13, "Times-Roman")
+    line(c, 66, 523, "Area bound divided by actual area", 11, "Helvetica-Bold", TEAL)
+    for k in (0, .5, 1, 1.5):
+        y = 298+134*k
+        c.setStrokeColor(INK if k == 1 else "#C1D4D3")
+        c.setLineWidth(0.9 if k == 1 else 0.55)
+        c.line(94, y, 535, y)
+        line(c, 69, y-3, f"{k:.1f}", 10)
+    for x in range(0, 91, 15):
+        line(c, 94+4.9*x-5, 280, str(x), 10)
+    line(c, 181, 258, "Half-width of the deleted interval in degrees", 11, "Helvetica-Bold")
+    for ratio, color in ((1, RUST), (2, TEAL)):
+        curve = c.beginPath()
+        for k in range(361):
+            angle = pi*(.25-k/1440)
+            x, y = 94+4.9*k/4, 298+134*4/pi*atan(ratio*tan(angle))
+            if not k:
+                curve.moveTo(x, y)
+            else:
+                curve.lineTo(x, y)
+        c.setStrokeColor(color)
+        c.setLineWidth(2)
+        c.drawPath(curve)
+    line(c, 187, 466, "Ellipse, axes in ratio 2 to 1", 11, "Helvetica-Bold", TEAL)
+    line(c, 156, 381, "Circle", 11, "Helvetica-Bold", RUST)
+    line(c, 443, 440, "Actual area", 10, "Helvetica-Bold")
+    rule(c, 232)
+    line(c, 66, 207, "The circle gives equality. The ellipse leaves room.", 14, "Helvetica-Bold")
+    line(c, 66, 183, "The ellipse curve crosses the area threshold at about 36.87 degrees. Even if", 12.6, "Times-Roman")
+    line(c, 66, 166, "the data between 60 and 120 degrees are withheld, the scalar inequalities", 12.6, "Times-Roman")
+    line(c, 66, 149, "still allow its full area. The ellipse itself contains a square.", 12.6, "Times-Roman")
+    rule(c, 124)
+    line(c, 66, 97, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 75, "The general square peg problem remains open.", 12.5, "Times-Italic", RUST)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -2293,6 +2355,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if outside:
         selection, first = OUTSIDE, 108
         title_text, draw_cover = "The fourth corner outside", outside_cover
+    if area:
+        selection, first = AREA, 112
+        title_text, draw_cover = "Area and the square angle", area_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -2353,5 +2418,6 @@ if __name__ == "__main__":
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
+    volumes.add_argument("--area", action="store_true", help="Typeset A112")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area)
