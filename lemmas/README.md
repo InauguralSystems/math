@@ -135,5 +135,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L127 | [Unavailable angles at marked points](topology/L127-forbidden.md) | Proof draft | [L125](topology/L125-halfturn.md) |
 | L128 | [Where the shape tests concentrate](topology/L128-arcends.md) | Proof draft | [L125](topology/L125-halfturn.md), [L126](topology/L126-shapearcs.md) |
 | L129 | [One radius at each tip](geometry/L129-shortside.md) | Proof draft | [L125](topology/L125-halfturn.md) |
+| L130 | [Matching opposite arms at one tip](geometry/L130-armmatch.md) | Proof draft | [L129](geometry/L129-shortside.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

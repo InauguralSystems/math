@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105 or A106. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105 or A106–A107. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -680,12 +680,13 @@ python3 arcends.py examples/arcends.json
 \end{verbatim}
 """
 
-    if name == "shortside":
+    if name == "armmatch":
         body += r"""
-\subsection{Reproducing the examples}
-Run from the square peg lab directory.
+\subsection{Run from the square peg lab directory}
+
 \begin{verbatim}
 python3 shortside.py examples/shortside.json --squares
+python3 armmatch.py examples/armmatch.json --squares
 \end{verbatim}
 """
 
@@ -1899,7 +1900,8 @@ def collapse_cover(c, starts):
 
 
 
-TIPS = (("shortside", "One radius at each tip"),)
+TIPS = (("shortside", "One radius at each tip"),
+        ("armmatch", "Matching opposite arms at one tip"))
 
 
 def tips_cover(c, starts):
@@ -1908,9 +1910,9 @@ def tips_cover(c, starts):
     from json import loads
     import shortside
 
-    frame(c, "A106", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A106 – A107", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 696, "Squares with two vertices on each arm", 24, "Helvetica-Bold")
-    line(c, 66, 667, "What a single circle around each tip can tell us", 16, "Times-Italic", TEAL)
+    line(c, 66, 667, "Testing a circle or a marked point at each tip", 16, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"shortside.json").read_text())
     report = shortside.check(data, squares=True)
     assert report["verified"]
@@ -2067,6 +2069,6 @@ if __name__ == "__main__":
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
-    volumes.add_argument("--tips", action="store_true", help="Typeset A106")
+    volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips)
