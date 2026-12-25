@@ -93,6 +93,7 @@ For your own data, use one or more input files in the same command. The renderer
 | At which cut levels can both arms be excluded? | `python3 tandem.py examples/tandem.json --witness` | [Simultaneous comparisons](TANDEM.md) · exact intervals and square witness |
 | Can side and diagonal degrees coexist without a distinguished square? | `python3 balance.py examples/balance.json` | [Balance law](BALANCE.md) · directed incidences and integer matrix check |
 | Do the signed contact counts balance in every strict diagonal component? | `python3 prism.py examples/prism.json` | [Three gap tests](PRISM.md) · exact polygonal subdivisions |
+| Does the responding arm reach the required narrow slab? | `python3 stagger.py examples/stagger.json --witness` | [Slab checker](STAGGER.md) · all real levels within the input bands |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -189,6 +190,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L93](../../../lemmas/geometry/L93-tandem.md) · Proof draft | [A70 · Simultaneous prefix comparisons at two pointed ends](notes/tandem.md) | At one pointed tip every common first cut needs a large enough height reversal on at least one arm if there is no positive cyclic square. | The arms can supply deficits at different levels. |
 | [L94](../../../lemmas/topology/L94-balance.md) · Proof draft | [A71 · The quarter-turn surface and a balance law on strict diagonals](notes/balance.md) | Vanishing of both side degree lists forces a signed matrix on strict diagonals in the absence of a distinguished square. | The balance law is conditional on side vanishing. |
 | [L95](../../../lemmas/topology/L95-prism.md) · Proof draft | [A72 · Three contact counts on one strict diagonal component](notes/prism.md) | Two odd side counts must be carried by a single pair of strict diagonal components related by transposition. | A nonzero diagonal count forces an equal-depth family in that component. |
+| [L96](../../../lemmas/geometry/L96-stagger.md) · Proof draft | [A73 · Staggered peaks and the need for an actual third contact](notes/stagger.md) | An opposing height record forces an earlier third contact in a narrow horizontal interval at the responding arm. | Separate prefix hulls allow staggered examples that fail the contact test. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
