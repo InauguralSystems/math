@@ -46,6 +46,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How much area can very thin turns enclose? | `python3 thinspiral.py examples/thinspiral.json` | [Exact block areas](THINSPIRAL.md) without traversing every turn |
 | How much return area cancels? | `python3 signed.py examples/signed.json` | [Exact signed differences](SIGNED.md) at possible corner lines |
 | How much do repeated visits change height? | `python3 slices.py examples/slices.json` | [Exact variation on vertical lines](SLICES.md) and its area bound |
+| How much do same-side excursions cancel? | `python3 cancellation.py examples/cancellation.json` | [Exact integral of the signed bound](CANCELLATION.md) over all vertical slices |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -96,6 +97,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L47](../../../lemmas/analysis/L47-thinspiral.md) · Proof draft | [A24 · Thin spiral](notes/thinspiral.md) | Constructs unbounded signed chord areas while every contiguous subarc in a prescribed round annulus has bounded angular range. | The arms themselves contain squares on every tail. |
 | [L48](../../../lemmas/analysis/L48-signed.md) · Proof draft | [A25 · Signed returns](notes/signed.md) | Bounds returns by local primitive differences, allowing cancellation even when all the absolute estimates diverge. | Each window must have all visits on a common piece with a Liouville primitive. |
 | [L49](../../../lemmas/analysis/L49-slices.md) · Proof draft | [A26 · Parallel lines](notes/slices.md) | Gives Liouville regularity from integrable height variation on the ordered visits to parallel lines. | Absolute differences can overcount signed returns. |
+| [L50](../../../lemmas/analysis/L50-cancellation.md) · Proof draft | [A27 · Signed jumps](notes/cancellation.md) | Uses partial sums of signed height changes on each side of a vertical line. | Variation on individual lines must still be finite almost everywhere. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
