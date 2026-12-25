@@ -78,5 +78,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L70 | [A square-free Jordan arc with unbounded signed areas](analysis/L70-attachment.md) | Proof draft | [L69](geometry/L69-lacunary.md) |
 | L71 | [Winding near two homothetic convex levels](analysis/L71-homothety.md) | Proof draft | [L57](analysis/L57-directions.md) |
 | L72 | [Two interleaved spirals with opposite exits](geometry/L72-interleaved.md) | Proof draft | [L69](geometry/L69-lacunary.md) |
+| L73 | [Preserving every square while destroying regularity on every subarc](analysis/L73-nowhere.md) | Proof draft | [L61](analysis/L61-gates.md), [L70](analysis/L70-attachment.md), [L72](geometry/L72-interleaved.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

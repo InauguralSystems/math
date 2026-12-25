@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41 or A42–A44. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44 or A45–A50. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -47,6 +47,9 @@ TEX = r"""
 
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
+    # The final guide lists the companion tools. Drop isolated link captions.
+    if name in {key for key, _ in SPIRALS}:
+        source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\]]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
     body = subprocess.check_output(
@@ -326,6 +329,46 @@ the residual and the lower bound on its size. The second concerns
 one finite polygon and restricted counts. The last examines binary
 choices on finer partitions of a synthetic measure. It does not
 assume a curve that carries this particular measure.
+"""
+    if name == "nowhere":
+        body += r"""
+\clearpage
+\subsection{Review guide for A45–A50}
+
+\textbf{A45 and A48.} Check the boundary of the four-parameter
+box during the homotopy in A45. For A48 check the dependence
+of the tolerance on the separation of levels. Why is a centered
+disk exceptional? The finite tests use particular polygonal paths.
+
+\textbf{A46 and A47.} Follow the vertex with largest radius.
+Compare the two adjacent side lengths, including the straight
+ray case. In A47 the scale is chosen before the turn count. Check
+the limit tip against completions as well as old points.
+
+\textbf{A49.} Separate the estimates for large and small squares.
+At the last connector, check both chord slopes in the rotated
+frame. Explain why the same two rays can be used for all turn counts.
+
+\textbf{A50.} Keep the turn count fixed while refining an interpolant.
+Check what a shrinking square would see at a corner. In passing to
+the infinite construction distinguish the fixed auxiliary paths from
+subarcs that change again. Verify the residual test away from the
+original parameters, including the case of an empty square set.
+
+\subsection{Reproducing the finite examples}
+Run the following commands in the square peg lab directory.
+\begin{verbatim}
+python3 plateau.py examples/plateau.json --witness
+python3 lacunary.py examples/lacunary.json
+python3 attachment.py examples/attachment.json
+python3 homothety.py examples/homothety.json --witness
+python3 interleaved.py examples/interleaved.json
+python3 nowhere.py examples/nowhere.json --inventory
+python3 nowhere.py examples/obtuse.json --inventory
+\end{verbatim}
+The final example computes the square and cut interval on the cover.
+The exact tests certify finite inequalities and square sets. The
+arguments about infinite iteration require mathematical review.
 """
     tex = work/(name+".tex")
     preamble = TEX
@@ -790,7 +833,70 @@ def levels_cover(c, starts):
     line(c, 66, 82, "the two circular passages required in A42, or a square by another argument.", 12, "Times-Roman")
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False):
+SPIRALS = (("plateau", "Winding between two radial changes"),
+           ("lacunary", "A square-free spiral with large signed area"),
+           ("attachment", "Attaching spirals at a straight tip"),
+           ("homothety", "Two homothetic convex levels"),
+           ("interleaved", "Two interleaved spirals with opposite exits"),
+           ("nowhere", "Preserving the squares on a perturbed curve"))
+
+
+def spirals_cover(c, starts):
+    """Proof draft. Draw the initial triangle and its unique square in A50."""
+    from fractions import Fraction as F
+    from json import loads
+    from nowhere import check
+
+    frame(c, "A45 – A50", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 699, "Spirals and inscribed squares", 30, "Helvetica-Bold")
+    line(c, 66, 670, "When winding forces a square and when a spiral can avoid one", 15, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"obtuse.json").read_text(), parse_float=F)
+    result = check(data, inventory=True)
+    square, = result["inventory"]["squares"]
+    assert result["status"] == "certified" and result["inventory"]["finite_list_complete"]
+
+    def xy(pt):
+        return 306+114*float(F(pt[0])), 518+114*float(F(pt[1]))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    corners = [square["vertices"][j] for j in "XZYW"]
+    for points, color in [(data["polygon"], INK), (corners, RUST)]:
+        c.setStrokeColor(color)
+        c.setLineWidth(1.9)
+        for a, b in zip(points, points[1:]+points[:1]):
+            c.line(*xy(a), *xy(b))
+    c.setFillColor("white")
+    for p in corners:
+        c.circle(*xy(p), 3.1, stroke=1, fill=1)
+    left, right = result["slot"]["cuts"]
+    c.setLineWidth(4)
+    c.setStrokeColor(TEAL)
+    c.line(*xy(left), *xy(right))
+    line(c, 66, 484, "A50    /    Exactly one square", 11, "Helvetica-Bold", RUST)
+    line(c, 66, 462, "The triangle has base 4 and height 1. Its only square has side 4/5. The short green interval", 12, "Times-Roman")
+    turns = result["slot"]["turns"]
+    line(c, 66, 446, f"marks a place for a {turns:,}-turn spiral pair. The four square vertices stay fixed.", 12, "Times-Roman")
+    rule(c, 420)
+    for j, ((_, name), sentence) in enumerate(zip(SPIRALS, [
+        "Separate four angular windows by controlling the two end portions.",
+        "Compare the distances from the largest radius to its two neighbors.",
+        "Keep the new tip away from every old triple that completes a square.",
+        "Identify the exceptional role of a disk centered at the origin of scaling.",
+        "Use the time shift to separate heights, then check the final connector.",
+        "Protect a large integral on every open interval through an infinite sequence of edits."
+    ], strict=True)):
+        y = 395-45*j
+        line(c, 66, y, f"A{45+j}", 11, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 12, "Helvetica-Bold")
+        line(c, 106, y-16, sentence, 11, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 132)
+    line(c, 66, 111, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 92, "These drafts need independent review. The square-free examples are open arcs.", 12, "Times-Roman")
+    line(c, 66, 76, "Whether every Jordan curve inscribes a square remains open.", 12, "Times-Roman")
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -807,6 +913,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if levels:
         selection, first = LEVELS, 42
         title_text, draw_cover = "Winding, distance and trace area", levels_cover
+    if spirals:
+        selection, first = SPIRALS, 45
+        title_text, draw_cover = "Spirals and inscribed squares", spirals_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -856,5 +965,6 @@ if __name__ == "__main__":
     volumes.add_argument("--sections", action="store_true", help="Typeset A26 through A33")
     volumes.add_argument("--limits", action="store_true", help="Typeset A34 through A41")
     volumes.add_argument("--levels", action="store_true", help="Typeset A42 through A44")
+    volumes.add_argument("--spirals", action="store_true", help="Typeset A45 through A50")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals)
