@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67 or A68–A75. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80 or A81–A88. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -98,7 +98,7 @@ def shell_diagram(path):
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS}:
+    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS+ANGLES+MARKS}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\[\]\n]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
@@ -619,8 +619,46 @@ python3 secant.py examples/secant.json --witness
 \end{verbatim}
 """
 
+    if name == "formal":
+        body += r"""
+\subsection{Reproducing the examples}
+Run from the square peg lab directory.
+\begin{verbatim}
+python3 rightloop.py examples/rightloop.json
+python3 packing.py examples/packing.json --witness
+python3 localize.py examples/localize.json
+python3 charged.py examples/charged.json
+python3 formal.py examples/formal.json
+\end{verbatim}
+"""
+    if name == "farthest":
+        body += r"""
+\subsection{Reproducing the examples}
+Run from the square peg lab directory.
+\begin{verbatim}
+python3 route.py examples/route.json
+python3 split.py examples/split.json
+python3 confined.py examples/confined.json
+python3 arcindex.py examples/arcindex.json
+python3 faces.py examples/faces.json --witness
+python3 three.py examples/three.json
+python3 buried.py examples/buried.json
+python3 farthest.py examples/farthest.json --witness
+\end{verbatim}
+"""
+
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "formal":
+        body = body.replace(r"\subsection{7. Scope", r"\clearpage\subsection{7. Scope")
+        body = body.replace(r". The \(z\) subsequence", r".\par The \(z\) subsequence")
+    if name in {"packing", "confined", "faces"}:
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.945}\begin{document}")
+        preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
+    if name == "buried":
+        body = body.replace(r"\subsection{7. Same-arc", r"\clearpage\subsection{7. Same-arc")
+    if name == "farthest":
+        body = body.replace(r"\subsection{5. Quantitative", r"\clearpage\subsection{5. Quantitative")
     if name == "orders":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.965}\begin{document}")
     if name == "common":
@@ -1501,7 +1539,142 @@ def diagonals_cover(c, starts):
 
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False):
+ANGLES = (("rightloop", "A quarter turn pairs the two leg counts"),
+          ("packing", "Packing opposing falls across an entire interval"),
+          ("localize", "The obstruction to crossing a boundary arc"),
+          ("charged", "Only two angular sheets can carry observer degree"),
+          ("formal", "A signed control for the diagonal parity"))
+
+MARKS = (("route", "The parity question on one loop of chords"),
+         ("split", "Three fixed right angles and a diameter"),
+         ("confined", "One charged component over two buried arcs"),
+         ("arcindex", "Locating a square from the split counts"),
+         ("faces", "Sweeping opposite faces of the hull"),
+         ("three", "Three squares from three acute sectors"),
+         ("buried", "Both arms at the support separating two buried vertices"),
+         ("farthest", "Two winding counts at changes of farthest point"))
+
+
+def _index_rows(c, starts, selection, first, descriptions):
+    rule(c, 425)
+    step = 308/len(selection)
+    for j, ((_, title), desc) in enumerate(zip(selection, descriptions, strict=True)):
+        y = 402-step*j
+        line(c, 66, y, f"A{first+j}", 10.5, "Helvetica-Bold", TEAL)
+        line(c, 106, y, title, 12, "Helvetica-Bold")
+        line(c, 106, y-15, desc, 11.4, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 102)
+    line(c, 66, 81, "The general square peg problem remains open. These drafts need independent review.",
+         12, "Times-Italic", RUST)
+
+
+def _closed_shape(c, points, color, border):
+    path = c.beginPath()
+    path.moveTo(*points[0])
+    for p in points[1:]:
+        path.lineTo(*p)
+    path.close()
+    c.setStrokeColor(border)
+    c.setFillColor(color)
+    c.setLineWidth(1.4)
+    c.drawPath(path, fill=1, stroke=1)
+
+
+def angles_cover(c, starts):
+    """Proof draft. Three positions on A76's verified interior loop."""
+    from fractions import Fraction
+    from json import loads
+    import rightloop
+
+    frame(c, "A76 – A80", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 696, "Interior turns and boundary arcs", 27, "Helvetica-Bold")
+    line(c, 66, 666, "Which contacts can carry nonzero degree?", 16, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"rightloop.json").read_text())
+    report = rightloop.check(data)
+    points = data["polygon"]
+    loop = report["loop"]["sample"]
+    line(c, 66, 626, "A76    /    Perpendicular segments with equal lengths", 11, "Helvetica-Bold", TEAL)
+    c.setLineJoin(1)
+    for j in range(3):
+        time, a, b, u, v = loop[len(loop)*j//3]
+        clock = (time % 1)*len(points)
+        i = int(clock)
+        pivot = tuple(Fraction(x)+(clock-i)*(y-x) for x, y in
+                      zip(points[i], points[(i+1) % len(points)]))
+
+        def xy(p):
+            return 91+j*165+15.5*float(p[0]), 485+15.5*float(p[1])
+
+        _closed_shape(c, [xy(p) for p in points], "#EDF5F4", INK)
+        c.setLineWidth(2)
+        c.setStrokeColor(TEAL)
+        for target in [(a, b), (u, v)]:
+            c.line(*xy(pivot), *xy(target))
+            c.setFillColor(TEAL)
+            c.circle(*xy(target), 3, fill=1, stroke=0)
+        c.setFillColor(RUST)
+        c.circle(*xy(pivot), 3.8, fill=1, stroke=0)
+
+    line(c, 66, 457, "The red point travels along the boundary. Both green points stay inside throughout", 12, "Times-Roman")
+    line(c, 66, 442, "the circuit. The example uses a rational polygon and exact straight segments.", 12, "Times-Roman")
+    _index_rows(c, starts, ANGLES, 76, [
+        "Use an interior loop to separate the two leg counts from the diagonal count.",
+        "Add the drops on disjoint intervals of an opposing arm.",
+        "Decide when two comparison points can travel across a prescribed arc.",
+        "Restrict the winding numbers of components with nonzero degree.",
+        "Check a formal example where the diagonal term is odd."])
+
+
+def marks_cover(c, starts):
+    """Proof draft. Each of A86's assignments on the same nonconvex polygon."""
+    from fractions import Fraction
+    from json import loads
+    import three
+
+    frame(c, "A81 – A88", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 697, "Locating inscribed squares", 30, "Helvetica-Bold")
+    line(c, 66, 666, "Parity, supporting lines and three marked arcs", 16, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"three.json").read_text())
+    report = three.check(data)["triples"][0]
+    poly = data["polygon"]
+    line(c, 66, 630, "A86    /    Three different squares on one curve", 11, "Helvetica-Bold", TEAL)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for j, row in enumerate(report["assignments"]):
+        assert row["degree"] == -1
+        pts = [tuple(map(Fraction, pair)) for pair in row["points"]]
+
+        def xy(p):
+            return 74+j*165+11.2*float(p[0]), 490+11.2*float(p[1])
+
+        _closed_shape(c, [xy(p) for p in poly], "#F2F5F6", INK)
+
+        _closed_shape(c, [xy(p) for p in pts], "#CDE9E6", TEAL)
+        outline = [xy(p) for p in poly]
+        c.setLineWidth(1.3)
+        for i, point in enumerate(outline):
+            c.setStrokeColor(RUST if i//3 == j else INK)
+            c.line(*point, *outline[(i+1) % len(poly)])
+        for i, p in enumerate(pts):
+            c.setFillColor(RUST if i < 2 else TEAL)
+            c.circle(*xy(p), 3.1, fill=1, stroke=0)
+    line(c, 66, 456, "Each red arc contains two consecutive vertices of the indicated square. The other", 12, "Times-Roman")
+    line(c, 66, 441, "two vertices lie on separate arcs. The general theorem allows irregular arcs.", 12, "Times-Roman")
+    _index_rows(c, starts, MARKS, 81, [
+        "Read the open statement and the short argument that makes it sufficient.",
+        "Use a diameter and a third point to separate right-angle contacts.",
+        "Restrict two projections when two angular tests fail.",
+        "Test the order of the marked arcs hit by a square.",
+        "Detect switches during a sweep across the faces of the convex hull.",
+        "Prove one square for each arc assignment under an angle condition.",
+        "Bound the length and variation of two arms at a common support.",
+        "Compare signed counts as the farthest point changes."])
+
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
+          angles=False, marks=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1533,6 +1706,12 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if diagonals:
         selection, first = DIAGONALS, 68
         title_text, draw_cover = "Sides and diagonals", diagonals_cover
+    if angles:
+        selection, first = ANGLES, 76
+        title_text, draw_cover = "Interior turns and boundary arcs", angles_cover
+    if marks:
+        selection, first = MARKS, 81
+        title_text, draw_cover = "Locating inscribed squares", marks_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1587,5 +1766,7 @@ if __name__ == "__main__":
     volumes.add_argument("--contacts", action="store_true", help="Typeset A54 through A59")
     volumes.add_argument("--orders", action="store_true", help="Typeset A60 through A67")
     volumes.add_argument("--diagonals", action="store_true", help="Typeset A68 through A75")
+    volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
+    volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks)
