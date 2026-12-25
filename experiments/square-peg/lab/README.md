@@ -26,6 +26,7 @@ For your own data, use one or more input files in the same command. The renderer
 |---|---|---|
 | Which segments contain a square? | `python3 search.py --either-order examples/transverse.json` | [Exact solver](SEARCH.md) with degenerate cases and family samples |
 | Which squares are in the same family? | `python3 components.py examples/box.json --graph` | [Connected components](COMPONENTS.md) and their cyclic relabeling on a simple polygon |
+| Can a square cover a particular observer? | `python3 directional.py examples/box.json --sectors` | [Four-ray test](notes/directional.md) for circumdisk coverage and minimum size |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -55,6 +56,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L26](../../../lemmas/analysis/L26-finite-spiral.md) · Proof draft | [A3 · Finite spiral](notes/spiral.md) | Two finite differences and a phase calculation give size, multiplicity and perturbation bounds. | The long plateau and radial control are additional assumptions. |
 | [L27](../../../lemmas/topology/L27-chord-word.md) · Proof draft | [A4 · Loop word](notes/free-group.md) | A disk chart and a support line refine the L22 winding test. A point-pushing example separates the criteria. | A trivial word still passes. Membership of the connecting path in the domain needs separate justification. |
 | [L28](../../../lemmas/topology/L28-square-multiplicity.md) · Proof draft | [A5 · Multiplicity](notes/multiplicity.md) | L8 and cyclic relabeling force four distinct squares at every boundary point if a compact separating component lacks half-turn symmetry. | Existence of such a component is already an extra assumption. |
+| [L29](../../../lemmas/geometry/L29-four-rays.md) · Proof draft | [A6 · Four rays](notes/directional.md) | Radial deformation and cyclic parity force a square of controlled size on certain compact sets separating the origin from infinity. | Suitable observer and directional bounds are required. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

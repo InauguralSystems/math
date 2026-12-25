@@ -34,5 +34,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L26 | [A finite spiral test with angular reversals](analysis/L26-finite-spiral.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
 | L27 | [A free-group restriction on spanning chord families](topology/L27-chord-word.md) | Proof draft | [L14](topology/L14-complementary-winding.md), [L16](topology/L16-contact-winding.md), [L22](topology/L22-coupled-winding.md) |
 | L28 | [Multiplicity on a separating square component](topology/L28-square-multiplicity.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L8](topology/L08-separating-families.md) |
+| L29 | [Four directional bounds around a hole](geometry/L29-four-rays.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L2](analysis/L02-physical-limit.md), [L5](topology/L05-isolated-parity.md), [L9](geometry/L09-circumdisk-clearance.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
