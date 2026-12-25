@@ -115,5 +115,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L107 | [Locating a square from the split counts](topology/L107-arcindex.md) | Proof draft | [L64](topology/L64-lifts.md), [L77](topology/L77-suffix.md), [L83](topology/L83-orders.md), [L105](topology/L105-split.md) |
 | L108 | [Sweeping opposite faces of the hull](geometry/L108-faces.md) | Proof draft | [L83](topology/L83-orders.md) |
 | L109 | [Three squares from three acute sectors](topology/L109-three.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
+| L110 | [Both arms at the support separating two buried vertices](topology/L110-buried.md) | Proof draft | [L84](geometry/L84-supportarc.md), [L91](topology/L91-itinerary.md), [L97](topology/L97-bridge.md), [L104](topology/L104-route.md), [L106](topology/L106-confined.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

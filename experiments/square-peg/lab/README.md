@@ -107,6 +107,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which squares wind around the arc labels? | `python3 arcindex.py examples/arcindex.json` | [Walk winding and exact witnesses](ARCINDEX.md) |
 | Where must the opposite supports exchange contacts? | `python3 faces.py examples/faces.json --witness` | [Face moves and exact size bound](FACES.md) |
 | Can each of three arcs receive two neighboring corners? | `python3 three.py examples/three.json` | [Square assignments and degree](THREE.md) |
+| What does a nonprincipal triangle angle force on each arm? | `python3 buried.py examples/buried.json` | [Gap and variation tests](BURIED.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -217,6 +218,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L107](../../../lemmas/topology/L107-arcindex.md) · Proof draft | [A84 · Locating a square from the split counts](notes/arcindex.md) | An even split sum forces a square winding around the regular polygon of arc labels, with a positive size bound. | The sum can be odd. |
 | [L108](../../../lemmas/geometry/L108-faces.md) · Proof draft | [A85 · Sweeping opposite faces of the hull](notes/faces.md) | A square-free traversal must have two rotated copies of a single subarc meeting opposite boundary conditions at a fixed extreme point. | The signed sum of these switches may still be odd. |
 | [L109](../../../lemmas/topology/L109-three.md) · Proof draft | [A86 · Three squares from three acute sectors](notes/three.md) | Three marked points with strictly acute support sectors force three distinct positive cyclic squares, one per doubled arc. | With right angles the closed assignments can coincide. |
+| [L110](../../../lemmas/topology/L110-buried.md) · Proof draft | [A87 · Both arms at the support separating two buried vertices](notes/buried.md) | A nonprincipal acute angle with two bad vertices in distinct nonsupport arcs rules out monotone projections on both initial arms. | For a single bad vertex only subarc bounds are claimed. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
