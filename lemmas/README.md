@@ -124,5 +124,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L116 | [Graph arms at the closed 45-degree bound](geometry/L116-limitmap.md) | Proof draft | [L115](geometry/L115-shear.md) |
 | L117 | [Counting right angles on each arm separately](topology/L117-armdegree.md) | Proof draft | [L112](topology/L112-crossarms.md), [L113](topology/L113-color.md), [L116](geometry/L116-limitmap.md) |
 | L118 | [One gap for all bad diagonal counts](topology/L118-onegap.md) | Proof draft | [L101](topology/L101-localize.md), [L104](topology/L104-route.md) |
+| L119 | [One arc for all three bad vertices](topology/L119-threeinside.md) | Proof draft | [L101](topology/L101-localize.md), [L104](topology/L104-route.md), [L118](topology/L118-onegap.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
