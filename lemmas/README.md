@@ -106,5 +106,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L98 | [Equal horizontal steps on opposite arms](geometry/L98-secant.md) | Proof draft | [L89](geometry/L89-tips.md), [L93](geometry/L93-tandem.md), [L96](geometry/L96-stagger.md) |
 | L99 | [A quarter turn pairs the two leg counts](topology/L99-rightloop.md) | Proof draft | [L87](topology/L87-circuit.md), [L94](topology/L94-balance.md), [L95](topology/L95-prism.md), [L97](topology/L97-bridge.md) |
 | L100 | [Packing opposing falls across an entire interval](geometry/L100-packing.md) | Proof draft | [L98](geometry/L98-secant.md) |
+| L101 | [The obstruction to crossing a boundary arc](topology/L101-localize.md) | Proof draft | [L87](topology/L87-circuit.md), [L90](topology/L90-observer.md), [L94](topology/L94-balance.md), [L97](topology/L97-bridge.md), [L99](topology/L99-rightloop.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
