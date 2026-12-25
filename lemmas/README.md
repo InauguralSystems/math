@@ -76,5 +76,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L68 | [A winding interval between two radial changes](geometry/L68-plateau.md) | Proof draft | — |
 | L69 | [Arbitrarily large signed area on a square-free spiral](geometry/L69-lacunary.md) | Proof draft | — |
 | L70 | [A square-free Jordan arc with unbounded signed areas](analysis/L70-attachment.md) | Proof draft | [L69](geometry/L69-lacunary.md) |
+| L71 | [Winding near two homothetic convex levels](analysis/L71-homothety.md) | Proof draft | [L57](analysis/L57-directions.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
