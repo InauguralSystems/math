@@ -144,5 +144,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L136 | [The same disk at four corners](analysis/L136-squareflux.md) | Proof draft | — |
 | L137 | [Recovering a boundary degree from area](analysis/L137-twogreen.md) | Proof draft | — |
 | L138 | [Counting strict inside and outside pairs by area](analysis/L138-sideflux.md) | Proof draft | [L134](topology/L134-sight.md), [L137](analysis/L137-twogreen.md) |
+| L139 | [Four distances determined by the same curve](analysis/L139-fourdepth.md) | Proof draft | [L134](topology/L134-sight.md), [L138](analysis/L138-sideflux.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

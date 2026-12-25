@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A115. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A116. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,32 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "fourdepth":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.95}\begin{document}")
+        preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        depth_diagram(work/"distances.pdf")
+        body += r"""
+\subsection{8. An exact check of the volume element}
+\noindent\includegraphics[width=\linewidth]{distances.pdf}
+
+The polygon has width two at the observer.
+Near the displayed square the four distances in order are
+\[
+ -tz_2-1,\quad 5+z_2-tz_1,\quad 5+z_2+(1-t)z_1,\quad -(1-t)z_2-1 .
+\]
+Differentiating the normalized first three gives determinant $-3/64$.
+This checks one local sign. The global integer needs every preimage.
+
+The lab example uses the polygon from A115. It recovers the square
+from its nearest edges and four squared distances. Two examples with
+the same angle tuple have opposite Jacobian signs.
+
+\begin{verbatim}
+python3 fourdepth.py examples/fourdepth.json --details
+python3 -m unittest -v test_fourdepth
+\end{verbatim}
+"""
     if name == "sideflux":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         sideflux_diagram(work/"sideflux-example.pdf")
@@ -2325,7 +2351,57 @@ def outside_cover(c, starts):
 AREA = (("areaprofile", "An area bound from angles away from the square"),
         ("squareflux", "The same disk at four corners"),
         ("twogreen", "Recovering a boundary degree from area"),
-        ("sideflux", "Counting strict inside and outside pairs by area"))
+        ("sideflux", "Counting strict inside and outside pairs by area"),
+        ("fourdepth", "Four distances determined by the same curve"))
+
+
+def depth_diagram(path):
+    """A116. An exact equal-depth example and its four nearest edges."""
+    from fractions import Fraction as F
+    from reportlab.pdfgen.canvas import Canvas
+    import fourdepth
+
+    points = [(-4, -5), (4, -5), (4, -2), (1, -2), (1, 2), (-1, 2), (-1, -2), (-4, -2)]
+    data = dict(polygon=points, observer=[0, 0], t="1/2", z=[0, -4])
+    sample = fourdepth.check(data)["sample"]
+    assert sample["xi"] == [F(1, 4)]*4 and sample["determinant"] == F(-3, 64)
+    c = Canvas(str(path), pagesize=(470, 200))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def xy(z):
+        return 114+24*float(z[0]), 136+24*float(z[1])
+
+    _closed_shape(c, list(map(xy, points)), "#DDF0ED", TEAL)
+    square = [xy(sample["corners"][key]) for key in "XYHR"]
+    c.setStrokeColor(RUST)
+    for i, (a, b) in enumerate(zip(square, square[1:]+square[:1])):
+        c.setLineWidth(2.1 if i == 3 else 1.3)
+        c.line(*a, *b)
+    feet = [(-1, 0), (-2, -5), (2, -5), (1, 0)]
+    c.setLineWidth(1.4)
+    c.setStrokeColor(INK)
+    for (x, y), foot, key in zip(square, feet, "XYHR"):
+        c.setDash(3, 2)
+        c.line(x, y, *xy(foot))
+        c.setDash()
+        c.setFillColor(INK)
+        c.circle(*xy(foot), 1.9, fill=1, stroke=0)
+        c.setFillColor(RUST)
+        c.circle(x, y, 3, fill=1, stroke=0)
+        line(c, x+(-14 if key in "XY" else 6), y+3, key, 11, "Helvetica-Bold", RUST)
+    c.setFillColor(INK)
+    c.setStrokeColor("white")
+    c.circle(*xy((0, 0)), 4, fill=1, stroke=1)
+    line(c, 110, 144, "O", 11, "Helvetica-Bold")
+    line(c, 246, 168, "Four equal distances", 15, "Helvetica-Bold")
+    line(c, 246, 143, "X, R outside    /    Y, H inside", 11, "Helvetica-Bold", TEAL)
+    line(c, 246, 112, "O = (0, 0)    /    z = (0, -4)    /    t = 1/2", 11)
+    line(c, 246, 88, "Each dashed segment has length 1.", 11)
+    line(c, 246, 64, "All four fractions equal 1/4.", 11)
+    line(c, 246, 30, "Local Jacobian     -3/64", 12, "Helvetica-Bold", RUST)
+    c.save()
+
 
 
 def sideflux_diagram(path):
@@ -2418,7 +2494,7 @@ def area_cover(c, starts):
     """Proof draft. Retained angular bounds of A112 section 4."""
     from math import atan, pi, tan
 
-    frame(c, "A112 – A115", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A112 – A116", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "Area and the square angle", 27, "Helvetica-Bold")
     line(c, 66, 663, "What can be proved without assuming a square?", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2455,15 +2531,14 @@ def area_cover(c, starts):
     line(c, 66, 183, "The ellipse curve crosses the area threshold at about 36.87 degrees. Even if", 12.6, "Times-Roman")
     line(c, 66, 166, "the data between 60 and 120 degrees are withheld, the scalar inequalities", 12.6, "Times-Roman")
     line(c, 66, 149, "still allow its full area. The ellipse itself contains a square.", 12.6, "Times-Roman")
-    rule(c, 124)
-    line(c, 66, 108, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
-         "Helvetica-Bold", TEAL)
-    line(c, 66, 92, f"Page {starts[1]}    /    An elementary area identity from four translated copies", 11.7,
-         "Helvetica-Bold", TEAL)
-    line(c, 66, 76, f"Page {starts[2]}    /    Recovering a boundary degree from area", 11.7,
-         "Helvetica-Bold", TEAL)
-    line(c, 66, 60, f"Page {starts[3]}    /    Counting strict inside and outside pairs by area", 11.7,
-         "Helvetica-Bold", TEAL)
+    rule(c, 133)
+    contents = ("Spectral input, recursion and the sharp circle test",
+                "An elementary area identity from four translated copies",
+                "Recovering a boundary degree from area",
+                "Counting strict inside and outside pairs by area",
+                "Four distances determined by the same curve")
+    for i, title in enumerate(contents):
+        line(c, 66, 117-14.5*i, f"Page {starts[i]}    /    {title}", 11.3, "Helvetica-Bold", TEAL)
 
 
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
@@ -2580,6 +2655,6 @@ if __name__ == "__main__":
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
-    volumes.add_argument("--area", action="store_true", help="Typeset A112–A115")
+    volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area)
