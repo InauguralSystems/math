@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53 or A54–A57. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53 or A54–A59. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,56 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def shell_diagram(path):
+    """Draw the first A59 window from its exact example."""
+    from json import loads
+    from math import sqrt
+    from reportlab.pdfgen.canvas import Canvas
+    from shells import shells
+
+    data = loads((ROOT/"examples"/"shells.json").read_text())
+    result = shells(data)
+    assert result["passes"] and result["side_lower_bound_squared"] == "1/26"
+    assert data["windows"][0] == [0, 4, 8]
+    polygon = data["polygon"]
+    center = polygon[4]
+    c = Canvas(str(path), pagesize=(470, 205))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def xy(p):
+        return 110+9*(p[0]-center[0]), 102+9*(p[1]-center[1])
+
+    c.setFillColor("#E4F2F0")
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1)
+    c.circle(110, 102, 90, fill=1)
+    c.setFillColor("white")
+    c.setStrokeColor("#8ABCBA")
+    c.circle(110, 102, (sqrt(2)-1)*90, fill=1)
+    c.setStrokeColor(INK)
+    c.setLineWidth(1.7)
+    for i in range(8):
+        c.line(*xy(polygon[i]), *xy(polygon[i+1]))
+    for i in (0, 4, 8):
+        c.setFillColor(RUST if i == 4 else INK)
+        c.circle(*xy(polygon[i]), 3.2, fill=1, stroke=0)
+    line(c, 230, 172, "A59    /    First window of eight", 12, "Helvetica-Bold", TEAL)
+    for i, sentence in enumerate([
+            "The two ends are ten units from the red point.",
+            "Start there and follow each branch outward.",
+            "",
+            "In the shaded ring the radius never decreases.",
+            "The left branch stays to the left of the center,",
+            "and the right branch stays to its right.",
+            "",
+            "Both branches double back inside the white",
+            "disk. Those turns are allowed."]):
+        line(c, 230, 150-15*i, sentence, 11.7, "Times-Roman")
+    c.save()
+
 
 
 def render_chapter(work, name):
@@ -472,6 +522,42 @@ steps lead from $dH$ to $d^{-2}H$.
 """
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "shells":
+        shell_diagram(work/"annulus.pdf")
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        body += r"""
+\clearpage
+\subsection{Review guide for A58–A59}
+\textbf{A58.} Check the side of each of the three lifted lines
+containing the tail of the outward probe. Why does the preferred
+suffix hit have to be farther out than the side hit? In the
+four-state table, which entry guarantees that the missing corner
+lies in the Jordan interior? Check why the converse can fail in
+the example.
+
+\textbf{A59.} In the incoming case, draw the two ends of the
+passage beyond the corner. Check how comparing each radius with
+that of the last point locates the center inside the hull. Follow
+the loop in the space of intervals as one endpoint moves at a time.
+Why does one short labeling per orbit still contribute at gap $1/2$
+when the limiting curve has some small distinguished squares?
+
+\includegraphics[width=\linewidth]{annulus.pdf}
+
+\subsection{Reproducing the examples}
+\begin{verbatim}
+python3 chambers.py examples/chambers.json
+python3 shells.py examples/shells.json --witness
+\end{verbatim}
+In the first example the preferred side hit and suffix hit on the
+diagonal have parameters $3/10$ and $31/100$. A suffix hit at $1/5$
+belongs to a different lift.
+
+The second example gives a squared side bound of $1/26$. The
+minimizing times in the chord calculation are $34/13$ and $47/13$
+in edge units. The search gives a square of side $20$. At gap $13/16$
+the independent A56 test confirms its word is empty.
+"""
     if r"\begin{longtable}" in body:
         preamble = preamble.replace(r"\begin{document}", r"""
 \usepackage{array,booktabs,calc,longtable}
@@ -1070,7 +1156,9 @@ def sectors_cover(c, starts):
 CONTACTS = (("suffix", "Right triangles with prescribed suffix winding"),
             ("marked", "Marking the four triples of a square"),
             ("fiber", "The whole diagonal fixes a four-point lift"),
-            ("treepath", "The crossing words form a path in a tree"))
+            ("treepath", "The crossing words form a path in a tree"),
+            ("chambers", "Where is the missing corner relative to the lifted disk?"),
+            ("shells", "A square from tests on outer annuli"))
 
 
 def contacts_cover(c, starts):
@@ -1080,7 +1168,7 @@ def contacts_cover(c, starts):
     from fiber import check
     from variation import restrict
 
-    frame(c, "A54 – A57", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A54 – A59", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 697, "Tracking the missing corner", 31, "Helvetica-Bold")
     line(c, 66, 670, "Winding, crossing order and the square peg problem", 16, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"treepath.json").read_text(), parse_float=F)
@@ -1143,19 +1231,18 @@ def contacts_cover(c, starts):
             "Count contacts at a fixed gap and compare with short square labelings.",
             "Follow the order of turns around each pair of vertices.",
             "Determine the reference crossing from the arc between B and D.",
-            "Order the nonzero counts and constrain their behavior near collapse."], strict=True)):
-        y = 367-57*j
-        line(c, 66, y, f"A{54+j}", 11, "Helvetica-Bold", TEAL)
+            "Order the nonzero counts and constrain their behavior near collapse.",
+            "Test all three arcs for a second passage inside the hull of the first.",
+            "Obtain a side bound while allowing arbitrary turns in each central disk."], strict=True)):
+        y = 373-44*j
+        line(c, 66, y, f"A{54+j}", 10.5, "Helvetica-Bold", TEAL)
         line(c, 106, y, name, 13, "Helvetica-Bold")
-        line(c, 106, y-19, sentence, 12, "Times-Roman")
+        line(c, 106, y-16, sentence, 11.5, "Times-Roman")
         line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
-    rule(c, 150)
-    line(c, 66, 129, "SCOPE", 9, "Helvetica-Bold", RUST)
-    line(c, 66, 108, "The proofs seek necessary conditions on a hypothetical curve with no inscribed square.",
-         12, "Times-Roman")
-    line(c, 66, 92, "They need independent review. The general existence question remains open.",
-         12, "Times-Roman")
-
+    rule(c, 116)
+    line(c, 66, 93, "A59 gives a sufficient condition for an ordered square. The general question remains open.",
+         11.5, "Times-Roman")
+    line(c, 66, 76, "All six drafts need independent mathematical review.", 11.5, "Times-Italic", RUST)
 
 
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False):
@@ -1235,6 +1322,6 @@ if __name__ == "__main__":
     volumes.add_argument("--levels", action="store_true", help="Typeset A42 through A44")
     volumes.add_argument("--spirals", action="store_true", help="Typeset A45 through A50")
     volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A53")
-    volumes.add_argument("--contacts", action="store_true", help="Typeset A54 through A57")
+    volumes.add_argument("--contacts", action="store_true", help="Typeset A54 through A59")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts)
