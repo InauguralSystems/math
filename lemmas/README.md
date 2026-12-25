@@ -111,5 +111,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L103 | [A signed control for the diagonal parity](topology/L103-formal.md) | Proof draft | [L83](topology/L83-orders.md), [L85](topology/L85-insertions.md), [L88](topology/L88-common.md), [L90](topology/L90-observer.md), [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md), [L95](topology/L95-prism.md), [L97](topology/L97-bridge.md), [L99](topology/L99-rightloop.md), [L102](topology/L102-charged.md) |
 | L104 | [The parity question on one loop of chords](topology/L104-route.md) | Proof draft | [L83](topology/L83-orders.md) |
 | L105 | [Three fixed right angles and a diameter](topology/L105-split.md) | Proof draft | [L83](topology/L83-orders.md), [L104](topology/L104-route.md) |
+| L106 | [One charged component over two buried arcs](topology/L106-confined.md) | Proof draft | [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md), [L101](topology/L101-localize.md), [L102](topology/L102-charged.md), [L104](topology/L104-route.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
