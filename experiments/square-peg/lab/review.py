@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11 or A12–A18. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -11,6 +11,10 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 CHAPTERS = (("recurrence", "Isolated winding"), ("radial", "Radial growth"),
             ("returns", "Controlled returns"))
+CONTINUATION = (("crossings", "Inner passages"), ("summation", "Summing costs"),
+                ("fibres", "Equal radii"), ("endpoint", "Endpoint winding"),
+                ("circles", "Individual circles"), ("tails", "Fixed center"),
+                ("modulus", "Harmonic measure"))
 EMBED = {}
 INK, TEAL, RUST = "#132F42", "#006C6C", "#AC4228"
 TEX = r"""
@@ -30,6 +34,7 @@ TEX = r"""
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus 1pt}
 \setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \pagestyle{empty}
 \raggedbottom
 \clubpenalty=10000
@@ -97,6 +102,40 @@ python3 -B -m unittest test_radial test_returns
 The examples check a threshold at equality, detect a violation on the
 second outward step, and locate a maximum return between two knots.
 They give no automated verification of the limiting arguments.
+"""
+    if name == "endpoint":
+        body += r"""
+\subsection{Review guide for the boundary arguments}
+\textbf{A15.} In the first-hit formula check the sign of the half-turn.
+The continuous arguments of the two chords must use the same lift on
+the parameter triangle. The example on the cover gives winding five.
+Reversing the traversal gives minus five. Green's formula enters only
+after passing to smooth approximations.
+
+\textbf{A16.} The new center is a point of the curve. Check the case
+where the subarc begins at that point by taking a limit. On the
+comb example a search restricted to vertices gives eight visits.
+The midpoint of edge five gives ten.
+
+\textbf{A17.} Compare the order of the supremum and the infinite
+sum with A15. In the energy estimate the radial integral uses
+separation by the preimage of the nearest segment, while the
+angular integral uses intersection with each intermediate circle.
+
+\textbf{A18.} Check the exterior argument correction around the
+pole and the comparison through a remote boundary point. The
+parametrization in the modulus condition is part of the hypothesis.
+
+\subsection{Reproducing the polygonal controls}
+Run from the square peg lab directory with Python 3.10 or later.
+\begin{verbatim}
+python3 endpoint.py examples/endpoint.json
+python3 circles.py examples/circles.json
+python3 tails.py examples/tails.json
+python3 -B -m unittest test_endpoint test_circles test_tails
+\end{verbatim}
+The computations check the finite geometry. They do not verify
+the conformal estimates or the conclusion for arbitrary curves.
 """
     tex = work/(name+".tex")
     tex.write_text(TEX+body+"\n"+r"\end{document}")
@@ -201,7 +240,73 @@ def cover(c, starts):
     line(c,66,78,"to the pieces treated here. Computations in the lab check only finite examples.",12,"Times-Roman")
 
 
-def build(path):
+def continuation_cover(c, starts):
+    from fractions import Fraction
+    from json import loads
+    from endpoint import check
+    frame(c, "A12 – A18", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 691, "Winding and inscribed squares", 31, "Helvetica-Bold")
+    line(c, 67, 662, "Radial returns and boundary angles on Jordan curves", 15, "Times-Italic", TEAL)
+    line(c, 66, 618, "TWO APPROACHES", 9, "Helvetica-Bold", TEAL)
+    for j, t in enumerate([
+        "A12–A14 follow the curve as it returns",
+        "to a circle. They give conditions on",
+        "arcs that can be joined to form a curve",
+        "containing an inscribed square.",
+        "",
+        "A15–A18 work on the whole curve.",
+        "They use winding at boundary points",
+        "to control the area integrals of smooth",
+        "approximations. These conditions also",
+        "give rectangles of every shape."]):
+        line(c, 66, 596-16*j, t, 12.5, "Times-Roman")
+    data = loads((ROOT/"examples"/"endpoint.json").read_text())
+    result = check(data)
+    p = list(map(Fraction, result["first_hit"]["point"]))
+
+    def xy(q):
+        return 431+15.5*float(q[0]), 545+15.5*float(q[1])
+
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1.35)
+    for a, b in zip(data["arc"], data["arc"][1:]):
+        c.line(*xy(a), *xy(b))
+    c.setStrokeColor(INK)
+    c.setDash(3, 2)
+    c.line(*xy(data["arc"][-1]), *xy(data["arc"][0]))
+    c.setDash()
+    c.setStrokeColor(RUST)
+    c.setLineWidth(1.9)
+    c.line(*xy(data["z"]), *xy(p))
+    c.setFillColor(RUST)
+    for q in [data["z"], p]:
+        c.circle(*xy(q), 3, stroke=0, fill=1)
+    line(c, 322, 445, "A15   /   Winding number "+str(result["endpoint_winding"]), 10, "Helvetica-Bold", TEAL)
+    line(c, 322, 429, "The ray from the observer stops at the first hit.", 10, "Times-Italic")
+    rule(c, 406)
+    for j, (title, subtitle) in enumerate([
+            ("Count inner passages", "Two starting radii give disjoint time intervals."),
+            ("Sum the passage costs", "Use bounded variation across shrinking bands."),
+            ("Compare equal radii", "Order target radii independently of visit times."),
+            ("Read winding at two ends", "Transfer lifted angles to interior approximations."),
+            ("Test individual circles", "Shift the center to the first visit."),
+            ("Keep one center fixed", "Sum the small scales at one boundary point."),
+            ("Estimate harmonic measure", "Relate large winding to short parameter arcs.")]):
+        y = 382-37*j
+        line(c, 66, y, f"A{j+12}", 11, "Helvetica-Bold", TEAL)
+        line(c, 107, y, title, 11.5, "Helvetica-Bold")
+        line(c, 107, y-14, subtitle, 11, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 124)
+    line(c, 66, 104, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 85, "Each argument has additional hypotheses and awaits independent review. The general", 12, "Times-Roman")
+    line(c, 66, 69, "square peg problem remains open here. A12–A14 build on the earlier volume A9–A11.", 12, "Times-Roman")
+
+
+def build(path, continuation=False):
+    selection = CONTINUATION if continuation else CHAPTERS
+    first = 12 if continuation else 9
+    title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -224,20 +329,20 @@ def build(path):
         return PdfReader(buf).pages[0]
 
     with tempfile.TemporaryDirectory() as tmp:
-        chapters = [PdfReader(render_chapter(Path(tmp),key)) for key,_ in CHAPTERS]
+        chapters = [PdfReader(render_chapter(Path(tmp),key)) for key,_ in selection]
         starts = [2+sum(len(prior.pages) for prior in chapters[:i])
                   for i in range(len(chapters))]
         out = PdfWriter()
-        out.add_page(art(cover, starts))
+        out.add_page(art(continuation_cover if continuation else cover, starts))
         out.add_outline_item("Overview",0)
-        for i,(book,(_,title)) in enumerate(zip(chapters,CHAPTERS)):
-            label = f"A{i+9}"
+        for i,(book,(_,title)) in enumerate(zip(chapters,selection)):
+            label = f"A{i+first}"
             for p in book.pages:
                 p.merge_page(art(frame,label,title,len(out.pages)+1))
                 out.add_page(p)
             out.add_outline_item(label+"   "+title,starts[i]-1)
-        out.add_metadata({"/Title":"When does winding force a square?",
-                          "/Subject":"Square peg lab | A9 to A11 | Proof drafts"})
+        out.add_metadata({"/Title":title_text,
+                          "/Subject":f"Square peg lab | A{first} to A{first+len(selection)-1} | Proof drafts"})
         out.write(path)
         print(f"Wrote {len(out.pages)} pages to {path}")
 
@@ -245,4 +350,6 @@ def build(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    build(parser.parse_args().output)
+    parser.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
+    args = parser.parse_args()
+    build(args.output, args.continuation)

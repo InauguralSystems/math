@@ -79,12 +79,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L38](../../../lemmas/analysis/L38-endpoint-winding.md) · Proof draft | [A15 · Endpoint winding](notes/endpoint.md) | An endpoint identity and conformal approximation give a summability test on all Jordan curves. | Requires uniform angular bounds over boundary centers. |
 | [L39](../../../lemmas/analysis/L39-boundary-circles.md) · Proof draft | [A16 · Individual circles](notes/circles.md) | Move the center to replace annular oscillation by single-circle readings at dyadic radii. | The estimates still range over all centers. |
 | [L40](../../../lemmas/analysis/L40-fixed-center.md) · Proof draft | [A17 · Fixed center](notes/tails.md) | A conformal energy estimate permits a single center throughout each tail sum. | The tails must tend to zero uniformly over centers. |
+| [L41](../../../lemmas/analysis/L41-harmonic-measure.md) · Proof draft | [A18 · Harmonic measure](notes/modulus.md) | Integral bounds on boundary displacement give the winding criterion. | The parametrization uses harmonic measure from one or both sides. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
 ## Build the review PDF
 
-Run `python3 review.py review.pdf` from the lab directory to typeset A9 through A11 and the review checklist. This optional command uses Pandoc, pdfLaTeX with Latin Modern, amsmath, amssymb, microtype, xcolor, titlesec, geometry and hyperref, plus the Python packages ReportLab and pypdf. It uses Liberation fonts for the cover when available. The input is the three Markdown files in `notes/` and the guide text and diagram in [review.py](review.py). Rebuilding replaces the named PDF. Read it before sharing. The builder is separate from the numerical test suite.
+Run `python3 review.py review.pdf` from the lab directory to typeset A9 through A11 and the review checklist. Use `python3 review.py --continuation continuation.pdf` for A12 through A18 and the boundary review guide. The cover reads the exact five-turn example from [the endpoint input](examples/endpoint.json). The two commands use Pandoc, pdfLaTeX with Latin Modern, amsmath, amssymb, microtype, xcolor, titlesec, geometry and hyperref, plus the Python packages ReportLab and pypdf. It uses Liberation fonts for the cover when available. The source chapters are Markdown files in `notes/`. The guides and cover diagrams are in [review.py](review.py). Rebuilding replaces the named PDF. Read it before sharing. The builder is separate from the numerical test suite.
 
 ## Replay
 

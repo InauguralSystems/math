@@ -46,5 +46,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L38 | [Controlling area by winding at the ends of a chord](analysis/L38-endpoint-winding.md) | Proof draft | — |
 | L39 | [A square test using circles at prescribed radii](analysis/L39-boundary-circles.md) | Proof draft | [L38](analysis/L38-endpoint-winding.md) |
 | L40 | [Uniform tails of winding at a fixed center](analysis/L40-fixed-center.md) | Proof draft | [L38](analysis/L38-endpoint-winding.md) |
+| L41 | [Winding and harmonic measure on both sides of a curve](analysis/L41-harmonic-measure.md) | Proof draft | [L38](analysis/L38-endpoint-winding.md), [L40](analysis/L40-fixed-center.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
