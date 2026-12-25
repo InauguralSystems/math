@@ -56,7 +56,7 @@ def oscillation(knots, lo, hi):
     return max(values)-min(values)
 
 
-def check(data):
+def profile(data):
     if not isinstance(data, dict) or not isinstance(data.get("knots"),list):
         raise ValueError("Provide knots and burst")
     knots = list(map(pair,data["knots"]))
@@ -65,6 +65,11 @@ def check(data):
     u,v = pair(data["burst"])
     if not 0 < u < v <= F(101,100)*u or max(x for x,_ in knots) <= 4*u:
         raise ValueError("Need 0 < u < v <= 1.01 u and maximum squared radius > 4u")
+    return knots, u, v
+
+
+def check(data):
+    knots, u, v = profile(data)
     c,times = max_return(knots, u/2)
     h,k = oscillation(knots,u,v), oscillation(knots,v,2*v)
     p = k+2*(c+4)
@@ -77,13 +82,13 @@ def check(data):
             "squared_radius_variation":sum(abs(x-y) for (x,_),(y,_) in pairwise(knots))}
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(test=check, description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument("input", help="Polar knot file or - for stdin")
     args = parser.parse_args()
     try:
         raw = sys.stdin.read() if args.input == "-" else Path(args.input).read_text(encoding="utf8")
-        result = check(json.loads(raw, parse_float=F))
+        result = test(json.loads(raw, parse_float=F))
     except (KeyError, ValueError, OSError, ZeroDivisionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, default=str, indent=2))

@@ -6,7 +6,7 @@ Use these tools to find and inspect square vertices on polygonal paths, check su
 
 **Scope.** An exact witness proves existence on the supplied polygonal paths. The [research notes](#research-notes) are proof drafts. No computation here resolves the conjecture for arbitrary Jordan curves.
 
-**Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [Run the finite checks](RADIAL.md) on three sample profiles.
+**Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [Run the finite checks](RADIAL.md) on the sample profiles.
 
 ## Inspect squares
 
@@ -32,6 +32,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can a square cover a particular observer? | `python3 directional.py examples/box.json --sectors` | [Four-ray test](notes/directional.md) for circumdisk coverage and minimum size |
 | Does a winding burst suffice? | `python3 radial.py examples/burst.json` | [Exact lift checks](RADIAL.md) for a piecewise affine angle in squared radius |
 | What if the radius reverses? | `python3 returns.py examples/returns.json` | [Return angles](RADIAL.md#allowing-the-radius-to-reverse) and first-hit intervals |
+| How many inner passages occur? | `python3 crossings.py examples/crossings.json` | [Count passages](RADIAL.md#counting-inner-passages) and test narrow bursts |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -67,6 +68,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L32](../../../lemmas/analysis/L32-isolated-winding.md) · Proof draft | [A9 · Isolated burst](notes/recurrence.md) | Simultaneous angular equations on an ordered simplex and a telescoping estimate force a square if the middle oscillation dominates the outer oscillation. | Assumes a radial arm reaching the origin. |
 | [L33](../../../lemmas/analysis/L33-radial-growth.md) · Proof draft | [A10 · Radial growth](notes/radial.md) | A9 and outward iteration bound the angle on square-free radial arms. With Asano–Ike this gives squares on finite concatenations as specified there. | An arbitrary arc may return to the same radius many times. |
 | [L34](../../../lemmas/analysis/L34-radial-returns.md) · Proof draft | [A11 · Radial returns](notes/returns.md) | An ordered fixed point construction and cancellation on completed excursions extend A10 to some nonmonotone radii. | Requires bounds on the angle during returns and on the variation of a power of the radius. |
+| [L35](../../../lemmas/analysis/L35-inner-passages.md) · Proof draft | [A12 · Inner passages](notes/crossings.md) | Two starting radii force distinct passages below a narrow burst. | The finite bound depends on the passage count and the burst width. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
