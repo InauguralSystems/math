@@ -40,6 +40,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How large is the winding sum at one point? | `python3 tails.py examples/tails.json` | [Rational bounds on the infinite tail](TAILS.md) at a specified boundary point |
 | Do two passages force a square? | `python3 passages.py examples/passages.json` | [Gaps and corner positions](PASSAGES.md) for two polygonal arcs |
 | How does area compare with 2-variation? | `python3 variation.py examples/variation.json` | [Excursions and signed area](VARIATION.md) against exact variation norms |
+| Can opposite height changes force a square? | `python3 elliptic.py examples/elliptic.json` | [All solutions at each test position](ELLIPTIC.md) on two polygonal paths |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -84,6 +85,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L41](../../../lemmas/analysis/L41-harmonic-measure.md) · Proof draft | [A18 · Harmonic measure](notes/modulus.md) | Integral bounds on boundary displacement give the winding criterion. | The parametrization uses harmonic measure from one or both sides. |
 | [L42](../../../lemmas/analysis/L42-passages.md) · Proof draft | [A19 · Two passages](notes/passages.md) | Forces a square by comparing vertical separation in three slabs, even for arcs that double back. | The possible corner positions in the two end tests need single vertical fibers. |
 | [L43](../../../lemmas/analysis/L43-variation.md) · Proof draft | [A20 · Complementary variation](notes/variation.md) | Bounds area by coordinate variation at reciprocal sum one, including finite 2-variation. | The more general hull-area criterion still needs uniform control on short arcs. |
+| [L44](../../../lemmas/geometry/L44-elliptic.md) · Proof draft | [A21 · Elliptical turns](notes/elliptic.md) | Forces a square on two turns of an ellipse with sufficiently small semiaxis variation, uniformly for large aspect ratios. | The ratio must stay separated from one. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

@@ -49,5 +49,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L41 | [Winding and harmonic measure on both sides of a curve](analysis/L41-harmonic-measure.md) | Proof draft | [L38](analysis/L38-endpoint-winding.md), [L40](analysis/L40-fixed-center.md) |
 | L42 | [Squares between two passages](analysis/L42-passages.md) | Proof draft | — |
 | L43 | [Signed area at complementary variation exponents](analysis/L43-variation.md) | Proof draft | — |
+| L44 | [Squares on thin elliptical turns](geometry/L44-elliptic.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
