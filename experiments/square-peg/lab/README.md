@@ -62,6 +62,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which changes of primitive can the trace area support? | `python3 primitives.py examples/primitives.json` | [Switching between two extremes](PRIMITIVES.md) on a finite mesh |
 | Do three passages satisfy the fold conditions? | `python3 folds.py examples/folds.json --witness` | [Exact angle and separation tests](FOLDS.md) with a square witness |
 | Can a labelled square wind all the way around a polygon? | `python3 lifts.py examples/lifts.json` | [Exact lift test](LIFTS.md) on the entire polygonal square space |
+| Can two winding paths use their offset centers to force a square? | `python3 offsets.py examples/offsets.json --witness` | [Exact offset annulus test](OFFSETS.md) with a square witness |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -127,6 +128,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L62](../../../lemmas/analysis/L62-primitives.md) · Proof draft | [A39 · All limiting primitives](notes/primitives.md) | Classifies the primitives of a regular Jordan curve by measures dominated by the area of its trace. | Regularity is assumed. |
 | [L63](../../../lemmas/geometry/L63-folds.md) · Proof draft | [A40 · Three strip crossings](notes/folds.md) | Forces a square on three crossings under a sharp angle bound at each end. | Arbitrarily many crossings alone do not suffice. |
 | [L64](../../../lemmas/topology/L64-lifts.md) · Proof draft | [A41 · Open paths near a nonconvex loop](notes/lifts.md) | Forces a square on long winding paths near polygons without a winding family of squares. | A winding family makes the test inconclusive. |
+| [L65](../../../lemmas/geometry/L65-offsets.md) · Proof draft | [A42 · Two annuli with different centers](notes/offsets.md) | Forces a square on paths winding in two annuli whose radial errors are small compared with the center displacement. | The radii must be comparable and the centers distinct. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

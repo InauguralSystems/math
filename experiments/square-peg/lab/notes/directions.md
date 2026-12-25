@@ -159,16 +159,12 @@ $$
 $$
 Taking a diameter pair proves the bound.
 
-In the equality case $\delta=0$ for this pair, so its endpoints are opposite vertices of a single square of radius $r=B/\sqrt2$. The sides must be parallel and perpendicular to the minimum-width normal, since projecting that square already gives width at least $B$. Take this square as the first one in the four inequalities above and compare it to any other square, with radius $s$ and relative angle $\delta$. The same inequalities, now using $|A|\ge r-s\cos\delta$ regardless of which radius is larger, imply
-$$
- r+|c'-c|\le s(\sin\delta+\cos\delta)\le B/\sqrt2 .
-$$
-The last inequality follows from the second square's projection on the minimum-width normal. Thus every square has this same center and lies in the first square, because its two spans along the first square's axes are equal and at most $B$. By §6 their vertices cover the boundary, so $K$ is the first square. Conversely a square has all directions by quarter-turn symmetry and has diameter $\sqrt2$ times its minimum width. Thus if $\liminf D/B=\sqrt2$ it suffices to exclude square limits after normalization.
-
 **Rigidity at equality.** If $D=\sqrt2 B$, the last inequality for a diameter pair forces $\delta=0$. By uniqueness the two points are opposite vertices of one square, of radius $r=B/\sqrt2$. Its projection onto the minimum-width normal is at least $\sqrt2 r=B$, so the normal is parallel to one side. Compare this square to any other of radius $s$ at angular difference $\delta\in[0,\pi/4]$. We have $s\le r$ by the diameter. The center inequality above and the width projection of the second square give
 $$
  r+|c'-c|\le s(\sin\delta+\cos\delta)\le B/\sqrt2=r.
 $$
 Thus all the squares have the same center. Their spans parallel to the two initial sides are equal and at most $B$, so they all lie inside the initial square. Surjectivity in §6 proves $K$ equals that square. Conversely a square admits all directions by scaling concentric rotated squares up to first contact. This proves sharpness for the missing-direction condition. If the lower limit of the aspect ratio is exactly $\sqrt2$, the nested result still applies when square limits are excluded.
+
+For two round limiting levels the [offset argument, A42 §3](offsets.md) gives an additional restriction on their centers.
 
 [Exact polygonal direction test](../DIRECTIONS.md)
