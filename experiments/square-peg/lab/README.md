@@ -101,6 +101,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which components prevent crossing a given arc? | `python3 localize.py examples/localize.json` | [Arc and projection tests](LOCALIZE.md) |
 | Can a winding beyond zero and one carry degree? | `python3 charged.py examples/charged.json` | [Projected arcs and degrees](CHARGED.md) |
 | Can the signed counts alone rule out odd diagonal parity? | `python3 formal.py examples/formal.json` | [Formal count checker](FORMAL.md) |
+| What is the remaining parity question? | `python3 route.py examples/route.json` | [Loop checker and scope](ROUTE.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -205,6 +206,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L101](../../../lemmas/topology/L101-localize.md) · Proof draft | [A78 · The obstruction to crossing a boundary arc](notes/localize.md) | An arc admits a comparison path exactly when no charged component projects entirely into the open arc. | Either location of the second observer is allowed. |
 | [L102](../../../lemmas/topology/L102-charged.md) · Proof draft | [A79 · Only two angular sheets can carry observer degree](notes/charged.md) | Nonzero component degree for a nonreal multiplier requires observer winding zero or one. | Both values remain possible. |
 | [L103](../../../lemmas/topology/L103-formal.md) · Proof draft | [A80 · A signed control for the diagonal parity](notes/formal.md) | The formal signed equations permit odd diagonal parity with all common-index side degrees zero. | A simultaneous geometric realization remains open. |
+| [L104](../../../lemmas/topology/L104-route.md) · Proof draft | [A81 · The parity question on one loop of chords](notes/route.md) | The square-free hypothesis forces opposite parities on one loop built from three supports. | An independent derivation of equal parities would settle the conjecture and remains open. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
