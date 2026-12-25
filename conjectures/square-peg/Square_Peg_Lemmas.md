@@ -122,6 +122,23 @@ Fix any interior $O$ and lift the argument of $\gamma(t)-O$ to $\phi(t)$ with $\
 
 The proposed identity is $P_{\rm hull}=b\oplus W_{\rm edge}$. The count here selects squares containing the observer in their open interiors. Boundary contacts require a separate case. A missed interior observer would lie in a closed filled square of side at least $\sqrt{2}d_O$. This is independent of the angular argument in L12. See the [statement and hypotheses](../../lemmas/topology/L13-filled-square-parity.md) and [proof draft](../../experiments/square-peg/hull/Filled_Square_Draft.md).
 
+## Following the same directed base
+
+Here $u$ is the forward gap. See the [notation key](../../definitions/README.md) and [traversal study](../../experiments/square-peg/traversal/README.md). The two displacement and accumulation deductions are elementary. The remaining eight records are proof drafts.
+
+| Record | Guaranteed behavior under the stated hypotheses |
+|---|---|
+| [L14](../../lemmas/topology/L14-complementary-winding.md) | Closing complementary boundary arcs along the base gives integer windings summing to one at each interior point off that base. |
+| [L15](../../lemmas/topology/L15-ordered-recurrence.md) | On a strict sweep the winding tells which direction in time to look for a base passing through a given added corner. Iteration goes to an end. |
+| [L16](../../lemmas/topology/L16-contact-winding.md) | At a noncollapsed boundary contact, the inward winding extends locally constantly over weak chords. |
+| [L17](../../lemmas/geometry/L17-displacement.md) | A repeated added corner forces endpoint displacements related by a signed 45° rotation and a factor of $\sqrt2$. |
+| [L18](../../lemmas/geometry/L18-contact-accumulation.md) | If the two contact types accumulate at the same noncollapsed base, that base completes to a square. On a compact square-free band they are quantitatively separated. |
+| [L19](../../lemmas/topology/L19-exterior-separation.md) | The absence of a weak connected crossing is equivalent to a loop winding once with some added corner exterior at every stage. |
+| [L20](../../lemmas/topology/L20-observer-exchange.md) | Any weak crossing intercepts two exchanging observers on a single base at one exchange time. |
+| [L21](../../lemmas/topology/L21-connector-coverage.md) | On a connected family approaching both ends, any continuous assignment of shrinking connectors sweeps every interior point. |
+| [L22](../../lemmas/topology/L22-coupled-winding.md) | The two base and two corner windings satisfy a common identity. A family approaching both ends forces at least one base index to vanish. |
+| [L23](../../lemmas/topology/L23-two-observers.md) | Two simultaneous normalized readings recover the base. After identifying the ends, a loop of nonzero phase winding is equivalent to an actual end-to-end path. |
+
 ## Additional restricted results in the notes
 
 - **Conformal diagonal tests.** Fix a forward time offset $0<\delta<1/2$ in the relevant conformal clock, complete the diagonal $A,C$ to $A,B,C,D$, and exclude simultaneous boundary contact of $B,D$. In the interior clock, keeping $D$ in the closed interior suffices for odd parity of ordered squares with $h>\delta$. In the exterior clock, keeping $B$ in the closed exterior with winding one about an interior point suffices. A pointed example defeats both tests while retaining an isolated square.
@@ -138,4 +155,4 @@ The proposed identity is $P_{\rm hull}=b\oplus W_{\rm edge}$. The count here sel
 | Chord exclusion | On the seven-sided example, no eligible chord reaches $[0.85,1.95]\times[0.05,1.15]$. The bounds still exclude it for a coordinate error of $0.0005$ under the enclosure hypotheses. At $0.001$ the bounds are inconclusive. |
 | New filled-square draft | A separate check on the same 500 placements matched filled-square parity in all cases. The disk and filled-square parities differed 167 times. See the [paired data](../../experiments/square-peg/hull/hull_audit.csv). |
 
-**Open step.** No argument here proves that every Jordan curve has a missed observer, that every curve lacks the required end-to-end path, or that every curve has an isolated odd group. Each would be a sufficient route. Failure of one test supplies no counterexample to the square peg conjecture.
+**Open step.** The [capped spiral](../../experiments/square-peg/traversal/L12_Notes.md) defeats universal omission by straight bases. We have no proof that every Jordan curve excludes the required strict sweep or has an isolated odd group. Either would suffice. No example here contradicts the square peg conjecture.

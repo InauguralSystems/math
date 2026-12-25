@@ -27,6 +27,10 @@ SUITES = {
     "observer": ["run.py", "tent.py", "folded.py", "circle.py", "ui.cjs"],
     "envelope": ["Envelope_Check.py --csv", "verify_envelope.py"],
     "hull": ["test_hull.py", "review_checks.py"],
+    "traversal": ["supplied/narrow_arrowhead.py", "arrowhead_certificate.py",
+                  "L12_check.py", "Adaptive_separator.py", "Spiral_markers.py",
+                  "Marker_counterexample.py", "L12_contacts.py", "L12_returns.py",
+                  "L12_joint.py", "L12_bit.py", "ui.cjs"],
 }
 # Delete each file from the work copy first so a missing write cannot pass.
 REPORTS = {

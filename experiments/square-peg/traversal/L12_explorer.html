@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two ends of one traversal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#193844;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;padding:32px 22px;margin:auto}header{border-top:4px solid #11635e;padding-top:18px}h1,h2,p{margin:0}h1{font:normal clamp(32px,4.7vw,50px)/1.18 Georgia,serif;letter-spacing:-1px;margin:7px 0 10px}
+.k{font-size:11px;text-transform:uppercase;color:#415e66;letter-spacing:2px;font-weight:750}h2{font:normal 28px Georgia,serif;margin:9px 0 13px}
+p{max-width:86ch}button{font:600 14px system-ui;padding:10px 16px;color:#164658;background:white;border-radius:8px;cursor:pointer;border:1px solid #aabfbd}
+button[aria-pressed=true]{background:#164658;color:white}button:hover{border-color:#164658}.actions,.key{display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 14px}.key{color:#45616b;font-size:13px;margin:11px 0;gap:13px;align-items:center}
+.key span{display:flex;gap:6px;align-items:center}.key i{display:inline-block;width:19px;height:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:white;padding:18px;border:1px solid #d4dfdf;border-radius:12px;min-width:0}
+svg{width:100%;height:auto;display:block}#geom{background:#fbfcfc}#hint{background:#e3edeb;border-left:4px solid #11635e;padding:15px 20px;margin:16px 0 24px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;border-top:1px solid #dde6e1;padding:11px 0 0;gap:8px}.grid b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.rot{display:flex;gap:10px;align-items:center;padding:9px 0 5px}input{width:100%;accent-color:#15645d}.muted{font-size:14px;color:#4f666b}.rot label{font-size:14px;min-width:100px}
+footer{font-size:13px;color:#4b646e;border-top:1px solid #b4c9c8;margin-top:18px;padding-top:14px}
+@media(max-width:720px){main{padding:15px 12px}.row{grid-template-columns:1fr}article{padding:14px}.grid{font-size:13px}.grid b{font-size:16px}button{padding:9px 11px}}
+</style>
+<main><header><div class="k">Square peg &nbsp; / &nbsp; L12 &nbsp; / &nbsp; experiment</div>
+<h1>Two ends of one traversal</h1>
+<p>On this spiral every gap occurs. Can one continuous family make the entire trip? Compare two chords with the same gap, then move along the orange boundary separating them.</p></header>
+<nav class="actions"><button id="lo">Through the tip</button><button id="hi">Across the cap</button><button id="bar">Trace the separator</button></nav>
+<div class="row"><article><div class="k">01 &nbsp; The curve</div><h2 id="which">Through the tip</h2>
+<svg viewBox="0 0 480 352" id="geom" role="img" aria-label="A spiral, its directed base and the other square corners"></svg>
+<div class="key"><span><i style="background:#08746b"></i>Forward arc</span><span><i style="background:#9c4315"></i>Base PQ</span><span><i style="background:#77458b;width:10px;height:10px;border-radius:50%"></i>Interior corner</span></div>
+<div class="grid"><div>R is<b id="r"></b></div><div>S is<b id="s"></b></div><div>Eligible<b id="ok"></b></div></div>
+</article><article><div class="k">02 &nbsp; The chord cylinder, unrolled</div><h2>Where the chord sits</h2>
+<svg viewBox="0 0 480 352" role="img" aria-label="Eligible chords in green, separated by a continuous blocked orange graph">
+<image x="45" y="18" width="420" height="282" href="data:image/png;base64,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" preserveAspectRatio="none"/>
+<g fill="#405462" font-size="13" text-anchor="end">
+<text x="37" y="23">1</text><text x="37" y="164">0.5</text><text x="37" y="304">0</text><text transform="translate(13 172) rotate(-90)" text-anchor="middle">Gap g</text></g>
+<g fill="#405462" font-size="13" text-anchor="middle"><text x="45" y="319">0</text><text x="255" y="319">0.5</text><text x="465" y="319">1</text><text x="255" y="341">Midpoint along the boundary m</text></g>
+<rect x="45" y="18" width="420" height="282" fill="none" stroke="#8fa7a8"/><path d="M45 159H465 M255 18V300" stroke="#9ab1b0" stroke-dasharray="3 4" opacity=".6"/>
+<path id="line" stroke="#cc5712" stroke-width="2.7" stroke-linejoin="round" fill="none"/><g id="at"></g></svg>
+<div class="key"><span><i style="background:#166f6e;height:11px"></i>Eligible samples</span><span><i style="background:#cc5712"></i>Certified separator H</span><span>● Current chord</span></div>
+<div class="grid"><div>Gap g<b id="gap"></b></div><div>Height H<b id="h"></b></div><div>Sign of g − H<b id="bit"></b></div></div>
+</article></div>
+<div class="rot"><label for="slider" id="label">Gap (%)</label><input id="slider" type="range" step="any"></div><div id="hint" aria-live="polite"></div>
+<h2>Why this tests both ends</h2>
+<p>The horizontal axis wraps around. Any continuous route from gap 0 to gap 1 must cross the orange graph. At every point on that graph, at least one of the two added corners lies outside. The green regions may be thinner than a pixel. The exclusion follows from the separate integer calculation.</p>
+<footer>The spiral starts at the tip and uses counterclockwise arclength. The two family buttons reset to a gap of 15%. The slider follows the selected family or the separator. A red cross marks an exterior corner. Geometry and the green map are sampled for display.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), c=[.55,.55], w=2.5, rad=Math.hypot(...c), v=Math.hypot(w,1), L=v*(1+rad)+Math.hypot(.45,.55);
+const h0=v/L, d=Math.hypot(.45,.55)/L, g0=v*(rad*Math.exp(-1)+Math.exp(-3))/L;
+const mul=([x,y],[u,b])=>[x*u-y*b,x*b+y*u],add=([x,y],[u,b])=>[x+u,y+b],sub=([x,y],[u,b])=>[x-u,y-b];
+const U=t=>[Math.exp(-t)*Math.cos(w*t),-Math.exp(-t)*Math.sin(w*t)],mod=t=>t-Math.floor(t);
+const boundary=t=>{t=mod(t);if(t===0)return [0,0];if(t<h0)return U(-Math.log(t/h0));if(t>h0+d)return mul(c,U(-Math.log((1-t)*L/(rad*v))));return [1-.45*(t-h0)/d,.55*(t-h0)/d]};
+const phase=([x,y])=>2*Math.PI*mod((Math.atan2(y,x)-w*Math.log(Math.hypot(x,y)))/(2*Math.PI));
+function inside(z){const a=phase(z);if(!(a>0&&a<phase(c)))return false;let lo=0,hi=1;
+for(let i=0;i<40;i++){const t=(lo+hi)/2;if(phase([1-.45*t,.55*t])<a)lo=t;else hi=t}
+return Math.hypot(...z)<Math.hypot(1-.45*lo,.55*lo)}
+const curve=[[0,0],...Array.from({length:1101},(_,i)=>U((1100-i)/100)),...Array.from({length:1101},(_,i)=>mul(c,U(i/100))),[0,0]];
+const knots=[[0,.6643835616438356],[.125,.75],[.25,.5],[.51,.12],[.565,.10],[.57,.18],[.76,.5],[1,.6643835616438356]];
+function H(m){for(let j=1;j<knots.length;j++){let [x,y]=knots[j-1],[X,Y]=knots[j];if(m<=X)return y+(Y-y)*(m-x)/(X-x)}}
+const plane=([m,g])=>[45+420*m,300-282*g];
+$('line').setAttribute('d','M'+knots.map(plane).join('L'));
+let mode='lo';
+function draw(){
+ let r=+$('slider').value/100,g=mode==='bar'?H(r):r;
+ let m=mode==='bar'?r:mode==='lo'?mod(-rad*g/(rad+Math.exp(-2))+g/2):h0*(1-g)/(1-d)+g/2;
+ let P=boundary(m-g/2),Q=boundary(m+g/2),D=sub(Q,P),J=[-D[1],D[0]],R=add(P,J),S=add(Q,J);
+ const square=[P,Q,R,S],pts=curve.concat(square),xs=pts.map(x=>x[0]),ys=pts.map(x=>x[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const scale=Math.min(412/(x1-x0),285/(y1-y0)),map=([x,y])=>[240+scale*(x-(x0+x1)/2),176-scale*(y-(y0+y1)/2)];
+ const line=(p,col,width,fill='none',attrs='')=>'<path d="M'+p.map(v=>map(v).map(t=>t.toFixed(2)).join(',')).join('L')+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+width+'" stroke-linejoin="round" '+attrs+'/>';
+ const short=Array.from({length:1201},(_,i)=>boundary(m-g/2+g*i/1200));
+ let svg=line(curve,'#465963',1.8,'#dcece9')+line(short,'#08746b',4)+line([P,R,S,Q],'#ba6938',1.7,'#ffc97625','stroke-dasharray="5 4"')+line([P,Q],'#9c4315',3);
+ const center=map(add(P,[(D[0]+J[0])/2,(D[1]+J[1])/2]));
+ const valid=[true,true,inside(R),inside(S)];
+ square.forEach((p,j)=>{const [x,y]=map(p),o=sub([x,y],center),l=Math.hypot(...o),col=j<2?'#9c4315':valid[j]?'#77458b':'#ae2b24';
+ svg+=valid[j]?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+col+'" stroke="white" stroke-width="1.5"/>':'<path d="M'+(x-5)+' '+(y-5)+'l10 10m-10 0l10 -10" stroke-width="3" stroke="'+col+'"/>';
+ if(l>9)svg+='<text x="'+(x+17*o[0]/l)+'" y="'+(y+17*o[1]/l+5)+'" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke" font-weight="700" font-size="16" fill="'+col+'">'+'PQRS'[j]+'</text>';
+ });
+ $('geom').innerHTML=svg;
+ const [x,y]=plane([m,g]);
+ $('at').innerHTML='<path d="M45 '+y+'H'+x+'V300" fill="none" stroke="#263b4d" stroke-width="1.25" stroke-dasharray="4 4"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#172b35" stroke="white" stroke-width="2"/>';
+ $('gap').textContent=(100*g).toFixed(2)+'%';$('h').textContent=(100*H(m)).toFixed(2)+'%';
+ $('bit').textContent=mode==='bar'?'Zero':g>H(m)?'Positive':'Negative';
+ $('ok').textContent=valid[2]&&valid[3]?'Yes':'No';$('r').textContent=valid[2]?'Inside':'Outside';$('s').textContent=valid[3]?'Inside':'Outside';
+ return {m,g,sign:Math.sign(g-H(m)),valid:valid[2]&&valid[3]}
+}
+function select(k){
+ mode=k;for(const q of ['lo','hi','bar'])$(q).setAttribute('aria-pressed',q===k);
+ $('which').textContent={lo:'Through the tip',hi:'Across the cap',bar:'On the separator'}[k];
+ $('label').textContent=k==='bar'?'Midpoint (%)':'Gap (%)';
+ const r=$('slider');r.min=k==='bar'?0:k==='lo'?.1:100*d;r.max=k==='bar'?100:k==='lo'?100*g0:99.9;r.value=k==='bar'?56.5:15;
+ $('hint').textContent={lo:'This family approaches gap 0 and stays below the separator. The forward arc passes through the tip.',hi:'This family approaches gap 1 and stays above the separator. The forward arc includes the entire straight cap.',bar:'Drag across all midpoints. The gap follows the separator exactly. At least one added corner stays outside, although which corner does so may change.'}[k];
+ draw()
+}
+for(const q of ['lo','hi','bar'])$(q).onclick=()=>select(q);$('slider').oninput=draw;select('lo');
+</script></html>

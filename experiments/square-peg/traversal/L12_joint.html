@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L12 · Does the chord return?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f0;color:#15283c;font:16px/1.45 system-ui,sans-serif}main{max-width:1040px;padding:22px 22px 44px;margin:auto}h1,h2,p{margin:0}h1{font:500 clamp(29px,4.8vw,50px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:9px 0 14px}h2{font-size:16px}p{max-width:78ch}.eyebrow{letter-spacing:.13em;color:#176958;font-size:12px;font-weight:700}button,select{appearance:none;background:white;border:1px solid #b5c3c5;color:inherit;border-radius:7px;padding:10px;font:600 14px/1.2 system-ui;cursor:pointer}button:hover{border-color:#176958}button[aria-pressed=true]{color:white;background:#155c53;border-color:#155c53}nav,.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:17px 0}section{background:white;border-radius:13px;border:1px solid #d9dfdf;padding:15px;min-width:0}article{display:grid;grid-template-columns:1.13fr 1fr;gap:12px}svg{display:block;width:100%;margin:6px 0;font-size:14px;font-family:system-ui,sans-serif}svg text{paint-order:stroke;stroke:white;stroke-width:3.6px;stroke-linejoin:round;font-weight:650}svg path{stroke-linejoin:round;stroke-linecap:round}small,.muted{font-size:14px;color:#4d6272}.controls{margin:12px 0 16px}.ctrl{margin:0 0 10px}input{accent-color:#147462;flex:1;width:100%;min-width:100px;margin:0;height:28px;cursor:pointer}label{font-size:14px;font-weight:600}select{background:#eff5f4}#result{font-weight:650;color:#155c53;min-height:1.5em}#detail{font-size:14px;color:#465970;font-variant-numeric:tabular-nums}#bodycopy{margin:6px 0 12px}#foot{margin-top:14px}#tabs{border-bottom:1px solid #c6d1d0;padding-bottom:15px}.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.swatch{display:inline-block;height:10px;width:10px;border-radius:20px}
+@media(max-width:690px){main{padding:14px 12px 30px}article{grid-template-columns:1fr}section{padding:12px}.ctrl{gap:6px}button{padding:10px 9px}#s{flex-basis:100%;order:5}nav{margin:14px 0}body{font-size:15px}}
+</style>
+<main><div class="eyebrow">SQUARE PEG &nbsp; / &nbsp; L12 · INTERACTIVE NOTE</div>
+<h1>Does the chord return?</h1>
+<nav id="tabs"><button id="poly">False return</button><button id="spiral">Spiral test</button></nav>
+<p id="bodycopy"></p>
+<section class="controls"><div class="ctrl">
+<button id="start">Start</button><input id="s" type="range" aria-label="Stage" min="0" max="6000" value="6000" step="any">
+<button id="end">End</button><button id="next">Next contact</button>
+<label id="how">Return pairs <select id="count" aria-label="Number of return pairs"><option value="0">0</option><option value="1">2</option><option value="2" selected>6</option></select></label>
+</div>
+<div id="result" aria-live="polite"></div><div id="detail"></div></section>
+<article><section><h2 id="left"></h2><svg viewBox="0 0 440 370" id="a" role="img" aria-label="Boundary, square and observer"></svg><p class="muted" id="al"></p></section>
+<section><h2 id="right"></h2><svg viewBox="0 0 440 370" id="b" role="img" aria-label="Observer measurements"></svg><p class="muted" id="bl"></p></section></article>
+<p id="foot"></p></main>
+<script>
+const models=[[[[-8,-2],[-6,-2],[-6,3],[-0.25,3],[-0.25,2],[-2,2],[-2,-2],[2,-2],[1.75,-1],[1.75,1.5],[2,2],[0.25,2],[0.25,3],[6,3],[6,13],[-13,13],[-13,3],[-8,3]],[[[-8,-1],[-0.25,2],[-11,6.75],[-3.25,9.75]],[[-8,1],[-2,2],[-9,7],[-3,8]],[[-8,1],[-2,-2],[-5,7],[1,4]],[[-8,1],[2,-2],[-5,11],[5,8]],[[-8,1],[1.75,-1],[-6,10.75],[3.75,8.75]],[[-8,1],[1.75,1.5],[-8.5,10.75],[1.25,11.25]],[[-8,1],[2,2],[-9,11],[1,12]],[[-8,1],[0.25,2],[-9,9.25],[-0.75,10.25]]],[]],[[[-8,-2],[-6,-2],[-6,3],[-0.25,3],[-0.25,2],[-2,2],[-2,-2],[2,-2],[1.9166666666666667,-1],[2,0.3333333333333333],[1.9166666666666667,0.375],[1.9166666666666667,0.4166666666666667],[1.9166666666666667,0.5],[2.0833333333333335,0.5833333333333334],[2,0.625],[2,0.6666666666666666],[1.9166666666666667,1.5],[2,2],[0.25,2],[0.25,3],[6,3],[6,13],[2.4166666666666665,13],[2.3333333333333335,10.666666666666666],[2.25,13],[-7.25,13],[-7.333333333333333,11],[-7.416666666666667,13],[-13,13],[-13,3],[-8,3]],[[[-8,-1],[-0.25,2],[-11,6.75],[-3.25,9.75]],[[-8,1],[-2,2],[-9,7],[-3,8]],[[-8,1],[-2,-2],[-5,7],[1,4]],[[-8,1],[2,-2],[-5,11],[5,8]],[[-8,1],[1.9166666666666667,-1],[-6,10.916666666666666],[3.9166666666666665,8.916666666666666]],[[-8,1],[2,0.3333333333333333],[-7.333333333333333,11],[2.6666666666666665,10.333333333333334]],[[-8,1.0416666666666667],[1.9166666666666667,0.375],[-7.333333333333333,10.958333333333334],[2.5833333333333335,10.291666666666666]],[[-8,1.0833333333333333],[1.9166666666666667,0.4166666666666667],[-7.333333333333333,11.0],[2.5833333333333335,10.333333333333334]],[[-8,1],[1.9166666666666667,0.5],[-7.5,10.916666666666666],[2.4166666666666665,10.416666666666666]],[[-8,0.8333333333333334],[2.0833333333333335,0.5833333333333334],[-7.75,10.916666666666666],[2.3333333333333335,10.666666666666666]],[[-8,0.9166666666666666],[2,0.625],[-7.708333333333333,10.916666666666666],[2.2916666666666665,10.625]],[[-8,1],[2,0.6666666666666666],[-7.666666666666667,11],[2.3333333333333335,10.666666666666666]],[[-8,1],[1.9166666666666667,1.5],[-8.5,10.916666666666666],[1.4166666666666667,11.416666666666666]],[[-8,1],[2,2],[-9,11],[1,12]],[[-8,1],[0.25,2],[-9,9.25],[-0.75,10.25]]],[[-7.333333333333333,11],[2.3333333333333335,10.666666666666666]]],[[[-8,-2],[-6,-2],[-6,3],[-0.25,3],[-0.25,2],[-2,2],[-2,-2],[2,-2],[1.9642857142857142,-1],[2,0.14285714285714285],[1.9642857142857142,0.16071428571428573],[1.9642857142857142,0.17857142857142858],[1.9642857142857142,0.21428571428571427],[2.0357142857142856,0.25],[2,0.26785714285714285],[2,0.2857142857142857],[1.9642857142857142,0.35714285714285715],[2,0.42857142857142855],[1.9642857142857142,0.44642857142857145],[1.9642857142857142,0.4642857142857143],[1.9642857142857142,0.5],[2.0357142857142856,0.5357142857142857],[2,0.5535714285714286],[2,0.5714285714285714],[1.9642857142857142,0.6428571428571429],[2,0.7142857142857143],[1.9642857142857142,0.7321428571428571],[1.9642857142857142,0.75],[1.9642857142857142,0.7857142857142857],[2.0357142857142856,0.8214285714285714],[2,0.8392857142857143],[2,0.8571428571428571],[1.9642857142857142,1.5],[2,2],[0.25,2],[0.25,3],[6,3],[6,13],[2.75,13],[2.7142857142857144,10.285714285714286],[2.6785714285714284,13],[2.4642857142857144,13],[2.4285714285714284,10.571428571428571],[2.392857142857143,13],[2.1785714285714284,13],[2.142857142857143,10.857142857142858],[2.107142857142857,13],[-7.107142857142857,13],[-7.142857142857143,11],[-7.178571428571429,13],[-7.392857142857143,13],[-7.428571428571429,11],[-7.464285714285714,13],[-7.678571428571429,13],[-7.714285714285714,11],[-7.75,13],[-13,13],[-13,3],[-8,3]],[[[-8,-1],[-0.25,2],[-11,6.75],[-3.25,9.75]],[[-8,1],[-2,2],[-9,7],[-3,8]],[[-8,1],[-2,-2],[-5,7],[1,4]],[[-8,1],[2,-2],[-5,11],[5,8]],[[-8,1],[1.9642857142857142,-1],[-6,10.964285714285714],[3.9642857142857144,8.964285714285714]],[[-8,1],[2,0.14285714285714285],[-7.142857142857143,11],[2.857142857142857,10.142857142857142]],[[-8,1.0178571428571428],[1.9642857142857142,0.16071428571428573],[-7.142857142857143,10.982142857142858],[2.8214285714285716,10.125]],[[-8,1.0357142857142858],[1.9642857142857142,0.17857142857142858],[-7.142857142857143,11.0],[2.8214285714285716,10.142857142857142]],[[-8,1],[1.9642857142857142,0.21428571428571427],[-7.214285714285714,10.964285714285714],[2.75,10.178571428571429]],[[-8,0.9285714285714286],[2.0357142857142856,0.25],[-7.321428571428571,10.964285714285714],[2.7142857142857144,10.285714285714286]],[[-8,0.9642857142857143],[2,0.26785714285714285],[-7.303571428571429,10.964285714285714],[2.6964285714285716,10.267857142857142]],[[-8,1],[2,0.2857142857142857],[-7.285714285714286,11],[2.7142857142857144,10.285714285714286]],[[-8,1],[1.9642857142857142,0.35714285714285715],[-7.357142857142857,10.964285714285714],[2.607142857142857,10.321428571428571]],[[-8,1],[2,0.42857142857142855],[-7.428571428571429,11],[2.5714285714285716,10.428571428571429]],[[-8,1.0178571428571428],[1.9642857142857142,0.44642857142857145],[-7.428571428571429,10.982142857142858],[2.5357142857142856,10.410714285714286]],[[-8,1.0357142857142858],[1.9642857142857142,0.4642857142857143],[-7.428571428571429,11.0],[2.5357142857142856,10.428571428571429]],[[-8,1],[1.9642857142857142,0.5],[-7.5,10.964285714285714],[2.4642857142857144,10.464285714285714]],[[-8,0.9285714285714286],[2.0357142857142856,0.5357142857142857],[-7.607142857142857,10.964285714285714],[2.4285714285714284,10.571428571428571]],[[-8,0.9642857142857143],[2,0.5535714285714286],[-7.589285714285714,10.964285714285714],[2.4107142857142856,10.553571428571429]],[[-8,1],[2,0.5714285714285714],[-7.571428571428571,11],[2.4285714285714284,10.571428571428571]],[[-8,1],[1.9642857142857142,0.6428571428571429],[-7.642857142857143,10.964285714285714],[2.3214285714285716,10.607142857142858]],[[-8,1],[2,0.7142857142857143],[-7.714285714285714,11],[2.2857142857142856,10.714285714285714]],[[-8,1.0178571428571428],[1.9642857142857142,0.7321428571428571],[-7.714285714285714,10.982142857142858],[2.25,10.696428571428571]],[[-8,1.0357142857142858],[1.9642857142857142,0.75],[-7.714285714285714,11.0],[2.25,10.714285714285714]],[[-8,1],[1.9642857142857142,0.7857142857142857],[-7.785714285714286,10.964285714285714],[2.1785714285714284,10.75]],[[-8,0.9285714285714286],[2.0357142857142856,0.8214285714285714],[-7.892857142857143,10.964285714285714],[2.142857142857143,10.857142857142858]],[[-8,0.9642857142857143],[2,0.8392857142857143],[-7.875,10.964285714285714],[2.125,10.839285714285714]],[[-8,1],[2,0.8571428571428571],[-7.857142857142857,11],[2.142857142857143,10.857142857142858]],[[-8,1],[1.9642857142857142,1.5],[-8.5,10.964285714285714],[1.4642857142857142,11.464285714285714]],[[-8,1],[2,2],[-9,11],[1,12]],[[-8,1],[0.25,2],[-9,9.25],[-0.75,10.25]]],[[-7.142857142857143,11],[2.7142857142857144,10.285714285714286],[-7.428571428571429,11],[2.4285714285714284,10.571428571428571],[-7.714285714285714,11],[2.142857142857143,10.857142857142858]]]];
+const $=id=>document.getElementById(id), put=(k,s)=>$(k).textContent=s;
+const plus=([x,y],[u,v])=>[x+u,y+v],neg=([x,y])=>[-x,-y],sub=(x,y)=>plus(x,neg(y)),mul=([x,y],[u,v])=>[x*u-y*v,x*v+y*u],scale=([x,y],s)=>[x*s,y*s],mag=([x,y])=>Math.hypot(x,y),div=(a,[x,y])=>scale(mul(a,[x,-y]),1/(x*x+y*y)),mix=(a,b,t)=>plus(a,scale(sub(b,a),t)),zero=[0,0],z1=[0,1],Z=[.77,-.05],c=[.55,.55];
+const slate='#193951',jade='#087464',amber='#bb431c',violet='#674694',pale='#e8f3ee';
+const show=([x,y])=>x.toFixed(4)+(y<0?' − ':' + ')+Math.abs(y).toFixed(4)+'i';
+function layer(ox,oy,f){
+ const tr=([x,y])=>[ox+x*f,oy-y*f],xy=p=>tr(p).map(x=>x.toFixed(3)).join(',');
+ const line=(a,col=slate,width=2,fill='none',other='')=>'<path d="M'+a.map(xy).join(' L')+'" stroke="'+col+'" fill="'+fill+'" stroke-width="'+width+'" '+other+'/>';
+ const dot=(p,col=amber,r=4,fill=col)=>{let [x,y]=tr(p);return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+col+'" stroke-width="1.6"/>'};
+ const label=(p,s,col=slate,dx=8,dy=-8)=>{let [x,y]=tr(p);return '<text x="'+(x+dx)+'" y="'+(y+dy)+'" fill="'+col+'">'+s+'</text>'};
+ return {line,dot,label}
+}
+let spir=false, n=2;
+const W=([p,q],z)=>div(sub(z,p),sub(q,p));
+function polygon(t){
+ const [poly,rows,tips]=models[n],N=rows.length-1,i=Math.min(Math.floor(t*N),N-1),stage=rows[i].map((a,j)=>mix(a,rows[i+1][j],t*N-i));
+ const [p,q,r,s]=stage;
+ const view=layer(293,287,20),{line,dot,label}=view;
+ const contacts=tips.flatMap((v,j)=>mag(sub(v,stage[2+j%2]))<1e-8?[(j%2?'S':'R')+' touches at tip '+(j+1)]:[]);
+ const cls=x=>[x[0],x[1],x[3],x[2],x[0]];
+ let a=line([...poly,poly[0]],slate,1.8,pale)+line(cls(rows[0]),'#9baeb7',1.6,'none','stroke-dasharray="5 4"')+line(cls(stage),jade,2.7)+line([p,q],slate,3);
+ tips.forEach((v,j)=>a+=dot(v,j%2?violet:amber,2.6,'white'));
+ for(let j=0;j<4;j++){let e=stage[j],col=j<2?slate:j==2?amber:violet;
+ a+=dot(e,col,3.5)+label(e,'PQRS'[j],col,j===0||j===2?-20:8,j>=2?18:16)}
+ a+=dot(zero,amber,3)+label(zero,'z',amber,8,8)+dot(z1,violet,3)+label(z1,'y',violet,-18,5);
+ $('a').innerHTML=a;
+ // Plot u=(w-1)/w and second observer displacement relative to its starting value.
+ const ratio=([p,q],z)=>div(sub(z,q),sub(z,p));
+ const all=Array.from({length:301},(_,k)=>{let f=k*N/300,j=Math.min(N-1,Math.floor(f));return rows[j].map((v,h)=>mix(v,rows[j+1][h],f-j))});
+ const A=layer(213,151,330),Y=layer(213,151,330);
+ let b=A.line([[-.47,0],[.47,0]],'#c9d4db',1)+A.line([[0,-.34],[0,.34]],'#c9d4db',1);
+ for(let [z,col] of [[z1,violet],[zero,amber]]){
+ const list=all.map(m=>ratio(m,z)),curr=ratio(stage,z),init=list[0];
+ b+=A.line(list,col,1.8,'none','opacity=".52"')+A.line(list.slice(0,Math.floor(t*300)+1).concat([curr]),col,2.6)+A.dot(init,col,6,'white')+A.dot(curr,col,3.7)}
+ b+=A.dot(zero,slate,2.5)+A.label(zero,'0',slate,7,-5);
+ const err1=mag(sub(W(stage,zero),W(rows[0],zero))),err2=mag(sub(W(stage,z1),W(rows[0],z1)));
+ const bars=(y,title,col,val)=>'<text x="12" y="'+y+'" fill="'+col+'">'+title+'</text><text x="424" text-anchor="end" y="'+y+'" fill="'+col+'">'+val.toFixed(5)+'</text>';
+ b+=bars(319,'Change in w at z',amber,err1)+bars(348,'Change in w at y',violet,err2);
+ $('b').innerHTML=b;
+ put('result',t>=1?'First reading restored. Second reading differs.':t===0?'Both observers are at their starting readings.':contacts[0]||'Both added corners are interior.');
+ put('detail','Stage '+(t*N).toFixed(2)+' of '+N+'  ·  Side '+mag(sub(q,p)).toFixed(4)+'  ·  w at z = '+show(W(stage,zero)));
+}
+const U=t=>scale([Math.cos(2.5*t),-Math.sin(2.5*t)],Math.exp(-t));
+const arm=Array.from({length:760},(_,j)=>U(j/70)),outline=[zero,...arm.slice().reverse(),...arm.map(u=>mul(c,u)),zero];
+function square(t){let p=U(t),q=mul(c,p),j=mul([0,1],sub(q,p));return [p,q,plus(p,j),plus(q,j)]}
+function cap(t){
+ let a0=0,b0=1;
+ for(let j=0;j<60;j++){let u=(a0+b0)/2,[x,y]=mix([1,0],c,u);if(Math.atan2(y,x)-2.5*Math.log(Math.hypot(x,y))<Math.atan2(Z[1],Z[0])-2.5*Math.log(mag(Z)))a0=u;else b0=u}
+ const hit=Math.log(mag(mix([1,0],c,a0))/mag(Z)),s=t*0.40;
+ const [p,q,r,u]=square(s),h=mix(p,r,.5);
+ const {dot,label,line}=layer(149,179,220);
+ let a=line(outline,slate,2,pale)+line([p,q,u,r,p],'#8fa3ad',1.6,'none','stroke-dasharray="5 4"')+line([p,q],slate,2.6)+line([p,h,q],jade,3.2);
+ for(let [v,k,x,y] of [[p,'P',7,15],[q,'Q',7,-7],[r,'R',-18,12],[u,'S',-17,-8],[h,'M',-21,-6]])a+=dot(v,k==='M'?jade:slate,3)+label(v,k,slate,x,y);
+ a+=dot(Z,amber,5,'white')+dot(Z,amber,2)+label(Z,'z',amber,8,-7);$('a').innerHTML=a;
+ const path=[zero,[0,.5],[1,0]],v=W([p,q],Z);
+ let A=layer(72,188,254), track=Array.from({length:321},(_,k)=>W(square(0.40*k/320),Z));
+ let b=A.line([zero,[1,0]],slate,1.6,'none','stroke-dasharray="5 4"')+A.line(path,jade,3.5)+A.line(track,amber,2)+A.dot(v,amber,4.5)+A.label(v,'w',amber,8,-7);
+ for(let [x,k,dx,dy] of [[zero,'0',-18,6],[[1,0],'1',8,7],[[0,.5],'i / 2',-35,-9]])b+=A.dot(x,jade,3)+A.label(x,k,jade,dx,dy);
+ $('b').innerHTML=b;
+ const dist=(a,b)=>mag(sub(Z,mix(a,b,Math.max(0,Math.min(1,div(sub(Z,a),sub(b,a))[0])))));
+ put('result',dist(p,q)<1e-7?'The straight base hits z. The bent path still misses.':'This square has two interior added corners.');
+ put('detail','s = '+s.toFixed(4)+'  ·  Distance to base '+dist(p,q).toFixed(4)+'  ·  Distance to bent path '+Math.min(dist(p,h),dist(h,q)).toFixed(4));
+ return hit
+}
+function draw(){let t=Number($('s').value)/6000;return spir?cap(t):polygon(t)}
+function choose(b){
+ spir=b;
+ $('poly').setAttribute('aria-pressed',!b);$('spiral').setAttribute('aria-pressed',b);$('how').hidden=b;
+ put('next',b?'Base hits z':'Next contact');$('next').disabled=!b&&n===0;
+ put('bodycopy',b?'A traversal would have to sweep every interior point with any fixed path joining the base endpoints in the square frame. Try bending the path at the midpoint M of PR.':'The base endpoints move along the boundary. Watch the two observers at z = 0 and y = i as Q travels around the lower chamber. Use Start and End to compare the actual squares.');
+ put('left',b?'One family on the capped spiral':'The moving square');
+ put('right',b?'Same picture with P = 0 and Q = 1':'Angle ratios about zero');
+ put('al',b?'The dark base and green path share their endpoints. The orange point is fixed at 0.77 − 0.05i.':'The dotted line marks the initial square. Small circles on the roof mark repeated contacts. Each pair uses two different base chords.');
+ put('bl',b?'Orange shows the observer for the displayed range of the across-cap family. The proof checks every weak chord, including other families.':'Orange is z and purple is y. The lines show (w − 1)/w. Hollow dots are initial values. The orange path closes after one turn. The changes below it use w itself.');
+ put('foot',b?'The bent path misses z throughout the full weak set, as certified separately by interval arithmetic. This drawing samples one family.':'The family stays away from both collapsed ends. It tests what the observer can distinguish. It gives no example of a traversal joining those ends.');
+ $('s').value=b?0:6000;draw();if(b){$('s').value=6000*cap(0)/0.40;draw()}
+}
+$('next').onclick=()=>{if(spir){$('s').value=6000*cap(0)/0.40;draw();return}
+ let [,states,tips]=models[n],is=states.flatMap((r,j)=>tips.some((p,k)=>mag(sub(p,r[2+k%2]))<1e-10)?[j]:[]);if(!is.length)return;
+ let i=is.find(x=>x>Number($('s').value)*(states.length-1)/6000+1e-6)??is[0];$('s').value=6000*i/(states.length-1);draw()};
+$('start').onclick=()=>{$('s').value=0;draw()};$('end').onclick=()=>{$('s').value=6000;draw()};$('s').oninput=draw;
+$('count').onchange=()=>{n=Number($('count').value);choose(false)};$('spiral').onclick=()=>choose(true);$('poly').onclick=()=>choose(false);choose(false);
+</script></html>

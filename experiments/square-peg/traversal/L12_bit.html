@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two chords, one reading · L12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d3c;background:#f4f4ef;font:16px/1.42 system-ui,sans-serif;--a:#006862;--b:#b0441d;--rule:#d8e0dc}
+main{max-width:1020px;margin:auto;padding:26px 24px 42px}h1,h2,p{margin:0}h1{font:500 clamp(30px,5.5vw,50px)/1.05 Georgia,serif;letter-spacing:-.035em;margin:.2em 0}h2{font-size:17px;letter-spacing:-.025em}.top{font-size:11px;letter-spacing:.15em;font-weight:760;color:var(--a)}.bar,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.small,footer{font-size:13px;color:#4c606b}.lead{max-width:795px;color:#435866}.tools{margin:20px 0 10px}.legend{display:flex;gap:15px;font-size:14px;font-weight:700;align-items:center}.a{color:var(--a)}.b{color:var(--b)}.switch{display:flex;gap:3px;border:1px solid #c9d5d2;padding:3px;border-radius:11px;background:#fff}button{font:650 14px system-ui,sans-serif;padding:10px 13px;border-radius:8px;border:1px solid #b5c4c5;background:white;color:inherit;cursor:pointer}button:hover{background:#e5efed}.switch button{border:0}button[aria-pressed=true],#reset{background:#173849;color:white}button:focus-visible,input:focus-visible{outline:3px solid #ad720b;outline-offset:3px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:12px}section,.card{background:white;border:1px solid var(--rule);border-radius:15px;padding:16px 18px}
+svg{display:block;width:100%;background:#f9faf8;border-radius:10px;margin:12px 0 8px}svg text{font:600 14px system-ui,sans-serif;paint-order:stroke;stroke:#f9faf8;stroke-width:4;stroke-linejoin:round}
+.card{margin-top:12px}input{width:100%;accent-color:var(--a);margin:7px 0 1px;cursor:pointer}.result{font-weight:700;letter-spacing:-.02em}output,b,.num,td{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid var(--rule);text-align:right;padding:8px 2px}td:first-child,th:first-child{text-align:left}tr:last-child td{border:0}.measure{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;gap:22px}aside{background:#edf3f2;border-radius:10px;padding:14px 16px;font-size:14px}aside p{margin:.45em 0 0}footer{margin:16px 0}details{margin-top:15px}summary{font-weight:650;cursor:pointer}details p{margin-top:6px;font-size:14px}
+@media(max-width:740px){main{padding:18px 12px 26px}.lead{font-size:15px}.bar{gap:10px}article,.measure{grid-template-columns:1fr;gap:10px}section,.card{padding:12px}.switch{width:100%}.switch button{flex:1;padding:10px 4px}.tools{margin-top:15px}table{font-size:13px}#reset{font-size:13px;padding:10px}.small{font-size:12px}svg{margin:6px 0}}
+</style></head>
+<body><main>
+<header><div class="top">SQUARE PEG &nbsp; / &nbsp; L12 &nbsp; / &nbsp; OBSERVER TEST</div>
+<h1>Two chords, one reading</h1>
+<p class="lead">Each square has two vertices on the spiral. Hold its base still and watch where the observer lands. At the join, two different squares put the observer in exactly the same place.</p></header>
+<div class="bar tools"><div class="legend"><span class="a">● &nbsp;Via tip</span><span class="b">◆ &nbsp;Via cap</span></div>
+<div class="switch" role="group" aria-label="Observer"><button id="first" aria-pressed="true">Observer z</button><button id="other" aria-pressed="false">Observer z*</button></div></div>
+<article>
+<section><h2>On the curve</h2><svg id="left" viewBox="0 0 434 308" role="img" aria-label="The two physical squares and their highlighted forward arcs on the capped spiral"></svg>
+<p class="small">Heavy lines mark the bases. Each colored boundary arc runs from its P to its Q. The cross marks the observer.</p></section>
+<section><h2>In the squares’ frame</h2><svg id="right" viewBox="0 0 434 308" role="img" aria-label="Both bases mapped to the same unit segment with two normalized observer readings"></svg>
+<p id="frameCaption" class="small"></p></section>
+</article>
+<div class="card">
+<div class="bar"><label for="gap"><strong>Forward gap</strong> &nbsp; <output id="percent" for="gap"></output></label><button id="reset">Return to join</button></div>
+<input id="gap" type="range" min="-400" max="400" step="1" value="0">
+<div class="row small"><span>28.94%</span><strong>Join at 32.94%</strong><span>36.94%</span></div>
+</div>
+<div class="card measure">
+<table><thead><tr><th>Reading</th><th class="a">Via tip</th><th class="b">Via cap</th></tr></thead>
+<tbody id="vals"></tbody></table>
+<aside aria-live="polite"><div id="result" class="result"></div><p id="why"></p></aside></div>
+<details><summary>How the test works</summary>
+<p>Gap is the fraction of total arclength from P to Q in the forward direction. Moving the slider evaluates both families at that same gap. To trace the apparent traversal, take the tip family up to the join and continue along the cap family afterward. The two Q positions jump more than a side length at the switch.</p>
+<p>The complex frame reading is w = (z − P)/(Q − P). The angle accumulates along the actual boundary arc about the observer. The bit records whether that angle differs by an even or odd number of turns from the principal angle of (w − 1)/w. Both bits use the same convention.</p>
+<p>For observer z*, the dashed path closes each forward arc through the midpoint of PR. The two closed paths have different windings. This point stays clear of every such closing path on the weak chord set, so no continuous traversal can change the winding from 0 to 1.</p>
+</details>
+<footer>Interactive illustration · Calculations use floating point. L12_bit.md gives the exact construction. L12_bit.py checks the bounds by intervals.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), add=(a,b)=>[a[0]+b[0],a[1]+b[1]], sub=(a,b)=>[a[0]-b[0],a[1]-b[1]], mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],sc=(t,a)=>[t*a[0],t*a[1]],abs=a=>Math.hypot(...a),div=(a,b)=>sc(1/(b[0]**2+b[1]**2),mul(a,[b[0],-b[1]])),U=x=>sc(Math.exp(-x),[Math.cos(2.5*x),-Math.sin(2.5*x)]),arg=a=>Math.atan2(a[1],a[0]),I=[0,1],O=[0,0],E=[1,0],c=[.55,.55],k=1.75,h=.03,b=U(k),C=mul(c,U(h)),d=sub(b,c),e=sub(C,E),nu=Math.hypot(1,2.5),L=nu*(1+abs(c))+abs(sub(c,E)),A=abs(c)+abs(b),B=1+abs(C),r=Math.log(abs(d)/abs(e)),t=Math.log(nu*(Math.exp(-r)*A+B)/L),s=t+r,g0=nu*A*Math.exp(-s)/L,v=div(mul(U(r),d),e),z=mul(U(t),div(sub(mul(U(r),c),v),sub(E,v))),star=[.77,-.05]
+const green='#006862',rust='#b0441d',ink='#142d3c',curve='#a3b1b6'
+function arm(f,x,y){const n=Math.max(1,Math.ceil(Math.abs(y-x)*90));return Array.from({length:n+1},(_,j)=>mul(f,U(x+(y-x)*j/n)))}
+const outline=[O,...arm(E,10,0),...arm(c,0,10),O]
+function sample(g,high,o){
+ const x=high?t-Math.log((1-g)/(1-g0)):s-Math.log(g/g0)
+ const arc=high?[...arm(E,x,0),...arm(c,0,x+h)]:[...arm(c,x,10),O,...arm(E,10,x+k)]
+ const p=arc[0],q=arc[arc.length-1],d=sub(q,p),u=mul(I,d),w=div(sub(o,p),d),m=add(p,sc(.5,u))
+ let angle=0
+ for(let j=1;j<arc.length;j++)angle+=arg(div(sub(arc[j],o),sub(arc[j-1],o)))
+ const bits=Math.round((angle-arg(div(sub(w,E),w)))/(2*Math.PI))
+ const close=arg(div(sub(m,o),sub(q,o)))+arg(div(sub(p,o),sub(m,o)))
+ return {p,q,d,w,m,arc,angle,bit:Math.abs(bits%2),side:abs(d),square:[p,q,add(q,u),add(p,u),p],wind:Math.round((angle+close)/(2*Math.PI))}
+}
+const fmt=(x,n=6)=>x.toFixed(n).replace('-','−')
+function canvas(x,y,u){
+ const map=p=>[x+u*p[0],y-u*p[1]],xy=p=>map(p).map(a=>a.toFixed(2)).join(',')
+ return {
+ line:(p,c,d=1,fill='none',extra='')=>'<polyline points="'+p.map(xy).join(' ')+'" stroke="'+c+'" stroke-width="'+d+'" fill="'+fill+'" stroke-linejoin="round" stroke-linecap="round" '+extra+'/>',
+ label:(p,a,b,t,c=ink)=>'<text x="'+(map(p)[0]+a)+'" y="'+(map(p)[1]+b)+'" fill="'+c+'">'+t+'</text>',
+ dot:(p,c,r=5,diamond=false)=>'<g transform="translate('+xy(p)+')">'+(diamond?'<path d="M0 -7 L7 0 L0 7 L-7 0 Z"':'<circle r="'+r+'"')+' stroke="white" stroke-width="1.7" fill="'+c+'"/></g>',
+ cross:p=>'<g transform="translate('+xy(p)+')"><circle r="8" fill="white" stroke="#172d3c" stroke-width="1.4"/><path d="M-5 0 H5 M0 -5 V5" fill="none" stroke="#172d3c" stroke-width="2.4"/></g>'
+ }
+}
+let alt=false
+function draw(){
+ const n=Number($('gap').value),join=n===0,g=g0+n/10000,o=alt?star:z,low=sample(g,false,o),high=sample(g,true,o)
+ const l=canvas(129,142,218),R=alt?canvas(148,174,137):canvas(114,259,207)
+ let a=l.line(outline,curve,1.7,'#e8efed')+l.label(O,-30,14,'tip')+l.label([.78,.28],9,-6,'cap')
+ let marks="",labels=""
+ for(const [m,col,hi] of [[low,green,false],[high,rust,true]]){
+  a+=l.line(m.arc,col,3.1)+l.line(m.square,col,1.7,col+'12')+l.line([m.p,m.q],col,3.7)
+  if(alt)a+=l.line([m.p,m.m,m.q],col,1.7,'none','stroke-dasharray="5 5"')
+  for(const p of [m.p,m.q])marks+=l.dot(p,col,5.5,hi)
+  labels+=l.label(m.p,hi?9:21,hi?14:5,'P',col)+l.label(m.q,hi?(n>260?12:-25):-17,hi?-6:-10,'Q',col)
+ }
+ a+=marks+labels+l.cross(o)+l.label(o,alt?10:-6,alt?-9:25,alt?'z*':'z')
+ $('left').innerHTML=a
+ let b=R.line([[-.75,0],[1.55,0]],'#d1dadb')+R.line([[0,-.80],[0,1.12]],'#d1dadb')
+ b+=R.line([O,E,[1,1],I,O],ink,1.7,'#dfece980')+R.line([O,E],ink,3.8)
+ for(const [p,dx,dy,label] of [[O,-18,18,'P'],[E,8,18,'Q'],[I,-18,-6,'R'],[[1,1],8,-6,'S']])b+=R.dot(p,ink,4)+R.label(p,dx,dy,label)
+ if(alt)b+=R.line([O,[0,.5],E],ink,1.8,'none','stroke-dasharray="5 5"')
+ for(const [hi,col] of [[false,green],[true,rust]]){
+  const dots=[]
+  for(let j=-400;j<=400;j+=8){
+   let f=g0+j/10000,x=hi?t-Math.log((1-f)/(1-g0)):s-Math.log(f/g0),p=mul(U(x),hi?E:c),d0=mul(U(x),hi?e:d)
+   dots.push(div(sub(o,p),d0))
+  }
+  b+=R.line(dots,col,2,'none','opacity=".62"')
+ }
+ const dist=abs(sub(low.w,high.w))
+ b+=R.dot(low.w,green,join&&!alt?11:6)+R.dot(high.w,rust,6,true)
+ if(join&&!alt)b+=R.label(low.w,-31,-19,'equal w')
+ $('right').innerHTML=b
+ $('percent').textContent=fmt(100*g,5)+'%'
+ $('frameCaption').textContent=alt?'The two marks show z* in each frame. The dashed closing path stays clear of this observer.':'The colored traces show the observer over this gap range. At the join, the circle and diamond coincide.'
+ $('vals').innerHTML=[['Horizontal w',low.w[0],high.w[0]],['Vertical w',low.w[1],high.w[1]],['Side length',low.side,high.side],['Angle in radians',low.angle,high.angle],['Half-angle bit',String(low.bit),String(high.bit)],...(alt?[['Bent winding',String(low.wind),String(high.wind)]]:[])].map(row=>'<tr>'+row.map(x=>'<td>'+(typeof x==='number'?fmt(x):x)+'</td>').join('')+'</tr>').join('')
+ $('result').textContent=alt?'The second point separates the families.':join?'Same reading, different chords.':'The two readings have separated.'
+ $('why').textContent=alt?'The bent winding is 0 on the tip family and 1 on the cap family. A continuous motion between them would have to change this integer.':join?'The rotation about z is '+fmt(arg(v)*180/Math.PI,3)+'°. Switching families moves Q by '+fmt(abs(sub(low.q,high.q)),4)+' units. Try observer z* to expose the switch.':'The frame readings differ by '+fmt(dist,5)+'. Use Return to join to compare the exact match.'
+}
+function select(x){alt=x;$('first').setAttribute('aria-pressed',!x);$('other').setAttribute('aria-pressed',x);draw()}
+$('gap').oninput=draw;$('first').onclick=()=>select(false);$('other').onclick=()=>select(true);$('reset').onclick=()=>{$('gap').value=0;draw()};draw()
+</script></body></html>

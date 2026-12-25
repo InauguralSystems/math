@@ -18,7 +18,7 @@ This lets an observer test a proposed center. If $M$ lies on the curve, it appea
 |---|---|---|
 | Approximation | Along some convergent approximation, one square per selected stage has side uniformly bounded below. [L2](../../lemmas/analysis/L02-physical-limit.md) then passes it to the limit. | Derive a positive bound from the target or construction without already assuming that the target contains a square. The bound may depend on the curve. |
 | Local degree | Isolate a compact family of genuine squares of odd degree modulo two away from collisions. [L5](../../lemmas/topology/L05-isolated-parity.md) then forces persistence. | Control the full isolating boundary through a deformation. A finite series of empty bands cannot do this. [L7](../../lemmas/topology/L07-connected-collapse.md) describes a proposed obstruction. |
-| Observer | Under the [L12 deduction](../../lemmas/topology/L12-eligible-chord-sweep.md), an eligible chord family would need to reach every interior observer if a curve were square-free. | Find even one missed observer, or exclude a single eligible path between the two ends of the chord cylinder. Coverage by unrelated chords would leave the path question undecided. |
+| Observer | Under the [L12 deduction](../../lemmas/topology/L12-eligible-chord-sweep.md), an eligible chord family would need to reach every interior observer if a curve were square-free. | Exclude a single eligible path between the two ends of the chord cylinder. Even when the straight bases cover the interior, the covering chords may belong to separate families. |
 | Local crossings | [L11](../../lemmas/geometry/L11-local-crossings.md) gives sufficient geometric arrangements. | Show a qualifying arrangement exists, or identify a complementary class and handle it by another method. |
 
 These are alternative sufficient routes. The work does not establish any of them in full generality. A marked solution can shrink while a second solution remains large. Conversely, finding a limiting square does not automatically pick a sequence of nearby squares on arbitrary approximations.
@@ -29,10 +29,14 @@ These are alternative sufficient routes. The work does not establish any of them
 
 [The envelope check](../../experiments/square-peg/envelope/README.md) uses a third question. Does any eligible chord go through a particular region? The calculation excludes such chords for one polygon and specified nearby curves. The angular argument in L12 supplies existence under its hypotheses. L13 is an independent attempt to locate a square covering the missed point and thereby control size.
 
+## Which measurements keep the traversal intact?
+
+[L14–L18](../../lemmas/README.md) record what winding and boundary returns constrain. L19 gives an exterior separating loop for the stronger weak-crossing test. L20–L22 use exchanging observers, bent paths and coupled corner windings. [L23](../../lemmas/topology/L23-two-observers.md) reconstructs the ordered base from **simultaneous** readings and detects a genuine path by winding. The [traversal experiments](../../experiments/square-peg/traversal/README.md) include tests where one observer splices together distinct chords even after recording length, gap and unwrapped angle.
+
 ## Next review
 
-1. Check the precise intermediate path in [Hugelmeyer's Theorem 1 proof](https://arxiv.org/pdf/2301.01340#page=6) against L12, especially its endpoints and strict interior requirement.
-2. Check the joined configuration space and the connected-component argument in the [L13 review](../../experiments/square-peg/hull/Review.md). A possible route to existence would be to find an interior observer where some ratio of the two interior depths is missing.
+1. Compare any proposed obstruction with the strict path **before** the outward perturbation in [Hugelmeyer’s Theorem 1 proof](https://arxiv.org/pdf/2301.01340#page=6). A connected weak set alone may use boundary contacts.
+2. Check the joined configuration space and the connected-component argument in the [L13 review](../../experiments/square-peg/hull/Review.md). The [arrowhead](../../experiments/square-peg/traversal/Arrowhead_Review.md) defeats the universal search for a missing ratio on straight bases.
 3. Use the [edge and continuous-family controls](../../experiments/square-peg/hull/Triangle.md) to distinguish a geometric contact from conservative rejection by the finite solver. Can the reader handle singular contacts by a certified local degree calculation?
 4. To test the observer on new data, freeze new inputs and rejection rules before comparing the two solvers. Keep the first 500 comparisons as regression cases.
 
