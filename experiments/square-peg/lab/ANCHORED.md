@@ -4,7 +4,7 @@ Status: Proof draft
 
 [A43](notes/anchored.md) · [L66](../../../lemmas/analysis/L66-anchored.md)
 
-The checker selects two of four marked points on a simple polygon. From either selected point, paths inside or outside the polygon to any point of either of two specified boundary arcs incur a cost inside one fixed region. It also computes how much the two ordinary signed areas differ over the whole of each terminal arc.
+The checker selects two of four marked points on a simple polygon. From either selected point, paths inside or outside the polygon to **any** point of either of two specified boundary arcs incur a cost inside one fixed region. It also computes how much the two ordinary signed areas differ over the whole of each terminal arc.
 
 This is the finite calculation in A43 §§3–5. A convex polygonal hole replaces the open disk so that all integrations remain rational. The proof only uses that each vertical section of the retained region has at most two interval components. The checker makes no inference about nonregularity, infinitely many annuli or inscribed squares.
 
@@ -36,7 +36,7 @@ $$
 $$
 for all eight marked times. The checker counts all pairs separately and tests additivity. Since the terminal arcs miss $K$, moving $q$ along either terminal arc leaves the retained signs unchanged.
 
-Within a vertical slice a retained transition contributes its sign times the length of the part of the slice *`above`* its midpoint. This includes any higher component of the slice. The checker subdivides at vertex abscissas and crossings between the polygon, hull and hole boundaries. On each resulting horizontal interval the membership tests and orders are fixed. Every retained midpoint is in the same component as its two contacts. The contributing lengths are affine, so evaluation at the middle abscissa integrates them exactly. A second area computation clips the hull against the half-planes of the hole.
+Within a vertical slice a retained transition contributes its sign times the length of the part of the slice **above** its midpoint. This includes any higher component of the slice. The checker subdivides at vertex abscissas and crossings between the polygon, hull and hole boundaries. On each resulting horizontal interval the membership tests and orders are fixed. Every retained midpoint is in the same component as its two contacts. The contributing lengths are affine, so evaluation at the middle abscissa integrates them exactly. A second area computation clips the hull against the half-planes of the hole.
 
 With `--details`, each cell gives its interval, retained sections and potentially contributing gaps on the middle line. A contact's rank counts how many of the eight marked positions precede it, starting the traversal at the first mark. Equal-rank gaps are omitted since they contribute to no tested pair.
 

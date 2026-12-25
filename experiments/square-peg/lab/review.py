@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33 or A34–A41. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41 or A42–A44. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -286,6 +286,46 @@ python3 lifts.py examples/lifts.json --details
 \end{verbatim}
 These checks cover selected finite data. The arguments concerning
 continuous paths and limiting processes require mathematical review.
+"""
+    if name == "occupancy":
+        body += r"""
+\clearpage
+\subsection{Review guide for A42–A44}
+
+\textbf{A42.} Compute each chord midpoint from the difference
+of its squared endpoint radii. Check the positive radicands and
+the signs of the remaining length equation at both values of the
+half-side. In the last step the four angular intervals can be shifted
+independently. For nested disks, check how the angle changes on
+freezing the center at the midpoint radius.
+
+\textbf{A43.} Follow one vertical gap while moving either endpoint
+of the colored arc. The restriction to a fixed segment of a line
+must be independent of the coloring for the additive formula to
+hold. In the length estimate check where the path is forced to
+cross even if it goes outside the annulus. In the two-arm example
+compute the centered integral on each arm with the orientation of
+the traversal, including the case of a passage through zero.
+
+\textbf{A44.} Compare the two complementary closures outside the
+shrinking neighborhoods of their endpoints. In particular, on a
+trace of positive area only one of the two closures can contribute
+at a given point away from the joins in the limit. In the converse
+construction first approximate one fixed deformation, then shrink
+its size. Compare the two limits of the synthetic binary example.
+
+\subsection{Reproducing the finite examples}
+Run the following commands in the square peg lab directory.
+\begin{verbatim}
+python3 offsets.py examples/offsets.json --witness
+python3 anchored.py examples/anchored.json
+python3 occupancy.py examples/occupancy.json
+\end{verbatim}
+The first command computes the square on the cover. Inspect both
+the residual and the lower bound on its size. The second concerns
+one finite polygon and restricted counts. The last examines binary
+choices on finer partitions of a synthetic measure. It does not
+assume a curve that carries this particular measure.
 """
     tex = work/(name+".tex")
     preamble = TEX
@@ -678,7 +718,79 @@ def limits_cover(c, starts):
     line(c, 66, 72, "a limiting loop with a family of squares moving all the way around it.", 12, "Times-Roman")
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False):
+LEVELS = (("offsets", "Winding around two different centers"),
+          ("anchored", "Detours in disjoint annuli"),
+          ("occupancy", "Trace area and closed integrals"))
+
+
+def levels_cover(c, starts):
+    """Proof draft. Draw the exact square found on the two offset paths."""
+    from fractions import Fraction as F
+    from json import loads
+    from math import sqrt
+    from offsets import check
+
+    frame(c, "A42 – A44", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 694, "Winding, distance and trace area", 28, "Helvetica-Bold")
+    line(c, 66, 664, "Three arguments on the geometry of a Jordan curve", 15, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"offsets.json").read_text(), parse_float=F)
+    result = check(data, witness=True)
+    witness = result["witness"]
+    assert result["status"] == "certified" and witness["meets_bound"]
+
+    def xy(pt):
+        return 193+54*float(F(pt[0])), 475+54*float(F(pt[1]))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for level, color in zip(data["levels"], [TEAL, INK], strict=True):
+        c.setLineWidth(1.55)
+        c.setStrokeColor(color)
+        for a, b in zip(level["path"], level["path"][1:]):
+            c.line(*xy(a), *xy(b))
+        c.setFillColor(color)
+        c.circle(*xy(level["center"]), 2.6, stroke=0, fill=1)
+    c.setLineWidth(2.1)
+    c.setStrokeColor(RUST)
+    vertices = [witness["vertices"][j] for j in "ABCD"]
+    for p, q in zip(vertices, vertices[1:]+vertices[:1]):
+        c.line(*xy(p), *xy(q))
+    c.setFillColor("white")
+    for p in vertices:
+        c.circle(*xy(p), 3.2, stroke=1, fill=1)
+    side = sqrt(float(F(witness["side_squared"])))
+    line(c, 328, 597, "A42    /    Two winding paths", 12, "Helvetica-Bold", TEAL)
+    for i, sentence in enumerate([
+            "Each path turns one and a half times.",
+            "The dots mark centers 0.9 apart.",
+            "The paths stay within 0.045 of circles",
+            "with radii 1 and 2 respectively.",
+            "",
+            "The orange square uses two adjacent",
+            "corners on each path. Exact arithmetic",
+            "gives zero residual in all four equations."]):
+        line(c, 328, 571-16*i, sentence, 12, "Times-Roman")
+    line(c, 328, 421, f"Side length    {side:.4f}   (rounded)", 11, "Helvetica-Bold", RUST)
+    rule(c, 381)
+    for j, ((_, name), lines) in enumerate(zip(LEVELS, [
+        ("Construct two parallel chords using the center displacement.",
+         "Bound the angular range of an arc following nested disks."),
+        ("Select two boundary points that force long paths to every outside point.",
+         "Check the example where a single starting point fails."),
+        ("Determine the fraction of boundary area captured by smooth approximations.",
+         "Compare convergence of closed integrals with convergence along subarcs.")], strict=True)):
+        y = 349-71*j
+        line(c, 66, y, f"A{42+j}", 11, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 12.5, "Helvetica-Bold")
+        for k, sentence in enumerate(lines):
+            line(c, 106, y-19-15*k, sentence, 11.5, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 144)
+    line(c, 66, 120, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 98, "These proofs need independent review. The length bounds in A43 have yet to yield", 12, "Times-Roman")
+    line(c, 66, 82, "the two circular passages required in A42, or a square by another argument.", 12, "Times-Roman")
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -692,6 +804,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if limits:
         selection, first = LIMITS, 34
         title_text, draw_cover = "Squares near a limiting curve", limits_cover
+    if levels:
+        selection, first = LEVELS, 42
+        title_text, draw_cover = "Winding, distance and trace area", levels_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -740,5 +855,6 @@ if __name__ == "__main__":
     volumes.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
     volumes.add_argument("--sections", action="store_true", help="Typeset A26 through A33")
     volumes.add_argument("--limits", action="store_true", help="Typeset A34 through A41")
+    volumes.add_argument("--levels", action="store_true", help="Typeset A42 through A44")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels)
