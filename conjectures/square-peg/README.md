@@ -27,6 +27,8 @@ These are alternative sufficient routes. The work does not establish any of them
 
 [The circumdisk proposal](../../lemmas/topology/L10-circumdisk-parity.md) and [the filled-square proposal](../../lemmas/topology/L13-filled-square-parity.md) both compare a coverage parity with an inside bit and a count of partial contacts. They use different events. Their finite checks reuse the same 20 polygons and the same 25 observers per polygon. The resulting bits differ at 167 of 500 placements. Neither test resolves a zero bit into “none” or “evenly many.”
 
+A separate [ray-counting replay](../../experiments/square-peg/traversal/Ray_replay.md) checked 19,200 observer placements and angles on 1,600 polygons. Exchanging inside and outside at corner $B$ preserved the parity in every trial, while changing the raw count 8,444 times. Two triangle cases distinguish the choices.
+
 [The envelope check](../../experiments/square-peg/envelope/README.md) uses a third question. Does any eligible chord go through a particular region? The calculation excludes such chords for one polygon and specified nearby curves. The angular argument in L12 supplies existence under its hypotheses. L13 is an independent attempt to locate a square covering the missed point and thereby control size.
 
 ## Which measurements keep the traversal intact?

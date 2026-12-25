@@ -38,6 +38,7 @@ To inspect individual cases, run any script below from this directory with `pyth
 
 | Script | Reference results and checks |
 |---|---|
+| [ray_replay.py](ray_replay.py) | [Ray counts and two triangle controls](Ray_replay.md). All 16,000 boundary checks and 19,200 observer checks passed. The replay also checks individual square orbits and open edge intervals. |
 | [supplied/narrow_arrowhead.py](supplied/narrow_arrowhead.py) | Seed 1. All 6,000 and 2,000 sampled triples pass in the two angle ranges. The wider control had 635 failures out of 1,500. The script requires a positive control failure count. |
 | [arrowhead_certificate.py](arrowhead_certificate.py) | Seven geometric squares. Of 64 cells, 48 are nonempty at coordinate errors 0 and 1/2000 and 52 at 1/50. The excluded gap intervals are respectively [1/2, 2/3] and [11/20, 13/20]. |
 | [L12_check.py](L12_check.py) | The two eligible families overlap in gap. The angle and arm tests finish in 1,104 boxes including parents. |
@@ -53,10 +54,10 @@ To inspect individual cases, run any script below from this directory with `pyth
 | [comb_check.py](comb_check.py) | Verifies simplicity of the 75-edge polygon and an inscribed square. Checks 4,008 sampled strict bases in 282 observer cases, including both reflections, exact joins, a sign bracket in the middle region and offsets down to $10^{-24}$. These are finite controls. |
 | [comb_ui.cjs](comb_ui.cjs) | Checks both joins at 91 settings of the observer slider, including coordinates and strict interior tests. It also checks the [static figure](Comb_join.svg). Regenerate it from this directory with `node comb_ui.cjs --write`. |
 
-The box totals describe the work of a particular subdivision. The bounds, including the coverage between samples, are the mathematical evidence. Read the corresponding notes for strict inequalities and hypotheses. The spiral scripts share some interval arithmetic. Repeated calculations using it do not constitute independent validation. The JavaScript and seeded samples use floating point. The arguments about arbitrary continuous curves still require mathematical review.
+The box totals describe the work of a particular subdivision. The bounds, including the coverage between samples, are the mathematical evidence. Read the corresponding notes for strict inequalities and hypotheses. The spiral scripts share some interval arithmetic. Repeated calculations using it do not constitute independent validation. The JavaScript and seeded arrowhead samples use floating point. The ray counts use rational arithmetic. The arguments about arbitrary continuous curves still require mathematical review.
 
-## Sources and omissions
+## Sources
 
 The traversal series records Jonathon McReynolds's observer investigation with AI assistance. The implication from a hypothetical square-free curve to a strict sweep uses [Hugelmeyer, proof of Theorem 1, page 6](https://arxiv.org/pdf/2301.01340#page=6), before the outward perturbation. The narrower conclusions in this directory have their own scope.
 
-The supplied [arrowhead](supplied/Narrow_Arrowhead.md) and [ray-counting](supplied/Ray_Casting.md) drafts identify themselves as AI-written and unreviewed. The missing figure in the arrowhead draft is marked in place. Its [sampling script](supplied/narrow_arrowhead.py) is included. The 19,200 trials reported in the ray-counting draft have no supplied script and remain unreproduced. The [arrowhead review](Arrowhead_Review.md) and rational checker address specific consequences separately.
+The supplied [arrowhead](supplied/Narrow_Arrowhead.md) and [ray-counting](supplied/Ray_Casting.md) drafts identify themselves as AI-written and unreviewed. The [illustration](supplied/narrow_arrowhead.png), [arrowhead sampler](supplied/narrow_arrowhead.py) and [ray-counting script](supplied/ray_casting.py) are included unchanged. The [four-seed replay](ray_replay.csv) reproduces section 5 of the ray-counting draft. The [arrowhead review](Arrowhead_Review.md) and rational checker address specific consequences separately.

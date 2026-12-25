@@ -4,7 +4,7 @@
 
 Let $\Gamma$ be the quadrilateral with vertices $(-1,0)$, $(0,6)$, $(1,0)$, $(0,12)$. Its interior is $6(1-|x|)<y<12(1-|x|)$.
 
-> The supplied draft referenced an omitted figure, `narrow_arrowhead.png`. Its caption describes the arrowhead turned on its side and three observers at 135° with ratios 0, 1/2 and 1.
+![The arrowhead on its side, with the top corner at the right. Three observers, each with squares of ratio 0, 1/2 and 1 seen at 135 degrees.](narrow_arrowhead.png)
 
 ## Statement
 

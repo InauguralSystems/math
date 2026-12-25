@@ -4,7 +4,7 @@
 
 Every interior observer can obtain every depth ratio at every angle from 90° through 180° on this polygon. Yet no single continuous family of eligible chords crosses the full range of directed boundary gaps. This separates two possible tests for inscribed squares. A third test, the parity of contacts, distinguishes observers even when their sets of ratios agree.
 
-The inputs are `Narrow_Arrowhead.md`, `Ray_Casting.md` and `narrow_arrowhead.py`. The independent checker `arrowhead_certificate.py` uses rational arithmetic with exact comparisons of two radicals. The geometric arguments below explain why its finite tests suffice. No general solution of the square peg problem or priority claim is intended.
+The inputs are `Narrow_Arrowhead.md`, `Ray_Casting.md`, `narrow_arrowhead.py` and `ray_casting.py`. See the [three illustrated placements](supplied/Narrow_Arrowhead.md). The independent checker `arrowhead_certificate.py` uses rational arithmetic with exact comparisons of two radicals. The geometric arguments below explain why its finite tests suffice. No general solution of the square peg problem or priority claim is intended.
 
 ## 1. What a local observer loses
 
@@ -124,7 +124,7 @@ Define $T_i(z)=X_i(q(z))-\delta_{ix}(z_i)$. Each baseline coordinate $\pm3/4$ ha
 
 Run `python3 arrowhead_certificate.py` with Python 3.10 or newer and assertions enabled. It requires only the standard library. The checker verifies the finite reductions and matrix estimates. The wedge argument, homotopy and fixed point step require the mathematical reasoning above.
 
-The original `narrow_arrowhead.py` replay passed all 6,000 sampled triples at 90°–180° and all 2,000 at 64°–90°. Its wider control failed 635 of 1,500 times. Those failures concern the chosen construction. An alternative placement could still exist. The original `ray_casting.py` was absent, so the separate claim of 19,200 parity trials remains unreproduced here.
+The original `narrow_arrowhead.py` replay passed all 6,000 sampled triples at 90°–180° and all 2,000 at 64°–90°. Its wider control failed 635 of 1,500 times. Those failures concern the chosen construction. An alternative placement could still exist. The [ray replay](Ray_replay.md) reproduced 19,200 parity trials. Exchanging the inside and outside selections for $B$ preserved all the bits even though 8,444 integer counts changed. Two triangle controls test this distinction directly.
 
 **Ray draft review.** At 180° the counting convention agrees with L13. For a standalone proof, define the four-corner index explicitly on squares modulo cyclic relabeling. The four values of $f$ are permuted as labels change, so use the mod-two zero count of the associated rank-four vector bundle section, or an equivalent local construction. Counting all four labeled representatives would erase the parity. In the stability argument, use a common enlarged isolating box before perturbing $f$.
 
