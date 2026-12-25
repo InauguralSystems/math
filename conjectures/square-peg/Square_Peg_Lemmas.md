@@ -139,6 +139,8 @@ Here $u$ is the forward gap. See the [notation key](../../definitions/README.md)
 | [L22](../../lemmas/topology/L22-coupled-winding.md) | The two base and two corner windings satisfy a common identity. A family approaching both ends forces at least one base index to vanish. |
 | [L23](../../lemmas/topology/L23-two-observers.md) | Two simultaneous normalized readings recover the base. After identifying the ends, a loop of nonzero phase winding is equivalent to an actual end-to-end path. |
 
+The [connector investigation](../../experiments/square-peg/traversal/Connector_criterion.md) and [depth-direction argument](../../experiments/square-peg/traversal/Depth_directions.md) are follow-up drafts outside the numbered records. See [C26–C27](../../counterexamples/README.md) for the fixed-shape and diameter counterexamples.
+
 ## Additional restricted results in the notes
 
 - **Conformal diagonal tests.** Fix a forward time offset $0<\delta<1/2$ in the relevant conformal clock, complete the diagonal $A,C$ to $A,B,C,D$, and exclude simultaneous boundary contact of $B,D$. In the interior clock, keeping $D$ in the closed interior suffices for odd parity of ordered squares with $h>\delta$. In the exterior clock, keeping $B$ in the closed exterior with winding one about an interior point suffices. A pointed example defeats both tests while retaining an isolated square.

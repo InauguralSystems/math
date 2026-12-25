@@ -31,9 +31,12 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C23 | A turn in one observer’s coordinates with sufficiently many exact returns guarantees a true path. | [Polygon, §3](../experiments/square-peg/traversal/L12_joint.md). The apparent path can switch bases despite any prescribed finite number of pairs of returns. |
 | C24 | Keeping all four winding indices distinguishes the two ends. | [Two tails, §§5–6](../experiments/square-peg/traversal/L12_joint.md). All four readings can vanish on both. Checking each length separately still allows different families. |
 | C25 | Recording normalized position, real angle, gap, side length and local orientation prevents a false join. | [Matched readings, §§2–5](../experiments/square-peg/traversal/L12_bit.md). A single observer agrees on two different bases. A simultaneous second reading distinguishes them. |
+| C26 | For every Jordan curve one can choose an interior point and one normalized path from 0 to 1 whose copies on all strict bases miss that point. | [Interleaved notches](../experiments/square-peg/traversal/Comb.md), proof draft. A graph of normalized readings separates 0 from 1 for each observer. The same polygon admits continuous base-dependent paths missing the entire interior. |
+| C27 | The bit for adaptive omission always permits paths avoiding the whole interior with diameter bounded by a fixed multiple of base length. | [Cusp control, §3](../experiments/square-peg/traversal/Connector_criterion.md). On a subset of balanced strict bases the diameter ratio is at least $1/(2t)$ as $t\to0$. The requirement to miss every interior point matters. |
 
 ## Inconclusive or conditional results
 
+- [Disjoint open rectangles](../experiments/square-peg/traversal/Connector_criterion.md) approach both ends collectively without one component reaching both. This is an open-set example only.
 - The [abstract cylinder, §6](../experiments/square-peg/traversal/L12_coupling.md) separates weak connectivity from a strict sweep for a continuous scalar function. No Jordan realization is asserted.
 - Two [relaxed boxes](../experiments/square-peg/envelope/README.md) overlap the observer region at coordinate error 0.001. Such overlap supplies no actual eligible chord.
 - The [spiral face bound](../experiments/square-peg/spiral/README.md) loses a sufficient sign at 1% allowance. The loss does not eliminate either branch.

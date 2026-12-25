@@ -4,6 +4,10 @@ A chord can pass every local test and still belong to the wrong family. Start wi
 
 These are experiments and proof drafts for [L12](../../../lemmas/topology/L12-eligible-chord-sweep.md) and [L14–L23](../../../lemmas/README.md). Each counterexample targets a specific inference. The square peg question remains open in this project.
 
+## New connector tests
+
+[The comb polygon](Comb.md) gives a proposed counterexample to choosing one normalized connector shape for each curve and observer. [Move the observer and inspect both joins](Comb.html) to see how the physical endpoints change at identical readings. [The criterion and arrowhead control](Connector_criterion.md) give a positive example, the precise bit needed when the shape can vary, and a cusp where an additional diameter bound matters. [Prescribing the depth ratio](Depth_directions.md) restricts the observer test to one connected component under the square-free hypothesis. These arguments are proof drafts.
+
 ## Conventions
 
 Start with two distinct boundary points $P,Q$ in that order. Complete the square to the left of $P\to Q$ with corners $R=P+i(Q-P)$ and $S=Q+i(Q-P)$. The gap $g$ measures the forward boundary arc in laps. A strict sweep is a continuous family whose gaps tend to 0 and 1 at opposite ends, with $R,S$ interior throughout. Weak chords allow both corners in the closed domain. A weak crossing is a connected set meeting both ends of the closed parameter cylinder. The precise distinction appears in [the boundary note](L12_boundary.md).
@@ -30,7 +34,7 @@ From the repository root, use Python 3.10+ with assertions enabled and Node.js 1
 python3 verification/check.py --suite traversal --verbose
 ```
 
-To inspect individual cases, run any script below from this directory with `python3 -I`, or run `node ui.cjs`. Open the HTML files locally with JavaScript enabled. Each is self-contained.
+To inspect individual cases, run any script below from this directory with `python3 -I`, or run the JavaScript checks with `node ui.cjs` and `node comb_ui.cjs`. Open the HTML files locally with JavaScript enabled. Each is self-contained.
 
 | Script | Reference results and checks |
 |---|---|
@@ -45,6 +49,9 @@ To inspect individual cases, run any script below from this directory with `pyth
 | [L12_joint.py](L12_joint.py) | Checks 0, 1, 2, 7, 16 and 32 polygon return pairs. For the bent connector, 1,549 boxes including parents give 462 terminal misses and 317 exterior-corner tests, with matched error up to 1/100. |
 | [L12_bit.py](L12_bit.py) | The false join has gap about 0.329447 and side about 0.508794. An additional 1,024 boxes cover the near-tip parameter range when the length and gap equalities are dropped. Reuses the polygon and connector checks. |
 | [ui.cjs](ui.cjs) | Exercises all six views with a simulated document, including 801 gap settings for each observer in the last view. Checks the calculations and control behavior only. |
+| [arrowhead_connector.py](arrowhead_connector.py) | 64 cells and 3,466 terminal triangles. A circular connector misses a closed observer box of radius 1/1000 with matched curve error up to 1/2000 per coordinate. |
+| [comb_check.py](comb_check.py) | Verifies simplicity of the 75-edge polygon and an inscribed square. Checks 4,008 sampled strict bases in 282 observer cases, including both reflections, exact joins, a sign bracket in the middle region and offsets down to $10^{-24}$. These are finite controls. |
+| [comb_ui.cjs](comb_ui.cjs) | Checks both joins at 91 settings of the observer slider, including coordinates and strict interior tests. It also checks the [static figure](Comb_join.svg). Regenerate it from this directory with `node comb_ui.cjs --write`. |
 
 The box totals describe the work of a particular subdivision. The bounds, including the coverage between samples, are the mathematical evidence. Read the corresponding notes for strict inequalities and hypotheses. The spiral scripts share some interval arithmetic. Repeated calculations using it do not constitute independent validation. The JavaScript and seeded samples use floating point. The arguments about arbitrary continuous curves still require mathematical review.
 

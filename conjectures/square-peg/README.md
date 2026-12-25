@@ -33,6 +33,10 @@ These are alternative sufficient routes. The work does not establish any of them
 
 [L14–L18](../../lemmas/README.md) record what winding and boundary returns constrain. L19 gives an exterior separating loop for the stronger weak-crossing test. L20–L22 use exchanging observers, bent paths and coupled corner windings. [L23](../../lemmas/topology/L23-two-observers.md) reconstructs the ordered base from **simultaneous** readings and detects a genuine path by winding. The [traversal experiments](../../experiments/square-peg/traversal/README.md) include tests where one observer splices together distinct chords even after recording length, gap and unwrapped angle.
 
+### What the connector test now requires
+
+A [75-edge polygon](../../experiments/square-peg/traversal/Comb.md) defeats the proposed search over **all fixed normalized connector shapes** in a proof draft. It contains an explicit square. For a [base-dependent assignment](../../experiments/square-peg/traversal/Connector_criterion.md) a missed observer is equivalent to one continuous bit separating the ends. A further [depth-direction argument](../../experiments/square-peg/traversal/Depth_directions.md) would suffice with this bit on equally deep strict chords alone. Constructing it for all curves remains open here.
+
 ## Next review
 
 1. Compare any proposed obstruction with the strict path **before** the outward perturbation in [Hugelmeyer’s Theorem 1 proof](https://arxiv.org/pdf/2301.01340#page=6). A connected weak set alone may use boundary contacts.

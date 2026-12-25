@@ -11,14 +11,14 @@ python3 verification/check.py --suite traversal --verbose
 python3 verification/check.py
 ```
 
-The default runs the [catalog check](catalog.py) and 46 commands in [12 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
+The default runs the [catalog check](catalog.py) and 49 commands in [12 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
 
 ## What gets checked
 
 - Record IDs, dependency references, cycles, the generated lemma index and simple local Markdown link targets. External links and mathematical correctness are outside the catalog check.
 - The scripts and expected outputs listed in [check.py](check.py). Seven CSV reports are deleted in the temporary copies, regenerated and compared as text after newline normalization. These include the direct observer and filled-square tables. The paired comparison also checks that the two suites use the same curves, reference solver, disk reader and observer placements.
 - The experiment scripts check additional rational inequalities, enclosures, numerical residuals, controls, archived witnesses and embedded page logic. JavaScript tests simulate a minimal document. They do not test browser layout.
-- The [traversal suite](../experiments/square-peg/traversal/README.md) replays the arrowhead samples, nine certificate scripts and six offline views. Several scripts share arithmetic primitives. The checks cover the stated inputs and bounds. The topological deductions remain subject to mathematical review.
+- The [traversal suite](../experiments/square-peg/traversal/README.md) replays the arrowhead samples, nine original certificate scripts, two new rational controls and seven offline views. Several scripts share arithmetic primitives. The checks cover the stated inputs and bounds. The topological deductions remain subject to mathematical review.
 - An output match can share assumptions or code with the original computation. See the notes for individual checks. A replay does not supply peer review, a machine-checked proof or an independent new sample.
 
 ## Additional rebuilds

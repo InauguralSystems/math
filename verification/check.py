@@ -30,7 +30,8 @@ SUITES = {
     "traversal": ["supplied/narrow_arrowhead.py", "arrowhead_certificate.py",
                   "L12_check.py", "Adaptive_separator.py", "Spiral_markers.py",
                   "Marker_counterexample.py", "L12_contacts.py", "L12_returns.py",
-                  "L12_joint.py", "L12_bit.py", "ui.cjs"],
+                  "L12_joint.py", "L12_bit.py", "ui.cjs", "arrowhead_connector.py",
+                  "comb_check.py", "comb_ui.cjs"],
 }
 # Delete each file from the work copy first so a missing write cannot pass.
 REPORTS = {
