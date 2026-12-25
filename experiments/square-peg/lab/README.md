@@ -52,6 +52,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Do different crosscuts give the same increment? | `python3 crosscuts.py examples/crosscuts.json` | [Compare exact integrals and loop areas](CROSSCUTS.md) |
 | Can finite chains force a square on folded paths? | `python3 chains.py examples/chains.json` | [Height and gap tests](CHAINS.md) with global separation |
 | What if the height ranges overlap? | `python3 localchains.py examples/localchains.json` | [Chain inequalities](LOCALCHAINS.md) using only nearby pairs |
+| Can corners get stuck at the ends of the paths? | `python3 convex.py examples/convex.json` | [Clamped times](CONVEX.md) on polygonal crossings |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -107,6 +108,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L52](../../../lemmas/analysis/L52-sections.md) · Proof draft | [A29 · Signed sections](notes/sections.md) | Bounds signed areas by counting jumps past each height before integrating. | A common integrable bound over levels is required. |
 | [L53](../../../lemmas/analysis/L53-crosscuts.md) · Proof draft | [A30 · Interior crosscuts](notes/crosscuts.md) | Characterizes Liouville regularity on null traces by a countable family of interior crosscuts. | The integrals on small crosscuts must tend uniformly to zero. |
 | [L54](../../../lemmas/analysis/L54-chains.md) · Proof draft | [A31 · Horizontal steps](notes/chains.md) | Forces a square on two continuous paths by bounding the change of height in a finite chain. | A high or low band must clear the step costs. |
+| [L55](../../../lemmas/analysis/L55-convex.md) · Proof draft | [A32 · Thin convex bodies](notes/convex.md) | Allows arbitrary convex profiles and vertical ends on nested thin bodies with one reflection axis. | The horizontal span must be at least 2048 times the half-height. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
