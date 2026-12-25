@@ -96,6 +96,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Does the responding arm reach the required narrow slab? | `python3 stagger.py examples/stagger.json --witness` | [Slab checker](STAGGER.md) · all real levels within the input bands |
 | Do the angle and parity tests agree on each diagonal component? | `python3 bridge.py examples/bridge.json` | [Angle comparisons](BRIDGE.md) · refined polygon contact counts |
 | Do earlier points on both arms give a match of exactly the required width? | `python3 secant.py examples/secant.json --witness` | [Secant pairs](SECANT.md) · affine feasibility at selected probes |
+| Can a quarter turn pair the legs? | `python3 rightloop.py examples/rightloop.json` | [Loop and signed pairs](RIGHTLOOP.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -195,6 +196,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L96](../../../lemmas/geometry/L96-stagger.md) · Proof draft | [A73 · Staggered peaks and the need for an actual third contact](notes/stagger.md) | An opposing height record forces an earlier third contact in a narrow horizontal interval at the responding arm. | Separate prefix hulls allow staggered examples that fail the contact test. |
 | [L97](../../../lemmas/topology/L97-bridge.md) · Proof draft | [A74 · Reading the side cut on diagonal components](notes/bridge.md) | A parity identity forces either zero-defect sides at every prescribed depth ratio or a diagonal family with coupled depth and harmonic-measure inequalities. | The diagonal case needs only one equality. |
 | [L98](../../../lemmas/geometry/L98-secant.md) · Proof draft | [A75 · Equal horizontal steps on opposite arms](notes/secant.md) | At one pointed tip every probe forces two ordered secants with equal horizontal width and a strict increase in their combined height. | A match need not produce a contact family. |
+| [L99](../../../lemmas/topology/L99-rightloop.md) · Proof draft | [A76 · A quarter turn pairs the two leg counts](notes/rightloop.md) | A winding interior quarter turn forces the refined diagonal counts to vanish and pairs both leg counts on a square-free curve. | The interior loop is an extra hypothesis. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
