@@ -80,6 +80,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How do the nonzero crossing words fit together? | `python3 treepath.py examples/treepath.json` | [Order the edges](TREEPATH.md) and recover their signs independently from the last region. |
 | How do the three boundary arcs locate a fourth corner? | `python3 chambers.py examples/chambers.json` | [Four states](CHAMBERS.md) with exact ordered passages and a check of each intervening hull inclusion. |
 | Can a cover ignore backtracking in a central disk? | `python3 shells.py examples/shells.json --witness` | [Annulus tests](SHELLS.md), a lower bound and an exact ordered square. |
+| How do both traversal orders contribute to the interior degree? | `python3 orders.py examples/orders.json --all --squares` | [Six signed comparisons](ORDERS.md) including local square degrees at polygon vertices. |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -163,6 +164,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L80](../../../lemmas/topology/L80-treepath.md) · Proof draft | [A57 · The crossing words form a path in a tree](notes/treepath.md) | Orders all nonzero lifted crossings by separation and restricts the limits of connected families with nonidentity contributions. | Both possible values of the identity count remain compatible with the path test. |
 | [L81](../../../lemmas/topology/L81-chambers.md) · Proof draft | [A58 · Where is the missing corner relative to the lifted disk?](notes/chambers.md) | Forces either an interior contact on a specified lift or two passages, one strictly inside the suffix hull. | The two possibilities may coexist. The three arcs require a common lift. |
 | [L82](../../../lemmas/geometry/L82-shells.md) · Proof draft | [A59 · A square from tests on outer annuli](notes/shells.md) | Forces an ordered square with a side bound from windows that leave their central disks unrestricted. | A qualifying cover has yet to be found for arbitrary Jordan traversals. |
+| [L83](../../../lemmas/topology/L83-orders.md) · Proof draft | [A60 · Interior contacts in a fixed traversal order](notes/orders.md) | Separates signed interior contact degrees by the position of the third boundary point and compares them to all six square orders. | The forced order can depend on the side. At a single polygon gap both orders may have odd degree. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
