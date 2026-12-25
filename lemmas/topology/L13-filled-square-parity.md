@@ -28,6 +28,12 @@ The [full proof draft](../../experiments/square-peg/hull/Filled_Square_Draft.md)
 
 Suppose $b=1$ and no directed boundary chord through zero completes to two strictly interior vertices. When $f(P)=f(Q)=0$ and $f(S)<0$, necessarily $f(R)\ge0$. Adding a small positive constant to the third equation removes all triple zeros without crossing the excluded side event, by compactness. Thus $W_{\rm edge}=0$ and the proposed identity forces coverage. The filled square lies in its circumdisk, so [L9](../geometry/L09-circumdisk-clearance.md) gives side at least $\sqrt2\operatorname{dist}(0,\Gamma)$.
 
+## Review and stronger condition
+
+The [second proof draft and audit](../../experiments/square-peg/hull/Review.md) attach a collar to the space of closed squares containing zero. This puts edge events in the same space as interior solutions. If an interior observer has no covering square, the argument would force a connected family of directed chords through it. The added corners stay in the closed domain. One is on the boundary at each end, with the roles exchanged. Among strictly interior completions, every ratio $d_R/(d_R+d_S)$ in $(0,1)$ occurs, where $d_X$ is distance to the curve.
+
+Thus excluding even the single ratio $1/2$ would suffice for coverage and the same size bound. The [triangle](../../experiments/square-peg/hull/Triangle.md) separates this test from the original one. The [notched polygon](../../experiments/square-peg/hull/Notch.md) shows the family need not be unique. This review leaves the proof status open.
+
 ## Control and scope
 
 The [exact comparison](../../experiments/square-peg/hull/test_hull.py) matched 500 reused placements. Filled and disk parities differed in 167, so the [circumdisk test](L10-circumdisk-parity.md) does not substitute for this one. This derivation is independent of [L12](L12-eligible-chord-sweep.md). The finite comparison does not validate the general proof or establish that all curves admit a missed observer.

@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boundary contacts • L12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#193844;font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;padding:22px 20px;margin:auto}header{border-top:4px solid #11635e;padding-top:18px}h1,h2,p{margin:0}h1{font:normal clamp(32px,4.7vw,50px)/1.18 Georgia,serif;letter-spacing:-1px;margin:7px 0 10px}
+.k{font-size:11px;text-transform:uppercase;color:#415e66;letter-spacing:2px;font-weight:750}h2{font:normal 28px Georgia,serif;margin:9px 0 13px}
+p{max-width:86ch}button{font:600 14px system-ui;padding:10px 16px;color:#164658;background:white;border-radius:8px;cursor:pointer;border:1px solid #aabfbd}
+button[aria-pressed=true]{background:#164658;color:white}button:hover{border-color:#164658}.actions,.key{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 12px}.key{color:#45616b;font-size:13px;margin:11px 0;gap:13px;align-items:center}
+.key span{display:flex;gap:6px;align-items:center}.key i{display:inline-block;width:19px;height:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{background:white;padding:18px;border:1px solid #d4dfdf;border-radius:12px;min-width:0}
+svg{width:100%;height:auto;display:block}#geom{background:#fbfcfc}#hint{background:#e3edeb;border-left:4px solid #11635e;padding:15px 20px;margin:16px 0 24px;border-radius:3px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;border-top:1px solid #dde6e1;padding:11px 0 0;gap:8px}.grid b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.rot{display:flex;gap:10px;align-items:center;padding:9px 0 5px}input{width:100%;accent-color:#15645d}.muted{font-size:14px;color:#4f666b}.rot label{font-size:14px;min-width:100px}
+footer{font-size:13px;color:#4b646e;border-top:1px solid #b4c9c8;margin-top:18px;padding-top:14px}
+@media(max-width:720px){main{padding:15px 12px}.row{grid-template-columns:1fr}article{padding:14px}.grid{font-size:13px}.grid b{font-size:16px}button{padding:9px 11px}}
+</style>
+<style>
+#value{font-weight:700;min-width:70px;text-align:right;font-variant-numeric:tabular-nums}.rot{margin:6px 0 16px}.rot input{min-width:50px}.key{min-height:22px}button:focus-visible{outline:3px solid #c25419}#reset{font-size:13px;padding:7px 10px}#label{min-width:62px;font-weight:600}
+@media(max-width:480px){.actions{display:grid;grid-template-columns:1fr 1fr}.rot{gap:5px}#label{font-size:13px}#value{font-size:14px;min-width:52px}}
+</style>
+<main>
+<header><div class="k">Square peg &nbsp; / &nbsp; L12 &nbsp; / &nbsp; boundary contacts</div>
+<h1>Can one contact join two families?</h1>
+<p>Follow a directed base from P to Q. The two other corners of its square must both stay inside for strict eligibility. Weak eligibility allows either or both to touch the boundary.</p></header>
+<nav class="actions" aria-label="Experiment"><button id="pin">Polygon contact</button><button id="lo">Spiral · low gap</button><button id="hi">Spiral · high gap</button><button id="bar">Trace the loop</button></nav>
+<div class="rot"><label for="slider" id="label">Position u</label><input id="slider" type="range"><output id="value" for="slider"></output><button id="reset">Reset</button></div>
+<div class="row">
+<article><div class="k">01 &nbsp; Geometry</div><h2 id="which">Nine vertices</h2>
+<svg viewBox="0 0 480 352" id="geom" role="img" aria-label="Boundary, forward arc and square with vertices P, Q, S and R"></svg>
+<div class="key"><span><i style="background:#08746b"></i>Forward arc</span><span><i style="background:#9c4315"></i>Base PQ</span><span id="symbol">◎ Contact</span></div>
+<div class="grid"><div>R<b id="r"></b></div><div>S<b id="s"></b></div><div>Eligibility<b id="ok"></b></div></div>
+</article>
+<article><div class="k">02 &nbsp; Chord coordinates</div><h2 id="maptitle">Two branches meet</h2>
+<div id="local">
+<svg viewBox="0 0 480 352" role="img" aria-label="Two green sectors of strictly eligible chords touch at the central boundary contact. The slider follows v equal to zero.">
+<rect x="51" y="23" width="408" height="272" fill="#eef2f2" stroke="#b2bfc3"/>
+<path d="M51 23H187L255 159L51 295Z M459 23V295H323L255 159Z" fill="#2f8279"/>
+<path d="M187 23L255 159L51 295 M459 23L255 159L323 295" fill="none" stroke="#ce5713" stroke-width="2.6"/>
+<path d="M255 23V295 M51 159H459" fill="none" stroke="#1b3945" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M85 159H425" stroke="#1a3742" stroke-width="2.5"/>
+<g font-size="14" fill="#355460" text-anchor="middle"><text x="26" y="28">0.08</text><text x="26" y="164">0</text><text x="26" y="300">−0.08</text><text x="26" y="100" font-style="italic">v</text><text x="85" y="316">−0.10</text><text x="255" y="316">0</text><text x="425" y="316">0.10</text><text x="255" y="341">Position u along the first edge</text></g>
+<g fill="white" font-weight="600" font-size="15" text-anchor="middle"><text x="128" y="101">Strict</text><text x="380" y="224">Strict</text></g>
+<circle cx="255" cy="159" r="10" stroke="#e26314" fill="white" stroke-width="3"/><g id="dot"></g>
+</svg>
+<div class="key"><span><i style="background:#2f8279;height:11px"></i>Strict</span><span><i style="background:#ce5713"></i>Contact</span><span>● Current chord</span></div></div>
+<div id="cyl" hidden>
+<svg viewBox="0 0 480 352" role="img" aria-label="Eligible chords in green, separated by a continuous blocked orange loop">
+<image x="45" y="18" width="420" height="282" href="data:image/png;base64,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" preserveAspectRatio="none"/>
+<g fill="#405462" font-size="13" text-anchor="end">
+<text x="37" y="23">1</text><text x="37" y="164">0.5</text><text x="37" y="304">0</text><text transform="translate(13 172) rotate(-90)" text-anchor="middle">Gap g</text></g>
+<g fill="#405462" font-size="13" text-anchor="middle"><text x="45" y="319">0</text><text x="255" y="319">0.5</text><text x="465" y="319">1</text><text x="255" y="341">Midpoint along the boundary m</text></g>
+<rect x="45" y="18" width="420" height="282" fill="none" stroke="#8fa7a8"/><path d="M45 159H465 M255 18V300" stroke="#9ab1b0" stroke-dasharray="3 4" opacity=".6"/>
+<path id="line" stroke="#cc5712" stroke-width="2.7" stroke-linejoin="round" fill="none"/><g id="at"></g></svg>
+<div class="key"><span><i style="background:#166f6e;height:11px"></i>Eligible samples</span><span><i style="background:#cc5712"></i>Blocked loop</span><span>● Current chord</span></div>
+</div>
+<div class="grid"><div><span id="ax"></span><b id="xx"></b></div><div><span id="ay"></span><b id="yy"></b></div><div><span id="az"></span><b id="zz"></b></div></div>
+</article></div>
+<div id="hint" aria-live="polite"></div>
+<h2 id="conclusion"></h2><p id="explain"></p>
+<footer>All diagrams are illustrations. The spiral map uses sampled values. The separate interval certificate verifies the full loop over 518 closed subintervals. At a very small scale the plotted corners may overlap.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v;
+const V=Math.sqrt(26),L=2*V+Math.PI,h=V/L;
+const mod=t=>t-Math.floor(t),sub=([x,y],[a,b])=>[x-a,y-b],add=([x,y],[a,b])=>[x+a,y+b];
+const U=s=>[Math.exp(-s)*Math.cos(5*s),-Math.exp(-s)*Math.sin(5*s)];
+const gamma=t=>{t=mod(t);if(!t)return [0,0];if(t<h)return U(-Math.log(t/h));if(t>1-h)return U(-Math.log((1-t)/h)).map(x=>-x);return [Math.cos(t*L-V),Math.sin(t*L-V)]};
+const poly=[[-1,-1],[.25,.25],[1.5,-1],[1.5,-.5],[1,0],[2,1],[2,2],[0,1],[-1,1.5],[-1,-1]];
+const spiral=Array.from({length:1701},(_,i)=>gamma(i/1700));
+const knots=[[0,.720],[.130,.840],[.395,.580],[.405,.060],[.601,.085],[.600,.274],[.582,.396],[.798,.713],[1,.720]];
+const plane=([m,g])=>[45+420*m,300-282*g];
+$('line').setAttribute('d','M'+knots.map(plane).join('L'));
+const sample=r=>{let a=r*.08,j=Math.min(7,Math.floor(a));return knots[j].map((x,i)=>x+(a-j)*(knots[j+1][i]-x))};
+function status([x,y]){
+ const r=Math.hypot(x,y);if(!r)return 'Contact';
+ const s=Math.sin(Math.atan2(y,x)-5*Math.log(r));
+ if(r>1+1e-10||s< -1e-10)return 'Outside';
+ return r>=1-1e-10||s<=1e-10?'Contact':'Inside'
+}
+const fmt=n=>n.toFixed(3).replace('-','−'),pct=n=>(100*n).toFixed(2)+'%';
+const marker=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="6" fill="#172b35" stroke="white" stroke-width="2"/>';
+let mode='pin',s=.25;
+function draw(){
+ const pin=mode==='pin',bar=mode==='bar',r=+$('slider').value;
+ let P,Q,arc,m,g;
+ if(pin){P=[r,r];Q=[1,0];arc=[P,...poly.slice(1,5)]}
+ else{
+   if(bar)[m,g]=sample(r);
+   else{
+    s=r;const t=h*Math.exp(-s),q=mode==='lo'?h*Math.exp(.05-s):1-h*Math.exp(-s-.5);
+    g=q-t;m=(t+q)/2;
+   }
+   P=gamma(m-g/2);Q=gamma(m+g/2);arc=Array.from({length:1101},(_,i)=>gamma(m-g/2+g*i/1100));
+ }
+ let D=sub(Q,P),J=[-D[1],D[0]],R=add(P,J),S=add(Q,J);
+ const sr=pin?(r===0?'Contact':'Inside'):status(R), ss=pin?'Inside':status(S);
+ const eligible=[sr,ss].includes('Outside')?'Blocked':[sr,ss].includes('Contact')?'Weak only':'Strict';
+ set('r',sr);set('s',ss);set('ok',eligible);set('value',bar?r.toFixed(1)+'%':fmt(r));
+ const square=[P,Q,R,S],curve=pin?poly:spiral,pts=curve.concat(square),xs=pts.map(x=>x[0]),ys=pts.map(x=>x[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const scale=Math.min(412/(x1-x0),285/(y1-y0)),map=([x,y])=>[240+scale*(x-(x0+x1)/2),176-scale*(y-(y0+y1)/2)];
+ const line=(p,col,width,fill='none',attrs='')=>'<path d="M'+p.map(v=>map(v).map(t=>t.toFixed(2)).join(',')).join('L')+'" fill="'+fill+'" stroke="'+col+'" stroke-width="'+width+'" stroke-linejoin="round" '+attrs+'/>';
+ let svg=line(curve,'#465963',1.8,'#dcece9')+line(arc,'#08746b',4)+line([P,R,S,Q],'#ba6938',1.7,'#ffc97625','stroke-dasharray="5 4"')+line([P,Q],'#9c4315',3);
+ const center=map(add(P,[(D[0]+J[0])/2,(D[1]+J[1])/2]));
+ square.forEach((p,j)=>{
+  const [x,y]=map(p),[u,v]=sub([x,y],center),l=Math.hypot(u,v),st=[null,null,sr,ss][j],col=j<2?'#9c4315':st==='Outside'?'#ae2b24':st==='Contact'?'#cc5712':'#77458b';
+  if(st==='Contact')svg+='<circle cx="'+x+'" cy="'+y+'" r="10" stroke="#e26314" stroke-width="3" fill="white"/>';
+  svg+=st==='Outside'?'<path d="M'+(x-5)+' '+(y-5)+'l10 10m-10 0l10 -10" stroke-width="3" stroke="'+col+'"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+Math.min(5,l*.42)+'" fill="'+col+'" stroke="white" stroke-width="1.3"/>';
+  svg+='<text x="'+(x+20*u/l)+'" y="'+(y+20*v/l+5)+'" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke" font-weight="700" font-size="16" fill="'+col+'">'+'PQRS'[j]+'</text>';
+ });
+ $('geom').innerHTML=svg;
+ if(pin){
+  $('dot').innerHTML=marker(255+1700*r,159);
+  set('xx',fmt(r));set('yy','0');set('zz',fmt(Math.abs(r)));
+  set('hint',r===0?'R touches the boundary at (0, 1). S stays inside. Move the slider through zero to switch between the two strict branches.':'R sits below the roof by '+fmt(Math.abs(r))+' units. Set u to zero to see the only contact joining these two branches.');
+ }else{
+  const [x,y]=plane([m,g]);$('at').innerHTML='<path d="M45 '+y+'H'+x+'V300" fill="none" stroke="#263b4d" stroke-width="1.2" stroke-dasharray="3 4"/>'+marker(x,y);
+  set('xx',pct(m));set('yy',pct(g));set('zz',bar?Math.min(8,1+Math.floor(r*.08))+' of 8':fmt(s));
+  set('hint',bar?'The orange loop briefly doubles back. At every position, at least one added corner is outside. The left and right edges of this map coincide.':mode==='lo'?'P and Q lie on the same arm. As s increases without bound, the gap approaches zero. Switch to high gap to keep P fixed and move Q. Both families have winding pair (0, 0).':'Q lies on the opposite arm. As s increases without bound, the gap approaches one. Switch to low gap to keep P fixed and move Q. Both families have winding pair (0, 0).');
+ }
+ return {m,g,sr,ss,eligible}
+}
+const modes=['pin','lo','hi','bar'];
+function select(k){
+ mode=k;const pin=k==='pin',bar=k==='bar',r=$('slider');
+ for(const id of modes)$(id).setAttribute('aria-pressed',id===k);
+ $('local').hidden=!pin;$('cyl').hidden=pin;
+ set('which',{pin:'Nine vertices',lo:'Along one arm',hi:'Across two arms',bar:'On the blocked loop'}[k]);
+ set('maptitle',pin?'Two branches meet':'The unrolled cylinder');
+ set('symbol',pin?'◎ Contact':'× Exterior corner');
+ set('ax',pin?'Position u':'Midpoint m');set('ay',pin?'Position v':'Gap g');set('az',pin?'Roof gap':bar?'Segment':'Parameter s');
+ set('label',pin?'Position u':bar?'Progress':'Arm s');
+ r.min=pin?-.1:bar?0:.05;r.max=pin?.1:bar?100:2;r.step=bar?.1:.001;r.value=pin?0:bar?62.5:s;
+ set('reset',pin?'Contact':'Reset');
+ set('conclusion',pin?'Can the two branches reconnect elsewhere?':'Why the orange loop matters');
+ set('explain',pin?'Here P = (u, u) and Q = (1 + |v|, v). The slider holds v at zero. In this window strict eligibility means 2|v| < |2u − v|. The negative branch is trapped inside a larger rectangle in chord coordinates. Its only weak exit is the contact at the origin.':'The coordinates are the forward arc midpoint m and gap g in normalized arclength. The loop wraps once around the cylinder, so every continuous route from gap zero to gap one must cross it. Even boundary contact cannot get a chord through.');
+ return draw()
+}
+for(const id of modes)$(id).onclick=()=>select(id);
+$('slider').oninput=draw;$('reset').onclick=()=>{s=.25;return select(mode)};
+select('pin');
+</script></html>

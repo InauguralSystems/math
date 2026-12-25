@@ -33,4 +33,12 @@ Then $g\le h\le H$. A subscript “max” means supremum over eligible nondegene
 - A directed chord $PQ$ is **eligible** if $P\ne Q$ lie on $\Gamma$ and $P+J(Q-P)$ and $Q+J(Q-P)$ both lie strictly in $\Omega$. The chord may cross the exterior. A missed observer is an interior point on no eligible chord.
 - $\oplus$ denotes addition modulo two. An odd finite count guarantees a witness. A zero bit can mean zero or a positive even number. For a continuous family, a degree requires an isolating region and boundary control. Counting infinitely many points modulo two is undefined.
 
+## Chord families and connectors
+
+In L12 and L14–L23 write $P=\gamma(t)$, $Q=\gamma(t+u)$, $0<u<1$. Their **forward gap** $u$ is measured in laps, so it retains direction. The traversal archive often calls it $g$, distinct from the four-time minimum above. The added corners are $R=P+J(Q-P)$ and $S=Q+J(Q-P)$, in geometric order $P,Q,S,R$. In the arrowhead notes these are $D,A,C,B$ respectively.
+
+- A **strict** chord is eligible. A **weak** chord permits $R,S$ anywhere in $\overline\Omega$. The closed cylinder used in L19 also includes the two copies of collapse at $u=0,1$.
+- A **strict sweep** is one continuous path of strict chords with gap tending to 0 and 1 at opposite ends. A **weak crossing** in L19 is a connected set touching both end circles. Coverage of all gaps by a union of components is weaker still.
+- A **connector** joins $P$ to $Q$. For a fixed normalized path $K$ from 0 to 1 use $P+(Q-P)K$ in complex coordinates. L21 also allows continuously varying paths shrinking at both ends. Always state which class is tested and whether the observer must be missed by every chord or just one family.
+
 See the [lemma index](../lemmas/README.md) for the separate definitions of the two triple-contact degrees.

@@ -17,6 +17,7 @@ Each directory documents its own assumptions and replay commands. For an interac
 | [Circumdisk observer](observer/README.md) | Count all marked contacts or drop information | 500 exact comparisons and three controls, plus [early angle searches](observer/exploration/README.md) | [Observer](observer/Square_Observer.html) |
 | [Eligible chords](envelope/README.md) | Polygon enclosure tolerance | 588 rational cases at three tolerances | [Region map](envelope/Envelope_Map.png) |
 | [Filled-square observer](hull/README.md) | Use the square interior instead of the disk | 500 paired comparisons and 167 changes of parity | [Audit table](hull/hull_audit.csv) |
+| [Chord traversal](traversal/README.md) | Vary the observer, connector, contacts and retained positions | Arrowhead and spiral bounds, polygon controls, false joins, a comb polygon and seven offline views | [Two observers](traversal/L12_bit.html) |
 
 ## Interpreting the records
 

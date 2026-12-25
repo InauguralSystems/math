@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two families on one spiral · L12</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e39;background:#f7f7f2;font:16px/1.47 system-ui,-apple-system,sans-serif}main{margin:0 auto;max-width:1060px;padding:32px 22px 40px}
+header{border-top:3px solid #1d4b54;padding-top:16px}
+.kicker{font-size:11px;text-transform:uppercase;letter-spacing:2.4px;font-weight:750;color:#4f696b}
+h1,h2,p{margin:0}h1{font:normal clamp(30px,4vw,45px)/1.15 Georgia,serif;margin:10px 0 12px;letter-spacing:-.7px}p{max-width:82ch}
+.intro{color:#36505b}button{cursor:pointer;font:inherit;font-size:14px;padding:8px 12px;background:#fff;border:1px solid #b6c9c7;border-radius:6px;color:#18454d;font-weight:570}
+button:hover{background:#edf6f4}button.active{background:#174852;color:white;border-color:#174852}
+.controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:20px 0 14px}
+.controls label{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:14px}input{accent-color:#126762}input[type=checkbox]{width:17px;height:17px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 17px;margin:12px 0;color:#344d53;font-size:13px}
+.legend span{display:flex;gap:7px;align-items:center}.line{width:23px;height:0;border-top:3px solid #077b70}.dark{border-color:#354956}.orange{border-color:#be541d}.dot{width:10px;height:10px;border-radius:50%;background:#734c9e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{border:1px solid #ccd9d7;border-radius:11px;background:white;min-width:0;padding:17px 17px 14px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+h2{font-size:18px;font-weight:650}output{font:700 21px/1.1 ui-monospace,monospace;color:#04685b}
+.range{font-size:13px;color:#5c6f74;margin-top:3px}
+.plot{display:block;width:100%;height:auto;margin:3px 0}input[type=range]{margin:0;width:100%;height:23px;cursor:pointer}
+.stats{display:flex;gap:5px;justify-content:space-between;padding-top:10px;margin-top:10px;border-top:1px solid #e0e9e7;font-size:14px}
+.stats b{font-variant-numeric:tabular-nums;display:block;margin-top:3px;font-size:16px}
+.stats small{color:#46606b;font-size:13px}
+h3{font:normal 26px Georgia,serif;margin:24px 0 8px}.break{padding:8px 0 16px}
+footer{border-top:1px solid #c4d6d4;color:#567077;font-size:13px;padding-top:13px}.tip{color:#804001}
+@media(max-width:690px){.grid{grid-template-columns:1fr;gap:12px}main{padding:16px 12px}article{padding:13px}.controls label{margin-left:0}p{font-size:15px}.plot{max-height:310px}.stats small{font-size:12px}}
+</style></head>
+<body><main>
+<header><div class="kicker">Square peg &nbsp; / &nbsp; L12 &nbsp; / &nbsp; interactive figure</div>
+<h1>One spiral, two disconnected families</h1>
+<p class="intro">The gap is the share of the perimeter traveled counterclockwise from P to Q. Start at 15% on both diagrams. The two chords have the same gap and winding pair, yet their endpoints occur in opposite orders when the curve is cut at the tip.</p></header>
+<div class="controls">
+<button id="same" class="active">Compare at 15%</button>
+<button id="tails">Approach both ends</button>
+<button id="limits">Show overlap limits</button>
+<button id="cover">Show the cap chords</button>
+<label><input type="checkbox" id="zoom"> Fit each square</label></div>
+<div class="legend"><span><i class="line dark"></i>Boundary</span><span><i class="line"></i>Forward arc</span><span><i class="line orange"></i>Base PQ</span><span><i class="dot"></i>Interior corners R, S</span></div>
+<div class="grid" id="cards"></div>
+<section class="break"><h3>Can one family cover the whole interior?</h3>
+<p>Yes. Choose <strong>Show the cap chords</strong> to see a sample of the bases in the second diagram. As the cap rotates and shrinks, every interior point lies on exactly one base. That family still misses all gaps below 12.93% (rounded).</p>
+<h3>What stops a sweep?</h3>
+<p>Neither endpoint of an eligible chord can pass through the tip. That separates the two examples above. To rule out other routes, keep track of the angle from P to Q around the tip, including whole turns. A candidate sweep must begin below 20.7° and end above 40.1°. <strong class="tip">No eligible chord can reach a lifted angle of 30°</strong> on this spiral.</p></section>
+<footer>Drag either slider independently. The endpoints of the sliders stop short of collapse. The two sides perpendicular to PQ may leave the filled region. Only the two added corners must be inside. The curve is sampled for display. The separate interval calculation checks the continuous obstruction.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), c=[.55,.55], w=2.5, rad=Math.hypot(...c), s=Math.hypot(1,w), L=s*(1+rad)+Math.hypot(.45,.55);
+const minG=Math.hypot(.45,.55)/L,maxG=s*(rad*Math.exp(-1)+Math.exp(-3))/L;
+const U=t=>[Math.exp(-t)*Math.cos(w*t),-Math.exp(-t)*Math.sin(w*t)];
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[1]*b[0]+a[0]*b[1]];
+const add=([x,y],[u,v])=>[x+u,y+v], sub=([x,y],[u,v])=>[x-u,y-v];
+const incoming=t=>mul(c,U(t)), outgoing=U, tip=[0,0];
+function ray(fn,t0,t1){const n=Math.max(2,Math.ceil(Math.abs(t0-t1)*140));return Array.from({length:n+1},(_,i)=>fn(t0+(t1-t0)*i/n))}
+const curve=[tip,...ray(outgoing,19,0),...ray(incoming,0,19),tip];
+for(let i=0;i<2;i++){
+ const a=document.createElement('article');
+ a.innerHTML='<div class="row"><h2>'+['Through the tip','Across the cap'][i]+'</h2><output id="g'+i+'"></output></div>'+
+ '<div class="range">'+['Gaps above 0% through 16.45%','Gaps from 12.93% toward 100%'][i]+'</div>'+
+ '<svg id="plot'+i+'" viewBox="0 0 460 345" class="plot" role="img"></svg>'+
+ '<input type="range" aria-label="'+['Through the tip','Across the cap'][i]+' percentage" id="u'+i+'" min="'+(i?minG*100:.1)+'" max="'+(i?99.9:maxG*100)+'" step="any" value="15">'+
+ '<div class="stats"><div><small>Winding pair</small><b>(0, 0)</b></div><div><small>Lifted angle</small><b>'+ (i?'45.0°':'−331.5°')+'</b></div><div><small>Side length</small><b id="l'+i+'"></b></div></div>';
+ $('cards').append(a);
+ $('u'+i).addEventListener('input',()=>{act(showSweep?'cover':'');draw()});
+}
+let showSweep=false;
+function draw(){
+ for(let i=0;i<2;i++){
+ const g=+$('u'+i).value/100, t=i?-Math.log((1-g)/(1-minG)):1-Math.log(g/maxG);
+ const P=i?outgoing(t):incoming(t), Q=i?incoming(t):outgoing(t+2),v=sub(Q,P),n=[-v[1],v[0]],R=add(P,n),S=add(Q,n);
+ const forward=i?[...ray(outgoing,t,0),...ray(incoming,0,t)]:[...ray(incoming,t,19),tip,...ray(outgoing,19,t+2)];
+ const zoom=$('zoom').checked,view=zoom?[P,Q,R,S]:curve;
+ const xx=view.map(p=>p[0]),yy=view.map(p=>p[1]),cx=(Math.min(...xx)+Math.max(...xx))/2,cy=(Math.min(...yy)+Math.max(...yy))/2;
+ const sc=Math.min(392/(Math.max(...xx)-Math.min(...xx)),282/(Math.max(...yy)-Math.min(...yy)));
+ const map=([x,y])=>[230+(x-cx)*sc,173-(y-cy)*sc];
+ const path=(p,color,width,fill='none',attr='')=>'<path d="M'+p.map(v=>map(v).map(a=>a.toFixed(3)).join(',')).join('L')+'" stroke="'+color+'" fill="'+fill+'" stroke-width="'+width+'" stroke-linejoin="round" '+attr+'/>';
+ let svg=path(curve,'#425762',1.8,'#e1efed');
+ if(i===1 && showSweep){
+  for(let j=1;j<=100;j++)svg+=path([outgoing(j/32),incoming(j/32)],'#75a4aa',1);
+ }
+ svg+=path(forward,'#03786b',4.2)+path([P,R,S,Q],'#c1612d',1.8,'#f8bf7a30','stroke-dasharray="5 4"')+path([P,Q],'#b44715',3);
+ let [tx,ty]=map(tip);
+ svg+='<path d="M'+(tx-3.6)+' '+(ty-3.6)+'l7.2 7.2m-7.2 0l7.2 -7.2" stroke="#1d3443" stroke-width="1.9"/>';
+ const center=map(add(P,[(v[0]+n[0])/2,(v[1]+n[1])/2]));
+ [P,Q,R,S].forEach((p,k)=>{
+ let [x,y]=map(p);const dx=x-center[0],dy=y-center[1],len=Math.hypot(dx,dy),color=k<2?'#9d410d':'#62408d';
+ svg+='<circle cx="'+x+'" cy="'+y+'" r="4.6" stroke="white" stroke-width="1.4" fill="'+color+'"/>';
+ if(len>10)svg+='<text x="'+(x+dx/len*16)+'" y="'+(y+dy/len*16+5)+'" text-anchor="middle" stroke="white" stroke-width="3.7" paint-order="stroke" font-size="16" font-weight="700" fill="'+color+'">'+'PQRS'[k]+'</text>';
+ });
+ $('plot'+i).innerHTML=svg;
+ $('plot'+i).setAttribute('aria-label','Capped spiral and square at gap '+(100*g).toFixed(2)+'%. The forward arc '+(i?'crosses the straight cap.':'passes through the tip.'));
+ $('g'+i).textContent=(g*100).toFixed(2)+'%';$('l'+i).textContent=Math.hypot(...v).toFixed(4);
+ }
+}
+function act(id){showSweep=id==='cover';for(const b of document.querySelectorAll('button'))b.classList.toggle('active',b.id===id)}
+function preset(id,a,b){$(id).onclick=()=>{$('u0').value=a;$('u1').value=b;$('zoom').checked=id==='tails';act(id);draw()}}
+preset('cover',15,53);preset('same',15,15);preset('tails',1,99);preset('limits',100*maxG,100*minG);
+$('zoom').onchange=draw; draw();
+</script></body></html>

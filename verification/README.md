@@ -7,16 +7,18 @@ Use Python 3.10+ with assertions enabled, NumPy and Node.js 18+. The reference r
 ```sh
 python3 verification/check.py --index-only
 python3 verification/check.py --suite observer --suite hull --verbose
+python3 verification/check.py --suite traversal --verbose
 python3 verification/check.py
 ```
 
-The default runs the [catalog check](catalog.py) and 34 commands in [11 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
+The default runs the [catalog check](catalog.py) and 50 commands in [12 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
 
 ## What gets checked
 
 - Record IDs, dependency references, cycles, the generated lemma index and simple local Markdown link targets. External links and mathematical correctness are outside the catalog check.
-- The scripts and expected outputs listed in [check.py](check.py). Seven CSV reports are deleted in the temporary copies, regenerated and compared as text after newline normalization. These include the direct observer and filled-square tables. The paired comparison also checks that the two suites use the same curves, reference solver, disk reader and observer placements.
+- The scripts and expected outputs listed in [check.py](check.py). Eight CSV reports are deleted in the temporary copies, regenerated and compared as text after newline normalization. These include the direct observer and filled-square tables. The paired comparison also checks that the two suites use the same curves, reference solver, disk reader and observer placements.
 - The experiment scripts check additional rational inequalities, enclosures, numerical residuals, controls, archived witnesses and embedded page logic. JavaScript tests simulate a minimal document. They do not test browser layout.
+- The [traversal suite](../experiments/square-peg/traversal/README.md) replays the arrowhead samples, [four seeds of the ray-counting experiment](../experiments/square-peg/traversal/Ray_replay.md), nine original certificate scripts, two new rational controls and seven offline views. Several scripts share arithmetic primitives. The checks cover the stated inputs and bounds. The topological deductions remain subject to mathematical review.
 - An output match can share assumptions or code with the original computation. See the notes for individual checks. A replay does not supply peer review, a machine-checked proof or an independent new sample.
 
 ## Additional rebuilds

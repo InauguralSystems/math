@@ -26,7 +26,12 @@ SUITES = {
     "crossings": ["test.cjs"],
     "observer": ["run.py", "tent.py", "folded.py", "circle.py", "ui.cjs"],
     "envelope": ["Envelope_Check.py --csv", "verify_envelope.py"],
-    "hull": ["test_hull.py"],
+    "hull": ["test_hull.py", "review_checks.py"],
+    "traversal": ["supplied/narrow_arrowhead.py", "ray_replay.py", "arrowhead_certificate.py",
+                  "L12_check.py", "Adaptive_separator.py", "Spiral_markers.py",
+                  "Marker_counterexample.py", "L12_contacts.py", "L12_returns.py",
+                  "L12_joint.py", "L12_bit.py", "ui.cjs", "arrowhead_connector.py",
+                  "comb_check.py", "comb_ui.cjs"],
 }
 # Delete each file from the work copy first so a missing write cannot pass.
 REPORTS = {
@@ -36,6 +41,7 @@ REPORTS = {
     "observer": ["observers.csv"],
     "envelope": ["Envelope_Boxes.csv"],
     "hull": ["hull_audit.csv"],
+    "traversal": ["ray_replay.csv"],
 }
 
 

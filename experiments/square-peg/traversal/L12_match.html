@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>L12 · A 45° return</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f0;color:#153941;font:16px/1.48 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:22px 18px}header{border-top:4px solid #076960;padding:18px 0 0}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.18}h1{font-size:clamp(31px,4.5vw,48px);margin:8px 0 12px}h2{font-size:24px;margin:6px 0 10px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;font-weight:750;color:#356465}
+section,article{background:white;border:1px solid #d6dfd9;border-radius:12px;padding:16px;min-width:0}p{max-width:84ch}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.tools{margin:18px 0 15px}.track{display:grid;grid-template-columns:85px 1fr 60px;align-items:center;gap:10px;margin-bottom:8px;font-size:15px}input{width:100%;accent-color:#116760;cursor:pointer}button{font:600 14px system-ui;color:#184952;background:white;border:1px solid #a6bbb9;border-radius:7px;padding:9px 13px;cursor:pointer}button[aria-pressed=true]{background:#15464e;color:white}output{font-variant-numeric:tabular-nums;text-align:right}svg{display:block;width:100%;background:#f9faf8;font:14px system-ui,sans-serif;color:#23474f}.small{font-size:14px;color:#416169;margin-top:10px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #dde5e3;padding-top:10px;margin-top:10px;font-size:13px}.stats b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.note{background:#e0ede9;padding:15px 18px;border-left:4px solid #08736c;margin:16px 0 20px}.foot{font-size:13px;color:#446169;margin:18px 0}summary{cursor:pointer;color:#075e57;font-weight:650}details p{margin:10px 0}button:focus-visible,input:focus-visible{outline:3px solid #bf5218}
+@media(max-width:690px){.cols{grid-template-columns:1fr}main{padding:14px 10px}section,article{padding:13px}.track{grid-template-columns:72px 1fr 48px}.bar{gap:5px}button{padding:8px 9px;font-size:13px}.stats b{font-size:16px}}
+</style>
+<main><header><div class="eyebrow">L12 &nbsp; / &nbsp; Local geometry</div>
+<h1>Two chords, one returning corner</h1>
+<p>Start at A, pass through the single contact at the center, then finish at B. The two endpoint chords put the same corner on the same boundary point. Bend one part of the route and watch the area change.</p></header>
+<section class="tools"><div class="track"><label for="t">Progress</label><input type="range" id="t" min="0" max="1000" value="500"><output id="time" for="t"></output></div>
+<div class="track"><label for="bend">Bend</label><input type="range" id="bend" min="0" max="100" value="0"><output id="val" for="bend"></output></div>
+<div class="bar"><button id="a">A</button><button id="o">Contact</button><button id="b">B</button><button id="flat">Retrace</button><button id="bulge">Full bend</button><button id="rev" aria-pressed="false">Reverse</button></div></section>
+<div class="cols">
+<article><div class="eyebrow">01 &nbsp; / &nbsp; Chord parameters</div><h2>Where the two families meet</h2>
+<svg id="pre" viewBox="0 0 440 312" role="img" aria-label="Two shaded eligible sectors meeting at a single point. Chord A and chord B are in opposite sectors."></svg>
+<div class="stats"><div>Current (u, v)<b id="uv"></b></div><div>Corner position<b id="touch"></b></div></div>
+<p class="small">Green regions are strictly eligible. Their edges allow contact. White regions put the corner outside. The other added corner stays inside throughout this example.</p></article>
+<article><div class="eyebrow">02 &nbsp; / &nbsp; Returning corner</div><h2>What the corner traces</h2>
+<svg id="post" viewBox="0 0 440 312" role="img" aria-label="The corner travels along the edge or into the interior and returns to its original point."></svg>
+<div class="stats"><div>Current (x, y)<b id="xy"></b></div><div>Full signed area<b id="area"></b></div></div>
+<p class="small">The horizontal line is the boundary. Height is magnified. A and B both map to (3, 0). The area is measured over the complete route in scaled coordinates.</p></article></div>
+<div id="note" class="note" aria-live="polite"></div>
+<details><summary>Equations and limits of the test</summary>
+<p>Section 5 of the research note uses independent local coordinates at two endpoints and their touching corner. Here all horizontal coordinates are divided by a small positive a, while vertical clearance is divided by a². In these scaled coordinates the corner is at x = u + v and y = u² − v²/4. Changing the bend leaves both endpoint chords fixed.</p>
+<p>From A to the center, u = w and v = 2w(1 − b + bw), with w decreasing from 1 to 0. From the center to B, u = −3w and v = 6w, with w increasing from 0 to 1. Integrating −y dx gives b(15 − b)/30 in this direction. Physical area is multiplied by a³|D|², with D the oriented tangent in the construction.</p>
+<p>Equality at A and B means the actual base displacements obey ΔQ = (1 + i)ΔP for an R return or ΔP = (1 − i)ΔQ for an S return. This is a local piece of the edited spiral construction. It does not connect the collapsed ends.</p></details>
+<p class="foot">The dark line shows the complete route. The orange dot marks the current position. Choose Full bend and then Reverse to change the sign of the area.</p></main>
+<script>
+const el=id=>document.getElementById(id),write=(id,t)=>el(id).textContent=t;
+let flip=false;
+const fmt=x=>(Math.abs(x)<.0000001?0:x).toFixed(3).replace('-','−');
+const toUV=([u,v])=>[217+50*u,255-35*v],toXY=([x,y])=>[55+105*x,251-780*y];
+const line=(ps,color,width,fill='none')=>'<path d="M'+ps.map(v=>v.join(',')).join('L')+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round"/>';
+const txt=(x,y,t,anchor='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="#18444b">'+t+'</text>';
+const dot=(p,col,r)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'" stroke="white" stroke-width="2"/>';
+function point(t,b){
+ let w=Math.abs(1-2*t),u=t<=.5?w:-3*w,v=t<=.5?2*w*(1-b+b*w):6*w;
+ return {uv:[u,v],xy:[u+v,t<=.5?w*w*(1-(1-b+b*w)**2):0]}
+}
+function draw(){
+ const b=+el('bend').value/100,t=+el('t').value/1000,at=point(flip?1-t:t,b),a=b*(15-b)/30*(flip?-1:1);
+ const ps=Array.from({length:201},(_,i)=>point(i/200,b));
+ let pre='<path d="M15 17H47L217 255L189 294H15Z M421 17H387L217 255L245 294H421Z" fill="#b4dfd1"/>';
+ pre+=line([[47,17],[217,255],[189,294]],'#087466',1.8)+line([[387,17],[217,255],[245,294]],'#087466',1.8);
+ pre+=line([[17,255],[423,255]],'#779ca1',1)+line([[217,16],[217,294]],'#779ca1',1);
+ pre+=txt(206,29,'v')+txt(420,275,'u')+txt(77,199,'strict')+txt(351,199,'strict')+txt(261,102,'outside');
+ pre+=line(ps.map(x=>toUV(x.uv)),'#163f4f',3.6)+txt(290,176,'A')+txt(43,44,'B')+txt(203,247,'0');
+ for(const p of [[1,2],[-3,6],[0,0]])pre+=dot(toUV(p),'#103440',5);
+ pre+=dot(toUV(at.uv),'#d45616',7.5);
+ let post='<rect x="34" y="16" width="377" height="235" fill="#e2f2ec"/>';
+ for(let j=0;j<=2;j++){let y=251-78*j;post+=line([[38,y],[411,y]],'#b1d1c8',1)+txt(30,y+5,(j/10).toFixed(1),'end')}
+ post+=txt(56,39,'Interior','start')+txt(201,290,'Boundary')+line([[34,251],[411,251]],'#087466',2);
+ post+=line(ps.map(x=>toXY(x.xy)),'#163f4f',3.4,'#aedccd')+dot([55,251],'#103440',5)+dot([370,251],'#103440',5);
+ post+=txt(55,274,'0')+txt(370,274,'3')+txt(387,238,'A, B')+dot(toXY(at.xy),'#d45616',7.5);
+ el('pre').innerHTML=pre;el('post').innerHTML=post;
+ write('time',(t*100).toFixed(1)+'%');write('val',b.toFixed(2));write('uv',at.uv.map(fmt).join(', '));write('xy',at.xy.map(fmt).join(', '));
+ write('touch',at.xy[1]>1e-10?'Interior':'Boundary');write('area',fmt(a));
+ write('note',b===0?'With zero bend, the corner travels out and back over exactly the same segment. The two distinct chords give a 45° return with zero signed area.':'The same two chords now enclose '+(flip?'negative':'positive')+' signed area between their visits to (3, 0). The 45° equality alone cannot determine this area.');
+ return {at,a}
+}
+for(let id of ['t','bend'])el(id).oninput=draw;
+for(let [id,v] of [['a',0],['b',1000],['o',500]])el(id).onclick=()=>{el('t').value=flip?1000-v:v;draw()};
+for(let [id,v] of [['flat',0],['bulge',100]])el(id).onclick=()=>{el('bend').value=v;draw()};
+el('rev').onclick=()=>{flip=!flip;el('rev').setAttribute('aria-pressed',flip);el('t').value=1000-el('t').value;draw()};
+draw();
+</script></html>

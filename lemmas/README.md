@@ -19,5 +19,15 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L11 | [Local crossing tests](geometry/L11-local-crossings.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L5](topology/L05-isolated-parity.md) |
 | L12 | [One family must sweep every interior observer](topology/L12-eligible-chord-sweep.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
 | L13 | [Filled-square observer parity](topology/L13-filled-square-parity.md) | Proof draft | [L5](topology/L05-isolated-parity.md), [L9](geometry/L09-circumdisk-clearance.md) |
+| L14 | [Complementary winding](topology/L14-complementary-winding.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
+| L15 | [Ordered recurrence](topology/L15-ordered-recurrence.md) | Proof draft | [L14](topology/L14-complementary-winding.md) |
+| L16 | [Winding through boundary contact](topology/L16-contact-winding.md) | Proof draft | [L14](topology/L14-complementary-winding.md) |
+| L17 | [Displacement at a 45° return](geometry/L17-displacement.md) | Elementary | [L1](geometry/L01-square-completion.md) |
+| L18 | [Noncollapsed contact accumulation](geometry/L18-contact-accumulation.md) | Elementary | [L1](geometry/L01-square-completion.md), [L17](geometry/L17-displacement.md) |
+| L19 | [Exterior separation on the chord cylinder](topology/L19-exterior-separation.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
+| L20 | [Simultaneous interception during observer exchange](topology/L20-observer-exchange.md) | Proof draft | [L19](topology/L19-exterior-separation.md) |
+| L21 | [Generalized connector coverage](topology/L21-connector-coverage.md) | Proof draft | — |
+| L22 | [Coupled winding of the four corners](topology/L22-coupled-winding.md) | Proof draft | [L16](topology/L16-contact-winding.md) |
+| L23 | [Two-observer reconstruction](topology/L23-two-observers.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

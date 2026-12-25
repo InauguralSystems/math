@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two joins in the comb polygon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4ef;color:#142d3c;font:16px/1.45 system-ui,sans-serif;--a:#006862;--b:#ae421d}
+main{max-width:940px;margin:auto;padding:24px 18px}
+h1{font:500 clamp(30px,5vw,46px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:8px 0}
+small,.muted,footer{font-size:13px;color:#435d67}
+header small{font-weight:750;letter-spacing:.12em;color:var(--a)}
+p{margin:6px 0 12px}
+.controls,section{background:white;border:1px solid #d6dfdf;border-radius:14px;padding:14px}
+.controls,.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0;align-items:center}
+nav{display:flex;gap:5px}
+button{font:650 14px system-ui;cursor:pointer;flex:1;padding:10px 4px;border:1px solid #c5d3d0;border-radius:8px;background:white;color:inherit}
+button[aria-pressed=true]{background:#173849;color:white}
+input{display:block;width:100%;accent-color:var(--a)}
+label{font-size:14px;font-weight:650}
+output{font-variant-numeric:tabular-nums}
+h2{font-size:16px;margin:0}
+.a{color:var(--a)}.b{color:var(--b)}
+svg{width:100%;display:block}
+.scene{background:#f5f8f6;margin:8px 0;border-radius:8px}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px;font-size:14px}
+dd{text-align:right;margin:0;font:14px/1.46 ui-monospace,monospace}
+.graph{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;align-items:center}
+#answer{font-size:17px;font-weight:700}
+footer{margin-top:12px}
+@media(max-width:670px){main{padding:18px 10px}.graph,.controls,.pair{grid-template-columns:1fr;gap:10px}.scene{max-height:180px}.pair section{padding:10px 14px}}
+</style>
+</head>
+<body>
+<main>
+<header><small>SQUARE PEG &nbsp; / &nbsp; COMB POLYGON</small>
+<h1>One reading, two physical chords</h1>
+<p>Move an observer across a lower channel. At each join, two different bases put the observer at the same place in their own coordinate frames.</p></header>
+<div class="controls">
+<nav aria-label="Select a join"><button id="one" aria-pressed="true">Join 1 · t = −100</button><button id="two" aria-pressed="false">Join 2 · t = −101</button></nav>
+<label for="x">Observer z = <output id="loc"></output><input id="x" type="range" min="205" max="295" value="240" step="1"></label>
+</div>
+<div class="pair">
+<section><h2 class="a" id="titleA"></h2>
+<svg id="a" class="scene" viewBox="0 0 380 204" role="img" aria-label="First physical square at the chosen join"></svg>
+<dl id="readA"></dl></section>
+<section><h2 class="b" id="titleB"></h2>
+<svg id="b" class="scene" viewBox="0 0 380 204" role="img" aria-label="Second physical square at the chosen join"></svg>
+<dl id="readB"></dl></section>
+</div>
+<p class="muted">Each view is independently centered and scaled, with x right and y up. The observer is outside both crops. Gray lines mark the tapered notches, thinner than the drawn strokes. The heavy base runs from P to Q. R and S are inside the polygon.</p>
+<section class="graph">
+<svg id="trace" viewBox="0 0 360 190" role="img" aria-label="Normalized observer trace showing both joins near imaginary coordinate minus one hundred"></svg>
+<div aria-live="polite"><div id="answer"></div><p id="jump"></p>
+<p class="muted">In the normalized frame P maps to 0 and Q to 1. The graph plots w = (z − P)/(Q − P) = r + it near the joins. The horizontal axis is real, the vertical axis imaginary. Axis scales differ.</p></div>
+</section>
+<footer>This example uses floating-point coordinates. The argument for every interior observer, including the other parts of the graph, is in Comb.md. The graph joins readings. It does not exhibit a continuous motion of the physical chord.</footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),h=1e-8,B=6000,y=12,p=7
+const blue='#006862',orange='#ae421d',ink='#142d3c'
+let join=1
+function pair(x,a,b){
+ const [u,v]=a,dx=b[0]-u,dy=b[1]-v,d=dx*dx+dy*dy
+ return {a,b,R:[u-dy,v+dx],S:[b[0]-dy,b[1]+dx],len:Math.sqrt(d),
+  r:((x-u)*dx+(y-v)*dy)/d,t:((y-v)*dx-(x-u)*dy)/d}
+}
+function data(x,j){
+ const u=(y+100*(1-2*h*B))/(1-200*h),m=h*(B-u)
+ const floor=pair(x,[2+m,u],[3-m,u])
+ function wall(k,r,t){
+  const v=(p+h*(B-y+k*t)+k*r-x)/(t*(1+h*h)),u=y-v*r-k*t+h*v*t
+  return pair(x,[p+h*(B-u),u],[p+k+h*(B-u-v),u+v])
+ }
+ const r=floor.r
+ return {r,items:j===1?[floor,wall(1,r,-100)]:[wall(1,2,-101),wall(0,2,-101)]}
+}
+const f=(x,n=5)=>x.toFixed(n).replace('-','−')
+const txt=(x,y,v,c=ink)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="13" font-family="system-ui,sans-serif" font-weight="600" text-anchor="middle">'+v+'</text>'
+const line=(a,b,c,w)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+c+'" stroke-width="'+w+'"/>'
+const dot=(a,c,r)=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>'
+function show(m,c,side,title){
+ const center=m.a.map((v,i)=>(v+m.S[i])/2),scale=122/m.len
+ const map=a=>[190+scale*(a[0]-center[0]),98-scale*(a[1]-center[1])]
+ const points=[m.a,m.b,m.S,m.R].map(map)
+ let svg=''
+ for(let n=1;n<=11;n++){
+  const end=q=>map([n+h*(B-q),q])
+  svg+=line(end(center[1]-m.len),end(center[1]+m.len),'#bdc8c6',2)
+ }
+ svg+='<polygon points="'+points.map(q=>q.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="1.8" fill="'+c+'" fill-opacity=".08"/>'
+ svg+=line(points[0],points[1],c,4)
+ points.forEach((q,i)=>{svg+=dot(q,c,5)+txt(q[0]+(q[0]<190?-14:14),q[1]+(q[1]<98?-6:13),'PQSR'[i],c)})
+ svg+=line([20,189],[81,189],ink,2)+txt(131,193,f(m.len/2,4)+' units')
+ $(side.toLowerCase()).innerHTML=svg
+ $('title'+side).textContent=side+' · '+title
+ const xy=a=>'('+f(a[0])+', '+f(a[1])+')'
+ $('read'+side).innerHTML=[['P',xy(m.a)],['Q',xy(m.b)],['Side',f(m.len)],['w',f(m.r)+' − '+f(-m.t,2)+'i']].map(([l,v])=>'<dt>'+l+'</dt><dd>'+v+'</dd>').join('')
+}
+function draw(){
+ const x=+$('x').value/100,{r,items:[a,b]}=data(x,join)
+ $('loc').textContent=f(x,2)+' + 12i'
+ $('one').setAttribute('aria-pressed',String(join===1))
+ $('two').setAttribute('aria-pressed',String(join===2))
+ show(a,blue,'A',join===1?'Across the channel':'Between two notches')
+ show(b,orange,'B',join===1?'Between two notches':'Along one wall')
+ const X=q=>64+122*q,Y=t=>45-88*(t+100)
+ let svg=''
+ for(const v of [0,1,2])svg+=line([X(v),14],[X(v),158],'#cdd6d4',1)+txt(X(v),179,v)
+ for(const t of [-100,-101])svg+=line([54,Y(t)],[329,Y(t)],'#cdd6d4',1)+txt(25,Y(t)+5,f(t,0))
+ const path=[[X((x-2.5)*(1-2*h*99.65)/(1-2*h*(B-y))+.5),Y(-99.65)],[X(r),Y(-100)],[X(2),Y(-101)],[X(2),Y(-101.28)]]
+ for(let j=0;j<3;j++)svg+=line(path[j],path[j+1],j===join-1?blue:j===join?orange:'#8c9caa',3)
+ $('trace').innerHTML=svg+dot(path[3-join],ink,4)+dot(path[join],blue,9)+dot(path[join],orange,5)+txt(339,179,'r')+txt(24,17,'t')
+ $('answer').textContent='Same w at join '+join
+ $('jump').textContent='Switching from A to B moves Q by '+f(Math.hypot(a.b[0]-b.b[0],a.b[1]-b.b[1]),4)+' units. The two colors meet in the graph.'
+}
+$('one').onclick=()=>{join=1;draw()}
+$('two').onclick=()=>{join=2;draw()}
+$('x').oninput=draw
+draw()
+</script>
+</body>
+</html>
