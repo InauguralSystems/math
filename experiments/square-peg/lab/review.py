@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96 or A97–A105. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105 or A106. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -677,6 +677,15 @@ python3 halfturn.py examples/halfturn.json
 python3 shapearcs.py examples/shapearcs.json
 python3 forbidden.py examples/forbidden.json
 python3 arcends.py examples/arcends.json
+\end{verbatim}
+"""
+
+    if name == "shortside":
+        body += r"""
+\subsection{Reproducing the examples}
+Run from the square peg lab directory.
+\begin{verbatim}
+python3 shortside.py examples/shortside.json --squares
 \end{verbatim}
 """
 
@@ -1890,8 +1899,70 @@ def collapse_cover(c, starts):
 
 
 
+TIPS = (("shortside", "One radius at each tip"),)
+
+
+def tips_cover(c, starts):
+    """Draw the exact two-arm square from the A106 example."""
+    from fractions import Fraction as F
+    from json import loads
+    import shortside
+
+    frame(c, "A106", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 696, "Squares with two vertices on each arm", 24, "Helvetica-Bold")
+    line(c, 66, 667, "What a single circle around each tip can tell us", 16, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"shortside.json").read_text())
+    report = shortside.check(data, squares=True)
+    assert report["verified"]
+    square, = report["squares"]["witnesses"]
+    assert square["localized"]
+
+    def xy(p):
+        return 111+390*float(F(p[0])), 483+390*float(F(p[1]))
+
+    poly = [xy(p) for p in data["polygon"]]
+    tips = [poly[j] for j in data["tips"]]
+    c.setStrokeColor("#92AAAA")
+    c.setLineWidth(.7)
+    c.line(111, 483, 501, 483)
+    c.setDash(3, 2)
+    for (x, y), r in zip(tips, data["radii"]):
+        c.circle(x, y, float(F(r))*390, stroke=1, fill=0)
+    c.setDash()
+    _closed_shape(c, poly, "#E5F2F1", TEAL)
+    pts = [xy(p) for p in square["points"]]
+    _closed_shape(c, pts, "#FAE8DD", RUST)
+    c.setFillColor(RUST)
+    for x, y in pts:
+        c.circle(x, y, 2.75, stroke=0, fill=1)
+    for (x, y), label, dx, dy in zip(pts, "ABYZ", [-11, 3, 6, -10], [-15, -15, 5, 6]):
+        line(c, x+dx, y+dy, label, 10, "Helvetica-Bold", RUST)
+    for (x, y), label in zip(tips, "PQ"):
+        c.setFillColor(TEAL)
+        c.circle(x, y, 3, stroke=0, fill=1)
+        line(c, x-3, y-18, label, 11, "Helvetica-Bold", TEAL)
+    line(c, 66, 610, "A106    /    The prescribed order on a nine-vertex polygon", 11, "Helvetica-Bold", TEAL)
+    rule(c, 417)
+    for j, text in enumerate([
+            "The two open arms lie above the line through P and Q. The lower arm doubles back",
+            "near P. Each dashed circle has radius one tenth of the distance between the tips.",
+            "The exact search finds three squares. Only the orange one has its first two corners",
+            "on the lower arm and its next two on the upper arm in the required order."]):
+        line(c, 66, 395-16*j, text, 12, "Times-Roman")
+    rule(c, 313)
+    for j, (_, title) in enumerate(TIPS):
+        y = 289-23*j
+        line(c, 66, y, f"A{106+j}", 10.5, "Helvetica-Bold", TEAL)
+        line(c, 111, y, title, 12, "Helvetica-Bold")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 102)
+    line(c, 66, 81, "The general square peg problem remains open. These drafts need independent review.",
+         12, "Times-Italic", RUST)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1935,6 +2006,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if collapse:
         selection, first = COLLAPSE, 97
         title_text, draw_cover = "Where the contacts collapse", collapse_cover
+    if tips:
+        selection, first = TIPS, 106
+        title_text, draw_cover = "Squares with two vertices on each arm", tips_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1993,5 +2067,6 @@ if __name__ == "__main__":
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
+    volumes.add_argument("--tips", action="store_true", help="Typeset A106")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips)
