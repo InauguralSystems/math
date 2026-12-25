@@ -94,6 +94,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can side and diagonal degrees coexist without a distinguished square? | `python3 balance.py examples/balance.json` | [Balance law](BALANCE.md) · directed incidences and integer matrix check |
 | Do the signed contact counts balance in every strict diagonal component? | `python3 prism.py examples/prism.json` | [Three gap tests](PRISM.md) · exact polygonal subdivisions |
 | Does the responding arm reach the required narrow slab? | `python3 stagger.py examples/stagger.json --witness` | [Slab checker](STAGGER.md) · all real levels within the input bands |
+| Do the angle and parity tests agree on each diagonal component? | `python3 bridge.py examples/bridge.json` | [Angle comparisons](BRIDGE.md) · refined polygon contact counts |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -191,6 +192,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L94](../../../lemmas/topology/L94-balance.md) · Proof draft | [A71 · The quarter-turn surface and a balance law on strict diagonals](notes/balance.md) | Vanishing of both side degree lists forces a signed matrix on strict diagonals in the absence of a distinguished square. | The balance law is conditional on side vanishing. |
 | [L95](../../../lemmas/topology/L95-prism.md) · Proof draft | [A72 · Three contact counts on one strict diagonal component](notes/prism.md) | Two odd side counts must be carried by a single pair of strict diagonal components related by transposition. | A nonzero diagonal count forces an equal-depth family in that component. |
 | [L96](../../../lemmas/geometry/L96-stagger.md) · Proof draft | [A73 · Staggered peaks and the need for an actual third contact](notes/stagger.md) | An opposing height record forces an earlier third contact in a narrow horizontal interval at the responding arm. | Separate prefix hulls allow staggered examples that fail the contact test. |
+| [L97](../../../lemmas/topology/L97-bridge.md) · Proof draft | [A74 · Reading the side cut on diagonal components](notes/bridge.md) | A parity identity forces either zero-defect sides at every prescribed depth ratio or a diagonal family with coupled depth and harmonic-measure inequalities. | The diagonal case needs only one equality. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
