@@ -37,9 +37,11 @@ def _bad(poly, base, start, end, interior):
                 _defect(poly, base, start, None, interior))
 
 
-def _hits(poly, marks, key):
+def _contacts(poly, marks, key, transpose=False):
     n = len(poly)-1
     for j, s, t, ds, dt in _steps(n, marks):
+        if transpose:
+            s, t, ds, dt = t, s, dt, ds
         m = _target(poly, s, t, key)
         v = _target(poly, s+ds, t+dt, key)
         w = sub(v, m)
@@ -62,12 +64,19 @@ def _hits(poly, marks, key):
             other = tuple(x+y-z for x, y, z in zip(*(_at(poly, i) for i in (u, q, p))))
             if any(intersects(other, other, e, f) for e, f in pairwise(poly)):
                 raise Irregular(f"square on {key} loop")
-            if direct_winding(poly[:-1], other):
-                yield dict(leg=j, gap=key, times=[u, p, q], entry=1 if den < 0 else -1,
-                           bad_P=_bad(poly, p, u, q, other), bad_U=_bad(poly, u, p, q, other))
+            yield dict(leg=j, gap=key, times=[u, p, q], entry=1 if den < 0 else -1,
+                       inside=bool(direct_winding(poly[:-1], other)), other=other)
 
 
-def check(data):
+def _hits(poly, marks, key):
+    for hit in _contacts(poly, marks, key):
+        if hit.pop("inside"):
+            u, p, q = hit["times"]
+            other = hit.pop("other")
+            yield dict(hit, bad_P=_bad(poly, p, u, q, other), bad_U=_bad(poly, u, p, q, other))
+
+
+def _input(data):
     path, _, orientation = _polygon(data, None)
     if orientation != "ccw":
         raise ValueError("give a counterclockwise polygon")
@@ -80,7 +89,11 @@ def check(data):
     hull = _hull(path[:-1])
     if any(all(_turn(a, b, path[i]) for a, b in pairwise(hull+hull[:1])) for i in marks):
         raise ValueError("each selected vertex must lie on the hull boundary")
-    poly = [tuple(map(F, p)) for p in path]
+    return [tuple(map(F, p)) for p in path], marks
+
+
+def check(data):
+    poly, marks = _input(data)
 
     out = dict(status="Proof draft", test="A81", lemma="L104", supports=marks)
     try:

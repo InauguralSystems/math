@@ -136,5 +136,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L128 | [Where the shape tests concentrate](topology/L128-arcends.md) | Proof draft | [L125](topology/L125-halfturn.md), [L126](topology/L126-shapearcs.md) |
 | L129 | [One radius at each tip](geometry/L129-shortside.md) | Proof draft | [L125](topology/L125-halfturn.md) |
 | L130 | [Matching opposite arms at one tip](geometry/L130-armmatch.md) | Proof draft | [L129](geometry/L129-shortside.md) |
+| L131 | [The fourth corner outside](topology/L131-outside.md) | Proof draft | [L104](topology/L104-route.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

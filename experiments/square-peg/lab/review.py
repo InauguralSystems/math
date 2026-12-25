@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105 or A106–A107. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -105,6 +105,32 @@ def render_chapter(work, name):
     body = subprocess.check_output(
         ["pandoc","-f","markdown+tex_math_dollars","-t","latex","--wrap=none"],
         input=source, text=True)
+    if name == "outside":
+        body = body.replace(r"\href{../examples/outside.json}{example polygon}", "example polygon")
+        for start in (r"\subsection{4. Exact", "For a failure of triangle transfer"):
+            body = body.replace(start, r"\clearpage " + start)
+        body += r"""
+\subsection{Reproducing the comparison}
+Run from \texttt{experiments/square-peg/lab} in the math repository.
+\begin{verbatim}
+python3 outside.py examples/outside.json --details
+python3 -m unittest -v test_outside test_route
+\end{verbatim}
+The first command checks both formal tables, then the first polygon.
+At clocks $(0,15/2,19/2)$ look for the side exit and diagonal entry.
+The second command checks the two polygons and compares the interior
+output with the original L104 checker.
+
+\subsection{What remains open}
+Under the hypothesis of no inscribed square, give an independent proof
+that $S=D$ modulo two for just one choice of three support points on
+each such curve. By (9) this would require $H+K=T+J$ modulo two.
+The two exterior counts alone do not supply this step.
+
+\textbf{Inputs.} L104 (A81) gives the supported loop and the three-gap
+argument. Its odd winding input is the part of L83 also supplied
+directly by \href{https://arxiv.org/pdf/2301.01340\#page=3}{Hugelmeyer's Lemma 1}.
+"""
     if name == "returns":
         body += r"""
 \subsection{Points to check during review}
@@ -1963,8 +1989,82 @@ def tips_cover(c, starts):
 
 
 
+
+OUTSIDE = (("outside", "The fourth corner outside"),)
+
+
+def outside_cover(c, starts):
+    """Proof draft. The two local contacts of A108 section 6."""
+    from fractions import Fraction as F
+    from json import loads
+    import outside
+
+    frame(c, "A108", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 694, "The fourth corner outside", 26, "Helvetica-Bold")
+    line(c, 66, 664, "What the two counts tell us about S and D", 17, "Times-Italic", TEAL)
+    line(c, 66, 628, "Moving R outside preserves the odd side count. It loses the number of full turns", 13,
+         "Times-Roman")
+    line(c, 66, 610, "in the direction to R that the original angle test needs.", 13, "Times-Roman")
+    rule(c, 589)
+    line(c, 66, 565, "01    /    R strictly inside", 11, "Helvetica-Bold", TEAL)
+    line(c, 318, 565, "02    /    R strictly outside", 11, "Helvetica-Bold", TEAL)
+    inner = loads((ROOT/"examples"/"outside.json").read_text())
+    outer = dict(polygon=[[0, 0], [1, -1], [3, 2], [3, -2], [7, 6]], supports=[0, 1, 4])
+
+    def draw(data, gap, times, x0, y0, scale, offsets):
+        report = outside.check(data, details=True)
+        hit, = [r for r in report["hits"] if r["times"] == times and r["gap"] == gap]
+        assert hit["inside"] == (gap == "x")
+        points = data["polygon"]
+
+        def xy(p):
+            return x0 + scale*float(p[0]), y0 + scale*float(p[1])
+
+        def at(t):
+            i = int(t)
+            return tuple(a+(b-a)*(t-i) for a, b in zip(points[i], points[(i+1) % len(points)]))
+
+        u, p, q = map(at, times)
+        r = tuple(a+b-d for a, b, d in zip(u, q, p))
+        _closed_shape(c, list(map(xy, points)), "#DDF0ED", TEAL)
+        square = list(map(xy, (u, p, q, r)))
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.5)
+        for a, b in zip(square, square[1:]+square[:1]):
+            c.line(*a, *b)
+        for (x, y), name, (dx, dy) in zip(square, "UPQR", offsets):
+            c.setFillColor(RUST)
+            c.circle(x, y, 2.6, fill=1, stroke=0)
+            line(c, x+dx, y+dy, name, 10, "Helvetica-Bold", RUST)
+
+    draw(inner, "x", [0, F(15, 2), F(19, 2)], 126, 441, 14,
+         [(-13, 2), (-12, -4), (5, -5), (6, 0)])
+    draw(outer, "z", [F(37, 12), F(5, 3), 0], 352, 412, 21,
+         [(6, -9), (-9, 6), (-13, -3), (-9, -13)])
+    for j, (left, right) in enumerate([
+            ("At P, the angle between the two boundary", "The winding pair stays fixed between two"),
+            ("rays passes the test. The lifted direction", "contacts. The angle at P changes by a"),
+            ("to R makes one extra turn.", "full turn, so the triangle test switches.")]):
+        for x, phrase in ((66, left), (318, right)):
+            line(c, x, 321-15*j, phrase, 11.8, "Times-Roman")
+    rule(c, 267)
+    line(c, 66, 243, "Same exterior table, two possible answers to the equations", 13, "Helvetica-Bold")
+    for y, row in [(211, ("Formal table", "Exterior parities", "Interior (S, D)")),
+                   (184, ("0", "(1, 0)", "(1, 0)")), (160, ("1", "(1, 0)", "(0, 1)"))]:
+        for x, value in zip((72, 214, 400), row):
+            line(c, x, y, value, 11.5, "Helvetica-Bold" if y == 211 else "Helvetica",
+                 TEAL if y == 211 else INK)
+    rule(c, 202)
+    rule(c, 145)
+    line(c, 66, 123, "The tables satisfy all signed balances in Section 5. No geometric realization is claimed.",
+         12, "Times-Roman")
+    line(c, 66, 104, "The two polygons above illustrate local contacts and have squares elsewhere.",
+         12, "Times-Roman")
+    line(c, 66, 75, "The independent equality of S and D modulo two remains open.", 13, "Times-Italic", RUST)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -2011,6 +2111,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if tips:
         selection, first = TIPS, 106
         title_text, draw_cover = "Squares with two vertices on each arm", tips_cover
+    if outside:
+        selection, first = OUTSIDE, 108
+        title_text, draw_cover = "The fourth corner outside", outside_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -2070,5 +2173,6 @@ if __name__ == "__main__":
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
+    volumes.add_argument("--outside", action="store_true", help="Typeset A108")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside)
