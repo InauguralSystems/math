@@ -27,6 +27,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which segments contain a square? | `python3 search.py --either-order examples/transverse.json` | [Exact solver](SEARCH.md) with degenerate cases and family samples |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
+| Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
 
 Each tool in the table writes JSON. Use a file name or a dash for standard input. The sufficient-condition checkers return exit status 1 for inconclusive and 2 for malformed input. Their positive results certify the hypotheses of the corresponding proof draft. The direct solver gives a separate way to check polygonal examples.
 
@@ -49,6 +50,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 |---|---|---|---|
 | [L24](../../../lemmas/geometry/L24-three-annuli.md) · Proof draft | [A1 · Three annuli](notes/cross-scale.md) | Square completion and Poincaré–Miranda give a count and size bound and a necessary restriction on radial arms with rapidly growing angles. | The inner and middle windings may occur on widely separated scales. |
 | [L25](../../../lemmas/geometry/L25-transverse-displacement.md) · Proof draft | [A2 · Transverse displacement](notes/transverse.md) | The same completion and a corrected face sign allow a straight inner path. | An inner arc can remain close to the line of the outer crossing. |
+| [L26](../../../lemmas/analysis/L26-finite-spiral.md) · Proof draft | [A3 · Finite spiral](notes/spiral.md) | Two finite differences and a phase calculation give size, multiplicity and perturbation bounds. | The long plateau and radial control are additional assumptions. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
