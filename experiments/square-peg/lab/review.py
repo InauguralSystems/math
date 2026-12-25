@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50 or A51–A53. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53 or A54–A57. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -48,7 +48,7 @@ TEX = r"""
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS+SECTORS}:
+    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\]]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
@@ -424,6 +424,51 @@ single-ray case and the case where the supporting rays are parallel.
 During the closure deformation check why configurations meeting
 the open closing path cannot collapse.
 
+"""
+    if name == "treepath":
+        body += r"""
+\clearpage
+\subsection{Review guide for A54–A57}
+\textbf{A54.} The contact equation has two real components. Mark
+its variables before adding the two further variables for a suffix
+hit on a ray. On the prism boundary check which chart counts a
+short square just once. Explain why the local weights in the product
+calculation still make sense for an entire interval of contacts.
+
+\textbf{A55.} Draw the three edges between the upper and lower
+half-planes in the triple shape space. Check the action of cyclic
+permutation on a reduced loop. During the deformation fixing the
+three points, verify that the slit test stays open and closed on the
+hit set, including the point of collinearity.
+
+\textbf{A56.} Use the entire diagonal to fix the lift before splitting
+the count at the missing corner. Explain why each signed partial
+count has absolute value at most one and why an outward sum of two
+has to use at least two classes. Check the homotopy relative to the
+end embeddings in the argument for cyclic invariance.
+
+\textbf{A57.} Draw the two cuts at the ends of a straight segment
+and follow a positive loop around the segment from the side facing
+the first vertex. Check the order of the two letters. Track a single
+negative edge by translating the lifted line, then compare with the
+sign from the free basis. In the collapse argument rotate each cut
+while keeping it off the comparison diagonal. Verify the angular
+intervals before applying the tangent disk inequality.
+
+\subsection{Reproducing the examples}
+Run these commands in the square peg lab directory.
+\begin{verbatim}
+python3 suffix.py examples/suffix.json --squares
+python3 marked.py examples/marked.json --squares
+python3 fiber.py examples/fiber.json
+python3 treepath.py examples/treepath.json
+\end{verbatim}
+A54 has six contacts in two winding classes. A55 retains 29 of 30
+short square labelings. At the first contact in A56 the ordinary
+winding is two and just one of the two contributions has the empty
+word. In A57 the first contact gives the cover figure. The crossing
+words in path order are the identity, $d$, and $d^2$. Their three
+steps lead from $dH$ to $d^{-2}H$.
 """
     tex = work/(name+".tex")
     preamble = TEX
@@ -1022,7 +1067,98 @@ def sectors_cover(c, starts):
     line(c, 66, 94, "examples. The proofs need independent review and the general question remains open.", 12, "Times-Roman")
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False):
+CONTACTS = (("suffix", "Right triangles with prescribed suffix winding"),
+            ("marked", "Marking the four triples of a square"),
+            ("fiber", "The whole diagonal fixes a four-point lift"),
+            ("treepath", "The crossing words form a path in a tree"))
+
+
+def contacts_cover(c, starts):
+    """Proof draft. Show the three outward crossings at the first A57 contact."""
+    from fractions import Fraction as F
+    from json import loads
+    from fiber import check
+    from variation import restrict
+
+    frame(c, "A54 – A57", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 697, "Tracking the missing corner", 31, "Helvetica-Bold")
+    line(c, 66, 670, "Winding, crossing order and the square peg problem", 16, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"treepath.json").read_text(), parse_float=F)
+    row = check(data)["contacts"][0]
+    polygon = [tuple(map(F, p)) for p in data["polygon"]]
+    n = len(polygon)
+    s, t = row["time_pairs"][0]
+    arc = [p for _, p in restrict(polygon*2, [n*t, n*(s+F(data["gap"]))])]
+    a, b, x, d = [row["sample"][i] for i in "abcd"]
+    assert (a, b, x, d) == ((0, 0), (10, 0), (10, 10), (0, 10))
+    hits = [h for h in row["hits"] if h["probe"] == "A" and h["zone"] == "outward"]
+    assert [h["word"] for h in hits] == ["", "d", "dd"]
+
+    def xy(p):
+        return 153+9*float(p[0]), 435+9*float(p[1])
+
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for points, color, width in [(polygon+[polygon[0]], "#899EA6", 1.1),
+                                 (arc, TEAL, 2.2), ([a, b, x, d, a], INK, 1.25)]:
+        c.setStrokeColor(color)
+        c.setLineWidth(width)
+        for start, end in zip(points, points[1:]):
+            c.line(*xy(start), *xy(end))
+    c.setStrokeColor(RUST)
+    c.setLineWidth(1)
+    c.setDash([3, 3])
+    c.line(*xy(x), *xy((22, 22)))
+    c.setDash()
+    c.setFillColor(RUST)
+    for h in hits:
+        p = 10*(1+h["t_endpoints"][0])
+        c.circle(*xy((p, p)), 3.1, fill=1, stroke=0)
+    for letter, p, dx, dy in [("A", a, -6, -16), ("B", b, -4, -16),
+                              ("C", x, -13, -12), ("D", d, -14, -2)]:
+        color = RUST if letter == "C" else INK
+        c.setFillColor("white" if letter == "C" else INK)
+        c.setStrokeColor(color)
+        c.setLineWidth(1.6)
+        c.circle(*xy(p), 3.5, fill=1, stroke=1)
+        u, v = xy(p)
+        line(c, u+dx, v+dy, letter, 10, "Helvetica-Bold", color)
+
+    line(c, 366, 609, "A57    /    Three crossings", 12, "Helvetica-Bold", TEAL)
+    for k, sentence in enumerate([
+            "A, B and D lie on the polygon.",
+            "The open circle at C completes",
+            "their square.",
+            "",
+            "Follow the green arc from B to D.",
+            "It crosses the ray from C three",
+            "times, all in the same direction.",
+            "",
+            "The tree records each crossing",
+            "as a separate step. Their signs",
+            "sum to the winding number."]):
+        line(c, 366, 587-15*k, sentence, 12, "Times-Roman")
+    rule(c, 396)
+    for j, ((_, name), sentence) in enumerate(zip(CONTACTS, [
+            "Count contacts at a fixed gap and compare with short square labelings.",
+            "Follow the order of turns around each pair of vertices.",
+            "Determine the reference crossing from the arc between B and D.",
+            "Order the nonzero counts and constrain their behavior near collapse."], strict=True)):
+        y = 367-57*j
+        line(c, 66, y, f"A{54+j}", 11, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 13, "Helvetica-Bold")
+        line(c, 106, y-19, sentence, 12, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 150)
+    line(c, 66, 129, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 108, "The proofs seek necessary conditions on a hypothetical curve with no inscribed square.",
+         12, "Times-Roman")
+    line(c, 66, 92, "They need independent review. The general existence question remains open.",
+         12, "Times-Roman")
+
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1045,6 +1181,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if sectors:
         selection, first = SECTORS, 51
         title_text, draw_cover = "Two ways to force a square", sectors_cover
+    if contacts:
+        selection, first = CONTACTS, 54
+        title_text, draw_cover = "Tracking the missing corner", contacts_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1096,5 +1235,6 @@ if __name__ == "__main__":
     volumes.add_argument("--levels", action="store_true", help="Typeset A42 through A44")
     volumes.add_argument("--spirals", action="store_true", help="Typeset A45 through A50")
     volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A53")
+    volumes.add_argument("--contacts", action="store_true", help="Typeset A54 through A57")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts)

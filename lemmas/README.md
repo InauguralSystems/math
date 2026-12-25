@@ -85,5 +85,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L77 | [Right triangles with prescribed suffix winding](topology/L77-suffix.md) | Proof draft | [L5](topology/L05-isolated-parity.md), [L76](topology/L76-sweeps.md) |
 | L78 | [Marking the four triples of a square](topology/L78-marked.md) | Proof draft | [L64](topology/L64-lifts.md), [L77](topology/L77-suffix.md) |
 | L79 | [The whole diagonal fixes a four-point lift](topology/L79-fiber.md) | Proof draft | [L27](topology/L27-chord-word.md), [L77](topology/L77-suffix.md), [L78](topology/L78-marked.md) |
+| L80 | [The crossing words form a path in a tree](topology/L80-treepath.md) | Proof draft | [L77](topology/L77-suffix.md), [L78](topology/L78-marked.md), [L79](topology/L79-fiber.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
