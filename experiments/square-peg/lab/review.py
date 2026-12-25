@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A114. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A115. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,27 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "sideflux":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        sideflux_diagram(work/"sideflux-example.pdf")
+        body += r"""
+\subsection{7. One polygon, two checks}
+\noindent\includegraphics[width=\linewidth]{sideflux-example.pdf}
+
+The box of width $1/100$ about $O$ has one selected root over every
+observer in it. Its balance remains between $1/2$ and $2/3$.
+The 16 terms of (6) sum to $1/10000$, giving degree $+1$.
+
+Independently, over all slider times at $O$, the signed counts on
+each face are $+1$ for $(0,0,0,-1)$ and zero for $(0,0,0,0)$.
+Moving the slider to $1/2$ empties the gate and leaves these two
+counts unchanged. A single term need not give the full sum (3).
+
+\begin{verbatim}
+python3 sideflux.py examples/sideflux.json --details --faces
+python3 -m unittest -v test_sideflux
+\end{verbatim}
+"""
     if name == "twogreen":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.965}\begin{document}")
         preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
@@ -2303,7 +2324,54 @@ def outside_cover(c, starts):
 
 AREA = (("areaprofile", "An area bound from angles away from the square"),
         ("squareflux", "The same disk at four corners"),
-        ("twogreen", "Recovering a boundary degree from area"))
+        ("twogreen", "Recovering a boundary degree from area"),
+        ("sideflux", "Counting strict inside and outside pairs by area"))
+
+
+def sideflux_diagram(path):
+    """A115. The fixed-time root, with one failed angle test."""
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    import sideflux
+
+    data = loads((ROOT/"examples"/"sideflux.json").read_text())
+    example = sideflux.check(data)
+    hit, = example["hits"]
+    assert example["localized"] and hit["passes"] == (True, False)
+    c = Canvas(str(path), pagesize=(470, 214))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def xy(z):
+        return 65+15*float(z[0]), 94+15*float(z[1])
+
+    _closed_shape(c, list(map(xy, data["polygon"])), "#DDF0ED", TEAL)
+    square = [xy(hit[k]) for k in "XYHR"]
+    c.setStrokeColor(RUST)
+    for i, (a, b) in enumerate(zip(square, square[1:]+square[:1])):
+        c.setLineWidth(2.3 if i == 3 else 1.3)
+        c.line(*a, *b)
+    shifts = [(-15, -7), (-3, -15), (6, -3), (6, 4)]
+    for (x, y), letter, (dx, dy) in zip(square, "XYHR", shifts):
+        c.setFillColor(RUST)
+        c.circle(x, y, 2.5, fill=1, stroke=0)
+        line(c, x+dx, y+dy, letter, 10, "Helvetica-Bold", RUST)
+    x, y = xy(data["observer"])
+    c.setStrokeColor("white")
+    c.setFillColor(INK)
+    c.setLineWidth(1.1)
+    c.circle(x, y, 3.8, fill=1, stroke=1)
+    line(c, x-6, y+7, "O", 10, "Helvetica-Bold")
+
+    line(c, 245, 183, "Only the test at R passes", 14, "Helvetica-Bold")
+    line(c, 245, 158, "O = (3, 1)     /     t = 2/3", 11, "Helvetica-Bold", TEAL)
+    line(c, 245, 130, "X and Y lie on the boundary.", 11)
+    line(c, 245, 111, "H is inside, R is outside.", 11)
+    line(c, 245, 84, "Distance ratio H to R     4 : 3", 11, "Helvetica-Bold", TEAL)
+    line(c, 245, 65, f"Balance q = {hit['q']}", 11, "Helvetica-Bold", TEAL)
+    line(c, 245, 32, "Angle tuple    (0, 0, 0, -1)", 11, "Helvetica-Bold", RUST)
+    c.save()
+
 
 
 def flux_diagram(path):
@@ -2350,7 +2418,7 @@ def area_cover(c, starts):
     """Proof draft. Retained angular bounds of A112 section 4."""
     from math import atan, pi, tan
 
-    frame(c, "A112 – A114", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A112 – A115", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "Area and the square angle", 27, "Helvetica-Bold")
     line(c, 66, 663, "What can be proved without assuming a square?", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2388,11 +2456,13 @@ def area_cover(c, starts):
     line(c, 66, 166, "the data between 60 and 120 degrees are withheld, the scalar inequalities", 12.6, "Times-Roman")
     line(c, 66, 149, "still allow its full area. The ellipse itself contains a square.", 12.6, "Times-Roman")
     rule(c, 124)
-    line(c, 66, 104, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
+    line(c, 66, 108, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 85, f"Page {starts[1]}    /    An elementary area identity from four translated copies", 11.7,
+    line(c, 66, 92, f"Page {starts[1]}    /    An elementary area identity from four translated copies", 11.7,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 66, f"Page {starts[2]}    /    Recovering a boundary degree from area", 11.7,
+    line(c, 66, 76, f"Page {starts[2]}    /    Recovering a boundary degree from area", 11.7,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 60, f"Page {starts[3]}    /    Counting strict inside and outside pairs by area", 11.7,
          "Helvetica-Bold", TEAL)
 
 
@@ -2510,6 +2580,6 @@ if __name__ == "__main__":
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
-    volumes.add_argument("--area", action="store_true", help="Typeset A112–A114")
+    volumes.add_argument("--area", action="store_true", help="Typeset A112–A115")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area)
