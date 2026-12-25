@@ -47,6 +47,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How much return area cancels? | `python3 signed.py examples/signed.json` | [Exact signed differences](SIGNED.md) at possible corner lines |
 | How much do repeated visits change height? | `python3 slices.py examples/slices.json` | [Exact variation on vertical lines](SLICES.md) and its area bound |
 | How much do same-side excursions cancel? | `python3 cancellation.py examples/cancellation.json` | [Exact integral of the signed bound](CANCELLATION.md) over all vertical slices |
+| How deep are the nested excursions? | `python3 depth.py examples/depth.json` | [Layer areas and signed depths](DEPTH.md) for a vertical return |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -98,6 +99,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L48](../../../lemmas/analysis/L48-signed.md) · Proof draft | [A25 · Signed returns](notes/signed.md) | Bounds returns by local primitive differences, allowing cancellation even when all the absolute estimates diverge. | Each window must have all visits on a common piece with a Liouville primitive. |
 | [L49](../../../lemmas/analysis/L49-slices.md) · Proof draft | [A26 · Parallel lines](notes/slices.md) | Gives Liouville regularity from integrable height variation on the ordered visits to parallel lines. | Absolute differences can overcount signed returns. |
 | [L50](../../../lemmas/analysis/L50-cancellation.md) · Proof draft | [A27 · Signed jumps](notes/cancellation.md) | Uses partial sums of signed height changes on each side of a vertical line. | Variation on individual lines must still be finite almost everywhere. |
+| [L51](../../../lemmas/analysis/L51-depth.md) · Proof draft | [A28 · Nested excursions](notes/depth.md) | Forces signed areas bounded away from zero in every direction near one point of any square-free curve. | The nested excursion domains may be very thin. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

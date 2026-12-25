@@ -56,5 +56,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L48 | [Signed returns on selected subarcs](analysis/L48-signed.md) | Proof draft | [L42](analysis/L42-passages.md), [L46](analysis/L46-returncost.md) |
 | L49 | [Integrating changes of height on parallel lines](analysis/L49-slices.md) | Proof draft | — |
 | L50 | [Cancellation between excursions on the same side of a line](analysis/L50-cancellation.md) | Proof draft | [L49](analysis/L49-slices.md) |
+| L51 | [Signed areas and nested excursions on the original curve](analysis/L51-depth.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
