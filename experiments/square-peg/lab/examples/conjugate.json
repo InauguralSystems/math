@@ -1,0 +1,8 @@
+{
+  "status": "Proof draft",
+  "test": "A37",
+  "lemma": "L60",
+  "coefficients": [[5,1],[1,0],[0,"1/4"],["1/12",0]],
+  "radius": "4/5",
+  "degree": 2
+}
