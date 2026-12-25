@@ -54,6 +54,7 @@ For your own data, use one or more input files in the same command. The renderer
 | What if the height ranges overlap? | `python3 localchains.py examples/localchains.json` | [Chain inequalities](LOCALCHAINS.md) using only nearby pairs |
 | Can corners get stuck at the ends of the paths? | `python3 convex.py examples/convex.json` | [Clamped times](CONVEX.md) on polygonal crossings |
 | How thin are the nested polygons in a common frame? | `python3 width.py examples/width.json` | [Widths and vertical sections](WIDTH.md) from finite snapshots |
+| Which square directions occur in a convex polygon? | `python3 directions.py examples/directions.json` | [Exact intervals](DIRECTIONS.md) including families of squares |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -111,6 +112,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L54](../../../lemmas/analysis/L54-chains.md) · Proof draft | [A31 · Horizontal steps](notes/chains.md) | Forces a square on two continuous paths by bounding the change of height in a finite chain. | A high or low band must clear the step costs. |
 | [L55](../../../lemmas/analysis/L55-convex.md) · Proof draft | [A32 · Thin convex bodies](notes/convex.md) | Allows arbitrary convex profiles and vertical ends on nested thin bodies with one reflection axis. | The horizontal span must be at least 2048 times the half-height. |
 | [L56](../../../lemmas/analysis/L56-width.md) · Proof draft | [A33 · Moving frames](notes/width.md) | Removes reflection symmetry for sufficiently thin nested convex bodies. | The diameter must be at least a billion times the minimum width. |
+| [L57](../../../lemmas/analysis/L57-directions.md) · Proof draft | [A34 · Square directions](notes/directions.md) | Forces a square near a convex boundary missing a square direction and bounds the aspect ratio of the exceptions. | The nested result still needs actual boundary tracking. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
