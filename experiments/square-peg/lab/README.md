@@ -85,6 +85,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which arc contributes when the total degree cancels? | `python3 insertions.py examples/insertions.json` | [Eighteen signed comparisons](INSERTIONS.md) with independent square labelings. |
 | Can a rotated nonsupport arc fit inside the domain? | `python3 transfer.py examples/transfer.json` | [Exact translation search](TRANSFER.md) for two choices of fixed point. |
 | Can a boundary circuit with two moving comparison points force a square? | `python3 circuit.py examples/circuit.json` | [Exact circuit search](CIRCUIT.md) with rational paths and perturbation bounds. |
+| How can the lifted angle counts force a common winding index? | `python3 common.py examples/common.json` | [Parity checker](COMMON.md) and formal examples for any integer index. |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -173,6 +174,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L85](../../../lemmas/topology/L85-insertions.md) · Proof draft | [A62 · Signed square counts by insertion arc](notes/insertions.md) | Splits the six signed degrees by insertion arc and rules out every rooted contribution except the distinguished positive one under L84’s geometric tests. | Signed cancellation leaves individual square counts undetermined. |
 | [L86](../../../lemmas/topology/L86-transfer.md) · Proof draft | [A63 · Transferring a contact degree between gaps](notes/transfer.md) | Uses interior comparison points to isolate one triangle gap and improves the diameter bound using the inradius. | Tests with one fixed point may miss comparisons with two moving points. |
 | [L87](../../../lemmas/topology/L87-circuit.md) · Proof draft | [A64 · A square from a circuit of comparison points](notes/circuit.md) | Forces a distinguished square when two comparison points travel with a boundary point of nonzero winding. | An isosceles right triangle fails all six circuit tests. |
+| [L88](../../../lemmas/topology/L88-common.md) · Proof draft | [A65 · A common winding index for two completed corners](notes/common.md) | Forces spanning strict chords and single contacts with equal winding indices and a trivial connector word. | The common index can be arbitrary in the formal parity data. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
