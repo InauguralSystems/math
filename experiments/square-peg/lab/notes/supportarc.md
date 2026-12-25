@@ -87,7 +87,7 @@ The maximum of $X^2+Y^2$ on this clipped rectangle in the first quadrant occurs 
 
 ## 5. Consequences for the signed degrees
 
-The diameter and convex alternatives of the claim follow by `2–4. Under any of the three hypotheses all nonpreferred refined degrees vanish. Sum at a fixed gap, where there are only finitely many classes. We have $M_{x'}=M_{y'}=M_{z'}=0$ and $M_e=m_e(I)$ for $e=x,y,z$. Apply A60 (1) to get the displayed formula and the continuation assertions.
+The diameter and convex alternatives of the claim follow by Sections 2–4. Under any of the three hypotheses all nonpreferred refined degrees vanish. Sum at a fixed gap, where there are only finitely many classes. We have $M_{x'}=M_{y'}=M_{z'}=0$ and $M_e=m_e(I)$ for $e=x,y,z$. Apply A60 (1) to get the displayed formula and the continuation assertions.
 
 A weaker test is also informative. If every arc fails both adjacent tests, for instance because all have diameter below $(\sqrt2-1)L$, any nonpreferred class contributing nonzero degree must have its forced vertex $E$ at an **acute** angle. A right vertex would have two incident sides. For an acute vertex, the only possible nonzero entries are the diagonal and the side not incident to $E$, with opposite signs. This follows by eliminating the incident side and using the same end sum. In particular a class with all three vertices forced off supports by §1 contributes nothing in this case.
 

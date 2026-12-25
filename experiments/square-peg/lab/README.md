@@ -82,6 +82,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can a cover ignore backtracking in a central disk? | `python3 shells.py examples/shells.json --witness` | [Annulus tests](SHELLS.md), a lower bound and an exact ordered square. |
 | How do both traversal orders contribute to the interior degree? | `python3 orders.py examples/orders.json --all --squares` | [Six signed comparisons](ORDERS.md) including local square degrees at polygon vertices. |
 | Can one nonsupport arc contain a fixed vertex of a spanning family? | `python3 supportarc.py examples/supportarc.json` | [Exact convex tests](SUPPORTARC.md) with rational witnesses and infeasibility certificates. |
+| Which arc contributes when the total degree cancels? | `python3 insertions.py examples/insertions.json` | [Eighteen signed comparisons](INSERTIONS.md) with independent square labelings. |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -167,6 +168,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L82](../../../lemmas/geometry/L82-shells.md) · Proof draft | [A59 · A square from tests on outer annuli](notes/shells.md) | Forces an ordered square with a side bound from windows that leave their central disks unrestricted. | A qualifying cover has yet to be found for arbitrary Jordan traversals. |
 | [L83](../../../lemmas/topology/L83-orders.md) · Proof draft | [A60 · Interior contacts in a fixed traversal order](notes/orders.md) | Separates signed interior contact degrees by the position of the third boundary point and compares them to all six square orders. | The forced order can depend on the side. At a single polygon gap both orders may have odd degree. |
 | [L84](../../../lemmas/geometry/L84-supportarc.md) · Proof draft | [A61 · Convex constraints on interior contact degrees](notes/supportarc.md) | Forces all nonzero interior degrees onto the preferred lift under bounds on nonsupport arcs or three sharp supports. | A spanning preferred family remains possible. The hull tests allow collapsed completions. |
+| [L85](../../../lemmas/topology/L85-insertions.md) · Proof draft | [A62 · Signed square counts by insertion arc](notes/insertions.md) | Splits the six signed degrees by insertion arc and rules out every rooted contribution except the distinguished positive one under L84’s geometric tests. | Signed cancellation leaves individual square counts undetermined. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
