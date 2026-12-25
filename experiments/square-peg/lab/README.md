@@ -6,7 +6,7 @@ Use these tools to find and inspect square vertices on polygonal paths, check su
 
 **Scope.** An exact witness proves existence on the supplied polygonal paths. The [research notes](#research-notes) are proof drafts. No computation here resolves the conjecture for arbitrary Jordan curves.
 
-**Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [A14](notes/fibres.md) gives a sufficient condition based on the number of visits to circles. [Run the finite checks](RADIAL.md) on the sample profiles.
+**Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [A14](notes/fibres.md) gives a sufficient condition based on the number of visits to circles. [Run the finite checks](RADIAL.md) on the sample profiles. [A15](notes/endpoint.md) gives a second approach using angular changes about boundary points.
 
 ## Inspect squares
 
@@ -35,6 +35,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How many inner passages occur? | `python3 crossings.py examples/crossings.json` | [Count passages](RADIAL.md#counting-inner-passages) and test narrow bursts |
 | Where is the narrow burst? | `python3 concentrate.py examples/concentrate.json` | [Subdivision](RADIAL.md#locating-a-burst) and finite comparisons |
 | How far apart are visits to one circle? | `python3 fibres.py examples/fibres.json` | [Equal-radius spreads](RADIAL.md#equal-radii) and first-visit oscillation |
+| What is the winding of a chord closure? | `python3 endpoint.py examples/endpoint.json` | [Visible point and endpoint angles](ENDPOINT.md) compared to a direct count |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -73,6 +74,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L35](../../../lemmas/analysis/L35-inner-passages.md) · Proof draft | [A12 · Inner passages](notes/crossings.md) | Two starting radii force distinct passages below a narrow burst. | The finite bound depends on the passage count and the burst width. |
 | [L36](../../../lemmas/analysis/L36-summing-passages.md) · Proof draft | [A13 · Summing costs](notes/summation.md) | Concentration and variation control the sum of passage costs for return exponents below one. | Requires weighted radial variation. |
 | [L37](../../../lemmas/analysis/L37-equal-radii.md) · Proof draft | [A14 · Equal radii](notes/fibres.md) | Control spread on each circle or use a square-integrable upper bound on visits. | Arbitrary curves can have many visits on small scales. |
+| [L38](../../../lemmas/analysis/L38-endpoint-winding.md) · Proof draft | [A15 · Endpoint winding](notes/endpoint.md) | An endpoint identity and conformal approximation give a summability test on all Jordan curves. | Requires uniform angular bounds over boundary centers. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
