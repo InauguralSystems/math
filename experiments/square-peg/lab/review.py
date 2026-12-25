@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117–A120. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -880,6 +880,34 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "graphends":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.96}\begin{document}")
+        preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
+        body += r"""
+\subsection{6. An exact check with two controls}
+The example uses the six vertices of A81 in order
+\[
+ (9,11),\ (9,4),\ (12,18),\ (5,9),\ (7,0),\ (7,2).
+\]
+The clock assigns one unit to each edge and six units to a lap.
+Use $h=53/913344$ laps for the first test. Both side contacts have
+forward windings $(1,1)$ and fail the test at $U$. Each of the ten
+diagonal contacts has both changes at $P$ equal to $+\pi/4$.
+
+At $h=8/29$ the diagonal count still vanishes. Two selected contacts
+give opposite signs, each with lifted changes $\pi/4,-7\pi/4$.
+At $h=13/29$ there is one selected side contact of sign $+1$.
+The original support loop gives $S=0,D=1$. This polygon has squares,
+so the counts need not transfer between loops.
+
+Run these checks from the lab directory.
+\begin{verbatim}
+python3 graphends.py examples/graphends.json --details
+python3 graphends.py examples/graphends.json --gap 8/29
+python3 graphends.py examples/graphends.json --gap 13/29
+python3 -m unittest -v test_graphends
+\end{verbatim}
+"""
     if name == "thirdtime":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         third_diagram(work/"third-example.pdf")
@@ -2729,8 +2757,85 @@ def phase_cover(c, starts):
 
 
 
+GRAPHENDS = (("graphends", "Stromquist’s theorem at the two ends"),)
+
+
+def graphends_cover(c, starts):
+    """A121. Projected width on the side loop and the missing ray at P."""
+    from json import loads
+    import graphends
+
+    data = loads((ROOT/"examples"/"graphends.json").read_text())
+    result = graphends.check(data)
+    assert all(result[k]["covered"] and result[k]["selected"] == 0 for k in "SD")
+    frame(c, "A121", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Stromquist’s theorem at the two ends", 25, "Helvetica-Bold")
+    line(c, 66, 659, "One shrinking chord, two ways to exclude a contact", 17, "Times-Italic", TEAL)
+    rule(c, 638)
+    line(c, 66, 606, "01    /    The side at 1 - h", 14, "Helvetica-Bold")
+    line(c, 324, 606, "02    /    The diagonal at h", 14, "Helvetica-Bold")
+
+    def segment(p, q, color, width=1.4, dashed=False):
+        c.setStrokeColor(color)
+        c.setLineWidth(width)
+        c.setDash([4, 3] if dashed else [])
+        c.line(*p, *q)
+        c.setDash([])
+
+    def square(points, offsets):
+        for j, p in enumerate(points):
+            segment(p, points[(j+1) % 4], RUST, 1.5)
+        for p, name, (x, y) in zip(points, "UPQR", offsets):
+            c.setFillColor(RUST)
+            c.circle(*p, 3.0, fill=1, stroke=0)
+            line(c, p[0]+x, p[1]+y, name, 11, "Helvetica-Bold", RUST)
+
+    arc = [(116, 551), (138, 522), (171, 435), (187, 484), (216, 551)]
+    _closed_shape(c, [arc[0], arc[2], arc[4]], "#E1F2EF", "#98C8C5")
+    for p, q in zip(arc, arc[1:]):
+        segment(p, q, TEAL, 2.6)
+    for x in (116, 216):
+        segment((x, 574), (x, 426), INK, .8, True)
+    square([(216, 551), (116, 551), (116, 451), (216, 451)],
+           [(7, 5), (-16, 5), (-17, -10), (8, -10)])
+    line(c, 148, 571, "width", 11, "Times-Italic", TEAL)
+
+    _closed_shape(c, [(347, 519), (429, 437), (511, 519), (511, 580), (347, 580)],
+                  "#E1F2EF", "#E1F2EF")
+    segment((347, 519), (429, 437), TEAL, 5)
+    segment((429, 437), (511, 519), TEAL, 5)
+    segment((429, 437), (429, 414), INK, 1.1, True)
+    segment((429, 437), (429, 557), TEAL, 1.1, True)
+    square([(369, 497), (429, 437), (489, 497), (429, 557)],
+           [(-14, -8), (-14, -10), (9, -8), (6, 5)])
+    line(c, 440, 414, "cut", 10, "Times-Italic")
+    line(c, 66, 384, "The short arc runs from P to U.", 13, "Times-Roman")
+    line(c, 66, 366, "Q and R span its entire width.", 13, "Times-Roman")
+    line(c, 66, 348, "R cannot be strictly inside its hull.", 13, "Times-Roman")
+    line(c, 324, 384, "The short arc runs from U to Q.", 13, "Times-Roman")
+    line(c, 324, 366, "The disk above the graph misses", 13, "Times-Roman")
+    line(c, 324, 348, "the downward ray at P.", 13, "Times-Roman")
+    rule(c, 321)
+    line(c, 66, 289, "Exact check on the six-vertex polygon of A81", 15, "Helvetica-Bold")
+    line(c, 66, 261, "The tool certifies whole intervals. The last two columns use the same small h.", 12.7,
+         "Times-Roman")
+    for x, title in [(66, "Test"), (192, "Certified through h"), (362, "Contacts"), (468, "Selected")]:
+        line(c, x, 228, title, 10.5, "Helvetica-Bold", TEAL)
+    for key, name, y in [("S", "Good side", 203), ("D", "Bad diagonal", 180)]:
+        for x, val in [(66, name), (192, result["certified_through"][key]), (362, result[key]["contacts"]),
+                       (468, result[key]["selected"])]:
+            line(c, x, y, str(val), 12.5, "Helvetica")
+    rule(c, 157)
+    line(c, 66, 130, "The parity contradiction uses the hypothesis that the curve has no square.", 13, "Times-Roman")
+    line(c, 66, 111, "Only under that hypothesis may the two counts be transferred freely between loops.", 13,
+         "Times-Roman")
+    line(c, 66, 73, f"Page {starts[0]}    /    The two lifts, the convex hull and the local graph argument", 11.3,
+         "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -2783,6 +2888,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if graphends:
+        selection, first = GRAPHENDS, 121
+        title_text, draw_cover = "Stromquist’s theorem at the two ends", graphends_cover
     if phase:
         selection, first = PHASE, 117
         title_text, draw_cover = "A degree that needs no observer", phase_cover
@@ -2847,6 +2955,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--graphends", action="store_true", help="Typeset A121")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends)
