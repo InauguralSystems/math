@@ -2,9 +2,11 @@
 
 Status: Proof draft
 
-Use these tools to find and inspect square vertices on polygonal paths, check sufficient geometric conditions and test restrictions on a proposed sweep of chords. The numerical tools need only Python 3.10 or later and its standard library.
+Use these tools to find and inspect square vertices on polygonal paths, check sufficient geometric conditions and test restrictions on a proposed sweep of chords. The numerical tools need only Python 3.10 or later and its standard library. The optional PDF builder uses additional software.
 
 **Scope.** An exact witness proves existence on the supplied polygonal paths. The [research notes](#research-notes) are proof drafts. No computation here resolves the conjecture for arbitrary Jordan curves.
+
+**Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [Run the finite checks](RADIAL.md) on three sample profiles.
 
 ## Inspect squares
 
@@ -29,6 +31,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Does square parity survive a redraw? | `python3 persistence.py examples/box.json --subdivisions 2` | [Uniform error in matching time](notes/persistence.md) with a squared side bound |
 | Can a square cover a particular observer? | `python3 directional.py examples/box.json --sectors` | [Four-ray test](notes/directional.md) for circumdisk coverage and minimum size |
 | Does a winding burst suffice? | `python3 radial.py examples/burst.json` | [Exact lift checks](RADIAL.md) for a piecewise affine angle in squared radius |
+| What if the radius reverses? | `python3 returns.py examples/returns.json` | [Return angles](RADIAL.md#allowing-the-radius-to-reverse) and first-hit intervals |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -63,8 +66,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L31](../../../lemmas/analysis/L31-tangent-products.md) · Proof draft | [A8 · Tangent products](notes/tangent.md) | Area integrals force cancellations for disjoint separating families, with additional tests for polygons and regular curves. | Separation alone has not been shown to force cyclic invariance. |
 | [L32](../../../lemmas/analysis/L32-isolated-winding.md) · Proof draft | [A9 · Isolated burst](notes/recurrence.md) | Simultaneous angular equations on an ordered simplex and a telescoping estimate force a square if the middle oscillation dominates the outer oscillation. | Assumes a radial arm reaching the origin. |
 | [L33](../../../lemmas/analysis/L33-radial-growth.md) · Proof draft | [A10 · Radial growth](notes/radial.md) | A9 and outward iteration bound the angle on square-free radial arms. With Asano–Ike this gives squares on finite concatenations as specified there. | An arbitrary arc may return to the same radius many times. |
+| [L34](../../../lemmas/analysis/L34-radial-returns.md) · Proof draft | [A11 · Radial returns](notes/returns.md) | An ordered fixed point construction and cancellation on completed excursions extend A10 to some nonmonotone radii. | Requires bounds on the angle during returns and on the variation of a power of the radius. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
+
+## Build the review PDF
+
+Run `python3 review.py review.pdf` from the lab directory to typeset A9 through A11 and the review checklist. This optional command uses Pandoc, pdfLaTeX with Latin Modern, amsmath, amssymb, microtype, xcolor, titlesec, geometry and hyperref, plus the Python packages ReportLab and pypdf. It uses Liberation fonts for the cover when available. The input is the three Markdown files in `notes/` and the guide text and diagram in [review.py](review.py). Rebuilding replaces the named PDF. Read it before sharing. The builder is separate from the numerical test suite.
 
 ## Replay
 

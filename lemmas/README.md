@@ -39,5 +39,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L31 | [Tangent restrictions on separating square families](analysis/L31-tangent-products.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L8](topology/L08-separating-families.md) |
 | L32 | [An isolated burst of winding on a radial arm](analysis/L32-isolated-winding.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
 | L33 | [Angular growth on square-free radial arms](analysis/L33-radial-growth.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L24](geometry/L24-three-annuli.md), [L32](analysis/L32-isolated-winding.md) |
+| L34 | [Radial returns with controlled angular change](analysis/L34-radial-returns.md) | Proof draft | [L32](analysis/L32-isolated-winding.md), [L33](analysis/L33-radial-growth.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

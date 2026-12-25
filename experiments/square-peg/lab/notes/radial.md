@@ -106,4 +106,4 @@ with the corresponding smooth angle. The error of the cutoff in the expression i
 
 Finally, if a Jordan curve of the stated class were square-free then all its radial pieces would be Liouville regular. Use [Asano–Ike on concatenation](https://arxiv.org/abs/2609.11598), Proposition 2.7, and [their rectangle theorem](https://arxiv.org/abs/2412.21057), Theorem 1.3 at angle $\pi/2$, to obtain a contradiction.
 
-**Open step.** No reduction of arbitrary Jordan arcs to these pieces is known here. Section 1 uses the single-valued angle at $y=a+b-x$ and section 2 uses the continuous radius parametrization up from zero in A9.
+**Open step.** No reduction of arbitrary Jordan arcs to these pieces is known here. Section 1 uses the single-valued angle at $y=a+b-x$ and section 2 uses the continuous radius parametrization up from zero in A9. [A11](returns.md) permits returns with additional quantitative hypotheses.
