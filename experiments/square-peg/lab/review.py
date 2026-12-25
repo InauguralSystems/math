@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88 A89–A96 or A97. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96 or A97–A98. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -663,17 +663,22 @@ python3 threeinside.py examples/threeinside.json
 \end{verbatim}
 """
 
-    if name == "seam":
+    if name == "potential":
         body += r"""
-\subsection{Reproducing the example}
+\subsection{Reproducing the examples}
 Run from the square peg lab directory.
 \begin{verbatim}
 python3 seam.py examples/seam.json
+python3 potential.py examples/potential.json
 \end{verbatim}
 """
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "potential":
+        for start in (r"\subsection{1. The potential", "Use the support", r"\subsection{3. When",
+                      r"\subsection{4. Consequences", r"\subsection{6. Two times"):
+            body = body.replace(start, r"\clearpage " + start)
     if name == "seam":
         for start in ("Consequently two readings", "For each component use the readings",
                       r"\subsection{8. All intervals", r"\subsection{9. When"):
@@ -1794,7 +1799,8 @@ def exchange_cover(c, starts):
         "Test all three opposite counts by moving two contacts inside."])
 
 
-COLLAPSE = (("seam", "The order of collapse times"),)
+COLLAPSE = (("seam", "The order of collapse times"),
+            ("potential", "The angular labels of a required charge"))
 
 
 def collapse_cover(c, starts):
@@ -1802,9 +1808,9 @@ def collapse_cover(c, starts):
     from json import loads
     import seam
 
-    frame(c, "A97", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A97 – A98", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 696, "Where the contacts collapse", 27, "Helvetica-Bold")
-    line(c, 66, 667, "The order of the limits on a Jordan curve", 16, "Times-Italic", TEAL)
+    line(c, 66, 667, "The order of the limits and the angular labels of observer charges", 16, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"seam.json").read_text())
     r = seam.check(data)["reversal"]
     assert r["shift_second"] == 0
@@ -1947,6 +1953,6 @@ if __name__ == "__main__":
     volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
-    volumes.add_argument("--collapse", action="store_true", help="Typeset A97")
+    volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A98")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse)

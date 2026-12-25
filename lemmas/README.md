@@ -126,5 +126,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L118 | [One gap for all bad diagonal counts](topology/L118-onegap.md) | Proof draft | [L101](topology/L101-localize.md), [L104](topology/L104-route.md) |
 | L119 | [One arc for all three bad vertices](topology/L119-threeinside.md) | Proof draft | [L101](topology/L101-localize.md), [L104](topology/L104-route.md), [L118](topology/L118-onegap.md) |
 | L120 | [The order of collapse times](topology/L120-seam.md) | Proof draft | [L104](topology/L104-route.md), [L118](topology/L118-onegap.md), [L119](topology/L119-threeinside.md) |
+| L121 | [The angular labels of a required charge](topology/L121-potential.md) | Proof draft | [L97](topology/L97-bridge.md), [L102](topology/L102-charged.md), [L103](topology/L103-formal.md), [L104](topology/L104-route.md), [L108](geometry/L108-faces.md), [L118](topology/L118-onegap.md), [L119](topology/L119-threeinside.md), [L120](topology/L120-seam.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

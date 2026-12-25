@@ -1,0 +1,8 @@
+{
+  "status": "Proof draft",
+  "test": "A98",
+  "lemma": "L121",
+  "twist": -1,
+  "word": ["Kx","Mx","-Tz","-Mx","Mz","Lx","-Mz","-Lx","Tz","Kz","-Kx","-Kz"],
+  "split": {"diagonal":"K","side-":"L","side+":"T"}
+}
