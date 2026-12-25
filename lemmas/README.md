@@ -121,5 +121,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L113 | [Changing color on each arm of a diameter](topology/L113-color.md) | Proof draft | [L83](topology/L83-orders.md), [L105](topology/L105-split.md), [L108](geometry/L108-faces.md), [L111](geometry/L111-farthest.md), [L112](topology/L112-crossarms.md) |
 | L114 | [Two marks with information on just one arm](geometry/L114-onearm.md) | Proof draft | [L112](topology/L112-crossarms.md) |
 | L115 | [A square from one graph at each of two marks](geometry/L115-shear.md) | Proof draft | [L114](geometry/L114-onearm.md) |
+| L116 | [Graph arms at the closed 45-degree bound](geometry/L116-limitmap.md) | Proof draft | [L115](geometry/L115-shear.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
