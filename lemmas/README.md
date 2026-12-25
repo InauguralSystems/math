@@ -112,5 +112,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L104 | [The parity question on one loop of chords](topology/L104-route.md) | Proof draft | [L83](topology/L83-orders.md) |
 | L105 | [Three fixed right angles and a diameter](topology/L105-split.md) | Proof draft | [L83](topology/L83-orders.md), [L104](topology/L104-route.md) |
 | L106 | [One charged component over two buried arcs](topology/L106-confined.md) | Proof draft | [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md), [L101](topology/L101-localize.md), [L102](topology/L102-charged.md), [L104](topology/L104-route.md) |
+| L107 | [Locating a square from the split counts](topology/L107-arcindex.md) | Proof draft | [L64](topology/L64-lifts.md), [L77](topology/L77-suffix.md), [L83](topology/L83-orders.md), [L105](topology/L105-split.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

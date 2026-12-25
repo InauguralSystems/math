@@ -104,6 +104,7 @@ For your own data, use one or more input files in the same command. The renderer
 | What is the remaining parity question? | `python3 route.py examples/route.json` | [Loop checker and scope](ROUTE.md) |
 | Can three fixed right angles force a square? | `python3 split.py examples/split.json` | [Exact rectangle degrees](SPLIT.md) |
 | Can two bad vertices share a charged component? | `python3 confined.py examples/confined.json` | [Charge and support tests](CONFINED.md) |
+| Which squares wind around the arc labels? | `python3 arcindex.py examples/arcindex.json` | [Walk winding and exact witnesses](ARCINDEX.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -211,6 +212,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L104](../../../lemmas/topology/L104-route.md) · Proof draft | [A81 · The parity question on one loop of chords](notes/route.md) | The square-free hypothesis forces opposite parities on one loop built from three supports. | An independent derivation of equal parities would settle the conjecture and remains open. |
 | [L105](../../../lemmas/topology/L105-split.md) · Proof draft | [A82 · Three fixed right angles and a diameter](notes/split.md) | On a square-free curve three marks chosen using a diameter force odd total degree of split contacts. | An odd total by itself is inconclusive. |
 | [L106](../../../lemmas/topology/L106-confined.md) · Proof draft | [A83 · One charged component over two buried arcs](notes/confined.md) | Two bad vertices with a nonzero count force one charged component confined in both coordinates and a strict diameter bound. | One bad vertex may still contribute. |
+| [L107](../../../lemmas/topology/L107-arcindex.md) · Proof draft | [A84 · Locating a square from the split counts](notes/arcindex.md) | An even split sum forces a square winding around the regular polygon of arc labels, with a positive size bound. | The sum can be odd. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
