@@ -100,5 +100,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L92 | [Equal harmonic measures in a prescribed order](topology/L92-strip.md) | Proof draft | [L88](topology/L88-common.md) |
 | L93 | [Simultaneous prefix comparisons at two pointed ends](geometry/L93-tandem.md) | Proof draft | [L89](geometry/L89-tips.md) |
 | L94 | [The quarter-turn surface and a balance law on strict diagonals](topology/L94-balance.md) | Proof draft | [L79](topology/L79-fiber.md), [L87](topology/L87-circuit.md), [L90](topology/L90-observer.md), [L91](topology/L91-itinerary.md) |
+| L95 | [Three contact counts on one strict diagonal component](topology/L95-prism.md) | Proof draft | [L83](topology/L83-orders.md), [L90](topology/L90-observer.md), [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
