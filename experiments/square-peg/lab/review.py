@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A113. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,29 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "squareflux":
+        flux_diagram(work/"translations.pdf")
+        body = body.replace("There is also a formula involving", r"\newpage There is also a formula involving")
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        body += r"""
+\subsection{5. Comparing two exact calculations}
+Take the polygon with vertices $(0,0),(7,0),(7,2),(4,2),(4,5),(0,5)$
+in that order. The direction is $(3/5,4/5)$ and the side has length
+one. Each outline is the region of translations $p$ for which one
+particular corner lies in the polygon. The original polygon is
+outlined in dark blue.
+
+\includegraphics[width=\linewidth]{translations.pdf}
+
+The two boundary fluxes are $291/25$ and $841/50$. Their difference
+is $259/50$, exactly half the shaded area on the right.
+At cutoff zero both fluxes equal the whole polygon area, $26$.
+
+\begin{verbatim}
+python3 squareflux.py examples/squareflux.json --details
+python3 -m unittest -v test_squareflux
+\end{verbatim}
+"""
     if name == "areaprofile":
         body += r"""
 \subsection{Reproducing the recursion}
@@ -2254,14 +2277,55 @@ def outside_cover(c, starts):
          13, "Times-Italic", RUST)
 
 
-AREA = (("areaprofile", "An area bound from angles away from the square"),)
+AREA = (("areaprofile", "An area bound from angles away from the square"),
+        ("squareflux", "The same disk at four corners"))
+
+
+def flux_diagram(path):
+    """Plot the cells with four or exactly three occupied vertices from A113."""
+    from itertools import pairwise, product
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from endpoint import direct_winding, point
+
+    data = loads((ROOT/"examples"/"squareflux.json").read_text())
+    x, y = point(data["direction"])
+    shifts = [(0, 0), (x, y), (x-y, x+y), (-y, x)]
+    assert data["side"] == "1"
+    poly = list(map(tuple, data["polygon"]))
+    grid = [sorted({p[k]-u[k] for p in poly for u in shifts}) for k in (0, 1)]
+    c = Canvas(str(path), pagesize=(470, 203))
+    c.setLineJoin(1)
+
+    def xy(z, panel):
+        return 28+panel*242+23*float(z[0]), 55+23*float(z[1])
+
+    totals = [0, 0]
+    for (a, b), (d, e) in product(*map(pairwise, grid)):
+        count = sum(bool(direct_winding(poly, ((a+b)/2+s, (d+e)/2+t))) for s, t in shifts)
+        if count >= 3:
+            panel = 4-count
+            totals[panel] += (b-a)*(e-d)
+            c.setFillColor("#8ACEC0" if panel == 0 else "#F2B599")
+            c.rect(*xy((a, d), panel), 23*float(b-a), 23*float(e-d), fill=1, stroke=0)
+    for panel, title in enumerate(("All four corners", "Exactly three corners")):
+        left = 4+panel*242
+        line(c, left, 184, title, 12, "Helvetica-Bold", TEAL if panel == 0 else RUST)
+        line(c, left, 4, f"Translation area    {totals[panel]}", 10.5, "Helvetica-Bold")
+        for j, (s, t) in enumerate(shifts[::-1]):
+            points = [xy((a-s, b-t), panel) for a, b in poly]
+            c.setStrokeColor(INK if j == 3 else "#557780")
+            c.setLineWidth(1.4 if j == 3 else .55)
+            for a, b in pairwise(points+points[:1]):
+                c.line(*a, *b)
+    c.save()
 
 
 def area_cover(c, starts):
     """Proof draft. Retained angular bounds of A112 section 4."""
     from math import atan, pi, tan
 
-    frame(c, "A112", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A112 – A113", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "Area and the square angle", 27, "Helvetica-Bold")
     line(c, 66, 663, "What can be proved without assuming a square?", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2301,7 +2365,8 @@ def area_cover(c, starts):
     rule(c, 124)
     line(c, 66, 97, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 75, "The general square peg problem remains open.", 12.5, "Times-Italic", RUST)
+    line(c, 66, 75, f"Page {starts[1]}    /    An elementary area identity from four translated copies", 11.7,
+         "Helvetica-Bold", TEAL)
 
 
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
@@ -2418,6 +2483,6 @@ if __name__ == "__main__":
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
-    volumes.add_argument("--area", action="store_true", help="Typeset A112")
+    volumes.add_argument("--area", action="store_true", help="Typeset A112–A113")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area)

@@ -141,5 +141,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L133 | [Reading both parities from the exterior diagonal](topology/L133-splitpole.md) | Proof draft | [L104](topology/L104-route.md), [L131](topology/L131-outside.md) |
 | L134 | [Exterior sides through every interior point](topology/L134-sight.md) | Proof draft | [L104](topology/L104-route.md), [L131](topology/L131-outside.md) |
 | L135 | [An area bound from angles away from the square](analysis/L135-areaprofile.md) | Proof draft | — |
+| L136 | [The same disk at four corners](analysis/L136-squareflux.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
