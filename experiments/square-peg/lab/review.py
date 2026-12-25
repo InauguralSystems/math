@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59 or A60–A67. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67 or A68–A75. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -98,7 +98,7 @@ def shell_diagram(path):
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS}:
+    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\[\]\n]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
@@ -568,6 +568,54 @@ python3 circuit.py examples/circuit.json
 python3 common.py examples/common.json
 python3 tips.py examples/tips.json --witness
 python3 observer.py examples/observer.json
+\end{verbatim}
+"""
+
+    if name == "secant":
+        body += r"""
+\clearpage
+\subsection{Review guide for A68–A75}
+\textbf{A68 and A71.} Check the orientation of entry through the
+two-sided observer surface. On the product of two solid tori,
+verify that the two hit conditions cannot coincide along a sufficiently
+small inward perturbation of a compact square-free homotopy.
+Distinguish the cancellations allowed in the combined list from
+those in either projection. For the balance matrix, follow one
+crossing through the two coordinate systems. Why does changing
+the diagonal order reverse one degree sign?
+
+\textbf{A72.} In the cover example, keep the six components separate.
+Compare a signed entry at each red pair with its degree using the
+two indicated time variables. Check compactness on the truncated
+chronological simplex and the order of the limits. The label for
+a strict component is assigned at positive collar width.
+
+\textbf{A69 and A74.} At a single contact compare the floor of the
+real strip direction with the integer in A65. Verify both angle
+tables under transposition, including the turn added when a time
+wraps. For the zero-defect parity identity, separate the two kinds
+of nonzero supported tuple. Determine which sign the maximum
+test has at each of the three kinds of single contact.
+
+\textbf{A70, A73 and A75.} Follow the two exits from a rectangle
+of prefixes. What changes if the third vertex is only in the
+appropriate convex hull? In the oscillatory example check both
+chords bracketing the added point. In A75 verify why the ray
+cannot hit the closing segment and why the opposite step has
+exactly the prescribed width. Check the strict excess at the
+threshold in the tests.
+
+\subsection{Reproducing the examples}
+Run these commands from the square peg lab directory.
+\begin{verbatim}
+python3 itinerary.py examples/itinerary.json
+python3 strip.py examples/strip.json
+python3 tandem.py examples/tandem.json --witness
+python3 balance.py examples/balance.json
+python3 prism.py examples/prism.json
+python3 stagger.py examples/stagger.json --witness
+python3 bridge.py examples/bridge.json
+python3 secant.py examples/secant.json --witness
 \end{verbatim}
 """
 
@@ -1375,7 +1423,85 @@ def orders_cover(c, starts):
          12, "Times-Italic", RUST)
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False):
+DIAGONALS = (("itinerary", "Reading the observer cycles along a moving side"),
+             ("strip", "Equal harmonic measures in a prescribed order"),
+             ("tandem", "Simultaneous prefix comparisons at two pointed ends"),
+             ("balance", "A balance law on strict diagonals"),
+             ("prism", "Three contact counts on one strict diagonal component"),
+             ("stagger", "Staggered peaks and the need for an actual third contact"),
+             ("bridge", "Reading the side cut on diagonal components"),
+             ("secant", "Equal horizontal steps on opposite arms"))
+
+
+def diagonals_cover(c, starts):
+    """Proof draft. One transposition pair in A72's exact pentagon."""
+    from json import loads
+    import prism
+
+    frame(c, "A68 – A75", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 697, "Sides and diagonals", 31, "Helvetica-Bold")
+    line(c, 66, 669, "Contact counts and geometric tests for inscribed squares", 16,
+         "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"prism.json").read_text())
+    result = prism.check(data)
+    poly = data["polygon"] + data["polygon"][:1]
+    hits = [h for h in result["hits"] if h["component"] == 0]
+    assert [(h["gap"], h["entry"]) for h in hits] == [("x", 1), ("z", -1), ("y", 1)]
+    line(c, 66, 634, "A72    /    One component, three half-lap tests", 11, "Helvetica-Bold", TEAL)
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    for j, hit in enumerate(hits):
+        u, _, q = hit["times"]
+        pts = [prism._at(poly,t) for t in hit["times"]] + [prism._right(poly,(u,q),-1)]
+
+        def xy(p):
+            return 78+167*j+15.2*float(p[0]), 506+15.2*float(p[1])
+
+        for shape, border, color in [(poly, INK, "#F2F5F6"), (pts, TEAL, "#CDE9E6")]:
+            path = c.beginPath()
+            path.moveTo(*xy(shape[0]))
+            for p in shape[1:]:
+                path.lineTo(*xy(p))
+            path.close()
+            c.setStrokeColor(border)
+            c.setFillColor(color)
+            c.setLineWidth(1.3)
+            c.drawPath(path, fill=1, stroke=1)
+        a,b = [(0,1), (1,2), (0,2)][j]
+        c.setStrokeColor(RUST)
+        c.setLineWidth(2.3)
+        c.line(*xy(pts[a]), *xy(pts[b]))
+        for i, p in enumerate(pts):
+            c.setFillColor(RUST if i in (a,b) else TEAL)
+            c.circle(*xy(p), 3.2, fill=1, stroke=0)
+        label = ["Side UP    /    +1", "Side PQ    /    –1", "Diagonal UQ    /    +1"][j]
+        line(c, 90+164*j, 482, label, 10.5, "Helvetica-Bold", RUST)
+    line(c, 66, 456, "The red endpoints are half a lap apart. The signed counts add to +1 here and to –1",
+         12, "Times-Roman")
+    line(c, 66, 441, "on the component with reversed diagonals. Combining the two hides the obstruction.",
+         12, "Times-Roman")
+    rule(c, 425)
+    for j, ((_, title), desc) in enumerate(zip(DIAGONALS, [
+            "Retain the order of two lists of boundary crossings on every side loop.",
+            "Find a strict family with both interior points on one arc of a disk chart.",
+            "Compare the two initial portions of the arms at a common level.",
+            "Use an interior loop to constrain the signed counts at a single observer.",
+            "Track three prescriptions as a right vertex approaches the boundary.",
+            "Separate exact contacts from conditions on convex hulls.",
+            "Relate the parity on sides to a test on diagonals.",
+            "Compare secants with the same horizontal width on two folded arms."], strict=True)):
+        y = 403-38*j
+        line(c, 66, y, f"A{68+j}", 10.5, "Helvetica-Bold", TEAL)
+        line(c, 106, y, title, 12.5, "Helvetica-Bold")
+        line(c, 106, y-15, desc, 11.4, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 105)
+    line(c, 66, 83, "These arguments need independent review. The general question remains open.",
+         12, "Times-Italic", RUST)
+
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1404,6 +1530,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if orders:
         selection, first = ORDERS, 60
         title_text, draw_cover = "Circuits and inscribed squares", orders_cover
+    if diagonals:
+        selection, first = DIAGONALS, 68
+        title_text, draw_cover = "Sides and diagonals", diagonals_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1457,5 +1586,6 @@ if __name__ == "__main__":
     volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A53")
     volumes.add_argument("--contacts", action="store_true", help="Typeset A54 through A59")
     volumes.add_argument("--orders", action="store_true", help="Typeset A60 through A67")
+    volumes.add_argument("--diagonals", action="store_true", help="Typeset A68 through A75")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals)

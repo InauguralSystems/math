@@ -103,5 +103,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L95 | [Three contact counts on one strict diagonal component](topology/L95-prism.md) | Proof draft | [L83](topology/L83-orders.md), [L90](topology/L90-observer.md), [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md) |
 | L96 | [Staggered peaks and the need for an actual third contact](geometry/L96-stagger.md) | Proof draft | [L89](geometry/L89-tips.md), [L93](geometry/L93-tandem.md) |
 | L97 | [Reading the side cut on diagonal components](topology/L97-bridge.md) | Proof draft | [L88](topology/L88-common.md), [L92](topology/L92-strip.md), [L95](topology/L95-prism.md) |
+| L98 | [Equal horizontal steps on opposite arms](geometry/L98-secant.md) | Proof draft | [L89](geometry/L89-tips.md), [L93](geometry/L93-tandem.md), [L96](geometry/L96-stagger.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
