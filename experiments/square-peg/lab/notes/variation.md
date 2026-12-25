@@ -2,6 +2,8 @@
 
 Status: Proof draft
 
+[Jandhyala, Theorem 1.1 and §3](https://hexagonmath.org/pdf/2612.02851v1) also gives the complementary variation result and the excursion estimate by a global convex hull bound. Section 4 below restricts the hull sum to subarcs meeting one common line. See also [A26](slices.md) for an alternative using the order of visits.
+
 This uses simple polygonal interpolations and the Asano–Ike rectangle theorem. It needs no rate on winding or radial returns. The area estimate exploits simplicity of each excursion from a line, even when the return chord crosses the path many times.
 
 ## Claim
