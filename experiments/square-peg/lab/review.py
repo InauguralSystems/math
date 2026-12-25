@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A113. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A114. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,30 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "twogreen":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.965}\begin{document}")
+        preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
+        body += r"""
+\subsection{5. Three exact calculations on a polygon}
+Take the polygon $(0,0),(8,0),(8,6),(5,3),(0,6)$ and the diagonal
+test with
+\[
+ B=(13/4,15/4)\times(9/4,11/4),\qquad G=(2,5)\times(-4,-1).
+\]
+The following calculations give the same signed area.
+\begin{itemize}
+\item At $P=(11/3,23/9)$ the only selected pair of clocks in edge
+units is $(7/9,5/36)$. It contributes $-1$, giving $-|B|=-1/4$.
+\item Integrating on the clipped original edge pairs gives $-1/4$.
+\item On the box boundaries the nonzero terms in (5) are
+$5/8,-1/16,-3/4,-1/16$, with sum $-1/4$.
+\end{itemize}
+Changing $G$ to $(6,9)\times(0,4)$ gives degree $+1$.
+\begin{verbatim}
+python3 twogreen.py examples/twogreen.json --details
+python3 -m unittest -v test_twogreen
+\end{verbatim}
+"""
     if name == "squareflux":
         flux_diagram(work/"translations.pdf")
         body = body.replace("There is also a formula involving", r"\newpage There is also a formula involving")
@@ -2278,7 +2302,8 @@ def outside_cover(c, starts):
 
 
 AREA = (("areaprofile", "An area bound from angles away from the square"),
-        ("squareflux", "The same disk at four corners"))
+        ("squareflux", "The same disk at four corners"),
+        ("twogreen", "Recovering a boundary degree from area"))
 
 
 def flux_diagram(path):
@@ -2325,7 +2350,7 @@ def area_cover(c, starts):
     """Proof draft. Retained angular bounds of A112 section 4."""
     from math import atan, pi, tan
 
-    frame(c, "A112 – A113", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A112 – A114", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "Area and the square angle", 27, "Helvetica-Bold")
     line(c, 66, 663, "What can be proved without assuming a square?", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2363,9 +2388,11 @@ def area_cover(c, starts):
     line(c, 66, 166, "the data between 60 and 120 degrees are withheld, the scalar inequalities", 12.6, "Times-Roman")
     line(c, 66, 149, "still allow its full area. The ellipse itself contains a square.", 12.6, "Times-Roman")
     rule(c, 124)
-    line(c, 66, 97, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
+    line(c, 66, 104, f"Page {starts[0]}    /    Spectral input, recursion and the sharp circle test", 11.7,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 75, f"Page {starts[1]}    /    An elementary area identity from four translated copies", 11.7,
+    line(c, 66, 85, f"Page {starts[1]}    /    An elementary area identity from four translated copies", 11.7,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 66, f"Page {starts[2]}    /    Recovering a boundary degree from area", 11.7,
          "Helvetica-Bold", TEAL)
 
 
@@ -2483,6 +2510,6 @@ if __name__ == "__main__":
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
-    volumes.add_argument("--area", action="store_true", help="Typeset A112–A113")
+    volumes.add_argument("--area", action="store_true", help="Typeset A112–A114")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area)
