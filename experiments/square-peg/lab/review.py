@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11 or A12–A18. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18 or A19–A24. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -303,10 +303,82 @@ def continuation_cover(c, starts):
     line(c, 66, 69, "square peg problem remains open here. A12–A14 build on the earlier volume A9–A11.", 12, "Times-Roman")
 
 
-def build(path, continuation=False):
+
+PASSAGES = (("passages", "Squares between two passages"),
+            ("variation", "Signed area and variation"),
+            ("elliptic", "Thin elliptical turns"),
+            ("nested", "Nested ellipses"),
+            ("returncost", "Areas of returns"),
+            ("thinspiral", "A limit to annular extraction"))
+
+
+def passage_cover(c, starts):
+    """Proof draft. Use the exact A19 data and a direct four-segment witness."""
+    from fractions import Fraction as F
+    from json import loads
+    from passages import check
+    from search import search
+
+    frame(c, "A19 – A24", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 691, "Squares between winding arcs", 31, "Helvetica-Bold")
+    line(c, 67, 660, "Area estimates, moving ellipses and a limit to annular tests", 15, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"passages.json").read_text(), parse_float=F)
+    lower, upper = data["lower"], data["upper"]
+    report = check(data)
+    found = search(dict(Q=lower, T=upper, P1=upper, P2=lower))
+    square = next(item["vertices"] for item in found["squares"]
+                  if F(item["vertices"]["X"][0])+F(item["vertices"]["Y"][0]) == 2*F(12099, 707))
+
+    def xy(pt):
+        return 66+15*float(F(pt[0])), 523+15*float(F(pt[1]))
+
+    for slab in report["slabs"]:
+        a, b = slab["slab"]
+        c.setFillColor("#E8F3F1")
+        c.rect(xy((a, 0))[0], 494, 15*float(b-a), 125, stroke=0, fill=1)
+        line(c, xy((slab["x"], 0))[0]-4, 478, str(slab["x"]), 9, "Helvetica-Bold", TEAL)
+    for path, color in [(upper, TEAL), (lower, INK)]:
+        c.setLineWidth(1.6)
+        c.setStrokeColor(color)
+        for a, b in zip(path, path[1:]):
+            c.line(*xy(a), *xy(b))
+    c.setStrokeColor(RUST)
+    c.setLineWidth(1.55)
+    c.setFillColor("white")
+    for a, b in zip("XWYZ", "WYZX"):
+        c.line(*xy(square[a]), *xy(square[b]))
+    for p in square.values():
+        c.circle(*xy(p), 3.2, stroke=1, fill=1)
+    line(c, 66, 446, "A19   /   Exact polygonal example", 10, "Helvetica-Bold", TEAL)
+    line(c, 66, 427, "The shaded slabs mark the three tests. The middle gap exceeds both end bounds by at least", 11, "Times-Roman")
+    line(c, 66, 412, "19/8. An independent search found the orange square at horizontal center 12099/707.", 11, "Times-Roman")
+    rule(c, 393)
+    for j, ((_, name), summary) in enumerate(zip(PASSAGES, [
+            "Transport a plane of zero action and use Brouwer degree.",
+            "Close each excursion from a line and sum the individual areas.",
+            "Select two short windows while allowing the phase to reverse.",
+            "Use area growth to bound motion of the centers and axes.",
+            "Allow multiple visits to each possible corner line in A19.",
+            "Build a thin spiral with large signed areas and squares on every tail."])):
+        y = 365-41*j
+        line(c, 66, y, f"A{j+19}", 11, "Helvetica-Bold", TEAL)
+        line(c, 107, y, name, 11.5, "Helvetica-Bold")
+        line(c, 107, y-15, summary, 11, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 123)
+    line(c, 66, 103, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 84, "These drafts give sufficient conditions and test one proposed implication. They await", 12, "Times-Roman")
+    line(c, 66, 68, "independent review. The square peg problem for arbitrary Jordan curves remains open here.", 12, "Times-Roman")
+
+
+def build(path, continuation=False, passages=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
+    draw_cover = continuation_cover if continuation else cover
+    if passages:
+        selection, first = PASSAGES, 19
+        title_text, draw_cover = "Squares between winding arcs", passage_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -333,7 +405,7 @@ def build(path, continuation=False):
         starts = [2+sum(len(prior.pages) for prior in chapters[:i])
                   for i in range(len(chapters))]
         out = PdfWriter()
-        out.add_page(art(continuation_cover if continuation else cover, starts))
+        out.add_page(art(draw_cover, starts))
         out.add_outline_item("Overview",0)
         for i,(book,(_,title)) in enumerate(zip(chapters,selection)):
             label = f"A{i+first}"
@@ -350,6 +422,8 @@ def build(path, continuation=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
+    volumes = parser.add_mutually_exclusive_group()
+    volumes.add_argument("--passages", action="store_true", help="Typeset A19 through A24")
+    volumes.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
     args = parser.parse_args()
-    build(args.output, args.continuation)
+    build(args.output, args.continuation, args.passages)

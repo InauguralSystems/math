@@ -43,6 +43,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can opposite height changes force a square? | `python3 elliptic.py examples/elliptic.json` | [All solutions at each test position](ELLIPTIC.md) on two polygonal paths |
 | Are the sampled ellipses nested? | `python3 nested.py examples/nested.json` | [Exact containment and motion bounds](NESTED.md) for rational snapshots |
 | Can the possible corners lie on folds? | `python3 returncost.py examples/returncost.json` | [Bounds on areas of returns](RETURNCOST.md) for the two end tests |
+| How much area can very thin turns enclose? | `python3 thinspiral.py examples/thinspiral.json` | [Exact block areas](THINSPIRAL.md) without traversing every turn |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -90,12 +91,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L44](../../../lemmas/geometry/L44-elliptic.md) · Proof draft | [A21 · Elliptical turns](notes/elliptic.md) | Forces a square on two turns of an ellipse with sufficiently small semiaxis variation, uniformly for large aspect ratios. | The ratio must stay separated from one. |
 | [L45](../../../lemmas/analysis/L45-nested.md) · Proof draft | [A22 · Nested ellipses](notes/nested.md) | Allows moving centers and rotating axes under inclusion, with no upper bound on aspect ratio. | The ellipses must remain nested and uniformly noncircular. |
 | [L46](../../../lemmas/analysis/L46-returncost.md) · Proof draft | [A23 · Areas of returns](notes/returncost.md) | Replaces single vertical fibers in A19 with bounds on convex hulls of returns to one line. | The total area of the hulls can be infinite. |
+| [L47](../../../lemmas/analysis/L47-thinspiral.md) · Proof draft | [A24 · Thin spiral](notes/thinspiral.md) | Constructs unbounded signed chord areas while every contiguous subarc in a prescribed round annulus has bounded angular range. | The arms themselves contain squares on every tail. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
 ## Build the review PDF
 
-Run `python3 review.py review.pdf` from the lab directory to typeset A9 through A11 and the review checklist. Use `python3 review.py --continuation continuation.pdf` for A12 through A18 and the boundary review guide. The cover reads the exact five-turn example from [the endpoint input](examples/endpoint.json). The two commands use Pandoc, pdfLaTeX with Latin Modern, amsmath, amssymb, microtype, xcolor, titlesec, geometry and hyperref, plus the Python packages ReportLab and pypdf. It uses Liberation fonts for the cover when available. The source chapters are Markdown files in `notes/`. The guides and cover diagrams are in [review.py](review.py). Rebuilding replaces the named PDF. Read it before sharing. The builder is separate from the numerical test suite.
+Run `python3 review.py review.pdf` from the lab directory to typeset A9 through A11 and the review checklist. Use `python3 review.py --continuation continuation.pdf` for A12 through A18 and the boundary review guide. The second cover reads the exact five-turn example from [the endpoint input](examples/endpoint.json). Use `python3 review.py --passages passages.pdf` for A19 through A24. The third cover draws the three slabs and a square from a direct search of [the two folded passages](examples/passages.json). The commands use Pandoc, pdfLaTeX with Latin Modern, amsmath, amssymb, microtype, xcolor, titlesec, geometry and hyperref, plus the Python packages ReportLab and pypdf. It uses Liberation fonts for the cover when available. The source chapters are Markdown files in `notes/`. The guides and cover diagrams are in [review.py](review.py). Rebuilding replaces the named PDF. Read it before sharing. The builder is separate from the numerical test suite.
 
 ## Replay
 

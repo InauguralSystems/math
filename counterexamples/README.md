@@ -33,6 +33,7 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C25 | Recording normalized position, real angle, gap, side length and local orientation prevents a false join. | [Matched readings, §§2–5](../experiments/square-peg/traversal/L12_bit.md). A single observer agrees on two different bases. A simultaneous second reading distinguishes them. |
 | C26 | For every Jordan curve one can choose an interior point and one normalized path from 0 to 1 whose copies on all strict bases miss that point. | [Interleaved notches](../experiments/square-peg/traversal/Comb.md), proof draft. A graph of normalized readings separates 0 from 1 for each observer. The same polygon admits continuous base-dependent paths missing the entire interior. |
 | C27 | The bit for adaptive omission always permits paths avoiding the whole interior with diameter bounded by a fixed multiple of base length. | [Cusp control, §3](../experiments/square-peg/traversal/Connector_criterion.md). On a subset of balanced strict bases the diameter ratio is at least $1/(2t)$ as $t\to0$. The requirement to miss every interior point matters. |
+| C28 · Proof draft | Large signed areas on small subarcs force long contiguous winding in a round annulus with a prescribed inner cutoff. | [Thin elliptical turns](../lemmas/analysis/L47-thinspiral.md) have arbitrarily large signed areas and at most 20 turns on any such contiguous subarc. Their tails contain squares. |
 
 ## Inconclusive or conditional results
 
