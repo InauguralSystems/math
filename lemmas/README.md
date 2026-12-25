@@ -94,5 +94,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L86 | [Transferring a contact degree between gaps](topology/L86-transfer.md) | Proof draft | [L83](topology/L83-orders.md), [L84](geometry/L84-supportarc.md), [L85](topology/L85-insertions.md) |
 | L87 | [A square from a circuit of comparison points](topology/L87-circuit.md) | Proof draft | [L79](topology/L79-fiber.md), [L81](topology/L81-chambers.md), [L82](geometry/L82-shells.md), [L86](topology/L86-transfer.md) |
 | L88 | [A common winding index for two completed corners](topology/L88-common.md) | Proof draft | [L16](topology/L16-contact-winding.md), [L22](topology/L22-coupled-winding.md), [L27](topology/L27-chord-word.md), [L77](topology/L77-suffix.md), [L83](topology/L83-orders.md), [L84](geometry/L84-supportarc.md) |
+| L89 | [A square from height reversals at two tips](geometry/L89-tips.md) | Proof draft | [L75](topology/L75-sectors.md), [L77](topology/L77-suffix.md), [L78](topology/L78-marked.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
