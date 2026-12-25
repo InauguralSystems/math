@@ -108,5 +108,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L100 | [Packing opposing falls across an entire interval](geometry/L100-packing.md) | Proof draft | [L98](geometry/L98-secant.md) |
 | L101 | [The obstruction to crossing a boundary arc](topology/L101-localize.md) | Proof draft | [L87](topology/L87-circuit.md), [L90](topology/L90-observer.md), [L94](topology/L94-balance.md), [L97](topology/L97-bridge.md), [L99](topology/L99-rightloop.md) |
 | L102 | [Only two angular sheets can carry observer degree](topology/L102-charged.md) | Proof draft | [L78](topology/L78-marked.md), [L90](topology/L90-observer.md), [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md), [L97](topology/L97-bridge.md) |
+| L103 | [A signed control for the diagonal parity](topology/L103-formal.md) | Proof draft | [L83](topology/L83-orders.md), [L85](topology/L85-insertions.md), [L88](topology/L88-common.md), [L90](topology/L90-observer.md), [L91](topology/L91-itinerary.md), [L94](topology/L94-balance.md), [L95](topology/L95-prism.md), [L97](topology/L97-bridge.md), [L99](topology/L99-rightloop.md), [L102](topology/L102-charged.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
