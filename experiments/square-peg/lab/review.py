@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80 or A81–A88. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88 or A89–A92. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -98,7 +98,7 @@ def shell_diagram(path):
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS+ANGLES+MARKS}:
+    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS+ANGLES+MARKS+EXCHANGE}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\[\]\n]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
@@ -647,8 +647,24 @@ python3 farthest.py examples/farthest.json --witness
 \end{verbatim}
 """
 
+    if name == "shear":
+        body += r"""
+\subsection{Reproducing the examples}
+Run from the square peg lab directory.
+\begin{verbatim}
+python3 crossarms.py examples/crossarms.json --witness
+python3 color.py examples/color.json --witness
+python3 onearm.py examples/onearm.json --witness
+python3 shear.py examples/shear.json
+\end{verbatim}
+"""
+
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "onearm":
+        body = body.replace(r"\subsection{4. A graph", r"\clearpage\subsection{4. A graph")
+    if name == "shear":
+        body = body.replace(r"\subsection{5. A slope", r"\clearpage\subsection{5. A slope")
     if name == "formal":
         body = body.replace(r"\subsection{7. Scope", r"\clearpage\subsection{7. Scope")
         body = body.replace(r". The \(z\) subsequence", r".\par The \(z\) subsequence")
@@ -1673,8 +1689,79 @@ def marks_cover(c, starts):
 
 
 
+EXCHANGE = (("crossarms", "Exchanging two endpoints along complementary arcs"),
+            ("color", "Changing color on each arm of a diameter"),
+            ("onearm", "Two marks with information on just one arm"),
+            ("shear", "A square from one graph at each of two marks"))
+
+
+def exchange_cover(c, starts):
+    """Proof draft. Two regions with opposite windings in A89."""
+    from fractions import Fraction
+    from json import loads
+    import crossarms
+
+    frame(c, "A89 – A92", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 696, "Exchanging the ends of a chord", 27, "Helvetica-Bold")
+    line(c, 66, 666, "A sufficient condition at two marked points", 16, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"crossarms.json").read_text())
+    report = crossarms.check(data, witness=True)
+    assert [r["difference"] for r in report["differences"]] == [-1, 1]
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    line(c, 66, 632, "A89    /    The local contributions cancel", 11, "Helvetica-Bold", TEAL)
+
+    def chart(p):
+        return 87 + 104*float(p[0]), 498 + 104*float(p[1])
+
+    c.setLineWidth(0.6)
+    c.setStrokeColor("#A2B4BC")
+    c.rect(87, 498, 104, 104)
+    for row, color in zip(report["schedules"], (TEAL, RUST)):
+        pts = [chart(p) for p in row["nodes"]]
+        c.setLineWidth(1.8)
+        c.setStrokeColor(color)
+        for a, b in zip(pts, pts[1:]):
+            c.line(*a, *b)
+    line(c, 74, 550, "t", 12, "Times-Italic")
+    line(c, 137, 484, "s", 12, "Times-Italic")
+    for j, (row, color) in enumerate(zip(report["differences"], (TEAL, RUST))):
+        sample = row["witness"]
+        c.setFillColor(color)
+        c.circle(*chart(sample["pair"]), 3.3, fill=1, stroke=0)
+        line(c, 115+j*50, 511+j*55, "−1" if j == 0 else "+1", 11, "Helvetica-Bold", color)
+
+        def xy(p):
+            return 266+166*j+8*float(p[0]), 562+8*float(p[1])
+
+        _closed_shape(c, [xy(p) for p in data["polygon"]], "#F2F5F6", INK)
+        corners = sample["square"]["vertices"]
+        pts = [xy(tuple(map(Fraction, corners[k]))) for k in "XZYW"]
+        _closed_shape(c, pts, "#D3EDE9" if j == 0 else "#F9E0D0", color)
+        outline = [xy(p) for p in data["polygon"]]
+        c.setStrokeColor(INK)
+        c.setLineWidth(1.1)
+        for a, b in zip(outline, outline[1:] + outline[:1]):
+            c.line(*a, *b)
+        c.setFillColor(color)
+        for pt in pts:
+            c.circle(*pt, 2.8, fill=1, stroke=0)
+        line(c, 255+166*j, 481, "Winding −1" if j == 0 else "Winding +1", 11,
+             "Helvetica-Bold", color)
+
+    line(c, 66, 457, "Two paths in the square of arc times give the same total. The dots locate two pairs",
+         12, "Times-Roman")
+    line(c, 66, 442, "of times in different regions. Each pair determines a side of the square shown in its color.",
+         12, "Times-Roman")
+    _index_rows(c, starts, EXCHANGE, 89, [
+        "Find a connected family that every exchange path must meet.",
+        "Compare the signed counts on the two arms and on cycles of marked chords.",
+        "Use limiting directions or a straight segment at each of two marks.",
+        "Use an area-preserving map for a Lipschitz graph on one arm at each mark."])
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False):
+          angles=False, marks=False, exchange=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1712,6 +1799,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if marks:
         selection, first = MARKS, 81
         title_text, draw_cover = "Locating inscribed squares", marks_cover
+    if exchange:
+        selection, first = EXCHANGE, 89
+        title_text, draw_cover = "Exchanging the ends of a chord", exchange_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1768,5 +1858,6 @@ if __name__ == "__main__":
     volumes.add_argument("--diagonals", action="store_true", help="Typeset A68 through A75")
     volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
+    volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A92")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange)

@@ -14,7 +14,7 @@ The tangent ray of an arm is the limit of the direction from the mark to its poi
 
 ## 1. An entire interval for each point of either arm
 
-Apply [L112](crossarms.md) to the two marks, naming them $A,B$ so that the nonzero exchange count is for $P$ on the positive arc $I$ from $A$ to $B$ and $Q$ on the complementary arc $J$ from $B$ to $A$, in the order $PQ$. Interchanging the names exchanges the counts.
+Apply [L112](crossarms.md) to the two marks, naming them $A,B$ so that the odd exchange count is for $P$ on the positive arc $I$ from $A$ to $B$ and $Q$ on the complementary arc $J$ from $B$ to $A$, in the order $PQ$. Interchanging the names exchanges the counts.
 
 Use the strict component $H$ for this order in A89 §2. No point on the four open edges of the parameter rectangle gives a strict pair because one endpoint is a mark. Fix **any** $P$ on the open arc $I$. Move the first clock from $A$ to $P$ with the second at $B$, then move the second along all of $J$, then move the first to $B$ with the second at $A$. The interval of A89 must occur entirely during the middle step. Indeed even a weak pair on the other steps would violate the incident chord test.
 
