@@ -59,5 +59,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L51 | [Signed areas and nested excursions on the original curve](analysis/L51-depth.md) | Proof draft | — |
 | L52 | [Signed height counts without a variation bound](analysis/L52-sections.md) | Proof draft | [L51](analysis/L51-depth.md) |
 | L53 | [A countable crosscut test for Liouville regularity](analysis/L53-crosscuts.md) | Proof draft | [L51](analysis/L51-depth.md) |
+| L54 | [Forcing a square by finite chains on two paths](analysis/L54-chains.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
