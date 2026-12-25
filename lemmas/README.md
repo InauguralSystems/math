@@ -139,5 +139,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L131 | [The fourth corner outside](topology/L131-outside.md) | Proof draft | [L104](topology/L104-route.md) |
 | L132 | [When the exterior determines both parities](topology/L132-aperture.md) | Proof draft | [L104](topology/L104-route.md), [L118](topology/L118-onegap.md), [L131](topology/L131-outside.md) |
 | L133 | [Reading both parities from the exterior diagonal](topology/L133-splitpole.md) | Proof draft | [L104](topology/L104-route.md), [L131](topology/L131-outside.md) |
+| L134 | [Exterior sides through every interior point](topology/L134-sight.md) | Proof draft | [L104](topology/L104-route.md), [L131](topology/L131-outside.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

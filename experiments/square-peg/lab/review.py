@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108–A110. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108–A111. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,62 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def sight_diagram(path):
+    """A111. Two actual exterior contacts through the same observer."""
+    from json import loads
+    from math import sqrt
+    from reportlab.pdfgen.canvas import Canvas
+    from itinerary import _at
+    import sight
+
+    data = loads((ROOT/"examples"/"sight.json").read_text())
+    hits = sight.check(data, details=True)["hits"]["H"]
+    points = data["polygon"]
+    c = Canvas(str(path), pagesize=(470, 226))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def approx(x):
+        if isinstance(x, sight._Root):
+            return float(x.a)+float(x.b)*sqrt(x.d)
+        return float(x)
+
+    def draw(x0, name, edges, expected, offsets):
+        hit, = [h for h in hits if tuple(map(int, h["times"])) == edges]
+        assert hit["passes"] == expected
+        u, p, q = [_at(points+[points[0]], t) for t in hit["times"]]
+        r = tuple(a+b-d for a, b, d in zip(u, q, p))
+
+        def xy(z):
+            return x0+71+14*approx(z[0]), 93+14*approx(z[1])
+
+        line(c, x0+5, 210, name, 11.5, "Helvetica-Bold", TEAL)
+        _closed_shape(c, list(map(xy, points)), "#DDF0ED", TEAL)
+        square = list(map(xy, (u, p, q, r)))
+        c.setStrokeColor(RUST)
+        for i, (a, b) in enumerate(zip(square, square[1:]+square[:1])):
+            c.setLineWidth(2.4 if i == 3 else 1.2)
+            c.line(*a, *b)
+        for (x, y), letter, (dx, dy) in zip(square, "UPQR", offsets):
+            c.setFillColor(RUST)
+            c.circle(x, y, 2.7, fill=1, stroke=0)
+            line(c, x+dx, y+dy, letter, 10.5, "Helvetica-Bold", RUST)
+        x, y = xy(data["observer"])
+        c.setFillColor(INK)
+        c.setStrokeColor("white")
+        c.setLineWidth(1.1)
+        c.circle(x, y, 4.1, fill=1, stroke=1)
+        line(c, x-6, y+7, "O", 10.5, "Helvetica-Bold")
+
+    draw(0, "01    /    Both tests pass", (0, 0, 1), (True, True),
+         [(-13, 4), (-16, -4), (-4, -14), (7, 3)])
+    draw(244, "02    /    Only the test at R passes", (7, 1, 4), (True, False),
+         [(-14, -5), (-5, -15), (6, 0), (6, 3)])
+    line(c, 5, 3, "Angle tuple    (0, 0, 0, 0)", 10.5, "Helvetica-Bold")
+    line(c, 249, 3, "Angle tuple    (0, 0, 0, -1)", 10.5, "Helvetica-Bold")
+    c.save()
 
 
 def pole_diagram(path):
@@ -781,6 +837,33 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "sight":
+        sight_diagram(work/"observer-sides.pdf")
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        body += r"""
+\subsection{7. The same observer on two exterior sides}
+Keep $O=(3,1)$ fixed. Each red square has three vertices on the
+boundary and its fourth vertex $R$ outside. The darker red side
+from $U$ to $R$ passes through $O$.
+
+\includegraphics[width=\linewidth]{observer-sides.pdf}
+
+Both contacts have zero consecutive windings about $R$. In the second
+panel the direction to $O$ at $U$ differs from its principal reading
+relative to $UP$ by one negative turn.
+
+The checker finds nine exterior hits. Four pass both tests, five pass
+just one. It also finds nine hits on the interior face. Moving $O$ to
+$(2,0)$ gives six exterior and four interior hits. Only the two face
+degrees at the same observer are being checked here. This polygon
+has squares elsewhere.
+
+\subsection{Reproducing the observer test}
+\begin{verbatim}
+python3 sight.py examples/sight.json --details
+python3 -m unittest -v test_sight
+\end{verbatim}
+"""
     if name == "splitpole":
         pole_diagram(work/"pole.pdf")
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
@@ -2084,7 +2167,8 @@ def tips_cover(c, starts):
 
 OUTSIDE = (("outside", "The fourth corner outside"),
            ("aperture", "When the exterior determines both parities"),
-           ("splitpole", "Reading both parities from the exterior diagonal"))
+           ("splitpole", "Reading both parities from the exterior diagonal"),
+           ("sight", "Exterior sides through every interior point"))
 
 
 def outside_cover(c, starts):
@@ -2093,7 +2177,7 @@ def outside_cover(c, starts):
     from json import loads
     import outside
 
-    frame(c, "A108 – A110", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A108 – A111", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "The fourth corner outside", 26, "Helvetica-Bold")
     line(c, 66, 664, "What the two counts tell us about S and D", 17, "Times-Italic", TEAL)
     line(c, 66, 628, "Moving R outside preserves the odd side count. On the diagonal, two windings", 13,
@@ -2154,7 +2238,7 @@ def outside_cover(c, starts):
          12, "Times-Roman")
     line(c, 66, 104, "The two polygons above illustrate local contacts and have squares elsewhere.",
          12, "Times-Roman")
-    line(c, 66, 75, f"On page {starts[2]}, following both angles rules out table 1 without a gap bound.",
+    line(c, 66, 75, f"Page {starts[2]} excludes table 1. Page {starts[3]} tests sides through any interior point.",
          13, "Times-Italic", RUST)
 
 
@@ -2268,6 +2352,6 @@ if __name__ == "__main__":
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
-    volumes.add_argument("--outside", action="store_true", help="Typeset A108–A110")
+    volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside)
