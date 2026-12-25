@@ -111,6 +111,7 @@ For your own data, use one or more input files in the same command. The renderer
 | What happens when the farthest vertex changes? | `python3 farthest.py examples/farthest.json --witness` | [Two signed totals](FARTHEST.md) |
 | Can two paths with the same totals force different squares? | `python3 crossarms.py examples/crossarms.json --witness` | [Regions between paths](CROSSARMS.md) |
 | Do the two arms between farthest points agree? | `python3 color.py examples/color.json --witness` | [Arm sums and cycles](COLOR.md) |
+| Which vertices exclude every incident side? | `python3 onearm.py examples/onearm.json --witness` | [Incident chords](ONEARM.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -225,6 +226,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L111](../../../lemmas/geometry/L111-farthest.md) · Proof draft | [A88 · Two winding counts at changes of farthest point](notes/farthest.md) | On a square-free curve the winding differences at farthest-point ties generate a subgroup containing an odd diagonal vector. | Equal odd totals on a polygon leave this test inconclusive. |
 | [L112](../../../lemmas/topology/L112-crossarms.md) · Proof draft | [A89 · Exchanging two endpoints along complementary arcs](notes/crossarms.md) | On a square-free curve one component of strict sides works for every excluded pair and every exchange path. | Two regions between paths can give opposite winding differences. |
 | [L113](../../../lemmas/topology/L113-color.md) · Proof draft | [A90 · Changing color on each arm of a diameter](notes/color.md) | On a square-free curve both closed arcs between mutual farthest points have a farthest tie with exactly one odd winding. | An alternating integer sum gives an additional test for even cycles. |
+| [L114](../../../lemmas/geometry/L114-onearm.md) · Proof draft | [A91 · Two marks with information on just one arm](notes/onearm.md) | Two marks with disjoint quarter-turns and one straight arm each suffice for a square. | The other arms can fold at arbitrarily small scales. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
