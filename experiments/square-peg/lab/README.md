@@ -62,6 +62,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L30](../../../lemmas/topology/L30-uniform-tube.md) · Proof draft | [A7 · Persistence](notes/persistence.md) | Interval exclusion, connected components of grid cells and local parity give a uniform certificate for a continuous redraw. | There may be no isolated odd group known to persist. |
 | [L31](../../../lemmas/analysis/L31-tangent-products.md) · Proof draft | [A8 · Tangent products](notes/tangent.md) | Area integrals force cancellations for disjoint separating families, with additional tests for polygons and regular curves. | Separation alone has not been shown to force cyclic invariance. |
 | [L32](../../../lemmas/analysis/L32-isolated-winding.md) · Proof draft | [A9 · Isolated burst](notes/recurrence.md) | Simultaneous angular equations on an ordered simplex and a telescoping estimate force a square if the middle oscillation dominates the outer oscillation. | Assumes a radial arm reaching the origin. |
+| [L33](../../../lemmas/analysis/L33-radial-growth.md) · Proof draft | [A10 · Radial growth](notes/radial.md) | A9 and outward iteration bound the angle on square-free radial arms. With Asano–Ike this gives squares on finite concatenations as specified there. | An arbitrary arc may return to the same radius many times. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
