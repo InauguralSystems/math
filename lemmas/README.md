@@ -74,5 +74,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L66 | [Detours in disjoint annuli and two fixed starting points](analysis/L66-anchored.md) | Proof draft | [L51](analysis/L51-depth.md), [L53](analysis/L53-crosscuts.md), [L61](analysis/L61-gates.md) |
 | L67 | [Trace area and limits of closed integrals](analysis/L67-occupancy.md) | Proof draft | [L61](analysis/L61-gates.md), [L62](analysis/L62-primitives.md) |
 | L68 | [A winding interval between two radial changes](geometry/L68-plateau.md) | Proof draft | — |
+| L69 | [Arbitrarily large signed area on a square-free spiral](geometry/L69-lacunary.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

@@ -66,6 +66,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which two starting points force detours to both outside arcs? | `python3 anchored.py examples/anchored.json` | [Restricted transition sums](ANCHORED.md) and signed area differences |
 | Can a binary choice have a fractional limiting density? | `python3 occupancy.py examples/occupancy.json` | [Weak and strong convergence](OCCUPANCY.md) on a synthetic trace |
 | Do two radial changes bracket enough net winding? | `python3 plateau.py examples/plateau.json --witness` | [Exact angle and radius check](PLATEAU.md) with a square witness |
+| How much signed area can a square-free arc carry? | `python3 lacunary.py examples/lacunary.json` | [Exact spiral bounds](LACUNARY.md) at arbitrarily small scales |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -135,6 +136,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L66](../../../lemmas/analysis/L66-anchored.md) · Proof draft | [A43 · Detours in disjoint annuli](notes/anchored.md) | Locates long detours on both sides in disjoint annuli, with two starting points for all intermediate radii. | One fixed start can fail for the signed area bound. |
 | [L67](../../../lemmas/analysis/L67-occupancy.md) · Proof draft | [A44 · Trace area and closed integrals](notes/occupancy.md) | Identifies the trace area selected by converging primitives and classifies the limits of closed integrals. | Closed integrals alone do not control running primitives. |
 | [L68](../../../lemmas/geometry/L68-plateau.md) · Proof draft | [A45 · A winding interval between radial changes](notes/plateau.md) | Forces a square from net winding in a narrow middle band with suitable radial changes at the ends. | A winding that reverses can fail the net angle test. |
+| [L69](../../../lemmas/geometry/L69-lacunary.md) · Proof draft | [A46 · Square-free spirals](notes/lacunary.md) | Constructs square-free spirals of arbitrarily small diameter with arbitrarily large signed area, even allowing an outward radial ray. | The limiting circle is excluded. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
