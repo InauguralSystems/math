@@ -82,5 +82,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L74 | [A logarithmic angular envelope for moving disks](analysis/L74-envelope.md) | Proof draft | [L65](geometry/L65-offsets.md), [L68](geometry/L68-plateau.md) |
 | L75 | [Endpoint sectors and cancellation of local square counts](topology/L75-sectors.md) | Proof draft | [L5](topology/L05-isolated-parity.md) |
 | L76 | [Endpoint directions with large clockwise sweeps](topology/L76-sweeps.md) | Proof draft | [L64](topology/L64-lifts.md), [L75](topology/L75-sectors.md) |
+| L77 | [Right triangles with prescribed suffix winding](topology/L77-suffix.md) | Proof draft | [L5](topology/L05-isolated-parity.md), [L76](topology/L76-sweeps.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
