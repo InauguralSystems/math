@@ -32,15 +32,15 @@ These are alternative sufficient routes. The work does not establish any of them
 ## Next review
 
 1. Check the precise intermediate path in [Hugelmeyer's Theorem 1 proof](https://arxiv.org/pdf/2301.01340#page=6) against L12, especially its endpoints and strict interior requirement.
-2. Review the compactness at the ends of the parameter ranges and the simultaneous perturbation argument in the [full L13 draft](../../experiments/square-peg/hull/Filled_Square_Draft.md). Verify that edge events pair exactly once when cyclic labels are forgotten.
-3. Try observers on the boundary of the selected square region and polygons with continuous families of squares. Record boundary hits and failures of regularity separately. The exact finite solver currently restricts which cases it accepts.
+2. Check the joined configuration space and the connected-component argument in the [L13 review](../../experiments/square-peg/hull/Review.md). A possible route to existence would be to find an interior observer where some ratio of the two interior depths is missing.
+3. Use the [edge and continuous-family controls](../../experiments/square-peg/hull/Triangle.md) to distinguish a geometric contact from conservative rejection by the finite solver. Can the reader handle singular contacts by a certified local degree calculation?
 4. To test the observer on new data, freeze new inputs and rejection rules before comparing the two solvers. Keep the first 500 comparisons as regression cases.
 
 ## Sources and provenance
 
 The starting questions and the observer construction came from Jonathon McReynolds's square peg investigation. The working arguments, simulations and controls were developed with AI assistance. No novelty or independent peer review is claimed. The [reported experiments](reported-experiments.md) preserve the separately supplied Claude results and distinguish them from the local reproductions.
 
-- [Matschke, On the Square Peg Problem and Its Relatives, `2](https://arxiv.org/pdf/1001.0186#page=5) for parity and isolated regions.
+- [Matschke, On the Square Peg Problem and Its Relatives, section 2](https://arxiv.org/pdf/1001.0186#page=5) for parity and isolated regions.
 - [Hugelmeyer, Inscribed Squares and Relation Avoiding Paths](https://arxiv.org/abs/2301.01340) for the square envelope. The observer deductions here have their own review status.
 - [Spiral source notes](../../experiments/square-peg/spiral/annulus.md) for the assumptions in the Asano–Ike and Greene–Lobb results used in this project.
 - [Conformal diagonal notes](../../experiments/square-peg/diagonals/conformal-barrier.md) for the sources behind the two clock choices. Further citations are kept with the arguments they support.

@@ -26,7 +26,7 @@ SUITES = {
     "crossings": ["test.cjs"],
     "observer": ["run.py", "tent.py", "folded.py", "circle.py", "ui.cjs"],
     "envelope": ["Envelope_Check.py --csv", "verify_envelope.py"],
-    "hull": ["test_hull.py"],
+    "hull": ["test_hull.py", "review_checks.py"],
 }
 # Delete each file from the work copy first so a missing write cannot pass.
 REPORTS = {

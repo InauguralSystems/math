@@ -10,7 +10,7 @@ python3 verification/check.py --suite observer --suite hull --verbose
 python3 verification/check.py
 ```
 
-The default runs the [catalog check](catalog.py) and 34 commands in [11 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
+The default runs the [catalog check](catalog.py) and 35 commands in [11 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
 
 ## What gets checked
 

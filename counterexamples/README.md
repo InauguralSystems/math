@@ -18,6 +18,8 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C10 | A longitudinal allowance of 0.59 always suffices at transverse allowance 0.20 in the prescribed strips. | [Four crossings](../experiments/square-peg/crossings/README.md). There are 320 misses at 0.59, and none at 0.60 on the specified grid. This tests the prescribed contacts only. |
 | C11 | Every allowed realization of the noisy fjord recursion stays simple. | [Deterministic collision](../experiments/square-peg/spiral/audit.md). A permitted sequence rotates two descendant segments into coincidence. The construction requires at most 46 steps for the square or 59 for the pentagon. It does not identify a bad random seed. |
 | C12 | The norm of the gradient always decreases under gradient flow. | [One-variable example](../conjectures/square-peg/reported-experiments.md). For $1-\cos x$ starting at $3$, the energy falls while the gradient norm initially rises. |
+| C13 | If any directed chord through an observer completes to two interior points, one can find such a chord with equal depths. | [Triangle and circle](../experiments/square-peg/hull/Triangle.md). In the triangle every eligible completion has strictly unequal depths. On the circle equal depths can coexist with coverage. |
+| C14 | When coverage fails, there is a unique connected component of chord completions spanning all depth ratios. | [Notched polygon](../experiments/square-peg/hull/Notch.md). At least three such components are separated by the choice of upper boundary segment. |
 
 ## Inconclusive or conditional results
 
