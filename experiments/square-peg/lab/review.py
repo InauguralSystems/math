@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53 or A54–A59. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59 or A60–A67. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -98,10 +98,10 @@ def shell_diagram(path):
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS}:
+    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
-    source = re.sub(r"\[([^\]]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
+    source = re.sub(r"\[([^\[\]\n]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
     body = subprocess.check_output(
         ["pandoc","-f","markdown+tex_math_dollars","-t","latex","--wrap=none"],
         input=source, text=True)
@@ -520,8 +520,63 @@ word. In A57 the first contact gives the cover figure. The crossing
 words in path order are the identity, $d$, and $d^2$. Their three
 steps lead from $dH$ to $d^{-2}H$.
 """
+    if name == "observer":
+        body += r"""
+\clearpage
+\subsection{Review guide for A60–A67}
+\textbf{A60–A62.} Start with $D=A+i(B-A)$ and $C=B+i(B-A)$.
+Check the orientation of the two signed-distance crossings. In
+the mixed-degree prism, compare the time-coordinate signs before
+and after inserting the fourth time in each slot. In the second
+matrix of A62, see how the off-diagonal entries and the three-end
+sum eliminate all noncyclic terms under the convex hypotheses.
+For a single four-point lift, which deletion leaves each gap uncut?
+
+\textbf{A63–A64.} Verify the three limiting integers in A64 (3),
+then check each of the six substitutions. Why must the degree be
+pulled back before imposing the integer test? Repeat the argument
+for an even, nonzero winding. For the cover example the inside
+circuit with negative sign has squared clearance $81/784$. Compare
+that number with the error radius for the perturbed traversal.
+
+\textbf{A65.} Check the open angular intervals at each boundary
+target. Verify the two affine rotations on the five integers by
+following the directions through a change of the first vertex.
+In the exceptional negative orbit count the origin exactly once.
+The example leaves just the common index three.
+
+\textbf{A66.} In each of the two gap charts record which open arms
+contain $A,B,D$ after omitting $C$. Identify the two assignments
+ruled out by a height maximum. Check the height iteration and
+the strict inequalities that follow from interior membership in
+the suffix hull.
+
+\textbf{A67.} Compare the intersection sign in the open solid
+torus with the degree on a component of ordered pairs. Explain
+why a separating surface has degree zero and why a nonseparating
+one has degree of absolute value one. Check the angular balance
+using a single interior point.
+
+\subsection{Reproducing the examples}
+Run the following commands in the square peg lab directory.
+\begin{verbatim}
+python3 orders.py examples/orders.json --all --squares
+python3 supportarc.py examples/supportarc.json
+python3 insertions.py examples/insertions.json
+python3 transfer.py examples/transfer.json
+python3 circuit.py examples/circuit.json
+python3 common.py examples/common.json
+python3 tips.py examples/tips.json --witness
+python3 observer.py examples/observer.json
+\end{verbatim}
+"""
+
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "orders":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.965}\begin{document}")
+    if name == "common":
+        body = body.replace(r"\subsection{7. A geometric", r"\clearpage\subsection{7. A geometric")
     if name == "shells":
         shell_diagram(work/"annulus.pdf")
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
@@ -1245,7 +1300,82 @@ def contacts_cover(c, starts):
     line(c, 66, 76, "All six drafts need independent mathematical review.", 11.5, "Times-Italic", RUST)
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False):
+ORDERS = (("orders", "Interior contacts in a fixed traversal order"),
+          ("supportarc", "Convex constraints on interior contact degrees"),
+          ("insertions", "Signed square counts by insertion arc"),
+          ("transfer", "Transferring a contact degree between gaps"),
+          ("circuit", "A square from a circuit of comparison points"),
+          ("common", "A common winding index for two completed corners"),
+          ("tips", "A square from height reversals at two tips"),
+          ("observer", "Two components covering the whole interior"))
+
+
+def orders_cover(c, starts):
+    """Proof draft. Draw three stages of the A64 comparison circuit."""
+    from fractions import Fraction as F
+    from json import loads
+    from circuit import check
+
+    frame(c, "A60 – A67", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 698, "Circuits and inscribed squares", 30, "Helvetica-Bold")
+    line(c, 66, 671, "From signed contact counts to tests on the Jordan interior", 16,
+         "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"circuit.json").read_text())
+    row = check(data)["tests"][1]
+    polygon = data["polygon"]
+    assert row["clearance_squared"] == F(81, 784)
+    line(c, 66, 633, "A64    /    Three stages of one comparison circuit", 11, "Helvetica-Bold", TEAL)
+
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for j, step in enumerate((0, 4, 10)):
+        t, a, b, x, y = row["sample"][step]
+        clock = (t % 1)*len(polygon)
+        assert clock.denominator == 1
+        u = polygon[int(clock)]
+        pts = [u, (a, b), (x, y)]
+
+        def xy(z):
+            return 72+166*j+17.2*float(z[0]), 501+17.2*float(z[1])
+
+        for shape, border, color in [(polygon, INK, "#F1F5F5"), (pts, TEAL, "#B8DEDA")]:
+            path = c.beginPath()
+            path.moveTo(*xy(shape[0]))
+            for p in shape[1:]:
+                path.lineTo(*xy(p))
+            path.close()
+            c.setStrokeColor(border)
+            c.setFillColor(color)
+            c.setLineWidth(1.3)
+            c.drawPath(path, fill=1, stroke=1)
+        for k, point in enumerate(pts):
+            c.setFillColor([RUST, TEAL, TEAL][k])
+            c.circle(*xy(point), 3.3, fill=1, stroke=0)
+    line(c, 66, 473, "The red point follows the boundary. The two green points stay inside and form a",
+         12.5, "Times-Roman")
+    line(c, 66, 457, "right isosceles triangle with it. The circuit tolerates a uniform error below 9/56.",
+         12.5, "Times-Roman")
+    rule(c, 436)
+    for j, ((_, name), sentence) in enumerate(zip(ORDERS, [
+            "Compare six orders of squares with the two ways to reach the boundary.",
+            "Identify a vertex that must stay off every supporting line.",
+            "Recover signed contributions that cancel in the interior count.",
+            "Move two comparison points to isolate one of the three gaps.",
+            "Turn a closed path of comparison points into a square and a size bound.",
+            "Follow a family of chords whose added corners have equal winding.",
+            "Estimate the reversals each arm would need near a pointed end.",
+            "Evaluate component degrees at a single interior observer."], strict=True)):
+        y = 414-39*j
+        line(c, 66, y, f"A{60+j}", 10.5, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 12.5, "Helvetica-Bold")
+        line(c, 106, y-15, sentence, 11.3, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 110)
+    line(c, 66, 89, "These eight arguments need independent review. The general question remains open.",
+         12, "Times-Italic", RUST)
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1271,6 +1401,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if contacts:
         selection, first = CONTACTS, 54
         title_text, draw_cover = "Tracking the missing corner", contacts_cover
+    if orders:
+        selection, first = ORDERS, 60
+        title_text, draw_cover = "Circuits and inscribed squares", orders_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1323,5 +1456,6 @@ if __name__ == "__main__":
     volumes.add_argument("--spirals", action="store_true", help="Typeset A45 through A50")
     volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A53")
     volumes.add_argument("--contacts", action="store_true", help="Typeset A54 through A59")
+    volumes.add_argument("--orders", action="store_true", help="Typeset A60 through A67")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders)
