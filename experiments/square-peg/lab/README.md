@@ -33,6 +33,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Does a winding burst suffice? | `python3 radial.py examples/burst.json` | [Exact lift checks](RADIAL.md) for a piecewise affine angle in squared radius |
 | What if the radius reverses? | `python3 returns.py examples/returns.json` | [Return angles](RADIAL.md#allowing-the-radius-to-reverse) and first-hit intervals |
 | How many inner passages occur? | `python3 crossings.py examples/crossings.json` | [Count passages](RADIAL.md#counting-inner-passages) and test narrow bursts |
+| Where is the narrow burst? | `python3 concentrate.py examples/concentrate.json` | [Subdivision](RADIAL.md#locating-a-burst) and finite comparisons |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -69,6 +70,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L33](../../../lemmas/analysis/L33-radial-growth.md) · Proof draft | [A10 · Radial growth](notes/radial.md) | A9 and outward iteration bound the angle on square-free radial arms. With Asano–Ike this gives squares on finite concatenations as specified there. | An arbitrary arc may return to the same radius many times. |
 | [L34](../../../lemmas/analysis/L34-radial-returns.md) · Proof draft | [A11 · Radial returns](notes/returns.md) | An ordered fixed point construction and cancellation on completed excursions extend A10 to some nonmonotone radii. | Requires bounds on the angle during returns and on the variation of a power of the radius. |
 | [L35](../../../lemmas/analysis/L35-inner-passages.md) · Proof draft | [A12 · Inner passages](notes/crossings.md) | Two starting radii force distinct passages below a narrow burst. | The finite bound depends on the passage count and the burst width. |
+| [L36](../../../lemmas/analysis/L36-summing-passages.md) · Proof draft | [A13 · Summing costs](notes/summation.md) | Concentration and variation control the sum of passage costs for return exponents below one. | Requires weighted radial variation. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

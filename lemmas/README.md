@@ -41,5 +41,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L33 | [Angular growth on square-free radial arms](analysis/L33-radial-growth.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L24](geometry/L24-three-annuli.md), [L32](analysis/L32-isolated-winding.md) |
 | L34 | [Radial returns with controlled angular change](analysis/L34-radial-returns.md) | Proof draft | [L32](analysis/L32-isolated-winding.md), [L33](analysis/L33-radial-growth.md) |
 | L35 | [Counting radial passages below a narrow winding burst](analysis/L35-inner-passages.md) | Proof draft | [L34](analysis/L34-radial-returns.md) |
+| L36 | [Summing passage costs against radial variation](analysis/L36-summing-passages.md) | Proof draft | [L34](analysis/L34-radial-returns.md), [L35](analysis/L35-inner-passages.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

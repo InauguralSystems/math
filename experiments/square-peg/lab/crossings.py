@@ -25,9 +25,16 @@ def passages(radii, lower, upper):
 
 def check(data):
     knots, u, v = profile(data)
-    band = (F(65, 100)*u, F(85, 100)*u)
+    return compare(knots, u, v, u, max_return(knots, u/2))
+
+
+def compare(knots, u, v, base, return_data):
+    """Use a common band and return bound at base for a nested interval."""
+    if not base <= u < v <= F(101, 100)*base:
+        raise ValueError("The burst must be inside the base interval")
+    band = (F(65, 100)*base, F(85, 100)*base)
     runs = list(passages((r for r, _ in knots), *band))
-    c, times = max_return(knots, u/2)
+    c, times = return_data
     h, k = oscillation(knots, u, v), oscillation(knots, v, 2*v)
     p = k + 2*(c+4)
     width_cost = (v/u-1)*(p+1)
