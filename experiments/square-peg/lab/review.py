@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117–A118. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,24 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "smallturn":
+        body += r"""
+\subsection{6. Two lengths on the cover polygon}
+Use $O=(3,1)$, of depth $4/5$. At length $1/10$, all six exterior contacts
+have radial reading zero. Formula (5) gives side at least $1/10$.
+At length $1/2$, fifteen contacts at $(0,0,0)$ have signed sum $+1$.
+One contact at $(1,0,0)$ has sign $-1$. The weighted sum is $-1$.
+
+An independent enumeration finds one geometric square between the
+two lengths. Its four labellings give $-1$ at $(0,0,0)$ and $+1$ at
+$(1,0,0)$ in (6). The short clock rule gives weighted sum $-2$ at
+length $1/2$, so it cannot be substituted in the radial size test.
+
+\begin{verbatim}
+python3 smallturn.py examples/smallturn.json --from-length 1/10
+python3 -m unittest -v test_smallturn
+\end{verbatim}
+"""
     if name == "phasevolume":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.95}\begin{document}")
         preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
@@ -2544,7 +2562,8 @@ def area_cover(c, starts):
         line(c, 66, 117-14.5*i, f"Page {starts[i]}    /    {title}", 11.3, "Helvetica-Bold", TEAL)
 
 
-PHASE = (("phasevolume", "A degree that needs no observer"),)
+PHASE = (("phasevolume", "A degree that needs no observer"),
+         ("smallturn", "The degree at every small side length"))
 
 
 def phase_cover(c, starts):
@@ -2557,7 +2576,7 @@ def phase_cover(c, starts):
     data = loads((ROOT/"examples"/"phasevolume.json").read_text())
     report = phasevolume.check(data, details=True)
     poly = [tuple(map(F, p)) for p in data["polygon"]]
-    frame(c, "A117", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A117 – A118", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "A degree that needs no observer", 26, "Helvetica-Bold")
     line(c, 66, 661, "Three distance fractions and one lifted angle", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2592,6 +2611,8 @@ def phase_cover(c, starts):
     line(c, 66, 149, "This example tests one gap. The global parity comparison remains open.", 13, "Times-Italic")
     rule(c, 128)
     line(c, 66, 100, f"Page {starts[0]}    /    The angle, the signed volume and the two contact counts", 11.4,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 78, f"Page {starts[1]}    /    A local winding at fixed length and a square size bound", 11.4,
          "Helvetica-Bold", TEAL)
 
 
@@ -2714,6 +2735,6 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--phase", action="store_true", help="Typeset A117")
+    volumes.add_argument("--phase", action="store_true", help="Typeset A117–A118")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase)
