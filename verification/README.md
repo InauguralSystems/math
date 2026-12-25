@@ -1,0 +1,30 @@
+# Reproducing the square peg work
+
+## Run from the repository root
+
+Use Python 3.10+ with assertions enabled, NumPy and Node.js 18+. The reference replay used Python 3.12.16, NumPy 2.3.5 and Node.js 24.24.0 on Linux. Use an environment with NumPy installed or run `python3 -m pip install numpy` first. No network access is needed for the checks themselves.
+
+```sh
+python3 verification/check.py --index-only
+python3 verification/check.py --suite observer --suite hull --verbose
+python3 verification/check.py
+```
+
+The default runs the [catalog check](catalog.py) and 34 commands in [11 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
+
+## What gets checked
+
+- Record IDs, dependency references, cycles, the generated lemma index and simple local Markdown link targets. External links and mathematical correctness are outside the catalog check.
+- The scripts and expected outputs listed in [check.py](check.py). Seven CSV reports are deleted in the temporary copies, regenerated and compared as text after newline normalization. These include the direct observer and filled-square tables. The paired comparison also checks that the two suites use the same curves, reference solver, disk reader and observer placements.
+- The experiment scripts check additional rational inequalities, enclosures, numerical residuals, controls, archived witnesses and embedded page logic. JavaScript tests simulate a minimal document. They do not test browser layout.
+- An output match can share assumptions or code with the original computation. See the notes for individual checks. A replay does not supply peer review, a machine-checked proof or an independent new sample.
+
+## Additional rebuilds
+
+To regenerate the tracking and clock searches, use the two `run.sh` scripts in **disposable copies** of their directories. They overwrite generated files. They require Bash, g++ with C++17 support, Python, NumPy and Matplotlib. Elapsed times vary by machine. Compare mathematical fields separately. The [tracking](../experiments/square-peg/tracking/README.md) and [clocks](../experiments/square-peg/clocks/README.md) notes describe the inputs and outputs.
+
+Optional exploratory optimization uses SciPy. Some HTML rebuilds need Pandoc and optional PNG rendering uses Sharp. The checked-in HTML files are self-contained. See the directory notes for the exact commands. The external fjord and descent report is excluded because the original code and inputs are missing.
+
+## Reviewing a lemma
+
+For independent review record the claim ID, exact source revision, assumptions checked, dependent results, remaining objections and reviewer. To record a formal proof, include the theorem statement, file, pinned versions, command and any assumptions or axioms used. A proof of a restricted case should be recorded as such. The current collection contains no proof-assistant formalizations.

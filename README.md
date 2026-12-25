@@ -1,0 +1,38 @@
+# Math
+
+A working collection of mathematical arguments, experiments and counterexamples maintained by Inaugural Systems.
+
+## Square peg problem
+
+**Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
+
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 13 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+
+A useful place to begin is the [tracking experiment](experiments/square-peg/tracking/README.md). Following four boundary positions found a square just 1.80% as large as the biggest one on the same polygon. An argument about the square we happen to follow can miss what the curve still contains.
+
+![Tracking the selected square against other solutions on the same curve](experiments/square-peg/tracking/Square_Peg_Failure.png)
+
+## Reading the evidence
+
+| Label | Meaning |
+|---|---|
+| Standard | An established tool or direct application with its hypotheses stated. |
+| Elementary | A short derivation supplied here. |
+| Proposed | A question or strategy awaiting an argument. |
+| Proof draft | An argument awaiting independent review. |
+| Experimental | A finite observation with a stated scope. An external report without original data is labeled separately. |
+| Refuted | An example contradicts the specific claim as stated. |
+| Verified | An independent mathematical review is recorded against a specific revision. |
+| Formalized | A proof checks in a named proof assistant with a recorded toolchain, assumptions and command. |
+
+No entry currently carries the last two labels. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
+
+## Working in this repository
+
+- Use the [definitions](definitions/README.md) to translate between historical conventions.
+- Give each claim a stable ID, a plain-language reading, hypotheses, dependencies, proof or missing step, and a failure case where available. Cite the source of borrowed results. The IDs make no claim of priority.
+- Keep the inputs, code, expected outputs, controls and known limitations together in the [experiment index](experiments/square-peg/README.md). Record revisions to a test separately from the original observations.
+- When a claim fails, keep the example and name exactly which inference it defeats. Link the replacement argument back to the example.
+- Use `python3 verification/check.py --index-only` for a short consistency check. Use `python3 verification/check.py` for all eleven replay suites.
+
+The organization draws on [OpenAI's public math collection](https://github.com/openai/math), especially its distinction between manuscript records and formal proof artifacts. The records here belong to this project. Source links in each note identify the applicable mathematical literature.

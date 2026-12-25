@@ -1,0 +1,32 @@
+Polygons 20 squares 396
+Placements 500 observer / truth {(0, 0): 121, (1, 1): 220, (0, 1): 38, (1, 0): 121}
+Totals {'cover': 3022, 'contacts': 2510, 'marked': 997, 'visible': 481}
+Even positive 139
+All triple counts even True
+predicted errors 0 incorrect odd 0 incorrect odd with zero covering squares 0
+drop errors 159 incorrect odd 121 incorrect odd with zero covering squares 11
+  first example {'shape': 'smooth-2-32', 'probe': 5, 'x': -30155, 'y': -14738, 'inside': 1, 'distance2': '540004379246800/4077917', 'squares': 1, 'cover': 0, 'truth': 0, 'contacts': 2, 'marked': 1, 'visible': 1, 'W': 1, 'predicted': 0, 'drop': 1, 'unmarked': 1, 'nearest': 0}
+unmarked errors 159 incorrect odd 121 incorrect odd with zero covering squares 11
+  first example {'shape': 'smooth-2-32', 'probe': 5, 'x': -30155, 'y': -14738, 'inside': 1, 'distance2': '540004379246800/4077917', 'squares': 1, 'cover': 0, 'truth': 0, 'contacts': 2, 'marked': 1, 'visible': 1, 'W': 1, 'predicted': 0, 'drop': 1, 'unmarked': 1, 'nearest': 0}
+nearest errors 82 incorrect odd 51 incorrect odd with zero covering squares 17
+  first example {'shape': 'smooth-3-32', 'probe': 0, 'x': -30155, 'y': -28479, 'inside': 0, 'distance2': '9871434703748836/113315269', 'squares': 1, 'cover': 0, 'truth': 0, 'contacts': 2, 'marked': 2, 'visible': 1, 'W': 0, 'predicted': 0, 'drop': 0, 'unmarked': 0, 'nearest': 1}
+smooth-1-32 1 squares, odd at 21 positions
+smooth-2-32 1 squares, odd at 14 positions
+smooth-3-32 1 squares, odd at 14 positions
+distorted-1-32 7 squares, odd at 19 positions
+distorted-2-32 5 squares, odd at 16 positions
+distorted-3-32 7 squares, odd at 16 positions
+koch-1-12 5 squares, odd at 18 positions
+koch-2-12 3 squares, odd at 16 positions
+koch-3-12 3 squares, odd at 11 positions
+teeth-1-32 9 squares, odd at 10 positions
+teeth-2-32 27 squares, odd at 6 positions
+teeth-3-32 73 squares, odd at 9 positions
+check-1-32 7 squares, odd at 10 positions
+check-2-32 15 squares, odd at 9 positions
+check-3-32 21 squares, odd at 10 positions
+check-4-32 41 squares, odd at 9 positions
+check-5-32 63 squares, odd at 14 positions
+check-6-32 53 squares, odd at 9 positions
+hook 23 squares, odd at 13 positions
+inlet 31 squares, odd at 14 positions

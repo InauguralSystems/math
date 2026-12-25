@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can one bit keep a square from shrinking?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#182f3a;font:16px/1.53 system-ui,sans-serif}main{margin:32px auto;max-width:1090px;padding:0 3vw 35px}
+header>p{font-size:18px;max-width:840px;margin:0 0 22px}h1{font-size:clamp(31px,4.5vw,48px);line-height:1.1;letter-spacing:-.042em;margin:8px 0 15px}h2{font-size:23px;letter-spacing:-.02em;line-height:1.2;margin-top:28px}
+.tag,h3{color:#086757;font:730 12px/1.45 system-ui;letter-spacing:.11em;text-transform:uppercase;margin:0}
+.card,details{background:#fff;border:1px solid #ccd7d4;border-radius:16px;margin:15px 0}.card{padding:18px}
+section.tops{border-bottom:1px solid #d8e1de;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{font:630 14px system-ui;background:#fff;color:#173747;border-radius:9px;border:1px solid #b0c1c0;cursor:pointer;padding:9px 13px}
+button[aria-pressed="true"]{background:#143c49;color:#fff;border-color:#143c49}button:hover,select:hover{border-color:#087363}
+#settings{margin-left:auto}label{font-size:14px;font-weight:600}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}figure{margin:0;padding:10px 12px;background:#f6f8f6;border-radius:10px}
+svg{display:block;width:100%}figcaption,.note,small{color:#435e65;font-size:14px}
+.under{display:flex;gap:14px;align-items:center}input{flex:1;min-width:60px;accent-color:#007464}output{font-weight:700;font-variant-numeric:tabular-nums}
+#find{background:#e4f3ed;padding:12px 14px;border-left:3px solid #107565;margin:14px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;border-top:1px solid #d8e1de;padding-top:10px;margin-top:15px}
+.val{font-variant-numeric:tabular-nums;font-weight:720;font-size:20px;letter-spacing:-.025em}
+a{color:#006352}summary{font-weight:670;cursor:pointer;line-height:1.3;padding:16px 20px}article{padding:0 20px 18px;overflow-wrap:anywhere;border-top:1px solid #d8e1de}article h3{margin:20px 0 10px;font-size:18px;color:#183e48;text-transform:none;letter-spacing:0}article p{margin:10px 0}
+table{border-collapse:collapse;white-space:nowrap;font-size:14px;width:100%;text-align:left}th,td{border-bottom:1px solid #d8e1de;padding:7px 10px}th{color:#136454}li{margin:8px 0}.scroll{overflow:auto;margin:16px 0}
+p:has(math[display=block]){overflow:auto;padding:13px;background:#f2f6f4}math[display=block]{min-width:max-content}math{font-family:'Cambria Math',serif}
+@media(max-width:750px){.panes{grid-template-columns:1fr}.card,article{padding:12px}#settings{margin:0}button,select{padding:8px 10px}.stats{grid-template-columns:1fr 1fr}.stats>div:last-child{grid-column:span 2}.val{font-size:17px}main{margin:19px auto}header>p{font-size:16px}summary{padding:14px}figure{padding:8px}.under{gap:6px}}
+</style></head>
+<body><main><header><div class="tag">Square peg problem · Observer experiment</div><h1>Can one bit keep a square from shrinking?</h1>
+<p>Two small squares can switch from the same group to different groups while both stay intact. Shrink the bend in the curve and both vanish at the limit. The large square stays in place.</p></header>
+<div class="card">
+<section class="tops"><button id="m" aria-pressed="true">Marked square</button><button id="c" aria-pressed="false">Companion</button>
+<div id="settings"><label for="cross">Bend adjustment </label><select id="cross"><option value="0">−0.000002</option><option value="1">0</option><option selected value="2">+0.000002</option></select></div></section>
+<div class="panes">
+<figure><div class="tag">Whole curve</div><svg id="whole" viewBox="0 0 450 290" role="img" aria-label="Half disk with one large square shown in teal and a small bend on its diameter"></svg>
+<figcaption>The teal square has side 57.2433 throughout. The dashed box marks the small bend. The closed curve is dark blue.</figcaption></figure>
+<figure><div class="tag" id="zoom">Local view</div><svg id="detail" viewBox="0 0 450 290" role="img" aria-label="Detailed view of one small square and its circumcircle"></svg>
+<figcaption>The two squares nearly overlap. Switch between them above. The dashed circle is the selected square’s circumcircle. O is the reference point.</figcaption></figure>
+</div>
+<div class="under"><label for="magn">Scale</label><input id="magn" type="range" min="0" max="13" value="0" step="1"><output id="s" for="magn"></output><button id="reset">Reset</button></div>
+<div class="stats" aria-live="polite">
+<div><div class="note">Selected side length</div><div id="length" class="val"></div></div>
+<div><div class="note">Local signs, marked / companion</div><div class="val" id="signs"></div></div>
+<div><div class="note">Small squares, inside / on / outside*</div><div class="val" id="disks"></div></div>
+</div>
+<div id="find"></div>
+<p class="note">*The groups record where O lies relative to each circumcircle. The displayed coordinates are rounded. The crossing is checked by integer arithmetic. The last scale setting is the exact limit.</p>
+</div>
+<noscript>The interactive example requires JavaScript. All mathematical notes open without it.</noscript>
+<div class="tag" style="margin-top:27px">Arguments and checks</div>
+<!--ARTICLES-->
+<small>Research draft. The examples test particular invariants and the limits of individual labels. No resolution of the general square peg problem is claimed.</small>
+</main><script>
+const examples=/*DATA*/null;
+const el=id=>document.getElementById(id);
+let branch=0;
+const blue='#16374a',teal='#05786a',red='#b9481f',purple='#6446b6',gray='#66818c',pi=Math.PI;
+function show(){
+ const n=+el('magn').value,s=n===13?0:2**(-n),x=+el('cross').value,model=examples[x],root=model.roots[branch],color=branch?purple:red;
+ let buf=[];
+ const path=(p,c,w,d=false)=>buf.push('<path d="M'+p.map(t=>t.map(v=>v.toFixed(4)).join(',')).join('L')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round" '+(d?'stroke-dasharray="5 4"':'')+'/>');
+ const dot=(a,b,r,c)=>buf.push('<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.6"/>');
+ const txt=(a,b,t,c,size=15)=>buf.push('<text x="'+a+'" y="'+b+'" text-anchor="middle" font-family="sans-serif" font-size="'+size+'" font-weight="700" stroke="#f6f8f6" stroke-width="4" paint-order="stroke fill" fill="'+c+'">'+t+'</text>');
+ const main=([a,b])=>[225+3.14*a,59-3.14*b],z=64/Math.sqrt(5);
+ const q=[[z,0],[-z,0],[-z,-2*z],[z,-2*z],[z,0]].map(main);
+ let arc=[[64,0],...model.points.slice(1,-1).map(([a,b])=>[a*s,b*s]),[-64,0],...Array.from({length:181},(_,j)=>[-64*Math.cos(pi*j/180),-64*Math.sin(pi*j/180)])];
+ path(arc.map(main),blue,2.5);path(q,teal,3.3);q.slice(0,4).forEach(([a,b])=>dot(a,b,4.5,teal));
+ if(s){path([...root.points,root.points[0]].map(([a,b])=>main([a*s,b*s])),color,2);
+ path([[202,37],[248,37],[248,81],[202,81],[202,37]],gray,1.2,true)}
+ el('whole').innerHTML=buf.join('');buf=[];
+ const loc=([a,b])=>[225+31*a,145-31*b];
+ if(s){
+  let [a,,c]=root.points,[cx,cy]=loc([(a[0]+c[0])/2,(a[1]+c[1])/2]);
+  buf.push('<circle cx="'+cx+'" cy="'+cy+'" r="'+(31*root.side/Math.SQRT2)+'" stroke="'+color+'" fill="none" stroke-width="1.6" stroke-dasharray="5 4"/>');
+  path(model.points.map(loc),blue,2.4);path([...root.points,root.points[0]].map(loc),color,2.7);
+  root.points.forEach((p,j)=>{let [a,b]=loc(p);dot(a,b,5.5,color);txt(a+[10,8,-9,-8][j],b+[-12,-12,-10,21][j],'ABCD'[j],color)});
+ }else{path([[0,145],[450,145]],blue,2.6);txt(225,87,'No local square remains',blue,18)}
+ dot(225,145,4.4,blue);txt(225,166,'O',blue,14);el('detail').innerHTML=buf.join('');
+ el('m').setAttribute('aria-pressed',String(branch===0));el('c').setAttribute('aria-pressed',String(branch===1));
+ el('s').textContent=n===0?'1':s?'1 / '+2**n:'0 · limit';
+ el('zoom').textContent=s?'Local view · '+2**n+'× original local scale':'Straight diameter';
+ el('length').textContent=s?(s*root.side).toPrecision(8):'Absent';
+ el('signs').textContent=s?'+1 / −1':'Absent';
+ el('disks').textContent=s?['2 / 0 / 0','1 / 1 / 0','1 / 0 / 1'][x]:'0 / 0 / 0';
+ const d=root.val*s*s;
+ el('find').textContent=s?('O is '+(d<0?'inside':d>0?'outside':'on')+' the selected circle. The dot product is '+(d?d.toExponential(5):'zero')+'. Both squares have zero extra turns. The tiny adjustment is best seen in the numbers.'):'The two local roots have collapsed into O. The limiting boundary is simple, and the large square survives.';
+}
+el('m').onclick=()=>{branch=0;show()};el('c').onclick=()=>{branch=1;show()};el('reset').onclick=()=>{el('magn').value=0;el('cross').value=2;branch=0;show()};
+el('cross').onchange=show;el('magn').oninput=show;show();
+</script></body></html>

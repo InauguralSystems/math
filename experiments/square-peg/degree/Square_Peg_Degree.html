@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which square survives? · Square peg experiment</title>
+<style>
+:root{color-scheme:light;--paper:#f3f4ef;--ink:#152d3d;--mute:#526672;--rule:#d7e0de;--hot:#ba4026;--cold:#007362}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.54}
+main{width:min(1020px,94%);margin:0 auto;padding:34px 0 48px}
+h1,h2,h3,p{margin:0}
+.kicker, .number {font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--cold)}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.13;letter-spacing:-.04em;margin:8px 0 13px}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.02em}
+header p{max-width:775px;color:var(--mute);font-size:16px}
+.card,details {margin-top:18px;border:1px solid var(--rule);border-radius:16px;background:white}
+.card{display:grid;grid-template-columns:1.18fr 1fr;overflow:hidden}
+.drawing,.side{padding:22px 26px;min-width:0}
+.drawing {display:flex;flex-direction:column;justify-content:center;background:#fcfdfa}
+.side{border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center;gap:15px}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:11px 22px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:600;margin-bottom:10px}
+.legend span:before{content:"";width:14px;height:3px;vertical-align:middle;display:inline-block;margin-right:6px;background:currentColor}
+.hot{color:var(--hot)}.cold{color:var(--cold)}.note{color:var(--mute);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+output,strong,.figure{font-variant-numeric:tabular-nums}
+output{font-size:28px;line-height:1.2;font-weight:750}
+input{width:100%;margin:10px 0 0;accent-color:var(--hot);cursor:pointer}
+button{color:var(--ink);background:#f4f6f5;font-weight:650;font-size:13px;border:1px solid var(--rule);padding:8px 12px;border-radius:8px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--cold)}
+button[aria-pressed=true]{border-color:var(--cold);background:#e5f5ef;color:#005448}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.line{padding-top:12px;border-top:1px solid var(--rule)}
+.figure{font-weight:750;font-size:19px}
+.note b{color:var(--ink)}
+summary{padding:17px 22px;font-size:16px;font-weight:700;cursor:pointer;letter-spacing:-.01em}
+summary .number{margin-right:11px}
+.article{padding:0 22px 22px;overflow-wrap:anywhere;max-width:855px}
+.article p+p,.article h3,.article .eq+p{margin-top:12px}
+.eq,pre{margin:12px 0;padding:12px 16px;background:#f1f6f4;border-left:3px solid #83bcb1;color:var(--ink);border-radius:3px;font-family:Georgia,"Times New Roman",serif;line-height:1.6;font-size:17px}
+pre{font-family:ui-monospace,monospace;font-size:14px;overflow:auto}
+a{color:var(--cold)}
+#timeview{margin-top:5px}
+#circleBlock{display:grid;grid-template-columns:minmax(160px,216px) 1fr;gap:20px;align-items:center;margin-bottom:12px}
+#cycle{margin:10px 0}
+small{display:block;margin-top:20px;font-size:13px;color:var(--mute)}
+@media(max-width:740px){main{padding-top:22px;width:94%}.card{grid-template-columns:1fr}.drawing,.side{padding:16px}.drawing svg{max-height:355px}.side{border-left:0;border-top:1px solid var(--rule)}.legend{font-size:12px;gap:8px 15px}.article{padding:0 16px 18px}summary{padding:15px 16px}#circleBlock{grid-template-columns:1fr;gap:8px}#circleBlock svg{max-height:200px}.eq{font-size:16px;padding:10px}pre{font-size:11px}header p{font-size:15px}}
+@media print{body{background:white}main{padding-top:0}.card,details{break-inside:avoid}details{border:none}details>*{display:block!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Square peg experiment &nbsp; / &nbsp; Four boundary times</div>
+<h1>Which square survives?</h1>
+<p>One fixed curve contains a family of squares that shrinks to a point and a separate square that persists under small changes. Move the slider to see why a single gap threshold misses the distinction.</p>
+</header>
+<div class="card">
+<div class="drawing">
+<div class="legend"><span>Fixed curve</span><span class="hot">Shrinking family</span><span class="cold">Isolated square</span></div>
+<svg id="view" viewBox="0 0 480 438" role="img" aria-label="Two spiral arms joined by a quarter circle, with an adjustable orange square at the origin and an isolated teal square on the outer boundary.">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#e7eeea" stroke-width="1"/></pattern></defs>
+<rect width="480" height="438" fill="url(#grid)" rx="9"/>
+<path id="curve" fill="none" stroke="#19374a" stroke-linejoin="round" stroke-width="2.6"/>
+<g id="secure"></g><g id="changing"></g></svg>
+<p class="note" style="margin-top:9px">The curve stays fixed. The clock moves at constant speed along its length. Near the center, the spiral continues below screen resolution.</p>
+</div>
+<div class="side">
+<div><div class="row"><label for="gap"><b>Maximum gap of this square</b></label><output class="hot" id="read" for="gap"></output></div>
+<input id="gap" aria-label="Gap of the orange square in laps" type="range" min="0" max="500" step="1" value="315">
+<div class="row note"><span>0 · collapse</span><span>½ lap</span></div></div>
+<div class="actions"><button data-gap="0">Collapse</button><button data-gap="125">⅛ lap</button><button data-gap="250">¼ lap</button><button data-gap="500">½ lap</button></div>
+<div>
+<div class="row"><span class="hot"><b>Orange side length</b></span><span id="r" class="figure hot"></span></div>
+<div class="note" id="status"></div>
+</div>
+<div class="line">
+<h2>Four readings on one lap</h2>
+<svg id="timeview" viewBox="0 0 350 96" role="img" aria-label="Four color-coded boundary times for the orange square"></svg>
+<p class="note">The first and last tick are the same point. For each opposite pair, take the shorter way around the clock. The larger of those two gaps is <b>H</b>.</p>
+</div>
+<div class="line"><div class="row"><span class="cold"><b>Isolated square</b></span><button id="toggle" aria-pressed="true">Hide teal square</button></div>
+<p style="margin-top:8px" class="note">Its side is 1/√5. Even if every boundary point moves by up to 0.0005, a nearby square still exists with diagonal above 0.58 and H above 0.41. Its four times may change.</p></div>
+</div>
+</div>
+<details open>
+<summary><span class="number">01</span>The circle breaks the signed count</summary>
+<div class="article">
+<div id="circleBlock"><svg id="circle" viewBox="0 0 210 210" role="img" aria-label="The same square with its first labeled vertex moved by a quarter turn"></svg>
+<div><h2 id="sign"></h2><button id="cycle">Change the first corner</button>
+<p class="note">These signs show the change of orientation relative to the initial labeling. Each circle square belongs to a continuous family, so it has no individual local degree.</p></div></div>
+<p>Let A, B, C, D be four points read from a one-to-one closed traversal. Identify the plane with the complex numbers, so multiplication by i is a quarter turn. Our four real equations are the two complex components of</p>
+<div class="eq">F = (A − B + C − D, B − D − i(A − C)).</div>
+<p>A zero gives a shared midpoint and equal perpendicular diagonals. Exclude total coincidence. On the unit circle every remaining zero is one of the tuples (t, t+¼, t+½, t+¾) in laps, read modulo one. They form one connected loop. A region with no boundary zero that captures any part of the loop must contain all of it.</p>
+<p>Shifting the first corner sends (A,B,C,D) to (B,C,D,A). This four-cycle P reverses domain orientation. It transforms the output by (u,v) ↦ (−u,−iv), preserving target orientation. Intersecting the region with all its cyclic copies retains the whole loop, so excision preserves degree. On this invariant region the degree equals its own negative and must be zero. In a product of proper clock intervals the loop cannot even fit.</p>
+<p>Counting cyclic orbits modulo two handles this symmetry. Since circle squares form a continuum, parity is defined by a transverse perturbation. A nearby noncircular ellipse has one square up to cyclic relabeling. <a href="https://arxiv.org/pdf/1001.0186#page=5">Matschke, §2.2</a> presents this argument for smooth curves.</p>
+</div>
+</details>
+<details>
+<summary><span class="number">02</span>Every positive gap is occupied on the spiral</summary>
+<div class="article">
+<p>Set c = π/(2 ln 2), z(0)=0 and z(r)=r exp(ic ln r) for 0 &lt; r ≤ 1. Travel out along z, around the unit quarter circle from 1 to i, then back along i z. The radius on either arm is strictly monotone. At a shared positive radius the two arms are a quarter turn apart. Only the endpoints touch the connector. The result is a simple closed curve of finite length.</p>
+<div class="eq">A = 0, &nbsp; B = z(r), &nbsp; C = (1+i)z(r) = z(√2 r), &nbsp; D = i z(r).</div>
+<p>For every 0 &lt; r ≤ 1/√2 these are the corners of a square with side r. Since |dz/dr| = √(1+c²), each arm has length L = √(1+c²). Let p = L/(2L+π/2), the fraction of a lap spent on one arm. The four times under normalized arclength are</p>
+<div class="eq">0, &nbsp; pr, &nbsp; √2 pr, &nbsp; 1−pr.</div>
+<p>For 0 &lt; r ≤ 1/(4p), the maximum opposite-corner gap is H = 2pr. This interval fits inside the allowed range because 1/(4p) = ½ + π/(8L) &lt; ½ + ln(2)/4 &lt; 1/√2. The orange slider covers exactly this part of the family.</p>
+<p>Every cutoff H = δ with 0 &lt; δ &lt; ½ is crossed by a continuous path of exact zeros. No region of the form H &gt; δ has a zero-free boundary. Nor can a compact region separated from total coincidence isolate any part of that connected family without cutting the family. A different component can still work. The maximum over all squares on this curve is exactly ½.</p>
+</div></details>
+<details>
+<summary><span class="number">03</span>The same spiral has a stable square</summary>
+<div class="article">
+<p>Write v = z(2/√5)/2. The four teal corners, in geometric order, are</p>
+<div class="eq">A = 2v, &nbsp; B = (2+i)v, &nbsp; C = (1+i)v, &nbsp; D = v.</div>
+<p>The side vectors iv and −v give a square of side 1/√5. A is on the outward arm. B has modulus 1 and argument θ = arctan(½) − (π/4) log₂(5/4) ≈ 0.2108. This is inside the connector. C = i z(√(2/5)) and D = i z(1/√5) are on the returning arm.</p>
+<p>Use log-radius changes a, c′, d on the three spiral points and angle change b on the connector. In the order (a,b,c′,d), the four local points divided by v are</p>
+<div class="eq">2e<sup>ga</sup>, &nbsp; (2+i)e<sup>ib</sup>, &nbsp; (1+i)e<sup>gc′</sup>, &nbsp; e<sup>gd</sup>, &nbsp; g = 1+ic.</div>
+<p>For the real and imaginary parts of each residual in F/v, the derivative M at zero is</p>
+<pre> 2     1    1−c     −1
+ 2c   −2    1+c     −c
+ 2c   −1   −1−c     −1
+−2     2    1−c     −c</pre>
+<div class="eq">det M = −20(1+c²) ≠ 0.</div>
+<p>The isolated zero has local degree −1 with this ordering. Converting from log radius on the two returning points reverses two coordinates and preserves this sign. Cyclically moving the first label by one would reverse it.</p>
+</div></details>
+<details>
+<summary><span class="number">04</span>A quantitative check on all nearby curves</summary>
+<div class="article">
+<p>Use the four-dimensional box of radius ρ = 1/50 in the maximum norm around the teal solution. Each coordinate stays on its designated arc. For example, ln(√5/2) &gt; 0.11 and 0.20 &lt; θ &lt; 0.22. All comparisons below allow arbitrary continuous perturbations of the points at the same clock times.</p>
+<p>Inverting M gives the absolute row sums</p>
+<div class="eq">3/5, &nbsp; (4c+4)/10, &nbsp; 3/5, &nbsp; (4c²+12c+8)/(10(1+c²)).</div>
+<p>Since 2.26 &lt; c &lt; 2.27, the maximum is below 1.5. On the boundary, the linearized residual has maximum norm at least ρ/1.5. Taylor's formula for the exponentials bounds the nonlinear error by</p>
+<div class="eq">½[(3+√2)(1+c²)e<sup>ρ</sup> + √5] ρ² &lt; 16ρ².</div>
+<p>If the Euclidean displacement of each boundary point is at most ε = 1/2000, the change of F/v is at most 4√5 ε. In total</p>
+<div class="eq">16ρ² + 4√5 ε &lt; 0.01088 &lt; ρ/1.5.</div>
+<p>Thus the straight interpolation from the linear map to the perturbed residual cannot vanish on the box boundary. Its degree stays −1, giving at least one zero within the box. The diagonal BD at this zero is bounded below by</p>
+<div class="eq">√(2/5) − ρ − √(1+c²)(e<sup>ρ</sup>−1)/√5 − 2ε &gt; 0.58.</div>
+<p>The first subtracted term bounds the change of B on the unit connector, the second bounds travel of D along its spiral, and the last covers perturbations of both. The guarantee concerns a nearby square. Its uniqueness after perturbation is not assumed.</p>
+<p>For the clock separation use T = 2L + π/2. With b and d the local changes at B and D, the forward fraction of a lap from B to D is</p>
+<div class="eq">[π/2 − θ − b + L(1 − e<sup>d</sup>/√5)] / T.</div>
+<p>This decreases in both variables. At b = d = ρ it exceeds 0.411, and at b = d = −ρ it is below 0.425. It is the shorter gap, so H &gt; 0.41 for every solution in the box under the original clock. We do not reset the clock to arclength after a perturbation.</p>
+</div></details>
+<details>
+<summary><span class="number">05</span>What holds for every simple closed limit</summary>
+<div class="article"><p>Suppose simple closed traversals γₙ converge uniformly to a simple closed traversal γ, all on the same clock. If infinitely many γₙ have a square with H ≥ δ for some fixed δ &gt; 0, their four clock readings have a convergent subsequence by compactness. Uniform convergence and continuity give a limiting zero of F. Continuity of H retains H ≥ δ. One pair of opposite times is distinct, so injectivity gives a nonzero diagonal.</p>
+<p>Consequently, if γ had no square, the maxima would tend to zero along <em>every</em> such sequence of approximations that admits squares. Following one shrinking square cannot establish that claim. The spiral supplies an explicit counterexample to that inference.</p>
+<h3>A possible way to keep a square</h3><p>On the space of four distinct times, identify cyclic rotations of the labels. A sufficient certificate would be a group of solution orbits, isolated from the rest by a boundary free of solutions, compactly separated from the collapsed configurations, and carrying odd local parity. The circle explains why the symmetry matters. The spiral shows why one scalar gap alone cannot isolate such a group.</p>
+<p>This experiment supplies no universal existence proof for such a region. Neither example disproves the Square Peg conjecture. The constructions and calculations here are direct derivations. The references supply the surrounding theory.</p>
+<p><a href="https://arxiv.org/pdf/1001.0186#page=6">Matschke, Lemma 2.5, isolated square components</a><br>
+<a href="https://arxiv.org/pdf/2404.05179#page=1">Greene and Lobb, introduction, shrinkout</a><br>
+<a href="https://www.sc.iitb.ac.in/~ankur/docs/cdc_coupled.pdf#page=3">Brouwer degree and invariance under deformation</a></p>
+</div></details>
+<small>This diagram runs offline. The line drawing is sampled for display. The proofs use the exact continuous curve.</small>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const c=Math.PI/(2*Math.log(2)),L=Math.hypot(1,c),p=L/(2*L+Math.PI/2);
+const z=r=>r?[r*Math.cos(c*Math.log(r)),r*Math.sin(c*Math.log(r))]:[0,0];
+const rot=([x,y])=>[-y,x], scale=([x,y],f)=>[f*x,f*y], add=([x,y],[u,v])=>[x+u,y+v];
+const pts=[[0,0]];
+for(let j=2000;j>=0;j--)pts.push(z(Math.exp(-j*.006)));
+for(let j=1;j<=300;j++)pts.push([Math.cos(j*Math.PI/600),Math.sin(j*Math.PI/600)]);
+for(let j=0;j<=2000;j++)pts.push(rot(z(Math.exp(-j*.006))));
+const ext=d=>[Math.min(...pts.map(q=>q[d])),Math.max(...pts.map(q=>q[d]))], [x0,x1]=ext(0),[y0,y1]=ext(1);
+const unit=Math.min(430/(x1-x0),390/(y1-y0));
+const pos=([x,y])=>[240+unit*(x-(x0+x1)/2),219-unit*(y-(y0+y1)/2)];
+$('curve').setAttribute('d','M'+pts.map(q=>pos(q).map(v=>v.toFixed(3)).join(',')).join('L')+'Z');
+const red='#ba4026',green='#007362';
+function shape(g,q,col){let u=q.map(pos);g.innerHTML='<polygon points="'+u.map(r=>r.join(',')).join(' ')+'" fill="'+col+'" fill-opacity=".125" stroke="'+col+'" stroke-width="2.7"/>'+u.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+col+'" stroke="white" stroke-width="1.6"/>').join('')}
+const v=scale(z(2/Math.sqrt(5)),.5);
+const teal=[scale(v,2),add(scale(v,2),rot(v)),add(v,rot(v)),v];
+shape($('secure'),teal,green);
+function update(){
+ let h=Number($('gap').value)/1000,r=h/(2*p),w=z(r);
+ $('read').textContent=h.toFixed(3);$('r').textContent=r.toFixed(5);
+ $('status').textContent=h?'The boundary contains this exact square.':'All four corners coincide. The square has collapsed.';
+ shape($('changing'),[[0,0],w,add(w,rot(w)),rot(w)],red);
+ let t=[0,h/2,Math.SQRT2*h/2,1-h/2],x=t=>12+326*t;
+ let body='<path d="M12 44H338" stroke="#95a9ad" stroke-width="2"/>';
+ for(let j=0;j<=4;j++)body+='<path d="M'+x(j/4)+' 39v10" stroke="#6a828b" stroke-width="1.4"/><text x="'+x(j/4)+'" y="90" text-anchor="middle" font-size="11" fill="#536977">'+['0','¼','½','¾','1'][j]+'</text>';
+ t.forEach((k,j)=>{let X=x(k),above=j%2===0,Y=above?18:68;if(!h&&j)return;
+ const lx=Math.max(12,Math.min(338,X+(j===2&&h<.11?28:0)));
+ body+='<line x1="'+X+'" x2="'+lx+'" y1="44" y2="'+Y+'" stroke="'+red+'" stroke-width="1.2"/><circle cx="'+X+'" cy="44" r="4" fill="'+red+'"/><text x="'+lx+'" y="'+(Y+4)+'" fill="'+red+'" stroke="#fff" stroke-width="4" paint-order="stroke" text-anchor="middle" font-weight="700" font-size="12">'+(h?'ABCD'[j]:'●')+'</text>'});
+ if(!h)body+='<text x="175" y="18" text-anchor="middle" font-size="12" fill="'+red+'">A = B = C = D</text>';
+ $('timeview').innerHTML=body;
+}
+$('gap').addEventListener('input',update);document.querySelectorAll('[data-gap]').forEach(b=>b.onclick=()=>{$('gap').value=b.dataset.gap;update()});
+$('toggle').onclick=()=>{let show=$('secure').style.display==='none';$('secure').style.display=show?'':'none';$('toggle').textContent=show?'Hide teal square':'Show teal square';$('toggle').setAttribute('aria-pressed',String(show))};
+let cycle=0;
+function relabel(){
+let q=[0,1,2,3].map(j=>[105-74*Math.sin(j*Math.PI/2),105-74*Math.cos(j*Math.PI/2)]);
+$('circle').innerHTML='<circle cx="105" cy="105" r="74" stroke="#19374a" stroke-width="2" fill="none"/><polygon points="'+q.map(r=>r.join(',')).join(' ')+'" fill="#e0f5ef" stroke="'+green+'" stroke-width="2"/>'+q.map(([x,y],j)=>{let k=(j-cycle+4)%4;return '<circle cx="'+x+'" cy="'+y+'" r="12" fill="'+(k?green:red)+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" fill="white" font-weight="700" font-size="12">'+'ABCD'[k]+'</text>'}).join('');
+$('sign').textContent='Relative orientation  '+(cycle%2?'−1':'+1');
+}
+$('cycle').onclick=()=>{cycle=(cycle+1)%4;relabel()};update();relabel();
+</script>
+</body></html>

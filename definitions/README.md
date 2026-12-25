@@ -1,0 +1,36 @@
+# Square peg definitions
+
+A **Jordan curve** $\Gamma$ is the image of a continuous injective map $\gamma:\mathbb R/\mathbb Z\to\mathbb R^2$. Use a counterclockwise traversal unless a note says otherwise. Its bounded complementary region is $\Omega$. A clock specifies how a point on the parameter circle corresponds to a point on the image.
+
+## What counts as a square
+
+Set $J(x,y)=(-y,x)$. Given a directed side from $A$ to $B$, complete to the left by setting $D=A+J(B-A)$ and $C=B+J(B-A)$. The square is nondegenerate if $A\ne B$. The four vertices must lie on $\Gamma$. The sides can leave $\Omega$.
+
+A residual used in the experiments is
+
+$$
+\Phi(A,B,C,D)=(A+C-B-D,\ J(B-A)-(D-A)).
+$$
+
+Its zeros include total collapse. Require a separate noncollapse condition. A square in **geometric order** is labeled counterclockwise. A square in **traversal order** has that order also on the curve. Count each square once under the four cyclic choices of starting vertex. A restriction to ordered squares must be stated explicitly.
+
+## Three measurements in a traversal clock
+
+For boundary times $t_i$ let $d_{ij}=\min_{m\in\mathbb Z}\lvert t_i-t_j-m\rvert$ in units of one complete lap.
+
+| Symbol here | Measurement | Historical usage |
+|---|---|---|
+| $g$ | Minimum of all six $d_{ij}$ | Called $H$ in the early limit discussion. |
+| $h$ | $\min(d_{13},d_{24})$ | Smaller diagonal gap in the conformal arguments. |
+| $H$ | $\max(d_{13},d_{24})$ | Larger diagonal gap in the tracking and clock data. |
+
+Then $g\le h\le H$. A subscript “max” means supremum over eligible nondegenerate squares, with zero for the empty set. [L3](../lemmas/analysis/L03-time-separation.md) transfers positivity along a subsequence for uniform convergence to an injective traversal. Numerical bounds on these statistics need separate proofs. Compare [the perimeter counterexample](../experiments/square-peg/clocks/other/perimeter.md).
+
+## The observer and its measurements
+
+- An observer $O$ has clearance $d_O=\operatorname{dist}(O,\Gamma)$. It has inside bit $b=1$ on $\Omega$ and $b=0$ outside the closure. Boundary observers need separate treatment.
+- A **circumdisk** covers $O$ when $O$ lies inside the disk through the square's four corners. A **filled square** covers it when $O$ lies in the square's interior. A contact on the corresponding boundary is handled separately. One region contains the other, but the two counts can differ modulo two.
+- A directed chord $PQ$ is **eligible** if $P\ne Q$ lie on $\Gamma$ and $P+J(Q-P)$ and $Q+J(Q-P)$ both lie strictly in $\Omega$. The chord may cross the exterior. A missed observer is an interior point on no eligible chord.
+- $\oplus$ denotes addition modulo two. An odd finite count guarantees a witness. A zero bit can mean zero or a positive even number. For a continuous family, a degree requires an isolating region and boundary control. Counting infinitely many points modulo two is undefined.
+
+See the [lemma index](../lemmas/README.md) for the separate definitions of the two triple-contact degrees.

@@ -1,0 +1,40 @@
+k0q+1 49 edges, 6640 systems after filters, 7 singular, 4 ordered arc squares
+   turns 0 positive 2 negative 2
+  marked turns and signs [(0, -1)]
+k0q-1 49 edges, 6391 systems after filters, 5 singular, 2 ordered arc squares
+   turns 0 positive 1 negative 1
+  marked turns and signs [(0, 1)]
+k1q+1 109 edges, 130615 systems after filters, 11 singular, 120 ordered arc squares
+   turns -1 positive 10 negative 10
+   turns 0 positive 48 negative 48
+   turns 1 positive 2 negative 2
+  marked turns and signs [(1, -1)]
+k1q-1 109 edges, 129551 systems after filters, 9 singular, 120 ordered arc squares
+   turns -1 positive 9 negative 9
+   turns 0 positive 48 negative 48
+   turns 1 positive 3 negative 3
+  marked turns and signs [(1, 1)]
+Amplitude 1 systems after filters 243 interior roots [(3, 8, 19, 35), (4, 8, 18, 34)] undecided 0 []
+x -0.0002 (winding, sign, disk, side squared) [(0, 1, -1, 13.00100002), (0, -1, -1, 12.96905999)]
+x -2e-05 (winding, sign, disk, side squared) [(0, 1, -1, 13.0001), (0, -1, -1, 12.96816903)]
+x -2e-06 (winding, sign, disk, side squared) [(0, 1, -1, 13.00001), (0, -1, -1, 12.96807994)]
+x 0.0 (winding, sign, disk, side squared) [(0, 1, 0, 13.0), (0, -1, -1, 12.96807004)]
+x 2e-06 (winding, sign, disk, side squared) [(0, 1, 1, 12.99999), (0, -1, -1, 12.96806014)]
+x 2e-05 (winding, sign, disk, side squared) [(0, 1, 1, 12.9999), (0, -1, -1, 12.96797105)]
+x 0.0002 (winding, sign, disk, side squared) [(0, 1, 1, 12.99900002), (0, -1, -1, 12.96708013)]
+Verified 48 marked squares on a single curve.
+Smallest marked side 1.2313068550418314e-42
+Largest relative equation residual 1.5809800790698826e-15
+Largest turn error 3.3306690738754696e-16
+Largest relative determinant error 2.8657773931684005e-08
+Cyclic relabelings checked: 144
+Injected displacements detected: 48
+Exact determinants at x=-1/4, 0, 1/4 for q= -1 ['14745/128', '60', '975/128']
+Exact determinants at x=-1/4, 0, 1/4 for q= 1 ['-6745/128', '-60', '-8975/128']
+N=50, pairs=27, Jacobian signs (- branch, + branch)=[(-1, 1)], equal chord readings=27, min absolute det=3.169e-05, worst relative residual=5.863e-13
+N=100, pairs=216, Jacobian signs (- branch, + branch)=[(-1, 1)], equal chord readings=216, min absolute det=3.203e-06, worst relative residual=1.512e-12
+N=500, pairs=27000, Jacobian signs (- branch, + branch)=[(-1, 1)], equal chord readings=27000, min absolute det=2.152e-08, worst relative residual=1.288e-11
+N=1000, pairs=216000, Jacobian signs (- branch, + branch)=[(-1, 1)], equal chord readings=216000, min absolute det=2.632e-09, worst relative residual=2.733e-11
+q1 G face bounds 46847/805600 -2877/2324600 0.058151688182720956 -0.0012376322808225072
+Angle, size, derivative and perturbation bounds passed
+Checked 84 interface states plus reset

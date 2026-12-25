@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What four crossings can certify</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192f3b;--teal:#006c62;--plum:#84472e;--hair:#cddbd6;background:#f6f6f1;color:var(--ink);font:16px/1.54 system-ui,sans-serif;margin:0}
+main{max-width:1000px;margin:auto;padding:36px 20px 70px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.03em}
+h1{font-size:clamp(34px,5vw,56px);margin:10px 0 15px}h2{font-size:28px;margin:32px 0 13px}p{margin:12px 0}header p{max-width:760px;font-size:18px}
+strong,a{color:var(--teal)}.label{color:var(--teal);font-size:12px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.card,article{border:1px solid var(--hair);background:white;border-radius:16px;margin-top:24px;padding:20px}
+.demo{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px}svg{display:block;width:100%;background:#f4f7f6;border-radius:12px}
+button,select{font:600 15px system-ui;background:white;color:var(--ink);padding:9px 12px;border:1px solid #9bb2ac;border-radius:8px;cursor:pointer}
+select{display:block;width:100%;margin:6px 0 16px}button:hover,select:hover{background:#edf8f4}input{accent-color:var(--teal);width:100%;margin:10px 0 2px}output{font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;gap:5px;font-weight:650;flex-wrap:wrap}.hint,small{font-size:14px;color:#4b606b}.status{padding:13px 15px;background:#e4f4ed;border-radius:9px;margin:17px 0 0}.warn{background:#fff2e6}.status b{display:block;font-size:18px;line-height:1.25;margin-bottom:6px}
+.key{font-size:14px;margin:8px 0 0}.key span{display:inline-block;margin:0 12px 0 0}article{padding:5px 30px 26px}article p{max-width:800px}.eq{background:#f3f6f7;border-left:3px solid var(--teal);font:19px/1.65 Georgia,serif;padding:12px 15px;margin:14px 0;overflow:auto}code{font-size:.95em}.line{border-top:1px solid var(--hair);margin-top:17px;padding-top:15px}
+@media(max-width:760px){main{padding:22px 12px 42px}.demo{grid-template-columns:1fr}.card,article{padding:13px}.eq{font-size:16px;padding:10px}header p{font-size:16px}h2{font-size:25px}}
+</style></head>
+<body><main>
+<header><div class="label">Square peg problem &nbsp; / &nbsp; Local data</div>
+<h1>What four crossings can certify</h1>
+<p>Four connected pieces can force an exact square even when the rest of the curve is hidden. This test keeps the direction and extent of each crossing. It discards the detailed path inside.</p></header>
+<div class="card"><div class="demo">
+<div><svg id="graph" viewBox="0 0 460 430" role="img" aria-label="Two horizontal regions above two vertical regions. Each dark path crosses a region in its long direction unless only endpoints are shown."></svg>
+<div class="key"><span style="color:#18354a">━ Observations</span><span style="color:#007566">━ Square</span><span style="color:#a34719">┄ Missed target</span></div></div>
+<div>
+<label class="label" for="mode">Observation</label>
+<select id="mode"><option value="1">Extreme straight crossings</option><option value="2">Wavy crossings</option><option value="3">Disconnected endpoints</option></select>
+<div class="row"><label for="len">Half-length L</label><output id="size"></output></div>
+<input id="len" type="range" min="30" max="80" value="60" step="1">
+<div class="row hint"><span>0.30</span><span>0.60 threshold</span><span>0.80</span></div>
+<p>The nominal square has side 2. Every shaded region has half-width <i>δ</i> = 0.20.</p>
+<div id="status" class="status" aria-live="polite"></div>
+<p id="detail" class="hint"></p>
+<button id="less">Try 0.59</button> <button id="reset">Reset</button>
+</div></div>
+<p class="hint line">A square here has one vertex in each region. A failed test leaves open the possibility of squares elsewhere. The wavy drawing samples continuous paths, and the straight examples use exact offsets in hundredths.</p></div>
+<article>
+<h2>The guarantee</h2>
+<p>Center the four rectangles at A = (−1, 1), B = (1, 1), C = (1, −1) and D = (−1, −1). The top two run horizontally, the bottom two vertically. Give them half-length L along their long direction and half-width δ across it. Assume 0 &lt; 3δ ≤ L &lt; 1.</p>
+<p>Inside each rectangle suppose a compact connected subset of the curve touches both short ends. Then <strong>an exact square has one vertex in each subset and side at least 2 − 2δ.</strong> At the displayed width this guarantees 1.60. Translation, rotation and uniform scaling give the corresponding test in other coordinate frames. The claim concerns vertices only.</p>
+<h2>Why four constraints suffice</h2>
+<p>First assume the four crossings are continuous paths. Parameterize A and B from left to right and C and D from bottom to top. Their four parameters vary independently in the unit four-dimensional cube. A path can double back.</p>
+<p>At any choice of the four points, set <i>h</i> = y<sub>B</sub> − y<sub>A</sub> and <i>w</i> = x<sub>C</sub> − x<sub>D</sub>. Use the four measured transverse coordinates to predict the other four.</p>
+<div class="eq">x<sub>A</sub>* = x<sub>D</sub> − h &nbsp; &nbsp; x<sub>B</sub>* = x<sub>C</sub> − h<br>y<sub>C</sub>* = y<sub>B</sub> − w &nbsp; &nbsp; y<sub>D</sub>* = y<sub>A</sub> − w</div>
+<p>Each prediction is within 3δ of its nominal longitudinal coordinate. Each uses three transverse coordinates, each within δ of nominal. Subtract the prediction from the actual longitudinal coordinate. On the starting face of its parameter, that residual is nonpositive. On the ending face it is nonnegative. All four residuals are continuous, so the <a href="https://doi.org/10.1007/s00454-009-9161-7">Poincaré–Miranda theorem</a> gives a common zero.</p>
+<p>There AB = (w, h) and BC = (h, −w), with the other two sides opposite. They are perpendicular and equally long. The side is at least w ≥ 2 − 2δ.</p>
+<p><strong>Connected sets also suffice.</strong> Within each compact connected set join points on the ends by a finite chain of jumps shorter than ε. Such chains exist because the points reachable by chains and their complement are relatively open. Connect the chain by segments. Convexity keeps the path inside the rectangle, and every point is within ε of the set. Apply the path proof and take a convergent subsequence as ε goes to zero. Closedness puts the four limiting vertices in the required sets. The side bound prevents collapse.</p>
+<h2>Where the information runs out</h2>
+<p><strong>The factor 3 is sharp for this test.</strong> Take four straight crossings at y<sub>A</sub> = 1 + δ, y<sub>B</sub> = 1 − δ, x<sub>C</sub> = 1 + δ, x<sub>D</sub> = −1 + δ. Both predicted top vertices shift right by 3δ. At L = 3δ they land exactly at the ends. Below that length they miss. There is no other ordering to rescue the fit. The rectangles lie in different open quadrants, so the four vertices surround the origin and their order around any square must be A, B, C, D clockwise.</p>
+<p><strong>Endpoints alone fail.</strong> Keep only the ends of four centered straight crossings. The four transverse coordinates force the nominal square, but none of its corners is in the retained data. An unconnected point cloud requires more information to certify crossings on the original curve. Connecting observations by straight segments only proves the statement for that interpolation.</p>
+<p><strong>Why this is useful with noisy data.</strong> For paths known with a uniform coordinate error ε in a common parameterization, suppose the transverse error relative to nominal is at most δ on each measured path, and both measured ends reach at least L in their required directions. If L − ε ≥ 3(δ + ε) and δ + ε &lt; 1, the same argument for paths gives side at least 2 − 2(δ + ε). The true longitudinal ends still bracket every prediction. A bound on measurement error at isolated samples alone gives no such control between samples.</p>
+<h2>Control case · A circle always evades this test</h2>
+<p>Every circle contains squares, yet no circle passes this particular four-crossing test in any translated, rotated or rescaled frame. This shows how much the choice of local directions matters.</p>
+<p>Write the circle center as (u, v) in the nominal frame. The chord joining the two ends of a top crossing has horizontal span 2L and vertical change at most 2δ. The displacement from the center to the chord midpoint has zero dot product with the chord. The midpoint is at x = ±1 and within δ of y = 1. Applying the perpendicularity equation at both top crossings gives the first inequality below. Applying it at both bottom crossings gives the second.</p>
+<div class="eq">1 + |u| ≤ (δ/L)(1 + |v| + δ)<br>1 + |v| ≤ (δ/L)(1 + |u| + δ)</div>
+<p>Adding and using δ/L ≤ 1/3 gives 2 + |u| + |v| ≤ δ, impossible since δ &lt; 1/3. A certificate based on a different arrangement or an independent symmetry argument is needed here.</p>
+<h2>Reproduce the finite check</h2>
+<p>Vary each straight crossing’s transverse offset independently from −0.20 to +0.20 by 0.01. The button below checks the four predicted longitudinal coordinates and the resulting side vectors in integer hundredths. This finite check tests the formulas. The proof above covers the continuous case.</p>
+<button id="check">Check all 41⁴ settings</button><p class="hint" id="result" aria-live="polite">Reference run in integer arithmetic &nbsp;·&nbsp; 2,825,761 fits at L = 0.60 and 320 misses at L = 0.59.</p>
+<p class="line hint">This is a sufficient condition for specified crossings. A more general criterion would have to cover other configurations. No claim of novelty is made. The intermediate value theorem used here is stated in <a href="https://link.springer.com/content/pdf/10.1007/s00454-009-9161-7.pdf#page=7">section 7 of this reference</a>.</p>
+</article></main>
+<script>
+const E=id=>document.getElementById(id),ink='#18354a',green='#007566',rust='#a34719';
+const base=[[-100,100],[100,100],[100,-100],[-100,-100]];
+function predict(a,b,c,d){return [d+a-b,c+a-b,b-c+d,a-c+d]}
+function corners(a,b,c,d){
+ let [i,j,k,l]=predict(a,b,c,d);
+ return [[-100+i,100+a],[100+j,100+b],[100+c,-100+k],[-100+d,-100+l]];
+}
+function render(){
+ const mode=+E('mode').value,L=+E('len').value;
+ E('size').textContent=(L/100).toFixed(2);
+ let out='',r=1.09;
+ const at=([x,y])=>[230+r*x,215-r*y];
+ const line=(p,c,w,dash=false)=>{out+='<path d="M'+p.map(t=>at(t).map(v=>v.toFixed(3)).join(',')).join('L')+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linejoin="round" stroke-linecap="round" '+(dash?'stroke-dasharray="6 5"':'')+'/>'};
+ const dot=(p,c)=>{let [x,y]=at(p);out+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+c+'" stroke="white" stroke-width="1.5"/>'};
+ let vals=mode===1?[20,-20,20,20]:mode===2?[5,-4,-4,4]:[0,0,0,0];
+ let pts=corners(...vals),reach=predict(...vals),fit=Math.max(...reach.map(Math.abs))<=L&&mode!==3;
+ base.forEach(([x,y],i)=>{
+   let [u,v]=at([x,y]),a=(i<2?L:20)*r,b=(i<2?20:L)*r;
+   out+='<rect x="'+(u-a)+'" y="'+(v-b)+'" width="'+2*a+'" height="'+2*b+'" fill="#dce9e9" stroke="#7a9da3" stroke-width="1.2"/>';
+   out+='<text x="'+(i<2?u:u+(i===2?40:-40))+'" y="'+(i<2?v-34:v+5)+'" fill="'+ink+'" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">'+'ABCD'[i]+'</text>';
+   let path=[];
+   for(let j=0;j<=320;j++){
+    const t=(j/160-1)*L,q=t-reach[i];
+    const n=vals[i]+(mode===2?8*Math.sin(q*.134)+4*Math.sin(q*.37):0);
+    path.push(i<2?[x+t,y+n]:[x+n,y+t])
+   }
+   if(mode===3){dot(path[0],ink);dot(path.at(-1),ink)}else line(path,ink,3.2);
+ });
+ line([...pts,pts[0]],fit?green:rust,2.7,!fit);
+ pts.forEach(p=>dot(p,fit?green:rust));
+ E('graph').innerHTML=out;
+ let good=mode!==3&&L>=60;
+ E('status').className='status'+(good?'':' warn');
+ const label=good?'Guaranteed for all such crossings':fit?'This example fits':'No fit across these four sets';
+ E('status').innerHTML='<b>'+label+'</b>'+(good?'The guaranteed side is at least 1.60.':mode===3?'The points do not provide a connected crossing.':fit?'Other crossings inside the same regions can fail.':'The predicted top corners fall beyond the ends.');
+ E('detail').textContent=mode===3?'The dashed square shows where the missing observations would need to be.':mode===2?'The illustrated square has side '+(Math.hypot(192,9)/100).toFixed(3)+'. The paths pass through the four green corners by construction.':fit?'The top corners sit '+((L-60)/100).toFixed(2)+' units from the right ends of the crossings.':'Each top corner misses its crossing by '+((60-L)/100).toFixed(2)+' units.';
+}
+E('check').onclick=()=>{
+ let all=0,miss=0;
+ for(let a=-20;a<=20;a++)for(let b=-20;b<=20;b++)for(let c=-20;c<=20;c++)for(let d=-20;d<=20;d++){
+   let [p,q,u,v]=predict(a,b,c,d),m=Math.max(Math.abs(p),Math.abs(q),Math.abs(u),Math.abs(v));
+   let w=200+c-d,h=b-a;
+   if(m>60||w<160||200+q-p!==w||c-q!==h||-200+u-b!==-w||v-u!==-h||p-d!==-h||200+a-v!==w)throw Error('Failed at '+[a,b,c,d]);
+   all++;if(m>59)miss++;
+ }
+ E('result').textContent=all.toLocaleString('en-US')+' fits at L = 0.60. Exactly '+miss+' settings fail at L = 0.59.';
+};
+E('mode').onchange=render;E('len').oninput=render;
+E('less').onclick=()=>{E('mode').value=1;E('len').value=59;render()};
+E('reset').onclick=()=>{E('mode').value=1;E('len').value=60;render()};render();
+</script></body></html>

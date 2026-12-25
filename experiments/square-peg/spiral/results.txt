@@ -1,0 +1,16 @@
+N=50 branch=-1 tested=27  min=0.156195497616  max=0.185896535451  worst relative residual=1.077e-13
+Rejected displaced vertex
+N=50 branch=+1 tested=27  min=0.0213533723734  max=0.0365396122293  worst relative residual=5.863e-13
+Rejected displaced vertex
+N=100 branch=-1 tested=216  min=0.107548821616  max=0.133890283036  worst relative residual=2.216e-13
+Rejected displaced vertex
+N=100 branch=+1 tested=216  min=0.0141740481529  max=0.0275842111494  worst relative residual=1.512e-12
+Rejected displaced vertex
+N=500 branch=-1 tested=27000  min=0.0470344045431  max=0.0607457903925  worst relative residual=1.457e-12
+Rejected displaced vertex
+N=500 branch=+1 tested=27000  min=0.00601854073591  max=0.0129727120463  worst relative residual=1.288e-11
+Rejected displaced vertex
+N=1000 branch=-1 tested=216000  min=0.0331631469236  max=0.0430303135752  worst relative residual=3.023e-12
+Rejected displaced vertex
+N=1000 branch=+1 tested=216000  min=0.00422789725406  max=0.00922991089963  worst relative residual=2.733e-11
+Rejected displaced vertex

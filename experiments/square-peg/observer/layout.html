@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the square survives</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#182f3a;font:16px/1.53 system-ui,sans-serif}main{margin:32px auto;max-width:1090px;padding:0 3vw 35px}
+header>p{font-size:18px;max-width:840px;margin:0 0 22px}h1{font-size:clamp(31px,4.5vw,48px);line-height:1.1;letter-spacing:-.042em;margin:8px 0 15px}h2{font-size:23px;letter-spacing:-.02em;line-height:1.2;margin-top:28px}
+.tag,h3{color:#086757;font:730 12px/1.45 system-ui;letter-spacing:.11em;text-transform:uppercase;margin:0}
+.card,details{background:#fff;border:1px solid #ccd7d4;border-radius:16px;margin:15px 0}.card{padding:18px}
+section.tops{border-bottom:1px solid #d8e1de;padding-bottom:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,select{font:630 14px system-ui;background:#fff;color:#173747;border-radius:9px;border:1px solid #b0c1c0;cursor:pointer;padding:9px 13px}
+button[aria-pressed="true"]{background:#143c49;color:#fff;border-color:#143c49}button:hover,select:hover{border-color:#087363}
+#settings{margin-left:auto}label{font-size:14px;font-weight:600}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}figure{margin:0;padding:10px 12px;background:#f6f8f6;border-radius:10px}
+svg{display:block;width:100%}figcaption,.note,small{color:#435e65;font-size:14px}
+.under{display:flex;gap:14px;align-items:center}input{flex:1;min-width:60px;accent-color:#007464}output{font-weight:700;font-variant-numeric:tabular-nums}
+#find{background:#e4f3ed;padding:12px 14px;border-left:3px solid #107565;margin:14px 0 0}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;border-top:1px solid #d8e1de;padding-top:10px;margin-top:15px}
+.val{font-variant-numeric:tabular-nums;font-weight:720;font-size:20px;letter-spacing:-.025em}
+a{color:#006352}summary{font-weight:670;cursor:pointer;line-height:1.3;padding:16px 20px}article{padding:0 20px 18px;overflow-wrap:anywhere;border-top:1px solid #d8e1de}article h3{margin:20px 0 10px;font-size:18px;color:#183e48;text-transform:none;letter-spacing:0}article p{margin:10px 0}
+table{border-collapse:collapse;white-space:nowrap;font-size:14px;width:100%;text-align:left}th,td{border-bottom:1px solid #d8e1de;padding:7px 10px}th{color:#136454}li{margin:8px 0}.scroll{overflow:auto;margin:16px 0}
+p:has(math[display=block]){overflow:auto;padding:13px;background:#f2f6f4}math[display=block]{min-width:max-content}math{font-family:'Cambria Math',serif}
+@media(max-width:750px){.panes{grid-template-columns:1fr}.card,article{padding:12px}#settings{margin:0}button,select{padding:8px 10px}.stats{grid-template-columns:1fr 1fr}.stats>div:last-child{grid-column:span 2}.val{font-size:17px}main{margin:19px auto}header>p{font-size:16px}summary{padding:14px}figure{padding:8px}.under{gap:6px}}
+body{background:#f5f5ef}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,5.5vw,63px);color:#143b44}main{max-width:1000px}.tag{display:flex;justify-content:space-between;gap:12px;border-top:3px solid #154752;padding-top:14px}h2 span{color:#916441;font:italic 24px Georgia;margin-right:9px}.tips{padding:12px 0;font-size:14px;font-weight:550}#rod{margin:13px 0}button.active{color:#fff;background:#153e49}.dash{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 12px;align-items:center}.teal{color:#006e62}.ochre{color:#a0471c}.result{font-size:16px;background:#edf5f1;color:#154545;padding:12px 14px;border-radius:9px}#probe{cursor:pointer}#row{font:650 20px/1.2 system-ui}#diagnosis{border-top:1px solid #d8e1de;padding-top:15px}.panes{align-items:center;grid-template-columns:1.28fr 1fr}.hidden{display:none} select{max-width:100%}svg text{font-family:system-ui,sans-serif}#bands{max-width:650px;margin:auto}.over{overflow-x:auto}article{overflow-x:auto}li math[display=block]{display:block;max-width:100%}
+@media(max-width:720px){.panes{grid-template-columns:1fr}.tips{font-size:13px}.tag{font-size:10px;letter-spacing:.08em}#rod{margin-top:6px}.dash{gap:8px}}
+</style></head>
+<body><main>
+<header><div class="tag"><span>Square peg problem</span><span>Research notebook &nbsp; / &nbsp; 04</span></div>
+<h1>Where the square survives</h1>
+<p>Fix a point. Can it keep an inscribed square from shrinking away? A local test can guarantee a lower bound. Choosing the deepest point in the curve can still miss the only square by an arbitrarily large distance.</p></header>
+<h2><span>01</span>The center that misses</h2>
+<div class="card"><div class="dash"><label for="n">Polygon</label><select id="n"><option value="1">Seven vertices</option><option value="4">13 vertices</option><option value="8">21 vertices</option><option value="16">37 vertices</option><option value="32">69 vertices</option><option value="64">133 vertices</option></select>
+<button id="deep">Largest disk</button><button id="peak">Under last peak</button></div>
+<figure><svg id="roof" viewBox="0 0 760 295" role="img" aria-label="Polygon with its largest inscribed disk, unique square and circumcircle"></svg>
+<figcaption><b class="teal">Teal</b> shows the largest inscribed disk. <b class="ochre">Orange</b> shows the only square and its dashed circumcircle. The black point is the observer. Both axes use the same scale.</figcaption></figure>
+<div class="under" id="rod"><label for="position">Move observer</label><input type="range" id="position" min="0" max="1000" value="0" step="1"><output id="pos"></output></div>
+<div id="story" class="result" aria-live="polite"></div>
+<div class="stats"><div><small>Inradius</small><div id="r" class="val"></div></div><div><small>Square side</small><div id="side" class="val"></div></div><div><small>Gap from deepest point to disk</small><div id="gap" class="val"></div></div></div></div>
+<p>The roof consists of sloping segments. A candidate with a left contact at height <i>h</i> needs its right contact exactly <i>h</i> units away at the same height. The next peak is positioned so the roof there is slightly too high. Only the last peak permits a match. The tiny offset is deliberate and is checked with fractions.</p>
+<h2><span>02</span>Read the contacts</h2>
+<p>For an observer off the curve, count special placements of a square whose circumcircle passes through the observer. Three corners must lie on the curve. Mark the placement when the remaining corner is inside. The proposed test combines the parity of these marks with the observer’s own inside bit.</p>
+<div class="card"><div class="dash"><select id="case" aria-label="Polygon for observer grid"></select><select id="pick" aria-label="Observer position"></select><button id="failure">Nearest contact fails</button><button id="many">Even with squares</button></div>
+<div class="panes"><figure><svg id="probe" viewBox="0 0 480 408" role="img" aria-label="Clickable 25-position observer grid on a polygon"></svg><figcaption>Pick any grid point. Filled teal means odd. An outline means even. The selected observer is black. The orange square is one example from the direct count.</figcaption></figure>
+<div><h3 id="row"></h3><p id="detail"></p><div id="readout" class="result" aria-live="polite"></div><p id="diagnosis"></p><button id="ex">Next square</button><p id="which" class="note"></p></div></div>
+<div class="scroll"><table><thead><tr><th>Information kept</th><th>Errors / 500</th><th>Odd with no cover</th></tr></thead><tbody>
+<tr><td>All marked contacts</td><td>0</td><td>0</td></tr>
+<tr><td>Nearest hits for A and D</td><td>82</td><td>17</td></tr>
+<tr><td>Contacts without the mark</td><td>159</td><td>11</td></tr>
+<tr><td>Observer inside bit alone</td><td>159</td><td>11</td></tr></tbody></table></div>
+<p class="note">All 20 polygons and 25 positions were fixed before comparison. We counted 396 distinct squares across the polygons, 2,510 three-contact placements across the queries and 997 marks. Of 242 even results, 139 had at least two covering squares. There were no skipped positions. The diagram uses rounded coordinates. Every classification in this grid uses exact arithmetic.</p></div>
+<h2><span>03</span>Follow two arcs instead</h2>
+<div class="card"><div class="panes"><figure><svg id="bands" viewBox="0 0 480 300" role="img" aria-label="Two folded arcs, four contacts and a tilted square"></svg><figcaption>One square found with the specified four contacts. Gray lines close the polygon.</figcaption></figure><div><h3>A separation test</h3>
+<p>Split the upper path at its peak. Its halves are far apart near the lower ends and close together near the peak. Below, a second path crosses a thin strip. Either path can double back.</p><p>These margins guarantee a square of side at least <b>0.9</b>. The direct search found three squares overall and one using these arcs, of side about <b>2.59</b>.</p><button id="toggle">Hide square</button></div></div></div>
+<h2>Proofs and limits</h2><p>These are proof drafts. The general Jordan-curve case remains unresolved here. The open step is to guarantee a suitable observer or a sufficient crossing configuration for every curve.</p>
+<!--ARTICLES-->
+<footer class="note">Offline notebook · No network required · Exact inputs and Python checks in Square_Observer.zip</footer>
+</main>
+<script>
+const data=/*DATA*/null;
+const el=id=>document.getElementById(id),tm='#087468',ink='#193842',orange='#bd5323';
+const poly=(p,c,w,f='none')=>'<polygon points="'+p.map(t=>t.join(',')).join(' ')+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+f+'" stroke-linejoin="round"/>';
+const dot=(p,r,c,s='none',w=0,d='')=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>';
+const line=(p,c,w)=>'<polyline points="'+p.map(t=>t.join(',')).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+const txt=(p,s,c,size=13)=>'<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="middle" fill="'+c+'" font-size="'+size+'" font-weight="600">'+s+'</text>';
+const set=(id,s)=>el(id).textContent=s;
+function roof(){
+ const n=+el('n').value,m=n===1?2.4:4*n,eps=n===1?.005:1/(100*m**5),h=j=>2+j*eps,s=j=>2*j+j*(j-1)*eps/2;
+ const a=n===1?-3:-2*n,b=n===1?4.2:s(n)+3,r=2*m/(m+Math.hypot(1,m)),z=h(n)/(2*m+1),t=2*m*z,x=s(n)-(m+n)*z;
+ const center=[x+t/2,t/2],R=t/Math.SQRT2,u=+el('position').value/1000,O=[u*s(n),r],g=Math.hypot(center[0],center[1]-r)-R;
+ const k=Math.min(692/(b-a),228/(h(n)+.48)),p=([x,y])=>[380+(x-(b+a)/2)*k,(n>4?208:140)+(1-y)*k];
+ let path=[[a,0],[a,h(0)+a/m],[0,h(0)]];
+ for(let j=0;j<n;j++){
+   let v=s(j+1)-(m+j+1)*(h(j)+(m-j)*eps)/(2*m+1);
+   path.push([v,h(j)-(v-s(j))/(m-j)],[s(j+1),h(j+1)]);
+ }
+ path.push([b,h(n)-(b-s(n))/(m-n)],[b,0]);
+ const circ=dot(p([0,r]),k*r,'#c6ebe2',tm,2),sq=poly([[x,0],[x+t,0],[x+t,t],[x,t]].map(p),orange,2,'#eabb9055');
+ el('roof').innerHTML=poly(path.map(p),ink,2.5,'#e9efec')+circ+sq+dot(p(center),R*k,'none',orange,1.8,'6 4')+
+ dot(p(O),6,ink,'#fff',2)+(n<=4?txt([p([0,0])[0],22],'Largest disk',tm,16)+txt([p([s(n),0])[0],22],'Only square',orange,16):'');
+ if(n>4){
+  for(const [j,c] of [[0,191],[n,569]]){
+   const xc=s(j),zoom=([x,y])=>[c+(x-xc)*42,94+(1-y)*42];
+   let id='crop'+j;
+   let part='<defs><clipPath id="'+id+'"><rect x="'+(c-171)+'" y="38" width="342" height="114"/></clipPath></defs>';
+   part+='<g clip-path="url(#'+id+')">'+poly(path.map(zoom),ink,2,'#e9efec')+dot(zoom([0,r]),42*r,'#c6ebe2',tm,2)+poly([[x,0],[x+t,0],[x+t,t],[x,t]].map(zoom),orange,2,'#eabb9055')+dot(zoom(center),R*42,'none',orange,1.7,'5 4')+dot(zoom(O),5,ink,'white',1.5)+'</g>';
+   part+=txt([c,23],j?'Only square · detail':'Largest disk · detail',j?orange:tm,16);
+   el('roof').innerHTML+=part;
+  }
+  el('roof').innerHTML+=txt([380,269],'Full polygon at equal scale. Fine offsets are smaller than a pixel.',ink,15);
+ }
+ let diff=Math.hypot(center[0]-O[0],center[1]-O[1])-R;
+ set('pos','x = '+O[0].toFixed(3));
+ set('story',Math.abs(diff)<1e-8?'The observer sits on the circumcircle.':diff>0?'The observer is outside the circumdisk. Distance to the disk is '+diff.toFixed(4)+' units.':'The circumdisk covers the observer. Moving the observer changed the reading while the square stayed fixed.');
+ set('gap',(g/r).toFixed(3)+' inradii');set('r',r.toFixed(5));set('side',t.toFixed(5));
+ el('deep').className=u===0?'active':'';el('peak').className=u===1?'active':'';
+}
+el('deep').onclick=()=>{el('position').value=0;roof()};el('peak').onclick=()=>{el('position').value=1000;roof()};
+el('position').oninput=roof;el('n').onchange=roof;roof();
+
+el('case').innerHTML=data.map((v,i)=>'<option value="'+i+'">'+v.id+'</option>').join('');
+el('pick').innerHTML=data[0].probes.map((q,i)=>'<option value="'+i+'">Point '+(i+1)+'</option>').join('');
+let which=0,ps=[];
+function probe(){
+ const v=data[+el('case').value],ix=+el('pick').value,q=v.probes[ix],cnt=q.cover.length,all=cnt?q.cover:v.circles.map((_,i)=>i);
+ const j=all[which%all.length],[x,y,a,b]=v.circles[j],r=Math.hypot(a,b);
+ let pts=[...v.xy,...v.probes.map(z=>[z.x,z.y]),[x-r,y-r],[x+r,y+r]];
+ let lo=i=>Math.min(...pts.map(p=>p[i])),hi=i=>Math.max(...pts.map(p=>p[i]));
+ let X=lo(0),Y=lo(1),w=hi(0)-X,h=hi(1)-Y,k=Math.min(436/w,368/h),p=([u,v])=>[240+k*(u-X-w/2),204-k*(v-Y-h/2)];
+ ps=v.probes.map(z=>p([z.x,z.y]));
+ let square=[[a,b],[-b,a],[-a,-b],[b,-a]].map(([u,v])=>p([x+u,y+v]));
+ el('probe').innerHTML=poly(v.xy.map(p),ink,2.6,'#d9ebe7')+dot(p([x,y]),k*r,'#f2c49630',orange,1.6,'5 3')+poly(square,orange,2)+square.map(t=>dot(t,3,orange)).join('')+
+ ps.map((v,i)=>dot(v,5,data[+el('case').value].probes[i].cover.length%2?tm:'#fff',tm,1.6)).join('')+dot(ps[ix],9,ink,'white',2)+dot(ps[ix],2.5,'white');
+ let near=q.b^(q.v%2),truth=cnt%2;
+ set('row',cnt+' of '+v.circles.length+' cover this point');
+ set('detail','Point '+(ix+1)+' is '+(q.b?'inside':'outside')+'. Of '+q.h+' three-contact placements, '+q.m+' have the fourth corner inside.');
+ set('readout',q.b+' ⊕ '+q.m%2+' = '+truth+'  ·  '+(truth?'Odd. A square of side at least '+(Math.floor(q.d*Math.SQRT2*10)/10).toFixed(1)+' is guaranteed.':'Even. The test is inconclusive.')+' Direct count agrees.');
+ set('diagnosis','The nearest-hit rule keeps '+q.v+' of the '+q.m+' marks and predicts '+(near?'odd':'even')+'. '+(near==truth?'It agrees here.':'It fails here.'));
+ set('which',(cnt?'Covering square ':'Noncovering example ')+(which%all.length+1)+' of '+all.length);
+ el('ex').disabled=all.length<=1;
+}
+function jump(i,j){el('case').value=i;el('pick').value=j;which=0;probe()}
+el('case').onchange=el('pick').onchange=()=>{which=0;probe()};
+el('failure').onclick=()=>jump(2,2);
+el('many').onclick=()=>jump(10,data[10].probes.findIndex(t=>t.cover.length>0&&t.cover.length%2===0));
+el('ex').onclick=()=>{which++;probe()};
+el('probe').onclick=e=>{let a=e.currentTarget.getScreenCTM().inverse(),s=new DOMPoint(e.clientX,e.clientY).matrixTransform(a),j=0,d=Infinity;
+ps.forEach(([x,y],i)=>{let r=Math.hypot(x-s.x,y-s.y);if(r<d){d=r;j=i}});jump(+el('case').value,j)};
+jump(18,11);
+let show=true;
+function fold(){
+ const ba=[[-420,-3],[-284,9],[-153,-7],[32,5],[-45,8],[221,10],[419,-6]],up=[[-300,100],[-243,181],[-282,233],[-92,261],[-150,315],[0,400],[130,301],[76,203],[251,274],[239,171],[300,100]];
+ const p=([x,y])=>[240+x*.51,255-y*.51];
+ const sq=[[-131.9005,-5.6314],[126.6518,9.2906],[111.7298,267.8429],[-146.8225,252.9209]].map(p);
+ el('bands').innerHTML='<rect x="25" y="249.9" width="430" height="10.2" fill="#b4ddd7"/>'+poly([...ba,...up.slice().reverse()].map(p),'#8ca8a7',2,'#dfeee983')+line(ba.map(p),tm,3)+line(up.map(p),ink,3)+
+ (show?poly(sq,orange,2.5,'#df9d622b')+sq.map(z=>dot(z,5,orange,'white',1.2)).join(''):'')+txt([240,30],'Split at the peak',ink,15)+txt([240,285],'Lower crossing',tm,15);
+ set('toggle',show?'Hide square':'Show square');
+}
+el('toggle').onclick=()=>{show=!show;fold()};fold();
+</script></body></html>

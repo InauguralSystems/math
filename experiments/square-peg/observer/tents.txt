@@ -1,0 +1,10 @@
+[(Fraction(-3, 1), Fraction(0, 1)), (Fraction(21, 5), Fraction(0, 1)), (Fraction(21, 5), Fraction(607, 1400)), (Fraction(2, 1), Fraction(401, 200)), (Fraction(5949, 7250), Fraction(9617, 5800)), (Fraction(0, 1), Fraction(2, 1)), (Fraction(-3, 1), Fraction(3, 4))]
+  square [(Fraction(4783, 5800), Fraction(0, 1)), (Fraction(14407, 5800), Fraction(0, 1)), (Fraction(14407, 5800), Fraction(1203, 725)), (Fraction(4783, 5800), Fraction(1203, 725))]
+n 1 edges 7 squares 1 min |x| at vertices 0.8246551724137932 min horizontal disk clearance 0.4810007479070115
+Probe 0 at y=24/25 inside 1 W 1 total 4 marked 1
+Probe 1 at y=24/25 inside 1 W 0 total 4 marked 0
+n 4 edges 13 squares 1 min |x| at vertices 6.787878821979869 min horizontal disk clearance 6.386217178078205
+n 8 edges 21 squares 1 min |x| at vertices 14.769230776108229 min horizontal disk clearance 14.36138972959315
+n 16 edges 37 squares 1 min |x| at vertices 30.759689923505796 min horizontal disk clearance 30.348687318949935
+n 32 edges 69 squares 1 min |x| at vertices 62.75486381336813 min horizontal disk clearance 62.342261976916745
+n 64 edges 133 squares 1 min |x| at vertices 126.75243664719146 min horizontal disk clearance 126.33903051866304

@@ -1,0 +1,97 @@
+<footer>Standalone research notes · No network needed for the graphics or mathematics. The archive contains plain-text sources and an integer interval checker. None of these deductions is a claim of priority or a solution of the general conjecture.</footer></main>
+<script>
+const get=x=>document.getElementById(x), slider=get('slider'), tau=2*Math.PI;
+const ink='#163747',gray='#97b1b5',teal='#00685e',rust='#a13d20',violet='#795397';
+const sin=Math.sin,cos=Math.cos,rt=Math.sqrt(3);
+const defaults=[730,0,720];
+let which=0;
+const triangleSide=12-6*rt, centerD=1-triangleSide/2, R=triangleSide/Math.SQRT2;
+const threshold=R-centerD, threshold2=(centerD+Math.sqrt(4*R*R-3*centerD*centerD))/2;
+let presets=[['Short gap','Midway','Long gap'],['3 disks','First exit','2 disks','Double exit','0 disks'],['Circle','Asymmetric','Cusp']];
+let ticks=[[260,500,900],[0,Math.round(threshold/1.8*1000),556,Math.round(threshold2/1.8*1000),834],[0,720,1000]];
+let offset=0;
+function paint(){
+ const parts=[],f=+slider.value/1000;
+ const point=(x,y)=>[x.toFixed(4),y.toFixed(4)].join(',');
+ function path(ps,col,width=2,fill='none',dash='',close=true){
+   parts.push('<path d="M'+ps.map(p=>point(...p)).join(' L')+(close?' Z':'')+'" stroke="'+col+'" stroke-width="'+width+'" stroke-linejoin="round" fill="'+fill+'" stroke-dasharray="'+dash+'"/>')
+ }
+ const line=(a,b,c=gray,w=1,d='')=>path([a,b],c,w,'none',d,false);
+ function dot(p,c,r=4.4){parts.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="1.5"/>')}
+ function label(x,y,text,c=ink,size=17){parts.push('<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-weight="550" text-anchor="middle">'+text+'</text>')}
+ function ring(p,r,col,d=''){parts.push('<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="1.8" stroke-dasharray="'+d+'"/>')}
+ const trace=(fn)=>Array.from({length:721},(_,i)=>fn(i*tau/720));
+ let name,reading,stat,title,detail,comment,legend;
+ if(which===0){
+  const gap=(.1+.38*f),u=Math.PI*gap, pos=(x,y)=>[558+518*x,175-518*y];
+  function z(t){const rad=sin(t/2)**(11/6),phase=11*Math.PI/12+t/12;return [rad*cos(phase),rad*sin(phase)]}
+  const arc=trace(t=>pos(...z(t)));
+  path(arc,ink,2.7,'#e8f0f0');
+  const xL=-.69829623586047,xR=-.55776938096525,h=.07026342744761;
+  const sq=[[xL,h],[xL,-h],[xR,-h],[xR,h]].map(p=>pos(...p));
+  path(sq,teal,3.2,'#b4e4d9');sq.forEach(p=>dot(p,teal,4.3));
+  const [x,y]=z(u),B=pos(x+y,0),A=pos(x,-y),C=pos(x,y),D=pos(x-y,0);
+  path([A,B,C,D],rust,2,'none','5 4');
+  line(A,C,rust,1.5);[A,C].forEach(p=>dot(p,rust));dot(B,rust,5);
+  const mid=pos((xL+xR)/2,h)[0];
+  line([mid,129],[mid,82],teal,1.4);label(mid,67,'Certified square',teal,19);
+  line([mid,221],[mid,258],teal,1.4);label(mid,282,'Side ≈ 0.140527',teal,17);
+  line(B,[470,79],rust,1.5);label(470,62,'B is inside',rust,18);
+  line([558,175],[540,238],gray,1.3);label(524,262,'30° tip');
+  line([40,318],[558,318]);line([40,312],[40,324]);line([558,312],[558,324]);label(299,346,'Axial length 1',ink,16);
+  name='Exterior clock gap';reading=gap.toFixed(4)+' lap';stat='Both tests fail';
+  title='An isolated square survives';
+  detail='The bronze diagonal joins two boundary points. Its predicted corner B falls inside the curve. The outside test requires it to stay outside. The 30° tip separately defeats the inside test.';
+  comment='Moving the gap shows individual witnesses. Section 01 proves failure for every fixed gap below half a lap. Section 02 verifies the green square, including possible tilts.';
+  legend=[[teal,'Inscribed square'],[rust,'Test configuration']];
+ }else if(which===1){
+  const y=offset||1.8*f,S=75,pos=(x,y)=>[300+S*x,186-S*y], verts=[[-rt,-1],[rt,-1],[0,2]];
+  path(verts.map(p=>pos(...p)),ink,2.8,'#f7f8f5');
+  let count=0,hits=0;
+  for(let j=0;j<3;j++){
+   let t=j*tau/3,rot=(x,y)=>[x*cos(t)-y*sin(t),x*sin(t)+y*cos(t)];
+   const [u,v]=rot(0,-centerD),p=pos(u,v),dist=Math.hypot(u,v-y)-R;
+   const touch=Math.abs(dist)<1e-9, inside=dist< -1e-9;
+   count+=+inside;hits+=+touch;
+   const col=touch?rust:inside?teal:gray;
+   ring(p,R*S,col,'5 5');dot(p,col,3);
+   path([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>pos(...rot(a*triangleSide/2,b*triangleSide/2-centerD))),col,inside||touch?2.6:1.7)
+  }
+  const p=pos(0,y);line(p,[493,p[1]],violet,1.4);dot(p,violet,6);label(516,p[1]+6,'O',violet,19);
+  label(300,326,'Three fixed squares',ink,19);
+  name='Reference height';reading='y = '+y.toFixed(4);stat=hits?'On the boundary':count%2?'Odd parity':'Even parity';
+  title=hits?hits+(hits===1?' circle hits O':' circles hit O'):count+(count===1?' selected square':' selected squares');
+  detail=hits?'At a boundary event this selection cannot certify an isolated count. Move the reference point to either side.':'A square is selected when its open circumdisk contains O. Only O moves. The triangle and all three squares stay fixed.';
+  comment='The first exit flips parity. The other two circles lose O together, leaving parity even. The exact counts and boundary positions are in section 02.';
+  legend=[[teal,'Selected'],[gray,'Excluded'],[rust,'Boundary event'],[violet,'Reference']];
+ }else{
+  let a=f/2,S=114,pos=(x,y)=>[255+S*x,173-S*y];
+  const F=(t)=>pos(cos(t)+a*cos(2*t),sin(t)+a*sin(2*t));
+  path(trace(F),ink,2.8,'#e8f0f0');
+  if(a>0)ring(pos(0,0),S*a,teal,'4 3');
+  const A=F(-Math.PI/4),C=F(Math.PI/4),D=pos(-a,0),B=pos(Math.SQRT2+a,0);
+  path([A,B,C,D],rust,1.9,'none','5 4');line(A,C,rust,2.2);
+  [A,C,B].forEach(p=>dot(p,rust));dot(D,teal,5);
+  label(D[0]+14,D[1]+23,'D',teal);label(B[0]+16,B[1]+6,'B',rust);
+  label(A[0],A[1]+25,'A',ink);label(C[0],C[1]-11,'C',ink);
+  name='Shape coefficient';reading='a = '+a.toFixed(3);
+  stat='Odd parity';title=a===.5?'A boundary touch is harmless here':'An entire sweep stays clear';
+  detail='The boundary is F(w) = w + aw² for |w| = 1. Complete a square using F(w) and F(iw) as its diagonal. Corner D traces a circle of radius a. The nearest boundary radius is 1 − a.';
+  comment=a===.5?'D can now touch the cusp. At both possible contacts B misses the boundary. The weaker form of the theorem still applies.':'D stays inside, so a diagonal a quarter lap apart cannot be part of an inscribed square. This protects the count for squares whose two diagonal gaps exceed a quarter lap.';
+  legend=[[ink,'Curve'],[teal,'Path of D'],[rust,'Test configuration']];
+ }
+ get('plot').innerHTML=parts.join('');get('plot').setAttribute('aria-label',title+'. '+detail);
+ get('name').textContent=name;get('reading').textContent=reading;get('stat').textContent=stat;
+ get('outcome').textContent=title;get('detail').textContent=detail;get('comment').textContent=comment;
+ get('legend').innerHTML=legend.map(([col,text])=>'<span style="color:'+col+'">'+text+'</span>').join('');
+}
+function choose(k){
+ which=k;offset=0;slider.value=defaults[k];
+ for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',String(+b.dataset.case===k));
+ get('presets').innerHTML='';
+ presets[k].forEach((s,j)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>{offset=k===1?[0,threshold,1,threshold2,1.5][j]:0;slider.value=ticks[k][j];paint()};get('presets').appendChild(b)});
+ paint();
+}
+for(const b of document.querySelectorAll('[data-case]'))b.onclick=()=>choose(+b.dataset.case);
+slider.oninput=()=>{offset=0;paint()};choose(0);
+</script></body></html>

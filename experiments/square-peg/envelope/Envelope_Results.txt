@@ -1,0 +1,5 @@
+A qualifying chord through the incenter ((Fraction(0, 1), Fraction(24, 25)), (Fraction(-312, 300125), Fraction(120024, 60025)), (Fraction(3, 3125), Fraction(0, 1)))
+e=0  retained=94/196  boxes touching R=0  min signed gap=47/2400
+e=1/2000  retained=96/196  boxes touching R=0  min signed gap=73/4000
+e=1/1000  retained=100/196  boxes touching R=2  min signed gap=-32783/29000
+All 588 choices reproduced by exact line intersections.

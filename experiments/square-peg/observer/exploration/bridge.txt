@@ -1,0 +1,10 @@
+0 135 28 2
+((0, 4, 0, 1), Fraction(-1153245421, 841000000), Fraction(624, 625), (Fraction(110941, 208800), Fraction(0, 1)), (Fraction(5, 12), Fraction(1, 1)), ((Fraction(23941, 29000), Fraction(0, 1)), (Fraction(5949, 7250), Fraction(9617, 5800))), ((Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(2, 1))))
+0 180 14 4
+((0, 4, 0, 1), Fraction(-229433237, 168200000), Fraction(0, 1), (Fraction(110941, 208800), Fraction(0, 1)), (Fraction(5, 12), Fraction(1, 1)), ((Fraction(23941, 29000), Fraction(0, 1)), (Fraction(5949, 7250), Fraction(9617, 5800))), ((Fraction(0, 1), Fraction(0, 1)), (Fraction(0, 1), Fraction(2, 1))))
+1 135 19 0
+1 180 14 0
+33/20 135 15 0
+33/20 180 20 0
+2 135 17 0
+2 180 24 0

@@ -1,0 +1,2 @@
+20 polygons 396 squares
+Counter({'tested': 500, 'different_disk_parity': 167, 'disagreements': 0})

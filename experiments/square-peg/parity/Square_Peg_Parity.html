@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which squares persist? • An orbit parity experiment</title>
+<style>
+:root{--ink:#163248;--dim:#4a6271;--bg:#f4f4ee;--line:#d6dfdd;--teal:#006758;--red:#b54625}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:980px;width:94%;margin:36px auto 64px}header{max-width:810px}
+h1,h2,h3,p{margin:0}h1{letter-spacing:-.045em;font-size:clamp(28px,5vw,46px);line-height:1.12;margin:10px 0 14px}h2{font-size:21px;letter-spacing:-.02em;line-height:1.3}h3{font-size:17px}
+.k{font-size:12px;font-weight:760;color:var(--teal);text-transform:uppercase;letter-spacing:.11em}
+p+p,p+h3,h3+p{margin-top:12px}.intro{color:var(--dim)}
+.box,details{border-radius:14px;border:1px solid var(--line);background:#fff;margin:16px 0}
+.box{padding:20px 24px}button{font:inherit;font-size:14px;font-weight:600;border:1px solid #c8d7d3;border-radius:8px;color:var(--ink);background:#f7f9f8;padding:7px 11px;cursor:pointer}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.buttons b{width:72px;font-size:13px}
+.grid{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:24px;padding-top:16px;border-top:1px solid var(--line);margin-top:16px}
+svg{width:100%;display:block}.caption,.legend,small{font-size:13px;color:var(--dim)}.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-weight:650}.legend span:before{content:"";display:inline-block;width:15px;height:3px;vertical-align:middle;margin-right:5px;background:currentColor}
+#outcome{color:var(--teal);margin:9px 0}#explain{min-height:112px}#comment{background:#f2f6f5;border-radius:8px;padding:10px 12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;margin:12px 0}td,th{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}th{font-size:13px;color:var(--dim)}tr:last-child td{border:none}
+summary{font-size:17px;font-weight:700;cursor:pointer;padding:16px 22px;letter-spacing:-.015em}summary b{color:var(--teal);padding-right:10px}
+.content{padding:0 23px 23px;max-width:880px;overflow-wrap:anywhere}
+.eq{margin:14px 0;background:#eef5f3;border-left:3px solid #5da89d;padding:10px 15px;font:18px/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+a{color:var(--teal)}.tight{max-width:760px}.scroll{overflow-x:auto}.src p{font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}.box,.content{padding:15px}.content{padding-top:0}main{margin-top:18px}summary{font-size:16px;padding:14px}.buttons b{width:100%}button{font-size:13px;padding:7px 9px}.eq{font-size:17px;padding:9px 12px}#explain{min-height:0}td,th{padding:7px 5px;font-size:12px}}
+@media print{body{background:white}button{display:none}main{width:100%}.box,details{border:0}details{break-before:auto}.eq,svg{break-inside:avoid}}
+</style></head><body><main>
+<header><div class="k">Square peg experiment &nbsp; / &nbsp; Cyclic symmetry</div>
+<h1>Can a sweep of point pairs detect a persistent square?</h1>
+<p class="intro">A loop of point pairs can certify a group with odd parity. The test also uses the full curve to check the two remaining corners. The same curve can defeat every constant offset under a different clock. The general existence question remains open.</p></header>
+<section class="box">
+<div class="buttons"><b>Clock</b><button data-mode="0" aria-pressed="true">Arclength</button><button data-mode="1" aria-pressed="false">Changed speed</button><button data-mode="2" aria-pressed="false">Adjusted offset</button></div>
+<div class="buttons"><b>Offset</b><button data-off="0" aria-pressed="true">1/3</button><button data-off="1" aria-pressed="false">3/10</button><button data-off="2" aria-pressed="false">7/25</button></div>
+<div class="grid"><div>
+<div class="legend"><span style="color:var(--red)">Sides of shrinking squares</span><span style="color:var(--teal)">Test loop</span></div>
+<svg id="chart" role="img" aria-label="First corner's time and forward offset to the second corner. The edges at the left and right are joined." viewBox="0 0 488 322"></svg>
+<p class="caption">The left and right edges join. Each orange trace marks one directed side of the same family. Other square families are omitted. The interval check includes them all.</p></div>
+<div aria-live="polite"><div class="k" id="metric"></div><h2 id="outcome"></h2><p id="explain"></p><p class="caption" id="comment"></p></div>
+</div>
+</section>
+<noscript>Enable JavaScript for the clock demonstration. The full mathematics and all test results are below.</noscript>
+<section class="box"><h2>Results on the same spiral</h2>
+<div class="scroll"><table><thead><tr><th>Offset</th><th>Winding</th><th>Selected parity</th><th>Intervals</th><th>Clearance¹</th></tr></thead>
+<tbody><tr><td>1/3</td><td>0</td><td>Odd</td><td>148</td><td>&gt; 0.01</td></tr>
+<tr><td>3/10</td><td>1</td><td>Even</td><td>161</td><td>&gt; 0.0025</td></tr>
+<tr><td>7/25</td><td>2</td><td>Odd</td><td>226</td><td>&gt; 0.0002</td></tr></tbody></table></div>
+<p class="caption">¹ Lower bound on the maximum absolute residual, in the normalization in section 04. Each row uses a different rule for selecting squares. Even parity leaves existence undecided. The two odd tests might detect the same square.</p>
+<p>Each odd test certifies at least one square with side above 0.2. The proof covers the continuous curve, including the part of the spiral too small to draw.</p></section>
+<details open><summary><b>01</b>What counts as one solution?</summary><div class="content">
+<p>Fix a continuous counterclockwise traversal γ of a simple closed plane curve, one-to-one on the time circle ℝ/ℤ. Let A, B, C, D be its values at four different times. Index vertices in counterclockwise <em>geometric</em> order. The times need not be in that order on the curve. Multiplication by i turns a vector a quarter turn.</p>
+<div class="eq">F = (A − B + C − D, &nbsp; B − D − i(A − C)).</div>
+<p>The four real equations F = 0 require equal midpoints and equal perpendicular diagonals. If any corners coincide then all do. We exclude coincidence. The four choices of first vertex describe one orbit. A cyclic change sends the residual (u,v) to (−u,−iv). The zero condition descends to the quotient even though the ordered residual depends on the label.</p>
+<p><b>An isolated group</b> here is a compact set of solution orbits inside an open region whose closure avoids coincident configurations and whose boundary has no solution. A group may contain a continuum. Its parity is the count modulo two under a sufficiently small transverse perturbation. An odd group must contain a square and survives sufficiently small uniform changes of the traversal.</p>
+<p>Formally F defines a section of a real rank-four bundle on the free cyclic quotient of the distinct-time space, by identifying residuals using the displayed transformation. Local mod-two degree on an isolating region is invariant by the compact zero-set homotopy argument. A transverse perturbation of a homotopy gives a compact one-dimensional manifold whose endpoints are the two counts. This also explains why the argument only counts finitely many zeros after perturbation. Four labeled zeros counted together before quotienting would give even parity automatically.</p>
+</div></details>
+<details><summary><b>02</b>From a loop of paired times to an odd group</summary><div class="content">
+<p>This calculation adapts the signed-distance and winding argument in Cole Hugelmeyer’s <a href="https://arxiv.org/pdf/2301.01340#page=3">Inscribed Squares and Relation Avoiding Paths</a>, §2. We allow squares on the curve and assign a parity to a selected compact set of them.</p>
+<h3>Observe one directed side</h3>
+<p>Use coordinates (t,s) on an open cylinder, where t runs around the clock and 0 &lt; s &lt; 1. A = γ(t), B = γ(t+s). The other two corners are forced. Use a continuous f with sign negative inside, positive outside and zero exactly on the curve, for instance signed distance.</p>
+<div class="eq">D = A + i(B−A), &nbsp; C = B + i(B−A), &nbsp; G(t,s) = (f(D), f(C)).</div>
+<p>Let h(t) be any continuous offset strictly between zero and one. If G(t,h(t)) ever vanishes we already have a square, but no parity verdict from this loop. Otherwise let W be its winding about zero. For each square let αⱼ be its four forward time gaps, in (0,1), following the geometric sides. With the index j taken cyclically set</p>
+<div class="eq">k = Σ αⱼ, &nbsp; m = # { j : αⱼ &gt; h(tⱼ) }. <br>Select the orbit if k − m is odd.</div>
+<p>The number k is an integer since walking around the square brings us back to the same time modulo one. Both k and m are unchanged by choosing a different first vertex.</p>
+<h3>Separation for any Jordan curve</h3>
+<p>Put r = min(¼, min h, 1 − max h). If every side has shorter time gap below r, each αⱼ is either below r or above 1−r. Subtracting 1 exactly for the latter gives four numbers of absolute value below r. Their sum k−m is an integer of absolute value strictly below 1. It must vanish. Every selected square therefore has at least one side whose shorter time gap is at least r.</p>
+<div class="eq">Side length ≥ min { |γ(t) − γ(t+s)| : r ≤ s ≤ ½ } &gt; 0.</div>
+<p>The strict lower bound uses compactness and injectivity. Selection is locally constant on the zero set, because no side meets the test graph. Thus the selected orbits form a compact relatively open and closed block of zeros away from collapse. They have an isolating neighborhood by separation of compact sets.</p>
+<h3>Parity calculation</h3>
+<p>For a generic smooth embedding, Hugelmeyer’s Proposition 1 gives odd parity for traversal order matching the square, and even parity for each of the other two order types. Their k values are respectively 1, 2 and 3 for matching, mixed and reverse. Hence Σ<sub>Q</sub> k(Q) is odd.</p>
+<p>On a sufficiently small positive offset the completed corners stay inside for a smooth regular counterclockwise embedding, so the winding is zero. Between this offset and the graph, every directed-side zero contributes one modulo two. Indeed, near a transverse square, eliminating the two other times gives the two independent signed normal equations for D and C. The usual boundary winding formula therefore gives W ≡ Σ<sub>Q</sub>(4−m(Q)) modulo two. This formula also holds for continuous h by approximation in the zero-free collar. Combining the counts gives</p>
+<div class="eq"><b>Selected orbit parity ≡ 1 + W &nbsp; (mod 2).</b></div>
+<p>For a continuous embedded curve take generic smooth embeddings uniformly close on the same clock. Their signed distances converge uniformly, because unsigned distances change by at most the uniform error and inside or outside is stable away from that error band by winding about each test point. Any other f as above can be interpolated with signed distance without changing signs. Thus the test loop stays clear with unchanged winding. Selected approximant squares cannot escape the isolator. Otherwise a subsequence would converge to a selected original square by the time-gap bound and uniform convergence. Unselected squares cannot enter in the limit for the same reason inside the isolator. Local parity now transfers by homotopy invariance.</p>
+</div></details>
+<details><summary><b>03</b>Where the test could fail on an arbitrary curve</summary><div class="content">
+<h3>Allow any closed loop of pairs</h3>
+<p>Embed the cylinder as z=(1+s) exp(2πit) in the plane. Let ℓ be any closed loop in it avoiding G=0. Write n for its winding around the central hole, I(z) for its winding around z off the loop, and W for the winding of G along ℓ. Each square orbit has four directed edges zⱼ. The general rule is</p>
+<div class="eq">Select Q if n k(Q) − Σ I(zⱼ) is odd.<br>Selected parity ≡ n + W &nbsp; (mod 2).</div>
+<p>Indeed I=n near the inner end and I=0 near the outer end. If all shorter side gaps are less than r=min(¼,min<sub>ℓ</sub> s,1−max<sub>ℓ</sub> s), k equals the count near the outer end. The test integer is then n(2k−4), which is even. In a generic approximation the loop decomposes in first homology of the punctured cylinder as n inner loops and I(z) turns around each directed-edge zero z. This is just the planar winding decomposition, also valid for a loop with self-intersections. The inner loop has G-winding zero. Each puncture contributes one modulo two. The same compactness argument from section 02 applies. For a graph the sum of indices is 4−m and n=1.</p>
+<h3>What failure would force</h3>
+<p>If there is no isolated odd group then <b>every</b> admissible loop has W ≡ n. Equivalently, on the open set G≠0 the following circle-valued function must have a continuous square root on each component, by the standard lifting criterion for the squaring map on the circle.</p>
+<div class="eq">exp(−2πit) · (G₁+iG₂) / |G|.</div>
+<p>This condition is equivalent to failure of this loop search. It is only a necessary condition for failure of all possible odd-group arguments.</p>
+<p>A further consequence concerns each fixed ray in the output plane, including its origin. The inverse image of the ray in the closed cylinder must contain a connected compact set meeting both end circles. For if no component met both, that compact inverse image could be partitioned into disjoint compact sets containing the respective end circles. Here we use the equality of components and quasi-components in a compact Hausdorff space. Approximating a continuous separator of those sets by a piecewise linear function gives a regular level made of polygonal circles, at least one winding once up to sign because the level separates the two ends. Its image misses the ray, so W=0 while n is odd. This contradicts failure. The connected set can contain zeros of G. It need not be a path.</p>
+<h3>When one side can be chosen consistently</h3>
+<p>Suppose a compact isolated odd group exists and some point on the curve is unused as a vertex by that group. Cut the time circle at that point. Each square in the group now has a unique first vertex in increasing clock order. Take the directed geometric side starting there. These representatives form a compact relatively open and closed subset of the directed-edge zeros. Indeed all four times vary continuously with a side at a zero by injectivity, there are no ties, and the group stays away from the time cut.</p>
+<p>Enclose this one sheet by a finite polygonal neighborhood inside the cut cylinder with no other zeros and no boundary zeros. Such a neighborhood follows by compactness and a fine mesh, with the chosen compact set strictly inside. Under generic approximation its edge count modulo two equals the orbit count for the group by uniqueness of the first vertex and stability of that selection. Its boundary has odd total G-winding, so one boundary loop detects an odd group with n=0. </p>
+<p>There is a second choice if some direction modulo π/2 is missing from the sides in the group. Exactly one directed side of each square has angle inside the open quarter turn starting at the missing direction. Use this side to get the same boundary argument on the full cylinder. Now individual boundary circles may wind around the cylinder. Their total winding n is zero since they bound the neighborhood, so an odd sum of W still gives at least one circle with n+W odd.</p>
+<h3>A connected family that failure would require</h3>
+<p>Suppose an isolated odd group exists, but <em>every</em> zero-free test loop has W ≡ n modulo two. Let X consist of all directed sides of this group in the cylinder. On X let R send each directed side to the next side of its square. Some connected component E of X must satisfy R²E=E. This is a conditional statement about a missed odd group. It does not prove such a group exists.</p>
+<p>To prove it, assume no component has that property. The four translates of each component are then distinct, since any nontrivial subgroup of the cyclic group of order four contains the half turn. In the compact space X, distinct components can be separated by sets both open and closed. Thus each component has such a neighborhood U disjoint from its three translates. For example first put the four components in disjoint open sets, then intersect the four pulled-back sets and shrink to an open-and-closed neighborhood. The unions of the four translates give an invariant cover with a finite subcover. Subtract earlier unions successively. Taking the part of U left in each piece gives a compact open-and-closed selection of exactly one side per orbit. This selection persists near X under approximation, by compactness and continuity of the four rotations on converging squares. Its isolating boundary yields a loop with n+W odd as above, a contradiction.</p>
+<p>On E the starting time must cover the whole clock. In fact it has no continuous real lift a, since a(R²z)−a(z) would be continuous, never zero and change sign under R². The same argument works for side direction, which reverses under R². Hence a single connected family would have to use every curve point as a starting vertex and every directed angle. It would also have to separate the cylinder ends. A path between them avoiding E could be replaced by a simple polygonal crossing avoiding E, and cutting there would give a real lift of the starting time.</p>
+<p>Full coverage alone does not imply failure. On a circle the rotating family has full coverage, yet a sufficiently small constant offset gives W=0 and detects odd parity.</p>
+<p><b>Open step.</b> We have neither ruled out the winding obstruction on all Jordan curves nor built a curve for which every isolated group has even parity. A zero of G already proves square existence, even if it is impossible to isolate an odd group by this method.</p>
+</div></details>
+<details><summary><b>04</b>The spiral, two clocks and a full interval check</summary><div class="content">
+<h3>One fixed curve</h3>
+<p>Set c=π/(2 ln 2), g=1+ic, z(r)=exp(g ln r) for 0&lt;r≤1 and z(0)=0. Travel outward along z from 0 to 1, around the unit quarter circle from 1 to i, then inward along iz to 0. Radii uniquely determine arm points and the arms differ by a quarter turn. Only the two outer endpoints meet the circular connector. The curve is simple. Its interior is the region within the unit disk whose angle minus c ln r, modulo 2π, lies between 0 and π/2.</p>
+<div class="eq">A=0, &nbsp; B=z(r), &nbsp; C=z(√2 r)=(1+i)z(r), &nbsp; D=iz(r).</div>
+<p>These are exact squares for every 0&lt;r≤1/√2. Each arm has length L=√(1+c²). Let T=2L+π/2 and p=L/T. For a clock spending a fraction q of the lap on each arm at constant speed there, the times on these squares are 0, x, √2 x and 1−x, where x=qr.</p>
+<h3>Breaking and repairing a constant offset</h3>
+<p>Under arclength, q=p≈0.37963. With q=0.45 the first side alone covers offsets (0,q/√2], while the third covers [1−(1+√2)q/√2,1). They overlap. Every horizontal loop in the new clock therefore hits an exact square of this family. These hits give existence without a winding number for the loop.</p>
+<p>Let P be the increasing piecewise linear map from arclength time to the new clock sending 0,p,1−p,1 to 0,q,1−q,1 and extend it by P(t+1)=P(t)+1. For an arclength offset δ the adjusted loop is</p>
+<div class="eq">h(P(t)) = P(t+δ) − P(t).</div>
+<p>It measures exactly the original physical pairs in their original sequence. The parity and clearance transfer without recomputing the integral. The lower bound on physical side length uses arclength coordinates.</p>
+<h3>Verifying the complete loop</h3>
+<p>For w=re<sup>iθ</sup> we used a signed function whose values can be bounded directly. Define f(0)=0 and</p>
+<div class="eq">f(w) = max(r−1, r[1/√2 − cos(θ − c ln r − π/4)]).</div>
+<p>The gradient components of the second term in the radial and unit angular directions are 1/√2 − cos η − c sin η and sin η, with η the displayed phase. Its global Lipschitz bound is K=√(1+(L+1/√2)²)&lt;3.34. The bound extends across 0 by continuity along line segments. The maximum preserves this Lipschitz bound. As t varies with fixed offset, each forced corner moves at speed bounded by T(1+√2), using its two complex linear coefficients. Hence each residual is Lipschitz with constant below 54.</p>
+<p>For a cell [n/2ʰ,(n+1)/2ʰ] the program encloses the two residuals at its midpoint by outward-rounded integer intervals. A coordinate whose signed lower bound exceeds 54/2<sup>h+1</sup> plus the stated margin certifies one open half-plane for the entire cell. Otherwise the cell is bisected. The final cells cover one lap. Consecutive half-planes overlap at the shared endpoint, so their axes can never be opposite. Adding the shortest signed quarter turns of those axes, including the wrap, gives the winding. To see this, lift the argument continuously. Each cell lies within 90° of its chosen axis and successive lifted axes differ by less than 180°.</p>
+<p>The code uses 48 decimal places of fixed-point precision, integer square roots, Machin’s formula for π, a logarithm series with range reduction, and bounded sine and cosine Taylor remainders. It also checks the full two-variable domain of chords at shorter gaps between ¼ and ½. The latter check used 2,173 boxes, with maximum depth 12. On each it subtracts the possible travel of both endpoints from the midpoint distance, using T&lt;7. Every such chord is longer than 1/5. Both odd tests use r=¼. In particular their squares have diagonal above √2/5 and maximum opposite-corner clock gap H&gt;√2/(5T)&gt;0.043.</p>
+<h3>Uniform changes allowed by one certificate</h3>
+<p>For the 1/3 test, let ε=1/1200. If the curve moves by at most ε at each original time, a forced corner moves by at most (1+√2)ε. A new curve point has original |f|≤Kε. Any new side zero on the cut would therefore require both original residual magnitudes to be at most K(2+√2)ε&lt;0.01, contradicting the verified clearance. This holds during straight interpolation, even if the intermediate loops fail to be simple. A selected square still has a side longer than 1/5−2ε by the chord bound. Thus the selected parity persists for any such perturbed Jordan traversal by the four-time homotopy. The clock is fixed throughout.</p>
+</div></details>
+<details><summary><b>05</b>Infinitely many odd groups next to the shrinking family</summary><div class="content">
+<p>On the original spiral the family in section 04 ends at the square (0,q,1,iq) where q=(1−i)/2. Here q is a complex point, independent of the previous clock notation. Other isolated squares approach that endpoint. The following construction proves infinitude without extrapolating from a sample.</p>
+<p>Use g=1+ic as before. For d&gt;0 small and m real set</p>
+<div class="eq">B=q exp(g(m−d)), &nbsp; D=iq exp(g(m+d)),<br>C=exp(gm) cosh(gd), &nbsp; A=i exp(gm) sinh(gd).</div>
+<p>These satisfy F=0 identically. B and D are on opposite arms close to q and iq. Taking m=−ln|cosh(gd)| puts C on the unit circle. It lies strictly inside the connector because</p>
+<div class="eq">arg C = arg cosh(gd) − c ln|cosh(gd)|<br>= ½c(1+c²)d² + O(d⁴) &gt; 0</div>
+<p>for sufficiently small d, and tends to 0. Meanwhile A is on the first arm if and only if the following phase is a multiple of 2π, using a continuous argument near the positive d axis.</p>
+<div class="eq">Φ(d) = arg(i sinh(gd)) − c ln|sinh(gd)|<br>= arg(ig) − c ln(|g|d) + O(d²).</div>
+<p>It tends to +∞ and Φ′(d)=−c/d+O(d)&lt;0, by the analytic expansion of sinh(gd)/(gd). Thus each sufficiently large integer k gives a unique small dₖ with Φ(dₖ)=2πk. The ratio dₖ₊₁/dₖ tends to exp(−2π/c)=1/16. The angular readings at C shrink by a factor tending to 1/256, while the side tends to 1/√2.</p>
+<p><b>Why the orbits are odd.</b> The two free times for B and D have invertible local coordinates (m,d). The two remaining incidences are ln|C|=0 and Φ(d)=2πk. Their derivative determinant is Φ′(d)≠0. These are regular defining equations for the connector and first arm respectively, so eliminating A and C preserves transversality. Each orbit has one representative with C on the open connector and the other three vertices on the specified arms. Each fixed root is isolated and has local parity one. The separating neighborhoods need not have a common positive size.</p>
+<div class="scroll"><table><thead><tr><th>k</th><th>dₖ</th><th>arg C (rad)</th><th>Side</th></tr></thead><tbody>
+<tr><td>1</td><td>0.084636</td><td>0.049925</td><td>0.845674</td></tr>
+<tr><td>2</td><td>0.0052513</td><td>1.9171 × 10⁻⁴</td><td>0.715531</td></tr>
+<tr><td>3</td><td>0.00032819</td><td>7.4883 × 10⁻⁷</td><td>0.707633</td></tr>
+<tr><td>10</td><td>1.2226 × 10⁻¹²</td><td>1.0392 × 10⁻²³</td><td>0.707107</td></tr>
+</tbody></table></div>
+<p class="caption">These sample values are numerical illustrations at 110 decimal digits, rounded here. The asymptotic argument proves the assertion for all sufficiently large k.</p>
+<h3>Changing the connector</h3>
+<p>The same construction gives infinitely many odd groups for an arbitrary continuous simple connector β from 1 to i, avoiding the arms except at its endpoints, if an initial subarc has |β|&lt;√2 and the lifted phase ψ=arg β−c ln|β|, starting at 0, reaches a positive value there. This assumption concerns only that subarc.</p>
+<p>Keep d=dₖ. Replace m by ln|β(t)|−ln|cosh(gd)|. The other three vertices stay inside their arms for large k, uniformly on the chosen subarc by its compactness and strict radial bound. C coincides with β(t) when ψ(t) equals the small positive angle in the expansion above. Choose the whole group of those crossings on this subarc. They stay away from both endpoints and have odd one-dimensional degree by the opposite endpoint signs.</p>
+<p>More explicitly, eliminate the two coordinates of A and C by the square equations, requiring the predicted points to match the first arm and β(t). In local log radius and lifted phase coordinates, the two radial equations solve for m and the radius of A. The A-phase equation solves for d by Φ′≠0. The remaining scalar equation is precisely the crossing above. Restrict phases to the chosen lifts, with an error neighborhood narrower than π, and d to a small isolating interval. The triangular elimination preserves parity. This allows infinitely many recrossings and flat intervals. Different k give disjoint groups since |D|/|B|=exp(2dₖ) and the connector vertex identifies the labeling.</p>
+<p>For instance β(t)=z(R(t)) exp(iπt/2), R(t)=1+0.1 t(1−t) sin(1/t²) for t&gt;0 and R(0)=1, with z extended to positive radii, has strictly increasing lifted phase. Its radius has infinite variation near zero because successive alternating extrema of the sine term have amplitudes of order 1/√n. This gives an infinite-length example without an arclength clock.</p>
+</div></details>
+<details><summary><b>06</b>A geometric test that needs no loop search</summary><div class="content">
+<p>Here is a separate sufficient condition using a compact convex set K in the interior of the Jordan curve. A segment or point is allowed. Write P(v) for the nearest point of K and d(v)=|v−P(v)|. Set a=min<sub>v∈γ</sub> d(v)&gt;0. Test the following local rule on all ordered pairs v,w on the curve.</p>
+<div class="eq">If |P(v)−P(w)| ≤ d(v), require d(v) &lt; (1+√2) d(w).</div>
+<p>If the rule passes, squares with center x and circumradius R satisfying dist(x,K)&lt;R form an isolated odd group, with R≥a. For a singleton K the ratio condition reduces to the strict version of the circular annulus test in Matschke’s paper. This application of the same parity approach permits variable widths along K.</p>
+<h3>Proof of the separating inequality</h3>
+<p>Suppose dist(x,K)=R&gt;0. Translate, rotate and scale by R so that the nearest point p is 0, the center is (1,0), K lies in the half-plane x₁≤0, and R=1. By reflection if necessary, three vertices are q=(1−c,s), B=(1+c,−s), r=(1−s,−c), where c=cos u, s=sin u and 0≤u≤π/4. The case s=0 puts q in K and is excluded. Choose w of q,r with smaller distance m=d(w). Put y=P(B). Its second coordinate is nonpositive since otherwise 0 would be nearer to B. Both coordinates of B−r are nonnegative. Hence</p>
+<div class="eq">m² ≤ 2−2c, &nbsp; d(B)² ≥ |r−y|² + 2(c+s) ≥ m² + 2(c+s).</div>
+<p>It follows that d(B)²/m² ≥ 1+(c+s)/(1−c) ≥ 1+2 cot(u/2) ≥ (1+√2)². We also need the pair to be local. The difference d(B)−m is at least √(2+2s)−√(2−2c), decreasing on this angle interval as is seen from the half-angle formulas. Its minimum is Δ=√(2+√2)−√(2−√2). Convex nearest-point projection gives</p>
+<div class="eq">|P(B)−P(w)|² + (d(B)−m)² ≤ |B−w|² ≤ 4.</div>
+<p>This follows by expanding the squared distance and applying the supporting-plane inequalities at both nearest points. Thus |P(B)−P(w)| ≤ √(4−Δ²)=2<sup>3/4</sup> &lt; 1+1/√2 ≤ d(B), the last bound using the first coordinate of B. This contradicts the local rule.</p>
+<h3>Transport of parity</h3>
+<p>Move each v along its normal from P(v), replacing its distance by (1−t)d(v)+ta for 0≤t≤1. Projections remain fixed by convexity. Distances decrease, and larger-to-smaller distance ratios decrease or stay equal. Any violating pair during the deformation would therefore already violate the rule initially. On the selected side dist(x,K)≤R, a vertex has distance to P(x) at most R, since its squared distance is at most R²+D²−√2 RD for D=dist(x,K)≤R. Thus R≥a throughout. The argument is on the four-time space, so intermediate self-intersections of the homotopy are harmless. Repeated vertices at a zero would force R=0.</p>
+<p>The terminal traversal lies on the boundary of the convex a-neighborhood of K, with winding one around any fixed point of K. Unwrap its angular clock linearly to the ordinary once-around traversal there. All inscribed squares on that boundary satisfy D&lt;R. Indeed if D≥R, a near vertex is strictly closer to K than D, and an opposite vertex is farther by projection on the supporting normal. The distances could not all equal a. Contract K to a point in itself, taking the boundary of its a-neighborhood at each step, traversed by polar angle. The same argument maintains R≥a and carries all squares to the circle. A nearby noncircular ellipse has one transverse orbit, giving the circle odd parity. Compactness and the zero-free separating condition transport this parity back to the original curve.</p>
+<h3>Stress test and failure</h3>
+<p>Take K=[−8,8]×{0}. Over that segment use y=±(1+|x|/2), joined by outward semicircles of radius 5 centered at (±8,0). The ratio of maximum to minimum distance is 5, yet d(v)=1+|P(v)₁|/2. For the tested pairs d(w)≥d(v)/2. Thus the local condition works, with R≥1.</p>
+<p>A triangle with a 30° apex v defeats this sufficient test for every convex K in its interior. Take an isosceles triangle, let p=P(v), and drop a perpendicular from p to the nearer equal side at w. Its foot is on the segment, d(w)≤d(v)sin 15°, and |P(v)−P(w)|≤|v−w|≤d(v). The local rule fails. The triangle still inscribes a square, for instance one resting on its base.</p>
+</div></details>
+<details><summary><b>07</b>Scope and references</summary><div class="content src">
+<p>These are sufficient tests and explicit examples. They do not establish the desired parity statement for all continuous simple closed curves. The general Square Peg conjecture remains open. The deductions and numerical checks here make no priority claim.</p>
+<p><a href="https://arxiv.org/pdf/2301.01340#page=5">Cole Hugelmeyer, Inscribed Squares and Relation Avoiding Paths, §2, Proposition 1</a> supplies the directed-side mapping and generic order parities used in sections 02 and 03.</p>
+<p><a href="https://arxiv.org/pdf/1001.0186#page=5">Benjamin Matschke, On the Square Peg Problem and Its Relatives, §2.2–2.3</a> gives the cyclic quotient, isolated-region argument, and annulus theorem.</p>
+<p><a href="https://arxiv.org/abs/2412.21057">Tomohiro Asano and Yuichi Ike, The Rectifiable Rectangular Peg Problem</a> covers existence for all rectifiable curves. The issue tested here is local parity and persistence.</p>
+<p><a href="https://arxiv.org/pdf/2404.05179#page=1">Joshua Evan Greene and Andrew Lobb, Floer Homology and Square Pegs, §1.1</a> explains collapse under approximation.</p>
+</div></details>
+<small>Offline interactive note. The clock diagram uses the exact time formulas. The reproducibility archive includes the interval verifier, cell data, and numerical examples.</small>
+</main>
+<script>
+const id=x=>document.getElementById(x), off=[1/3,.3,.28], label=['1/3','3/10','7/25'];
+const slope=Math.PI/(2*Math.log(2)), arm=Math.hypot(1,slope), p=arm/(2*arm+Math.PI/2), rt=Math.SQRT2;
+let mode=0,idx=0;
+function paint(){
+ const q=mode===0?p:.45, d=off[idx], M=q/rt;
+ const X=t=>50+415*t,Y=s=>278-250*s;
+ const P=t=>{let k=Math.floor(t),w=t-k;return k+(w<p?q*w/p:w>1-p?1-q*(1-w)/p:q+(1-2*q)*(w-p)/(1-2*p))};
+ let parts=['<rect x="50" y="28" width="415" height="250" fill="#f3f7f6" rx="2"/>'];
+ const line=(a,b,c,e,stroke,sw)=>parts.push('<line x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(e)+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linecap="round"/>');
+ const tx=(a,b,s)=>parts.push('<text x="'+a+'" y="'+b+'" text-anchor="middle" font-size="13" fill="#465f6d">'+s+'</text>');
+ for(let j=0;j<5;j++){
+  let t=j/4,lab=['0','¼','½','¾','1'][j];
+  line(t,0,t,1,'#cfdcd9',1);line(0,t,1,t,'#cfdcd9',1);
+  tx(X(t),296,lab);tx(31,Y(t)+5,lab);
+ }
+ tx(70,16,'Offset s');tx(259,317,'First time t  (laps)');
+ let orange='#b54625',teal='#006758';
+ let branches=[[0,0,0,M],[0,0,M,(rt-1)*M],[0,1,rt*M,1-(1+rt)*M],[1,0,1-M,M]];
+ for(let v of branches)line(...v,orange,3.2);
+ if(mode===2){
+ let knots=[0,p,1-p,1,1-d,(p-d+1)%1,(1-p-d+1)%1].sort((a,b)=>a-b);
+ for(let j=1;j<knots.length;j++){let a=knots[j-1],b=knots[j];line(P(a),P(a+d)-P(a),P(b),P(b+d)-P(b),teal,3.5)}
+ }else line(0,d,1,d,teal,3.5);
+ if(mode===1)for(let [a,b,u,v] of branches){
+ let f=(d-b)/(v-b);
+ if(f>=0&&f<=1)parts.push('<circle cx="'+X(a+f*(u-a))+'" cy="'+Y(d)+'" r="6" fill="#fff" stroke="#713527" stroke-width="3"/>');
+ }
+ id('chart').innerHTML=parts.join('');
+ id('metric').textContent=(mode===2?'Reference offset ':'Offset ')+label[idx]+(mode===1?' · hit':' · winding '+idx);
+ id('outcome').textContent=mode===1?'The loop hits an exact square':idx===1?'Even parity':'An odd group survives';
+ id('explain').textContent=mode===1?'The same spiral now spends 45% of a lap on each arm. Every constant offset crosses the family. A winding number is undefined at a hit.':idx===1?'The winding is one, so the selected count is even. This test alone cannot guarantee a square in that group. Try either other offset.':'The winding is even, so the selected count is odd. At least one square in this group has side length above 0.2.';
+ id('comment').textContent=['Try changing speed while keeping the number on the clock fixed.','The outlined dots show exact hits on this family. Adjust the offset to recover the original physical pairs.','The speed stays changed. Varying the offset with the starting time measures the same pairs as the arclength test.'][mode];
+ for(let b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(+b.dataset.mode===mode));
+ for(let b of document.querySelectorAll('[data-off]'))b.setAttribute('aria-pressed',String(+b.dataset.off===idx));
+}
+for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=+b.dataset.mode;paint()};
+for(let b of document.querySelectorAll('[data-off]'))b.onclick=()=>{idx=+b.dataset.off;paint()};
+paint();
+</script></body></html>
