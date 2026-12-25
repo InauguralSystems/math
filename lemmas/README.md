@@ -132,5 +132,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L124 | [Pure powers on the two boundary arcs](topology/L124-slitmarks.md) | Proof draft | [L78](topology/L78-marked.md), [L88](topology/L88-common.md), [L92](topology/L92-strip.md), [L97](topology/L97-bridge.md), [L104](topology/L104-route.md), [L123](topology/L123-outward.md) |
 | L125 | [A balanced family of inscribed parallelograms](topology/L125-halfturn.md) | Proof draft | — |
 | L126 | [Paths of shapes from the square](topology/L126-shapearcs.md) | Proof draft | [L125](topology/L125-halfturn.md) |
+| L127 | [Unavailable angles at marked points](topology/L127-forbidden.md) | Proof draft | [L125](topology/L125-halfturn.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
