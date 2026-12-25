@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50 or A51–A52. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50 or A51–A53. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -404,13 +404,26 @@ From the square peg lab directory run
 \begin{verbatim}
 python3 envelope.py examples/envelope.json
 python3 sectors.py examples/sectors.json --witness
+python3 sweeps.py examples/sweeps.json --witness
 \end{verbatim}
 For the first example the net change is seven turns and both end
 spans are zero. Avoiding a square would require strictly fewer than
 $25/4$ turns. The second command gives the four marked vertices of
 the polygon on the cover and the exact coordinates of an ordered
 square. Compare the minimum separation with the distances obtained
-by looking only at pairs of marked vertices.
+by looking only at pairs of marked vertices. The last command checks
+a cover that requires the order of the angular changes.
+"""
+    if name == "sweeps":
+        body += r"""
+\medskip
+\subsection{Review guide for A53}
+Compare the two endpoint orientations, keeping
+chronological order even at the final endpoint. Check both the
+single-ray case and the case where the supporting rays are parallel.
+During the closure deformation check why configurations meeting
+the open closing path cannot collapse.
+
 """
     tex = work/(name+".tex")
     preamble = TEX
@@ -939,7 +952,8 @@ def spirals_cover(c, starts):
 
 
 SECTORS = (("envelope", "Winding around moving centers"),
-           ("sectors", "Endpoint sectors and square parity"))
+           ("sectors", "Endpoint sectors and square parity"),
+           ("sweeps", "Endpoint directions with large clockwise sweeps"))
 
 
 def sectors_cover(c, starts):
@@ -948,7 +962,7 @@ def sectors_cover(c, starts):
     from json import loads
     from sectors import sectors
 
-    frame(c, "A51 – A52", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A51 – A53", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 698, "Two ways to force a square", 30, "Helvetica-Bold")
     line(c, 66, 669, "Moving disks and a parity argument for closed curves", 15, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"sectors.json").read_text(), parse_float=F)
@@ -990,21 +1004,21 @@ def sectors_cover(c, starts):
          11, "Helvetica-Bold", RUST)
     rule(c, 385)
     for j, ((_, name), lines) in enumerate(zip(SECTORS, [
-            ("A lift of the angle can reverse many times as the radius increases.",
-             "Compare winding on either side of the shortest interval carrying a turn",
-             "and a half, then freeze the center to bound the net change across it."),
-            ("The square count on each open arc has even parity under suitable",
-             "conditions at the two ends. Combining overlapping arcs forces an",
-             "ordered square with vertices separated in traversal time.")], strict=True)):
-        y = 353-101*j
+            ("Compare the two sides of a radius interval with concentrated winding.",
+             "Freezing the center bounds the net change in angle."),
+            ("Combine even local counts on overlapping arcs to force an ordered",
+             "square with vertices separated in traversal time."),
+            ("Allow a larger sweep in one direction by following the points in order.",
+             "The two supporting rays may now point in different directions.")], strict=True)):
+        y = 359-71*j
         line(c, 66, y, f"A{51+j}", 11, "Helvetica-Bold", TEAL)
-        line(c, 106, y, name, 13, "Helvetica-Bold")
+        line(c, 106, y, name, 12.5, "Helvetica-Bold")
         for k, sentence in enumerate(lines):
-            line(c, 106, y-21-16*k, sentence, 12, "Times-Roman")
+            line(c, 106, y-19-15*k, sentence, 11.5, "Times-Roman")
         line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
     rule(c, 151)
     line(c, 66, 130, "SCOPE", 9, "Helvetica-Bold", RUST)
-    line(c, 66, 110, "Both arguments require geometric hypotheses. The exact computations support the", 12, "Times-Roman")
+    line(c, 66, 110, "These drafts require geometric hypotheses. The exact computations support the", 12, "Times-Roman")
     line(c, 66, 94, "examples. The proofs need independent review and the general question remains open.", 12, "Times-Roman")
 
 
@@ -1081,6 +1095,6 @@ if __name__ == "__main__":
     volumes.add_argument("--limits", action="store_true", help="Typeset A34 through A41")
     volumes.add_argument("--levels", action="store_true", help="Typeset A42 through A44")
     volumes.add_argument("--spirals", action="store_true", help="Typeset A45 through A50")
-    volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A52")
+    volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A53")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors)

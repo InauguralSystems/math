@@ -11,7 +11,7 @@ Let $P$ be a parametrized simple polygonal arc or a simple closed polygon. Write
 * The image has Hausdorff dimension one and planar measure zero.
 * No nontrivial subarc is Liouville regular.
 
-In particular a segment gives a square-free Jordan arc with no regular subarc. The triangle with corners $(-2,0),(2,0),(0,1)$ gives a Jordan curve with **exactly one square** and no regular subarc. In this note regularity always means Liouville regularity in the sense of [Asano–Ike, Definition 1.2](https://arxiv.org/abs/2609.11598v3). On an arc it requires approximating $C^1$ embeddings converging uniformly, with their normalized integrals of $y\,dx$ also converging uniformly. The limiting primitive restricts to each subinterval, up to an additive constant.
+In particular a segment gives a square-free Jordan arc with no regular subarc. The triangle with corners $(-2,0),(2,0),(0,1)$ gives a Jordan curve with **exactly one square** and no regular subarc. In this note regularity always means Liouville regularity in the sense of [Asano–Ike, Definitions 1.2 and 1.5](https://arxiv.org/abs/2609.11598v3). On an arc it requires approximating $C^1$ embeddings converging uniformly, with their normalized integrals of $y\,dx$ also converging uniformly. The limiting primitive restricts to each subinterval, up to an additive constant.
 
 A large integral in an approximating sequence need not persist in a limit. We will retain simple polygonal paths witnessing the large increments, even though every open piece of the approximating polygon is eligible for later changes.
 
@@ -28,7 +28,7 @@ $$
 $$
 There is no old square vertex in this ball. Indeed such a vertex must be on $E$, and its remaining three vertices cannot be collinear, so it belongs to $T$.
 
-Replace a short interval in $E$ around $p$ by the compact arc of [A49 §1](interleaved.md), translated to $p$, scaled by $\lambda<\eta/4$ and rotated to align the two exits with the directed edge. Cut at the images of its two ends or farther out on the two rays still inside the ball. The whole alteration stays in $B(p,\eta)$ and can be parametrized on just the deleted interval. Its scale can be fixed before choosing the number $N$ of turns.
+Replace a short interval in $E$ around $p$ by the compact arc of [A49 §1](interleaved.md), translated to $p$, scaled by $\lambda\le\eta/4$ and rotated to align the two exits with the directed edge. Cut at the images of its two ends or farther out on the two rays still inside the ball. The whole alteration stays in $B(p,\eta)$ and can be parametrized on just the deleted interval. Its scale can be fixed before choosing the number $N$ of turns.
 
 The changed edge is simple and square-free by A49, including both remaining straight parts. It misses $K_0$ except for the unchanged endpoints. A new square involving $K_0$ and just one new vertex puts that vertex in $T$. With two or more new vertices its diameter is below $2\sqrt 2\,\eta$, insufficient to reach $K_0$ from the ball. This proves preservation. The [exact checker](../NOWHERE.md) handles one replacement for closed polygonal input, even when there are continuous families of squares.
 
