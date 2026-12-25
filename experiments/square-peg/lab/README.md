@@ -60,6 +60,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How do radial integrals compare to conjugate Fourier coefficients? | `python3 conjugate.py examples/conjugate.json` | [Coefficients and truncation bounds](CONJUGATE.md) for polynomial maps |
 | How far must routes travel on both sides? | `python3 gates.py examples/gates.json --summary` | [Crossing counts and route lengths](GATES.md) inside the hull |
 | Which changes of primitive can the trace area support? | `python3 primitives.py examples/primitives.json` | [Switching between two extremes](PRIMITIVES.md) on a finite mesh |
+| Do three passages satisfy the fold conditions? | `python3 folds.py examples/folds.json --witness` | [Exact angle and separation tests](FOLDS.md) with a square witness |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -123,6 +124,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L60](../../../lemmas/analysis/L60-conjugate.md) · Proof draft | [A37 · Squared boundary distances](notes/conjugate.md) | Characterizes regularity on null traces by the continuous harmonic conjugate of a squared distance. | The signed imbalance must vanish uniformly over middle points. |
 | [L61](../../../lemmas/analysis/L61-gates.md) · Proof draft | [A38 · Separating intervals](notes/gates.md) | Forces unbounded intrinsic distances in both domains for the same pairs of endpoints. | The separating intervals may be arbitrarily short. |
 | [L62](../../../lemmas/analysis/L62-primitives.md) · Proof draft | [A39 · All limiting primitives](notes/primitives.md) | Classifies the primitives of a regular Jordan curve by measures dominated by the area of its trace. | Regularity is assumed. |
+| [L63](../../../lemmas/geometry/L63-folds.md) · Proof draft | [A40 · Three strip crossings](notes/folds.md) | Forces a square on three crossings under a sharp angle bound at each end. | Arbitrarily many crossings alone do not suffice. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
