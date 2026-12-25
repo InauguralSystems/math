@@ -28,6 +28,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which squares are in the same family? | `python3 components.py examples/box.json --graph` | [Connected components](COMPONENTS.md) and their cyclic relabeling on a simple polygon |
 | Does square parity survive a redraw? | `python3 persistence.py examples/box.json --subdivisions 2` | [Uniform error in matching time](notes/persistence.md) with a squared side bound |
 | Can a square cover a particular observer? | `python3 directional.py examples/box.json --sectors` | [Four-ray test](notes/directional.md) for circumdisk coverage and minimum size |
+| Does a winding burst suffice? | `python3 radial.py examples/burst.json` | [Exact lift checks](RADIAL.md) for a piecewise affine angle in squared radius |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -60,6 +61,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L29](../../../lemmas/geometry/L29-four-rays.md) · Proof draft | [A6 · Four rays](notes/directional.md) | Radial deformation and cyclic parity force a square of controlled size on certain compact sets separating the origin from infinity. | Suitable observer and directional bounds are required. |
 | [L30](../../../lemmas/topology/L30-uniform-tube.md) · Proof draft | [A7 · Persistence](notes/persistence.md) | Interval exclusion, connected components of grid cells and local parity give a uniform certificate for a continuous redraw. | There may be no isolated odd group known to persist. |
 | [L31](../../../lemmas/analysis/L31-tangent-products.md) · Proof draft | [A8 · Tangent products](notes/tangent.md) | Area integrals force cancellations for disjoint separating families, with additional tests for polygons and regular curves. | Separation alone has not been shown to force cyclic invariance. |
+| [L32](../../../lemmas/analysis/L32-isolated-winding.md) · Proof draft | [A9 · Isolated burst](notes/recurrence.md) | Simultaneous angular equations on an ordered simplex and a telescoping estimate force a square if the middle oscillation dominates the outer oscillation. | Assumes a radial arm reaching the origin. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
