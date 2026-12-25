@@ -59,6 +59,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L28](../../../lemmas/topology/L28-square-multiplicity.md) · Proof draft | [A5 · Multiplicity](notes/multiplicity.md) | L8 and cyclic relabeling force four distinct squares at every boundary point if a compact separating component lacks half-turn symmetry. | Existence of such a component is already an extra assumption. |
 | [L29](../../../lemmas/geometry/L29-four-rays.md) · Proof draft | [A6 · Four rays](notes/directional.md) | Radial deformation and cyclic parity force a square of controlled size on certain compact sets separating the origin from infinity. | Suitable observer and directional bounds are required. |
 | [L30](../../../lemmas/topology/L30-uniform-tube.md) · Proof draft | [A7 · Persistence](notes/persistence.md) | Interval exclusion, connected components of grid cells and local parity give a uniform certificate for a continuous redraw. | There may be no isolated odd group known to persist. |
+| [L31](../../../lemmas/analysis/L31-tangent-products.md) · Proof draft | [A8 · Tangent products](notes/tangent.md) | Area integrals force cancellations for disjoint separating families, with additional tests for polygons and regular curves. | Separation alone has not been shown to force cyclic invariance. |
 
 The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
