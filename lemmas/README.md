@@ -105,5 +105,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L97 | [Reading the side cut on diagonal components](topology/L97-bridge.md) | Proof draft | [L88](topology/L88-common.md), [L92](topology/L92-strip.md), [L95](topology/L95-prism.md) |
 | L98 | [Equal horizontal steps on opposite arms](geometry/L98-secant.md) | Proof draft | [L89](geometry/L89-tips.md), [L93](geometry/L93-tandem.md), [L96](geometry/L96-stagger.md) |
 | L99 | [A quarter turn pairs the two leg counts](topology/L99-rightloop.md) | Proof draft | [L87](topology/L87-circuit.md), [L94](topology/L94-balance.md), [L95](topology/L95-prism.md), [L97](topology/L97-bridge.md) |
+| L100 | [Packing opposing falls across an entire interval](geometry/L100-packing.md) | Proof draft | [L98](geometry/L98-secant.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
