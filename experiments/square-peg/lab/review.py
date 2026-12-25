@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88 or A89–A96. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88 A89–A96 or A97. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -98,7 +98,7 @@ def shell_diagram(path):
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS+ANGLES+MARKS+EXCHANGE}:
+    if name in {key for key, _ in SPIRALS+SECTORS+CONTACTS+ORDERS+DIAGONALS+ANGLES+MARKS+EXCHANGE+COLLAPSE}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\[\]\n]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
@@ -663,8 +663,21 @@ python3 threeinside.py examples/threeinside.json
 \end{verbatim}
 """
 
+    if name == "seam":
+        body += r"""
+\subsection{Reproducing the example}
+Run from the square peg lab directory.
+\begin{verbatim}
+python3 seam.py examples/seam.json
+\end{verbatim}
+"""
+
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "seam":
+        for start in ("Consequently two readings", "For each component use the readings",
+                      r"\subsection{8. All intervals", r"\subsection{9. When"):
+            body = body.replace(start, r"\clearpage " + start)
     if name == "onegap":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.975}\begin{document}")
         for start in (r"\subsection{1. Empty", r"\subsection{3. A single",
@@ -1781,8 +1794,59 @@ def exchange_cover(c, starts):
         "Test all three opposite counts by moving two contacts inside."])
 
 
+COLLAPSE = (("seam", "The order of collapse times"),)
+
+
+def collapse_cover(c, starts):
+    """Proof draft. The two UP readings in the A97 example."""
+    from json import loads
+    import seam
+
+    frame(c, "A97", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 696, "Where the contacts collapse", 27, "Helvetica-Bold")
+    line(c, 66, 667, "The order of the limits on a Jordan curve", 16, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"seam.json").read_text())
+    r = seam.check(data)["reversal"]
+    assert r["shift_second"] == 0
+    line(c, 66, 623, "A97    /    Two incompatible side readings", 11, "Helvetica-Bold", TEAL)
+    for y, label in [(460, "Gap 0"), (568, "Gap 1")]:
+        line(c, 70, y-4, label, 12, "Helvetica-Bold")
+        c.setStrokeColor("#8EA9AD")
+        c.setLineWidth(.75)
+        c.line(133, y, 531, y)
+    for key, color in [("first", TEAL), ("second", RUST)]:
+        entry = r[key]
+        assert entry["pair"] == "UP"
+        lo, hi = entry["lower"], entry["upper"]
+        x, y = 161+840*float(lo-1), 161+840*float(hi-1)
+        c.setStrokeColor(color)
+        c.setLineWidth(2)
+        c.line(x, 460, y, 568)
+        for u, v, t, offset in [(x, 460, lo, -19), (y, 568, hi, 11)]:
+            c.setFillColor(color)
+            c.circle(u, v, 3, fill=1, stroke=0)
+            line(c, u-10, v+offset, str(t), 11, "Helvetica-Bold", color)
+    rule(c, 416)
+    for i, txt in enumerate([
+            "The horizontal coordinate is the time of P, lifted to the real line. Each segment joins the",
+            "limits of a proposed component as the gap from U to P approaches zero and one.",
+            "The endpoints reverse order. Any two connections must meet, yet the same ordered side",
+            "would determine the same square and put both contacts in a single component."]):
+        line(c, 66, 388-i*16, txt, 12, "Times-Roman")
+    rule(c, 306)
+    for j, (_, title) in enumerate(COLLAPSE):
+        y = 278-40*j
+        line(c, 66, y, f"A{97+j}", 10.5, "Helvetica-Bold", TEAL)
+        line(c, 106, y, title, 12, "Helvetica-Bold")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 102)
+    line(c, 66, 81, "The general square peg problem remains open. These drafts need independent review.",
+         12, "Times-Italic", RUST)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False):
+          angles=False, marks=False, exchange=False, collapse=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -1823,6 +1887,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if exchange:
         selection, first = EXCHANGE, 89
         title_text, draw_cover = "Exchanging the ends of a chord", exchange_cover
+    if collapse:
+        selection, first = COLLAPSE, 97
+        title_text, draw_cover = "Where the contacts collapse", collapse_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -1880,5 +1947,6 @@ if __name__ == "__main__":
     volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
+    volumes.add_argument("--collapse", action="store_true", help="Typeset A97")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse)
