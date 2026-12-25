@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25 or A26–A33. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33 or A34–A41. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -236,8 +236,64 @@ These programs check finite examples. In particular the last
 command checks polygonal snapshots and gives no information about
 an unspecified path between them.
 """
+    if name == "lifts":
+        body += r"""
+\clearpage
+\subsection{Review guide for A34–A41}
+
+\textbf{A34.} In the picture on the cover, fix the direction of the
+orange diagonal and check which sides support the four corners.
+A single isolated direction between two gaps counts. In the
+compactness argument, verify the lower bound for square size even
+at a corner. In the last section check the equality case for
+diameter divided by minimum width.
+
+\textbf{A35 and A37.} Compare the integral on a radial tail with
+one on a small crosscut. Check the bound for both discarded pieces.
+In A37 separate the term with a continuous boundary limit before
+using the energy estimate. The extension to positive trace area
+appears later in A39.
+
+\textbf{A36 and A40.} Track the two endpoint signs through the
+clipping steps. The auxiliary horizontal compression in A36 must
+disappear at the stated reach. In A40 the middle path may turn back
+and its two times still have the required order. In the examples
+check that the exclusion applies to every square in the union.
+
+\textbf{A38 and A39.} Follow the same pair of endpoints on the two
+sides of the boundary. For positive trace area, compare the open
+area with the closed area of each complementary region. Check the
+sign of the exterior contribution and the error of switching within
+a mesh interval.
+
+\textbf{A41.} Identify cyclic labellings to count each square
+once. Then lift the first time to select just one representative.
+Check the time faces of the eight equations separately from the
+boundary of the selected region. In the last section verify how the
+four lifts of a circuit give one closed family.
+
+\subsection{Reproducing the finite examples}
+Run these commands in the square peg lab directory.
+\begin{verbatim}
+python3 directions.py examples/directions.json
+python3 geodesics.py examples/geodesics.json
+python3 neck.py examples/neck.json --witness
+python3 conjugate.py examples/conjugate.json
+python3 gates.py examples/gates.json --summary
+python3 primitives.py examples/primitives.json
+python3 folds.py examples/folds.json --witness
+python3 lifts.py examples/lifts.json --details
+\end{verbatim}
+These checks cover selected finite data. The arguments concerning
+continuous paths and limiting processes require mathematical review.
+"""
     tex = work/(name+".tex")
-    tex.write_text(TEX+body+"\n"+r"\end{document}")
+    preamble = TEX
+    if r"\begin{longtable}" in body:
+        preamble = preamble.replace(r"\begin{document}", r"""
+\usepackage{array,booktabs,calc,longtable}
+\begin{document}""")
+    tex.write_text(preamble+body+"\n"+r"\end{document}")
     job = subprocess.run(["pdflatex","-no-shell-escape","-interaction=nonstopmode",
                           "-halt-on-error",tex.name], cwd=work, stdout=subprocess.PIPE, text=True)
     if job.returncode:
@@ -550,7 +606,79 @@ def sections_cover(c, starts):
     line(c, 66, 72, "boundaries of nested convex bodies. The general square peg problem remains open here.", 12, "Times-Roman")
 
 
-def build(path, continuation=False, passages=False, sections=False):
+LIMITS = (("directions", "Square directions on limiting bodies"),
+          ("geodesics", "Signed integrals on radial tails"),
+          ("neck", "Four paths through a neck"),
+          ("conjugate", "Squared distances and harmonic conjugates"),
+          ("gates", "Long paths on both sides"),
+          ("primitives", "All limiting primitives"),
+          ("folds", "Three crossings of a strip"),
+          ("lifts", "Winding near a nonconvex loop"))
+
+
+def limits_cover(c, starts):
+    """Proof draft. Plot three exact endpoint witnesses from the clipped square."""
+    from fractions import Fraction as F
+    from json import loads
+    from directions import check
+
+    frame(c, "A34 – A41", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 694, "Squares near a limiting curve", 28, "Helvetica-Bold")
+    line(c, 66, 664, "Winding paths, sharp angle bounds and signed area along rough curves", 15, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"directions.json").read_text(), parse_float=F)
+    result = check(data)
+    assert result["covered"] == [[0, F(1, 3)], [F(1, 2)]*2, [F(2, 3), 1]]
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for j, piece in enumerate(result["cover"]):
+        def xy(p):
+            return 85+169*j+26*float(p[0]), 525+26*float(p[1])
+
+        endpoint = piece["endpoints"][int(j == 0)]
+        x, y = endpoint["center"]
+        u, v = endpoint["diagonal"]
+        vertices = [(x+u, y+v), (x-v, y+u), (x-u, y-v), (x+v, y-u)]
+        for pts, color, weight in ((result["polygon"], INK, 1.4), (vertices, TEAL, 2.1)):
+            c.setLineWidth(weight)
+            c.setStrokeColor(color)
+            for a, b in zip(pts, pts[1:]+pts[:1]):
+                c.line(*xy(a), *xy(b))
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.25)
+        c.line(*xy(vertices[2]), *xy(vertices[0]))
+        for p in vertices:
+            c.setFillColor("white")
+            c.setStrokeColor(TEAL)
+            c.circle(*xy(p), 2.6, stroke=1, fill=1)
+        c.setFont(EMBED.get("Helvetica-Bold", "Helvetica-Bold"), 10)
+        c.setFillColor(INK)
+        c.drawCentredString(137+169*j, 501, f"t = {v/(u+v)}")
+
+    line(c, 66, 469, "A34   /   A gap in the directions of inscribed squares", 10, "Helvetica-Bold", TEAL)
+    line(c, 66, 451, "The orange diagonal is parallel to (1 − t, t). Clip one corner of the outer square as shown.", 11, "Times-Roman")
+    line(c, 66, 436, "All three directions shown occur, but no inscribed square has t strictly between 1/3 and 1/2.", 11, "Times-Roman")
+    rule(c, 417)
+    for j, ((_, name), summary) in enumerate(zip(LIMITS, [
+            "Use a missing direction to force a square along two turns.",
+            "Compare geodesic subarcs with short paths to the boundary.",
+            "Compute the least horizontal reach that guarantees a square.",
+            "Test a boundary integral using a continuous harmonic conjugate.",
+            "Measure how far a detour must travel between nearby endpoints.",
+            "Classify the choices by the area carried on the trace.",
+            "Find the sharp angle sum and construct square-free graphs.",
+            "Transfer an odd count from a closed curve to an open path."], strict=True)):
+        y = 393-33*j
+        line(c, 66, y, f"A{j+34}", 11, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 11.5, "Helvetica-Bold")
+        line(c, 106, y-14, summary, 11, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 129)
+    line(c, 66, 107, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 88, "The proofs need independent review. The winding arguments leave open the case of", 12, "Times-Roman")
+    line(c, 66, 72, "a limiting loop with a family of squares moving all the way around it.", 12, "Times-Roman")
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -561,6 +689,9 @@ def build(path, continuation=False, passages=False, sections=False):
     if sections:
         selection, first = SECTIONS, 26
         title_text, draw_cover = "Signed area and inscribed squares", sections_cover
+    if limits:
+        selection, first = LIMITS, 34
+        title_text, draw_cover = "Squares near a limiting curve", limits_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -608,5 +739,6 @@ if __name__ == "__main__":
     volumes.add_argument("--passages", action="store_true", help="Typeset A19 through A25")
     volumes.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
     volumes.add_argument("--sections", action="store_true", help="Typeset A26 through A33")
+    volumes.add_argument("--limits", action="store_true", help="Typeset A34 through A41")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits)
