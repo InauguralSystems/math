@@ -80,5 +80,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L72 | [Two interleaved spirals with opposite exits](geometry/L72-interleaved.md) | Proof draft | [L69](geometry/L69-lacunary.md) |
 | L73 | [Preserving every square while destroying regularity on every subarc](analysis/L73-nowhere.md) | Proof draft | [L61](analysis/L61-gates.md), [L70](analysis/L70-attachment.md), [L72](geometry/L72-interleaved.md) |
 | L74 | [A logarithmic angular envelope for moving disks](analysis/L74-envelope.md) | Proof draft | [L65](geometry/L65-offsets.md), [L68](geometry/L68-plateau.md) |
+| L75 | [Endpoint sectors and cancellation of local square counts](topology/L75-sectors.md) | Proof draft | [L5](topology/L05-isolated-parity.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

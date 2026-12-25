@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44 or A45–A50. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50 or A51–A52. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -48,7 +48,7 @@ TEX = r"""
 def render_chapter(work, name):
     source = (ROOT/"notes"/(name+".md")).read_text()
     # The final guide lists the companion tools. Drop isolated link captions.
-    if name in {key for key, _ in SPIRALS}:
+    if name in {key for key, _ in SPIRALS+SECTORS}:
         source = re.sub(r"\n\n\[[^\]\n]+\]\(\.\./[A-Z]+\.md\)\s*\Z", "\n", source)
     # Standalone readers can use the section names without local file links.
     source = re.sub(r"\[([^\]]+)\]\((?!https:)[^)]+\.md(?:#[^)]+)?\)",r"\1",source)
@@ -369,6 +369,48 @@ python3 nowhere.py examples/obtuse.json --inventory
 The final example computes the square and cut interval on the cover.
 The exact tests certify finite inequalities and square sets. The
 arguments about infinite iteration require mathematical review.
+"""
+    if name == "sectors":
+        body += r"""
+\medskip
+\subsection{Review guide for A51–A52}
+
+\textbf{A51.} Work first on one interval of radii. Locate a
+shortest interval carrying one and a half turns. Check the integral
+bound on each side and the net angular comparison after changing
+centers. Verify how the common baseline is chosen in the overlap
+of consecutive cores, and how the argument treats a constant-radius
+time interval.
+
+For the primitive criterion check the determinant convention in
+(8), the sign of the two mixed terms and uniqueness on a subarc.
+Explain how a reversing peak might be invisible to an integral
+against the radius variable.
+
+\textbf{A52.} Compare the two large closures at a fixed diameter
+cutoff. Only the large-square comparison permits self-intersections
+during the deformation. Check the marked points when the endpoint
+sectors have aperture exactly ninety degrees. In the final count,
+track an ordered square meeting two open cells. Check also the
+case of three global sectors, where every mark sees the whole curve.
+
+In the relaxation of the angle test, examine the two neighbors of
+a new ray point and the distance of the opposite vertex. Check the
+order of the two approximation steps, first truncating at selected
+circles and then interpolating a fixed truncation.
+
+\subsection{Reproducing the finite examples}
+From the square peg lab directory run
+\begin{verbatim}
+python3 envelope.py examples/envelope.json
+python3 sectors.py examples/sectors.json --witness
+\end{verbatim}
+For the first example the net change is seven turns and both end
+spans are zero. Avoiding a square would require strictly fewer than
+$25/4$ turns. The second command gives the four marked vertices of
+the polygon on the cover and the exact coordinates of an ordered
+square. Compare the minimum separation with the distances obtained
+by looking only at pairs of marked vertices.
 """
     tex = work/(name+".tex")
     preamble = TEX
@@ -896,7 +938,77 @@ def spirals_cover(c, starts):
     line(c, 66, 76, "Whether every Jordan curve inscribes a square remains open.", 12, "Times-Roman")
 
 
-def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False):
+SECTORS = (("envelope", "Winding around moving centers"),
+           ("sectors", "Endpoint sectors and square parity"))
+
+
+def sectors_cover(c, starts):
+    """Proof draft. Plot an exact square on the example with four marks."""
+    from fractions import Fraction as F
+    from json import loads
+    from sectors import sectors
+
+    frame(c, "A51 – A52", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 698, "Two ways to force a square", 30, "Helvetica-Bold")
+    line(c, 66, 669, "Moving disks and a parity argument for closed curves", 15, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"sectors.json").read_text(), parse_float=F)
+    result = sectors(data, witness=True)
+    assert result["passes"] and result["square"]
+    polygon = data["polygon"]
+    corners = [result["square"]["vertices"][j] for j in "XZYW"]
+
+    def xy(pt):
+        return 76+24*float(F(pt[0])), 425+24*float(F(pt[1]))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for points, color in [(polygon, INK), (corners, RUST)]:
+        c.setStrokeColor(color)
+        c.setLineWidth(1.9)
+        for a, b in zip(points, points[1:]+points[:1]):
+            c.line(*xy(a), *xy(b))
+    c.setFillColor("white")
+    for p in corners:
+        c.circle(*xy(p), 3.1, stroke=1, fill=1)
+    c.setFillColor(TEAL)
+    for j in result["marks"]:
+        c.circle(*xy(polygon[j]), 4, stroke=0, fill=1)
+
+    line(c, 349, 613, "A52    /    Four marks", 12, "Helvetica-Bold", TEAL)
+    for k, sentence in enumerate([
+            "Seen from any green mark, the",
+            "whole polygon fits in a right angle.",
+            "Each edge takes one unit of time.",
+            "",
+            "The least gap between marks is two.",
+            "At that separation the closest pair",
+            "lies inside two edges.",
+            "",
+            "The orange square comes from an",
+            "independent search on the polygon."]):
+        line(c, 349, 588-15*k, sentence, 12, "Times-Roman")
+    line(c, 349, 427, "Squared side bound     "+result["side_lower_bound_squared"],
+         11, "Helvetica-Bold", RUST)
+    rule(c, 385)
+    for j, ((_, name), lines) in enumerate(zip(SECTORS, [
+            ("A lift of the angle can reverse many times as the radius increases.",
+             "Compare winding on either side of the shortest interval carrying a turn",
+             "and a half, then freeze the center to bound the net change across it."),
+            ("The square count on each open arc has even parity under suitable",
+             "conditions at the two ends. Combining overlapping arcs forces an",
+             "ordered square with vertices separated in traversal time.")], strict=True)):
+        y = 353-101*j
+        line(c, 66, y, f"A{51+j}", 11, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 13, "Helvetica-Bold")
+        for k, sentence in enumerate(lines):
+            line(c, 106, y-21-16*k, sentence, 12, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 151)
+    line(c, 66, 130, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 110, "Both arguments require geometric hypotheses. The exact computations support the", 12, "Times-Roman")
+    line(c, 66, 94, "examples. The proofs need independent review and the general question remains open.", 12, "Times-Roman")
+
+
+def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -916,6 +1028,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if spirals:
         selection, first = SPIRALS, 45
         title_text, draw_cover = "Spirals and inscribed squares", spirals_cover
+    if sectors:
+        selection, first = SECTORS, 51
+        title_text, draw_cover = "Two ways to force a square", sectors_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -966,5 +1081,6 @@ if __name__ == "__main__":
     volumes.add_argument("--limits", action="store_true", help="Typeset A34 through A41")
     volumes.add_argument("--levels", action="store_true", help="Typeset A42 through A44")
     volumes.add_argument("--spirals", action="store_true", help="Typeset A45 through A50")
+    volumes.add_argument("--sectors", action="store_true", help="Typeset A51 through A52")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors)
