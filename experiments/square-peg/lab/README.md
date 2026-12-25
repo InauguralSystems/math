@@ -99,6 +99,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can a quarter turn pair the legs? | `python3 rightloop.py examples/rightloop.json` | [Loop and signed pairs](RIGHTLOOP.md) |
 | How much must the opposite arm fall? | `python3 packing.py examples/packing.json --witness` | [Exact envelope integrals](PACKING.md) |
 | Which components prevent crossing a given arc? | `python3 localize.py examples/localize.json` | [Arc and projection tests](LOCALIZE.md) |
+| Can a winding beyond zero and one carry degree? | `python3 charged.py examples/charged.json` | [Projected arcs and degrees](CHARGED.md) |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -201,6 +202,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L99](../../../lemmas/topology/L99-rightloop.md) · Proof draft | [A76 · A quarter turn pairs the two leg counts](notes/rightloop.md) | A winding interior quarter turn forces the refined diagonal counts to vanish and pairs both leg counts on a square-free curve. | The interior loop is an extra hypothesis. |
 | [L100](../../../lemmas/geometry/L100-packing.md) · Proof draft | [A77 · Packing opposing falls across an entire interval](notes/packing.md) | Opposing secants must carry a prescribed total fall on disjoint horizontal intervals at one common tip if there is no positive cyclic square. | Both tips must satisfy the sector and separation hypotheses. |
 | [L101](../../../lemmas/topology/L101-localize.md) · Proof draft | [A78 · The obstruction to crossing a boundary arc](notes/localize.md) | An arc admits a comparison path exactly when no charged component projects entirely into the open arc. | Either location of the second observer is allowed. |
+| [L102](../../../lemmas/topology/L102-charged.md) · Proof draft | [A79 · Only two angular sheets can carry observer degree](notes/charged.md) | Nonzero component degree for a nonreal multiplier requires observer winding zero or one. | Both values remain possible. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
