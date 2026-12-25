@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Square peg lab · Witness inspector</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ee;color:#132f37;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:4vh auto;padding:0 24px}
+header,nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font:normal clamp(2rem,5vw,3.5rem)/1.2 Georgia,serif;letter-spacing:-.04em;margin:4px 0 18px}
+small{letter-spacing:.14em;text-transform:uppercase;font:bold 12px monospace;color:#326262}
+article{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);background:white;border:1px solid #cad3d0;border-radius:12px;overflow:hidden}
+figure{background:#102e37;margin:0;padding:12px;display:flex;flex-direction:column;justify-content:center}
+svg{display:block;width:100%;max-height:65vh}
+figcaption{display:flex;justify-content:center;gap:18px;color:white;font:14px monospace;flex-wrap:wrap;margin-bottom:10px}
+aside{padding:24px;min-width:0}
+button,select{font:inherit;color:inherit;border:1px solid #acbdbb;border-radius:6px;padding:6px 13px;background:white;cursor:pointer;max-width:100%}
+button:hover,button:focus,select:focus{background:#e3f6f2}
+button:disabled{opacity:.4}
+#measure{font:normal 36px Georgia,serif;letter-spacing:-.03em}
+#vertices{font:13px/1.5 monospace;overflow-wrap:anywhere}
+#vertices div{display:grid;grid-template-columns:32px 1fr;border-top:1px solid #e4e8e4;padding:8px 0}
+details{margin-top:16px}
+summary{cursor:pointer;color:#226259}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f6f8f7;padding:10px;max-height:300px;overflow:auto}
+footer,#status{font-size:14px;color:#46616a;margin-top:16px}
+#status{padding:12px;background:#edf4f2;border-radius:6px}
+@media(max-width:760px){article{display:block}aside{padding:16px}main{padding:0 12px;margin:14px auto}header{margin-bottom:12px}}
+</style>
+<main>
+<small>Inaugural Systems &nbsp; / &nbsp; Square peg lab &nbsp; / &nbsp; Proof draft</small>
+<header><h1>Witness inspector</h1><select aria-label="Input path set" id="cases"></select></header>
+<article>
+<figure><svg id="plot" viewBox="0 0 600 600" role="img" aria-label="Selected square on polygonal paths"></svg><figcaption id="key"></figcaption></figure>
+<aside>
+<nav><strong id="count" aria-live="polite"></strong><div><button id="prev" aria-label="Previous square">←</button> <button id="next" aria-label="Next square">→</button></div></nav>
+<p><small>Side length · rounded</small><br><span id="measure"></span></p>
+<div id="vertices"></div>
+<div id="status"></div>
+<details><summary>Exact parameters and checks</summary><pre id="raw"></pre></details>
+</aside></article>
+<footer>Use ← and → to step through the witnesses. The drawing is rounded. The search checks rational coordinates on the supplied segments and samples any continuous families. A missing witness applies only to the tested assignments.</footer>
+</main>
+<script>
+const records=/*records*/[];
+const $=id=>document.getElementById(id), colors={P:'#75dbcc',P1:'#75dbcc',P2:'#a8b8ff',Q:'#ffce7d',T:'#ff9ca2'};
+function num(s){const [n,d=1]=s.split('/');return n/d}
+function shape(tag,attrs,label){
+ const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ if(label)el.textContent=label;
+ $('plot').append(el)
+}
+let index=0;
+for(const [i,r] of records.entries())$('cases').add(new Option(r.name,i));
+function draw(delta=0){
+ const {paths,checks,report}=records[$('cases').selectedIndex];
+ const n=report.squares.length;
+ index=n?(index+delta+n)%n:0;
+ const square=report.squares[index];
+ $('count').textContent=n?'Witness '+(index+1)+' of '+n:'No witness';
+ $('prev').disabled=$('next').disabled=n<2;
+ $('key').replaceChildren(); $('plot').replaceChildren(); $('vertices').replaceChildren();
+ let left=Infinity,right=-Infinity,bottom=Infinity,top=-Infinity;
+ for(const path of Object.values(paths))for(const [x,y] of path){
+  left=Math.min(left,x);right=Math.max(right,x);bottom=Math.min(bottom,y);top=Math.max(top,y)
+ }
+ const scale=490/(Math.max(right-left,top-bottom)||1);
+ const map=([x,y])=>[300+scale*(x-(left+right)/2),300-scale*(y-(top+bottom)/2)];
+ for(const [k,path] of Object.entries(paths)){
+  shape('polyline',{points:path.map(map).join(' '),fill:'none',stroke:colors[k],'stroke-width':3,'stroke-linejoin':'round'});
+  const label=document.createElement('span');label.style.color=colors[k];label.textContent='━ '+k;$('key').append(label)
+ }
+ $('measure').textContent=square?Math.sqrt(num(square.side_squared)).toPrecision(9):'—';
+ if(square){
+  const labels=['X','Z','Y','W'], pts=labels.map(k=>map(square.vertices[k].map(num)));
+  shape('polygon',{points:pts.join(' '),stroke:'#fff',fill:'#efffff','fill-opacity':.12,'stroke-width':2.4});
+  pts.forEach(([x,y],i)=>{
+   const k=labels[i],row=document.createElement('div'),name=document.createElement('strong'),pos=document.createElement('span');
+   name.textContent=k; pos.textContent='('+square.vertices[k].join(', ')+')';
+   row.append(name,pos);$('vertices').append(row);
+   shape('circle',{cx:x,cy:y,r:5,fill:'#fff',stroke:'#102e37','stroke-width':2});
+   shape('text',{x:x+9,y:y-9,fill:'#fff',stroke:'#102e37','stroke-width':5,'paint-order':'stroke','font-size':18},k)
+  })
+ }
+ const message=checks?(checks.failed.length?'Sufficient test inconclusive.':'Sufficient conditions met. Side > '+checks.side_strictly_greater_than+'.'):'No annulus test requested.';
+ $('status').textContent=message+' '+report.counts.combinations.toLocaleString('en-US')+' segment combinations. '+(report.finite_list_complete?'Finite list complete.':'Continuous families sampled.');
+ $('raw').textContent=JSON.stringify({square,checks,counts:report.counts},null,2)
+}
+$('cases').onchange=()=>{index=0;draw()};$('next').onclick=()=>draw(1);$('prev').onclick=()=>draw(-1);
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT' && ['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();draw(e.key==='ArrowLeft'?-1:1)}});
+if(records.length)draw();else $('status').textContent='Run report.py to embed input data.';
+</script></html>

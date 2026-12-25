@@ -14,6 +14,7 @@ SOURCE = ROOT / "experiments" / "square-peg"
 # Each list specifies a group of related checks. Every script runs from its own
 # experiment's root unless a different working directory is indicated by @.
 SUITES = {
+    "lab": ["-m unittest discover -v", "audit.py"],
     "tracking": ["verify.py", "selftest_audit.py", "parallel_check.py",
                  "../parallel_check.py@check", "controls.py"],
     "clocks": ["check.py", "replay.py", "clock/triangle_controls.py", "other/perimeter.py"],
@@ -55,6 +56,11 @@ def run(suite, verbose):
     with TemporaryDirectory(prefix="peg-") as tmp:
         work = Path(tmp) / suite
         shutil.copytree(source, work, ignore=shutil.ignore_patterns("__pycache__"))
+        if suite == "lab":
+            for path in ("observer/curves.json", "observer/observers.csv", "hull/hull_audit.csv"):
+                target = work.parent / path
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(SOURCE / path, target)
         reports = REPORTS.get(suite, [])
         for path in reports:
             (work / path).unlink()

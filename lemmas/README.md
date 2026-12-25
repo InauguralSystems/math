@@ -29,5 +29,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L21 | [Generalized connector coverage](topology/L21-connector-coverage.md) | Proof draft | — |
 | L22 | [Coupled winding of the four corners](topology/L22-coupled-winding.md) | Proof draft | [L16](topology/L16-contact-winding.md) |
 | L23 | [Two-observer reconstruction](topology/L23-two-observers.md) | Proof draft | — |
+| L24 | [Squares forced by winding in three annuli](geometry/L24-three-annuli.md) | Proof draft | [L1](geometry/L01-square-completion.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

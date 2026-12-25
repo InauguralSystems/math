@@ -1,0 +1,71 @@
+# Square peg lab
+
+Status: Proof draft
+
+Use these tools to find and inspect square vertices on polygonal paths, check sufficient geometric conditions and test restrictions on a proposed sweep of chords. The numerical tools need only Python 3.10 or later and its standard library.
+
+**Scope.** An exact witness proves existence on the supplied polygonal paths. The [research notes](#research-notes) are proof drafts. No computation here resolves the conjecture for arbitrary Jordan curves.
+
+## Inspect squares
+
+Run from this directory. Open the resulting HTML file locally in a browser. All data and drawing code are embedded.
+
+~~~sh
+python3 report.py examples/winding.json examples/transverse.json -o inspect.html
+~~~
+
+Select an input and use the arrow buttons to move between witnesses. The viewer gives exact coordinates, segment indices and interpolation parameters. The drawing and displayed side length are rounded. The two sample inputs give **8 and 4 distinct squares**, respectively, with zero rational residual. Both searches use both possible assignments of the middle paths. Each count applies only to the listed paths and assignments.
+
+To add all 20 archived polygons, append `../observer/curves.json` to the input list. A single polygon can also be supplied as `{"polygon":[[0,0],[4,0],[0,3]]}`. Arrays of input objects are accepted by the report builder. Each object's optional `id` labels its view. Polygon edges are closed automatically.
+
+For your own data, use one or more input files in the same command. The renderer limits each search to two million segment combinations by default. Adjust this with `--max-cases`. Keep the original inputs for reproducibility. The viewer template only gets data when built with the command above.
+
+## Command-line tools
+
+| Question | Example command | Interpretation |
+|---|---|---|
+| Which segments contain a square? | `python3 search.py --either-order examples/transverse.json` | [Exact solver](SEARCH.md) with degenerate cases and family samples |
+| Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
+
+Each tool in the table writes JSON. Use a file name or a dash for standard input. The sufficient-condition checkers return exit status 1 for inconclusive and 2 for malformed input. Their positive results certify the hypotheses of the corresponding proof draft. The direct solver gives a separate way to check polygonal examples.
+
+## Annulus input
+
+Start with [winding.json](examples/winding.json) or [transverse.json](examples/transverse.json). Path values are arrays of coordinate pairs. Consecutive points define straight segments. Supply integers, decimal JSON numbers or quoted rational numbers. The checker uses the given coordinates exactly. Set the optional origin with an array of two coordinates, defaulting to the origin of the plane.
+
+Use a positive radius $r$ and a thickness $0<d\le r/10$. The path T must stay between radii $1.3r$ and $1.6r$ and have one endpoint at each of these two radii. A middle path must stay between $r$ and $r+d$. Each middle path needs at least $7/6$ turn more angular range than T. The range is the difference between maximum and minimum of a continuous lift in turns, allowing backtracking.
+
+- **Winding mode** uses one middle path P. The inner path Q stays within $[2d,r/2]$ and has at least $2/3$ turn more angular range than T.
+- **Transverse mode** takes P or the pair P1 and P2. Q stays within radius $r/2$. Write $D=(r+d)^2-r^2$. At one endpoint $X$ of Q require $2\det(Y,X)>D$ for all points $Y$ of T, in coordinates relative to the origin. At the other require $2\det(Y,X)<-D$ throughout. Alternatively, one endpoint may be the origin if the two middle paths have strictly disjoint radial ranges and the opposite endpoint meets one of the strict determinant tests. These tests use the whole outer path. The determinant check is conservative.
+
+The tool computes minimum radii including interior orthogonal projections. Angular extrema occur at segment endpoints when the segment misses the origin. Rational determinants track crossings of the positive ray. Taking complex angle differences first lets the code compare the residual angle with 30° and 60° by squaring slopes. The field named floor_12_times_excess_turns is the floor of twelve times the difference from the range on T. Values of 14 and 8 meet the respective thresholds exactly. The reported side bound $29r/50$ rounds the proved lower bound down.
+
+An inconclusive result can occur even for paths with an exact square. For a control, shorten Q in the transverse example to end at $(0,1/20)$. The determinant condition fails, but the direct solver still finds squares.
+
+## Research notes
+
+| Record | Lab note | Claim and dependencies | What remains |
+|---|---|---|---|
+| [L24](../../../lemmas/geometry/L24-three-annuli.md) · Proof draft | [A1 · Three annuli](notes/cross-scale.md) | Square completion and Poincaré–Miranda give a count and size bound and a necessary restriction on radial arms with rapidly growing angles. | The inner and middle windings may occur on widely separated scales. |
+
+The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
+
+## Replay
+
+~~~sh
+python3 -B -m unittest discover -v
+~~~
+
+In the full repository, run the lab alone from the root with `python3 verification/check.py --suite lab --verbose`. The tests compare exact squared distances against the search output, exercise singular and collapsed inputs, check angle thresholds and adverse controls, and test the data embedded in the report. Browser layout is outside the automated suite.
+
+### Recheck the archived polygons
+
+Run `python3 audit.py` from this directory inside the repository. This requires the sibling observer and hull archives. The audit searches each polygon directly, checks filled-square membership by oriented edge tests, and checks circumdisk membership using the dot product with the diagonal endpoints. It reads only the frozen data from the other experiments. It recovered 396 distinct squares summed over the 20 polygons and reproduced both counts at all 500 placements. The range tests rejected 15,775,044 of 15,810,848 segment combinations, leaving 35,804 exact linear systems. These are regression cases drawn from the repository, with no claim of blind validation.
+
+### Check the larger tracking collection
+
+Use `python3 tracking_check.py --case teeth-2-512` to compare all 249 squares on the original 512-edge example against the stored edge parameters. Run `python3 tracking_check.py --jobs 4` for both tracking archives. This optional check requires the sibling tracking directory. It compares sets of exact vertex quadruples, disregarding labels. It matched all 9,793 squares on 87 polygons in the recorded run. Interval pruning left 1,064,409 systems from 2,147,280,483,072 possible segment assignments. The observer and tracking collections overlap.
+
+### Rebuild the sample paths
+
+The script [build.py](examples/build.py) regenerates the two example files with rounded vertices. The rounding defines the inputs. The straight edges between those vertices differ from circular arcs, which is why both endpoints and segment interiors are tested. Rebuilding replaces the two JSON files in that directory.
