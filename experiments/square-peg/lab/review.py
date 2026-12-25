@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111 or A112–A116. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,9 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "phasevolume":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.95}\begin{document}")
+        preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
     if name == "fourdepth":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.95}\begin{document}")
         preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
@@ -2541,8 +2544,60 @@ def area_cover(c, starts):
         line(c, 66, 117-14.5*i, f"Page {starts[i]}    /    {title}", 11.3, "Helvetica-Bold", TEAL)
 
 
+PHASE = (("phasevolume", "A degree that needs no observer"),)
+
+
+def phase_cover(c, starts):
+    """A117. One nonprincipal entry on each face at the same gap."""
+    from fractions import Fraction as F
+    from json import loads
+    from itinerary import _corners
+    import phasevolume
+
+    data = loads((ROOT/"examples"/"phasevolume.json").read_text())
+    report = phasevolume.check(data, details=True)
+    poly = [tuple(map(F, p)) for p in data["polygon"]]
+    frame(c, "A117", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 694, "A degree that needs no observer", 26, "Helvetica-Bold")
+    line(c, 66, 661, "Three distance fractions and one lifted angle", 17, "Times-Italic", TEAL)
+    rule(c, 638)
+    line(c, 66, 608, "Two ways to compute one entry", 15, "Helvetica-Bold")
+    line(c, 66, 583, "Start at R. Move forward 13/29 of a lap to X and complete the square.", 13, "Times-Roman")
+    line(c, 66, 565, "Count Y entering the polygon or H leaving it. The other corner stays inside.", 13, "Times-Roman")
+    for i, key in enumerate("YH"):
+        hit, = [h for h in report["hits"][key] if h["labels"] == (-1, 0, 0)]
+        assert hit["sign"] == 1
+        corners = _corners(poly+poly[:1], hit["times"][0], len(poly)*report["gap"])
+        x0 = 68+253*i
+
+        def xy(p):
+            return x0+66+16*float(p[0]), 407+16*float(p[1])
+
+        _closed_shape(c, list(map(xy, poly)), "#DDF0ED", TEAL)
+        square = list(map(xy, corners))
+        c.setStrokeColor(RUST)
+        for j, (a, b) in enumerate(zip(square, square[1:]+square[:1])):
+            c.setLineWidth(2.4 if j == 0 else 1.35)
+            c.line(*a, *b)
+        for (x, y), k, (dx, dy) in zip(square, "RXYH", [(-14, 3), (-5, -15), (6, 1), (5, 6)]):
+            c.setFillColor(RUST)
+            c.circle(x, y, 3.0, fill=1, stroke=0)
+            line(c, x+dx, y+dy, k, 11, "Helvetica-Bold", RUST)
+        line(c, x0, 299, ("01    /    Y enters", "02    /    H leaves")[i], 12, "Helvetica-Bold")
+        line(c, x0, 278, "Phase  -16/29     ·     Sign  +1", 11, "Helvetica-Bold", TEAL)
+    rule(c, 254)
+    line(c, 66, 227, "The complete comparison", 14, "Helvetica-Bold")
+    line(c, 66, 202, "Nine contacts on the first face and seven on the second give the same sums.", 13, "Times-Roman")
+    line(c, 66, 182, "The principal triple contributes -2. All other triples together contribute +1.", 13, "Times-Roman")
+    line(c, 66, 149, "This example tests one gap. The global parity comparison remains open.", 13, "Times-Italic")
+    rule(c, 128)
+    line(c, 66, 100, f"Page {starts[0]}    /    The angle, the signed volume and the two contact counts", 11.4,
+         "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -2595,6 +2650,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if phase:
+        selection, first = PHASE, 117
+        title_text, draw_cover = "A degree that needs no observer", phase_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -2656,5 +2714,6 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--phase", action="store_true", help="Typeset A117")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase)
