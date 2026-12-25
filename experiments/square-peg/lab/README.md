@@ -71,6 +71,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Do two paths wind closely enough around two concentric squares? | `python3 homothety.py examples/homothety.json --witness` | [Exact checks for two square levels](HOMOTHETY.md) with independent square search |
 | Can two spiral arms leave a straight line and return without introducing a square? | `python3 interleaved.py examples/interleaved.json` | [Exact bounds](INTERLEAVED.md) on the clock shift, exit rays, spacings and area targets. |
 | Can an edge interval be changed while retaining every square vertex? | `python3 nowhere.py examples/nowhere.json --inventory` | [Exact clearance and turn counts](NOWHERE.md) for one insertion, with the original square inventory. |
+| Do moving centers and the net change of angle force a square? | `python3 envelope.py examples/envelope.json` | [Local angular bounds](ENVELOPE.md) with exact tail, mean and frozen-center comparisons. |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -145,6 +146,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L71](../../../lemmas/analysis/L71-homothety.md) · Proof draft | [A48 · Two homothetic convex levels](notes/homothety.md) | Forces a square near two sufficiently close homothetic levels of any convex body except a disk centered at the origin. | The error must be controlled relative to the spacing of the levels. |
 | [L72](../../../lemmas/geometry/L72-interleaved.md) · Proof draft | [A49 · Two interleaved spirals with opposite exits](notes/interleaved.md) | Constructs a square-free arc with an interior point of Liouville nonregularity, even with nonzero derivative there. | The two ends remain distinct. |
 | [L73](../../../lemmas/analysis/L73-nowhere.md) · Proof draft | [A50 · Preserving every square while destroying regularity on every subarc](notes/nowhere.md) | Perturbs polygonal embeddings to dimension-one examples with the same squares and no Liouville regular subarc. | The starting square set is finite. A closed example retains exactly one square. |
+| [L74](../../../lemmas/analysis/L74-envelope.md) · Proof draft | [A51 · A logarithmic angular envelope for moving disks](notes/envelope.md) | Bounds mean oscillation in radius on square-free paths and reduces primitive convergence on nested disk arms to a pointwise limit. | The center speed has two-sided chord bounds. Unrestricted reversal peaks remain possible. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
