@@ -91,5 +91,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L83 | [Interior contacts in a fixed traversal order](topology/L83-orders.md) | Proof draft | [L12](topology/L12-eligible-chord-sweep.md), [L77](topology/L77-suffix.md), [L81](topology/L81-chambers.md) |
 | L84 | [Convex constraints on interior contact degrees](geometry/L84-supportarc.md) | Proof draft | [L78](topology/L78-marked.md), [L79](topology/L79-fiber.md), [L81](topology/L81-chambers.md), [L82](geometry/L82-shells.md), [L83](topology/L83-orders.md) |
 | L85 | [Signed square counts by insertion arc](topology/L85-insertions.md) | Proof draft | [L79](topology/L79-fiber.md), [L81](topology/L81-chambers.md), [L83](topology/L83-orders.md), [L84](geometry/L84-supportarc.md) |
+| L86 | [Transferring a contact degree between gaps](topology/L86-transfer.md) | Proof draft | [L83](topology/L83-orders.md), [L84](geometry/L84-supportarc.md), [L85](topology/L85-insertions.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
