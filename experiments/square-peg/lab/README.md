@@ -69,6 +69,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How much signed area can a square-free arc carry? | `python3 lacunary.py examples/lacunary.json` | [Exact spiral bounds](LACUNARY.md) at arbitrarily small scales |
 | How close to a straight tip can a new spiral safely fit? | `python3 attachment.py examples/attachment.json` | [Exact separation from square completions](ATTACHMENT.md) for a first attachment |
 | Do two paths wind closely enough around two concentric squares? | `python3 homothety.py examples/homothety.json --witness` | [Exact checks for two square levels](HOMOTHETY.md) with independent square search |
+| Can two spiral arms leave a straight line and return without introducing a square? | `python3 interleaved.py examples/interleaved.json` | [Exact bounds](INTERLEAVED.md) on the clock shift, exit rays, spacings and area targets. |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -141,6 +142,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L69](../../../lemmas/geometry/L69-lacunary.md) · Proof draft | [A46 · Square-free spirals](notes/lacunary.md) | Constructs square-free spirals of arbitrarily small diameter with arbitrarily large signed area, even allowing an outward radial ray. | The limiting circle is excluded. |
 | [L70](../../../lemmas/analysis/L70-attachment.md) · Proof draft | [A47 · A square-free nonregular arc](notes/attachment.md) | Constructs a square-free Jordan arc with unbounded signed areas near its endpoint. | The construction gives an open arc. |
 | [L71](../../../lemmas/analysis/L71-homothety.md) · Proof draft | [A48 · Two homothetic convex levels](notes/homothety.md) | Forces a square near two sufficiently close homothetic levels of any convex body except a disk centered at the origin. | The error must be controlled relative to the spacing of the levels. |
+| [L72](../../../lemmas/geometry/L72-interleaved.md) · Proof draft | [A49 · Two interleaved spirals with opposite exits](notes/interleaved.md) | Constructs a square-free arc with an interior point of Liouville nonregularity, even with nonzero derivative there. | The two ends remain distinct. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

@@ -1,0 +1,9 @@
+{
+  "status": "Proof draft",
+  "modules": [
+    {"center": "1/2", "scale": "1/200", "target_over_pi": 1},
+    {"center": "1/4", "scale": "1/400", "target_over_pi": 2},
+    {"center": "1/8", "scale": "1/800", "target_over_pi": 3},
+    {"center": "1/16", "scale": "1/1600", "target_over_pi": 4}
+  ]
+}
