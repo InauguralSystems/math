@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18 or A19–A24. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18 or A19–A25. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -136,6 +136,54 @@ python3 -B -m unittest test_endpoint test_circles test_tails
 \end{verbatim}
 The computations check the finite geometry. They do not verify
 the conformal estimates or the conclusion for arbitrary curves.
+"""
+    if name == "signed":
+        body += r"""
+\subsection{Review guide for A19–A25}
+\textbf{A19 and A23.} Check the sign in the mixed generating function,
+then differentiate the four translated copies with respect to the
+offset parameter. The displacement bound on the transported plane
+matters for the degree computation on the lateral boundary.
+In A23 the same random threshold is used for all contacts in one
+mesh edge. Distinct edges use independent thresholds.
+
+\textbf{A20.} A chord between the endpoints of the whole arc may have
+many extra intersections. Close each excursion from its full line
+separately. The sum of the areas need not equal the area of their
+union. At complementary exponents the compactness step selects a
+subsequence of primitives.
+
+\textbf{A21 and A22.} Check the order of the first and last hits used
+to choose the two windows. Every possible corner on each face
+must lie within the charged time intervals. For moving ellipses
+the normalizing map need not preserve squares. The actual
+equations for the four points are imposed in physical coordinates.
+
+\textbf{A24.} The cutoff function is fixed before constructing the
+curve. The angular bound concerns a contiguous subarc remaining
+inside one annulus. The argument does not bound the change
+between two visits separated by excursions outside that annulus.
+
+\textbf{A25.} Local primitives are needed only up to separate additive
+constants. For each window check that both endpoints of every
+limiting return are contained in the same retained subinterval.
+The appendix uses two distinct estimates, one for the partial
+signed integral and one for the sum of convex hull areas.
+
+\subsection{Reproducing the finite checks}
+Run these commands from the square peg lab with Python 3.10 or later.
+\begin{verbatim}
+python3 passages.py examples/passages.json
+python3 variation.py examples/variation.json
+python3 elliptic.py examples/elliptic.json
+python3 nested.py examples/nested.json
+python3 returncost.py examples/returncost.json
+python3 thinspiral.py examples/thinspiral.json
+python3 signed.py examples/signed.json
+\end{verbatim}
+The programs use rational inputs. The nested ellipse test checks
+a finite list of snapshots. The thin spiral calculation checks
+the prescribed blocks. No finite replay establishes a limiting argument.
 """
     tex = work/(name+".tex")
     tex.write_text(TEX+body+"\n"+r"\end{document}")
@@ -309,7 +357,8 @@ PASSAGES = (("passages", "Squares between two passages"),
             ("elliptic", "Thin elliptical turns"),
             ("nested", "Nested ellipses"),
             ("returncost", "Areas of returns"),
-            ("thinspiral", "A limit to annular extraction"))
+            ("thinspiral", "A limit to annular extraction"),
+            ("signed", "Signed returns on selected subarcs"))
 
 
 def passage_cover(c, starts):
@@ -319,7 +368,7 @@ def passage_cover(c, starts):
     from passages import check
     from search import search
 
-    frame(c, "A19 – A24", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A19 – A25", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 691, "Squares between winding arcs", 31, "Helvetica-Bold")
     line(c, 67, 660, "Area estimates, moving ellipses and a limit to annular tests", 15, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"passages.json").read_text(), parse_float=F)
@@ -359,8 +408,9 @@ def passage_cover(c, starts):
             "Select two short windows while allowing the phase to reverse.",
             "Use area growth to bound motion of the centers and axes.",
             "Allow multiple visits to each possible corner line in A19.",
-            "Build a thin spiral with large signed areas and squares on every tail."])):
-        y = 365-41*j
+            "Build a thin spiral with large signed areas and squares on every tail.",
+            "Use cancellation when the absolute area bound in A23 is infinite."])):
+        y = 369-35*j
         line(c, 66, y, f"A{j+19}", 11, "Helvetica-Bold", TEAL)
         line(c, 107, y, name, 11.5, "Helvetica-Bold")
         line(c, 107, y-15, summary, 11, "Times-Roman")
@@ -423,7 +473,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     volumes = parser.add_mutually_exclusive_group()
-    volumes.add_argument("--passages", action="store_true", help="Typeset A19 through A24")
+    volumes.add_argument("--passages", action="store_true", help="Typeset A19 through A25")
     volumes.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages)

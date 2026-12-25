@@ -53,5 +53,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L45 | [Nested ellipses with moving centers and axes](analysis/L45-nested.md) | Proof draft | [L44](geometry/L44-elliptic.md) |
 | L46 | [Replacing the end graph condition by areas of returns](analysis/L46-returncost.md) | Proof draft | [L42](analysis/L42-passages.md) |
 | L47 | [Large signed area with bounded winding on contiguous annular arcs](analysis/L47-thinspiral.md) | Proof draft | [L38](analysis/L38-endpoint-winding.md), [L40](analysis/L40-fixed-center.md), [L44](geometry/L44-elliptic.md) |
+| L48 | [Signed returns on selected subarcs](analysis/L48-signed.md) | Proof draft | [L42](analysis/L42-passages.md), [L46](analysis/L46-returncost.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
