@@ -11,7 +11,7 @@ $$
  [l(t),r(t)]=\operatorname{proj}_xK_t,\qquad
  L(t)=r(t)-l(t),\qquad B(t)=\max_{(x,y)\in K_t}y.
 $$
-Assume $L(t)\ge2048 B(t)$ for all positive times. A Jordan arc $z$ following $z(t)\in\partial K_t$ either inscribes a square or is Liouville regular. Finite cyclic concatenations of such arcs and Liouville regular pieces therefore inscribe a square by Asano–Ike. The pieces may have separate axes and orientations.
+Assume $L(t)\ge2048 B(t)$ for all positive times. A Jordan arc $z$ following $z(t)\in\partial K_t$ either inscribes a square or is Liouville regular. Jordan curves formed by finitely concatenating such arcs and Liouville regular pieces therefore inscribe a square by Asano–Ike. The pieces may have separate axes and orientations.
 
 On positive times take the continuous lift in radians
 $$

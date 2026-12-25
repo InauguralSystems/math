@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18 or A19–A25. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25 or A26–A33. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -184,6 +184,57 @@ python3 signed.py examples/signed.json
 The programs use rational inputs. The nested ellipse test checks
 a finite list of snapshots. The thin spiral calculation checks
 the prescribed blocks. No finite replay establishes a limiting argument.
+"""
+    if name == "width":
+        body += r"""
+\clearpage
+\subsection{Review guide for A26–A33}
+
+\textbf{A26 and A27.} First compare the integrals on a finite set of
+parallel lines. Then check where the order of visits is preserved
+under loop removal. In A27 the measure left on a level set can have
+positive mass. Check the separate estimate on that part.
+
+\textbf{A28.} Check that the approaching circular boundaries have the
+right cyclic order and that the short connections form one simple
+loop even when they land at a common point. The winding comparison
+uses the whole collar just once. In the nesting argument multiplicity
+matters, even when the innermost domains occupy very little area.
+
+\textbf{A29 and A30.} Check the finite ray count before integrating in
+height. In A30, check the sign in the closed loop calculation and the
+short connection to a nearest boundary point. Mere density of the
+chosen points would leave a gap in the continuity argument.
+
+\textbf{A31.} Follow the left chain from a single upper point and
+reverse the signs for the chain starting at the right. The bounds
+on local vertical differences are used only after the three
+horizontal equations with clipped offsets have been solved.
+
+\textbf{A32 and A33.} Check the endpoint clamps separately from
+the two face signs. At a taper, order the measurement intervals in
+time on each row. In A33 the heights are measured relative to a
+sloping chord and the square equations use the original ordinates.
+Check both the cancellation of the chord slope and the equality
+of the horizontal lengths. The final summability estimate charges
+each diameter increase only once.
+
+\subsection{Exact examples}
+Run these commands from the square peg lab with Python 3.10 or later.
+\begin{verbatim}
+python3 slices.py examples/slices.json
+python3 cancellation.py examples/cancellation.json
+python3 depth.py examples/depth.json
+python3 sections.py examples/sections.json
+python3 crosscuts.py examples/crosscuts.json
+python3 chains.py examples/chains.json
+python3 localchains.py examples/localchains.json
+python3 convex.py examples/convex.json
+python3 width.py examples/width.json
+\end{verbatim}
+These programs check finite examples. In particular the last
+command checks polygonal snapshots and gives no information about
+an unspecified path between them.
 """
     tex = work/(name+".tex")
     tex.write_text(TEX+body+"\n"+r"\end{document}")
@@ -421,7 +472,85 @@ def passage_cover(c, starts):
     line(c, 66, 68, "independent review. The square peg problem for arbitrary Jordan curves remains open here.", 12, "Times-Roman")
 
 
-def build(path, continuation=False, passages=False):
+SECTIONS = (("slices", "Variation on parallel lines"),
+            ("cancellation", "Cancellation on each side"),
+            ("depth", "Deeply nested excursions"),
+            ("sections", "Counting jumps at each height"),
+            ("crosscuts", "A countable test for regularity"),
+            ("chains", "Finite chains on two paths"),
+            ("convex", "Symmetric convex bodies"),
+            ("width", "Thin convex bodies in moving frames"))
+
+
+def sections_cover(c, starts):
+    """Proof draft. Compare three interior paths in the same notched polygon."""
+    from fractions import Fraction as F
+    from json import loads
+    from crosscuts import check
+
+    frame(c, "A26 – A33", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 65, 694, "Signed area and inscribed squares", 28, "Helvetica-Bold")
+    line(c, 66, 664, "Parallel sections, interior paths and turns on thin convex boundaries", 15, "Times-Italic", TEAL)
+    data = loads((ROOT/"examples"/"crosscuts.json").read_text(), parse_float=F)
+    result = check(data)
+    assert result["verified"] and result["same_increment"]
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def draw(path, color, thickness):
+        c.setLineWidth(thickness)
+        c.setStrokeColor(color)
+        for a, b in zip(path, path[1:]):
+            c.line(*xy(a), *xy(b))
+
+    for i, (beta, row) in enumerate(zip(data["crosscuts"], result["crosscuts"], strict=True)):
+        def xy(pt):
+            return 80+170*i+19*float(F(pt[0])), 521+19*float(F(pt[1]))
+        arc = [beta[0], *data["polygon"][4:6], beta[-1]]
+        patch = c.beginPath()
+        patch.moveTo(*xy(arc[0]))
+        for pt in arc[1:]+beta[-2::-1]:
+            patch.lineTo(*xy(pt))
+        patch.close()
+        c.setFillColor("#FAE0D1")
+        c.drawPath(patch, stroke=0, fill=1)
+        draw(data["polygon"]+data["polygon"][:1], INK, 1.3)
+        draw(arc, TEAL, 2.6)
+        draw(beta, RUST, 1.7)
+        for pt in (beta[0], beta[-1]):
+            c.setFillColor("white")
+            c.setStrokeColor(TEAL)
+            c.circle(*xy(pt), 2.7, stroke=1, fill=1)
+        formula = f'{row["crosscut_integral"]}  -  {row["signed_area"]}  =  {row["increment"]}'
+        c.setFont(EMBED.get("Helvetica-Bold", "Helvetica-Bold"), 11)
+        c.setFillColor(INK)
+        c.drawCentredString(137+170*i, 498, formula.replace("-", "−"))
+
+    line(c, 66, 469, "A30   /   Three paths, one boundary increment", 10, "Helvetica-Bold", TEAL)
+    line(c, 66, 451, "Follow the teal arc from right to left. The same two endpoints can be joined by each orange path.", 11, "Times-Roman")
+    line(c, 66, 436, "Subtracting the shaded area from its integral of y dx gives the same value for the arc each time.", 11, "Times-Roman")
+    rule(c, 417)
+    for j, ((_, name), summary) in enumerate(zip(SECTIONS, [
+            "Sum height differences between successive visits to a line.",
+            "Allow opposite jumps to offset one another before taking a bound.",
+            "Locate an obstruction in every direction near one boundary point.",
+            "Keep only jumps that straddle the observer, then integrate.",
+            "Read an increment using a path inside the Jordan domain.",
+            "Force a square by comparing heights after finitely many steps.",
+            "Handle both a vertical end face and a long taper.",
+            "Use the whole section height when the two slopes differ."], strict=True)):
+        y = 393-33*j
+        line(c, 66, y, f"A{j+26}", 11, "Helvetica-Bold", TEAL)
+        line(c, 106, y, name, 11.5, "Helvetica-Bold")
+        line(c, 106, y-14, summary, 11, "Times-Roman")
+        line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
+    rule(c, 129)
+    line(c, 66, 107, "SCOPE", 9, "Helvetica-Bold", RUST)
+    line(c, 66, 88, "These arguments require independent review. The last two assume a path follows the", 12, "Times-Roman")
+    line(c, 66, 72, "boundaries of nested convex bodies. The general square peg problem remains open here.", 12, "Times-Roman")
+
+
+def build(path, continuation=False, passages=False, sections=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -429,6 +558,9 @@ def build(path, continuation=False, passages=False):
     if passages:
         selection, first = PASSAGES, 19
         title_text, draw_cover = "Squares between winding arcs", passage_cover
+    if sections:
+        selection, first = SECTIONS, 26
+        title_text, draw_cover = "Signed area and inscribed squares", sections_cover
     from pypdf import PdfReader, PdfWriter
     from reportlab.pdfgen.canvas import Canvas
 
@@ -475,5 +607,6 @@ if __name__ == "__main__":
     volumes = parser.add_mutually_exclusive_group()
     volumes.add_argument("--passages", action="store_true", help="Typeset A19 through A25")
     volumes.add_argument("--continuation", action="store_true", help="Typeset A12 through A18")
+    volumes.add_argument("--sections", action="store_true", help="Typeset A26 through A33")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages)
+    build(args.output, args.continuation, args.passages, args.sections)

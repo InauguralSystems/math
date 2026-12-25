@@ -61,5 +61,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L53 | [A countable crosscut test for Liouville regularity](analysis/L53-crosscuts.md) | Proof draft | [L51](analysis/L51-depth.md) |
 | L54 | [Forcing a square by finite chains on two paths](analysis/L54-chains.md) | Proof draft | — |
 | L55 | [Thin nested convex bodies with a common reflection axis](analysis/L55-convex.md) | Proof draft | — |
+| L56 | [Thin nested convex bodies without a common axis](analysis/L56-width.md) | Proof draft | [L55](analysis/L55-convex.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
