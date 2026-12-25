@@ -135,7 +135,7 @@ def _summary(rows):
                 S_out=outer_S, D_out=outer_D, T=T, J=J, H=H, K=K, X=X, Z=Z, W=W)
 
 
-def _controls():
+def _formal_rows():
     """Two formal signed tables, with precisely the same exterior rows."""
     zero = (0, 0, 0, 0, 0, 0)
     outer = [(False, (0, 0, 0, 0, 0), (-1, 1, 0))]
@@ -148,13 +148,18 @@ def _controls():
         ((0, 0, 0, 1, 0, 0), (0, 1, -1)),
         ((0, 0, 0, 1, 1, 0), (-1, 0, 1)),
     ]
-    results = []
     for case in (0, 1):
         weights = outer+[(True, zero, (1, -1, 0))]
         if case:
             weights += [(True, label, tuple(-s for s in counts)) for label, counts in delta]
         events = [dict(_row(inside, label), gap=k, entry=s)
                   for inside, label, counts in weights for k, s in zip("xzy", counts) if s]
+        yield events
+
+
+def _controls():
+    results = []
+    for case, events in enumerate(_formal_rows()):
         for r in events:
             if r["inside"]:
                 a, b, c, d, n, g = r["labels"]

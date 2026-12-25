@@ -25,3 +25,5 @@ The program uses the [L104 loop](notes/route.md) and exact rational intersection
 In the example, the contacts at $(0,15/2,19/2)$ have zero boundary angle defects. At $P$ the direction to $R$ makes one extra turn. Look for `P_ok: false` at these times in the side and diagonal lists. The signed totals are $H=-1$ and $K=1$. The second polygon in §6 is a regression test for the change in a boundary angle across an exterior interval.
 
 The [two orientation tests](APERTURE.md) explain the additional signed totals $X,Z,W$ from A109 and give geometric conditions for the two corrections to vanish.
+
+The [two exterior windings](SPLITPOLE.md) recover $D$ by retaining both angles along the mixed diagonal. A110 excludes the second formal table with this additional identity.

@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108–A109. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 or A108–A110. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,56 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def pole_diagram(path):
+    """A110. Draw the two ends of one mixed interval in the exact polygon example."""
+    from fractions import Fraction as F
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from itinerary import _at
+    import splitpole
+
+    data = loads((ROOT/"examples"/"splitpole.json").read_text())
+    report = splitpole.check(data, details=True)
+    points = data["polygon"]
+    c = Canvas(str(path), pagesize=(470, 226))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def draw(x0, name, key, times, labels, offsets):
+        hit, = [v for v in report[key] if v["times"] == times]
+        assert splitpole._key(hit, "y") == (1, -1, 1, 0)
+        u, p, q = [_at(points+[points[0]], t) for t in times]
+        r = tuple(a+b-d for a, b, d in zip(u, q, p))
+
+        def xy(z):
+            return x0+71+14*float(z[0]), 93+14*float(z[1])
+
+        line(c, x0+5, 210, name, 11.5, "Helvetica-Bold", TEAL)
+        _closed_shape(c, list(map(xy, points)), "#DDF0ED", TEAL)
+        square = list(map(xy, (u, p, q, r)))
+        c.setStrokeColor(INK)
+        c.setLineWidth(0.9)
+        c.setDash(3, 3)
+        c.line(*square[0], *square[2])
+        c.setDash()
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.6)
+        for a, b in zip(square, square[1:]+square[:1]):
+            c.line(*a, *b)
+        for (x, y), letter, (dx, dy) in zip(square, labels, offsets):
+            c.setFillColor(RUST)
+            c.circle(x, y, 2.9, fill=1, stroke=0)
+            line(c, x+dx, y+dy, letter, 11, "Helvetica-Bold", RUST)
+
+    draw(0, "01    /    P enters the interior", "exterior_diagonal", [F(114, 13), F(57, 13), 0],
+         "UPQR", [(-9, -13), (6, 1), (-14, 3), (-25, -7)])
+    draw(244, "02    /    R reaches the boundary", "interior_diagonal", [0, F(15, 2), F(19, 2)],
+         "QRUP", [(-14, 3), (-14, -4), (6, -5), (6, 4)])
+    line(c, 5, 3, "Clock of U    114 / 13", 10.5, "Helvetica-Bold")
+    line(c, 249, 3, "Clock of U    19 / 2", 10.5, "Helvetica-Bold")
+    c.save()
 
 
 def shell_diagram(path):
@@ -731,6 +781,35 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "splitpole":
+        pole_diagram(work/"pole.pdf")
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        body += r"""
+\subsection{6. One interval with cancelling windings}
+Keep the original names in both panels. On the fourth leg fix $Q=(0,4)$.
+The clock of $U$ increases from $114/13$ to $19/2$. At the left endpoint
+$P$ enters the shaded domain. At the right endpoint $R$ enters it.
+Between them $P$ stays strictly inside and $R$ strictly outside.
+
+\includegraphics[width=\linewidth]{pole.pdf}
+
+At the first hit the windings about $R$ are $(1,-1)$. At the second hit,
+read the boundary triangle in order $Q,R,U$ with $P$ inside. At the
+new right vertex $R$ the two boundary rays alone pass the test. The
+intervening ray to $P$ has an extra turn. The same pair $(1,-1)$
+therefore contributes to the correction on both sides of (3).
+
+The example has two exterior hits with nonzero winding pair, the
+other one carrying $(0,-1)$. Both have positive sign. Counting the
+sum alone gives one, and retaining both windings gives $D=2$.
+Squares elsewhere on the polygon do not affect this local comparison.
+
+\subsection{Reproducing the comparison}
+\begin{verbatim}
+python3 splitpole.py examples/splitpole.json --details
+python3 -m unittest -v test_splitpole test_outside test_route
+\end{verbatim}
+"""
     if name == "arcends":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.96}\begin{document}")
         for start in ("By the definition of", "Some component of", r"\subsection{5. Removing", "For example suppose"):
@@ -2004,7 +2083,8 @@ def tips_cover(c, starts):
 
 
 OUTSIDE = (("outside", "The fourth corner outside"),
-           ("aperture", "When the exterior determines both parities"))
+           ("aperture", "When the exterior determines both parities"),
+           ("splitpole", "Reading both parities from the exterior diagonal"))
 
 
 def outside_cover(c, starts):
@@ -2013,12 +2093,12 @@ def outside_cover(c, starts):
     from json import loads
     import outside
 
-    frame(c, "A108 – A109", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A108 – A110", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "The fourth corner outside", 26, "Helvetica-Bold")
     line(c, 66, 664, "What the two counts tell us about S and D", 17, "Times-Italic", TEAL)
-    line(c, 66, 628, "Moving R outside preserves the odd side count. It loses the number of full turns", 13,
+    line(c, 66, 628, "Moving R outside preserves the odd side count. On the diagonal, two windings", 13,
          "Times-Roman")
-    line(c, 66, 610, "in the direction to R that the original angle test needs.", 13, "Times-Roman")
+    line(c, 66, 610, "about R recover the interior count D, even when they cancel each other.", 13, "Times-Roman")
     rule(c, 589)
     line(c, 66, 565, "01    /    R strictly inside", 11, "Helvetica-Bold", TEAL)
     line(c, 318, 565, "02    /    R strictly outside", 11, "Helvetica-Bold", TEAL)
@@ -2062,7 +2142,7 @@ def outside_cover(c, starts):
         for x, phrase in ((66, left), (318, right)):
             line(c, x, 321-15*j, phrase, 11.8, "Times-Roman")
     rule(c, 267)
-    line(c, 66, 243, "Same exterior table, two possible answers to the equations", 13, "Helvetica-Bold")
+    line(c, 66, 243, "Two formal answers before the comparison in A110", 13, "Helvetica-Bold")
     for y, row in [(211, ("Formal table", "Exterior parities", "Interior (S, D)")),
                    (184, ("0", "(1, 0)", "(1, 0)")), (160, ("1", "(1, 0)", "(0, 1)"))]:
         for x, value in zip((72, 214, 400), row):
@@ -2070,11 +2150,11 @@ def outside_cover(c, starts):
                  TEAL if y == 211 else INK)
     rule(c, 202)
     rule(c, 145)
-    line(c, 66, 123, "The tables satisfy all signed balances in Section 5. No geometric realization is claimed.",
+    line(c, 66, 123, "The tables satisfy the balances of A108 §5. No geometric realization is claimed.",
          12, "Times-Roman")
     line(c, 66, 104, "The two polygons above illustrate local contacts and have squares elsewhere.",
          12, "Times-Roman")
-    line(c, 66, 75, f"On page {starts[1]}, a geometric test rules out table 1 when all gaps are small enough.",
+    line(c, 66, 75, f"On page {starts[2]}, following both angles rules out table 1 without a gap bound.",
          13, "Times-Italic", RUST)
 
 
@@ -2188,6 +2268,6 @@ if __name__ == "__main__":
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
     volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A105")
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
-    volumes.add_argument("--outside", action="store_true", help="Typeset A108–A109")
+    volumes.add_argument("--outside", action="store_true", help="Typeset A108–A110")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside)

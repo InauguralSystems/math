@@ -4,6 +4,8 @@ Status: Proof draft
 
 **Answer.** Requiring the fourth corner to be strictly outside preserves the odd side count. One can run the transfer argument with exterior windings. It gives $S_E+D_E=1$ modulo two for the exterior tests below. The comparison with [A81](route.md) leaves two correction terms involving the direction to the fourth corner. Even the signed balances in §5 permit both $(S,D)=(1,0)$ and $(0,1)$ modulo two with **the same exterior table**. This is a limitation of these equations. Realizability of formal tables on a square-free curve is a separate question.
 
+**Later comparison.** [A110](splitpole.md) follows both windings through the mixed region. Its additional identity recovers $D$ and excludes the second formal table of §5.
+
 ## 1. Which counts survive the change of side?
 
 As in [L104](route.md), suppose a Jordan curve has no inscribed square in any order. A support point lies on the boundary of its convex hull. The traversal $p$ has period one and positive orientation. For three support times $s<t<w<s+1$, move the ordered chord in time coordinates along
