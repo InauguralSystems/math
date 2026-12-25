@@ -66,5 +66,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L58 | [A signed criterion on conformal radial tails](analysis/L58-geodesics.md) | Proof draft | [L53](analysis/L53-crosscuts.md) |
 | L59 | [Sharp reach for four paths through a neck](geometry/L59-neck.md) | Proof draft | — |
 | L60 | [Squared boundary distances and harmonic conjugates](analysis/L60-conjugate.md) | Proof draft | [L58](analysis/L58-geodesics.md) |
+| L61 | [Separating intervals and intrinsic distances on both sides](analysis/L61-gates.md) | Proof draft | [L51](analysis/L51-depth.md), [L53](analysis/L53-crosscuts.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

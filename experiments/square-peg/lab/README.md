@@ -58,6 +58,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How do radial integrals recover a sector area? | `python3 geodesics.py examples/geodesics.json` | [Exact sector calculations](GEODESICS.md) for polynomial maps |
 | How far must paths extend on each side of a narrow gap? | `python3 neck.py examples/neck.json --witness` | [Sharp cone reach](NECK.md) and a direct square search |
 | How do radial integrals compare to conjugate Fourier coefficients? | `python3 conjugate.py examples/conjugate.json` | [Coefficients and truncation bounds](CONJUGATE.md) for polynomial maps |
+| How far must routes travel on both sides? | `python3 gates.py examples/gates.json --summary` | [Crossing counts and route lengths](GATES.md) inside the hull |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -119,6 +120,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L58](../../../lemmas/analysis/L58-geodesics.md) · Proof draft | [A35 · Conformal radii](notes/geodesics.md) | Characterizes regularity on null traces by signed integrals along images of radii. | Control must be uniform over rays. |
 | [L59](../../../lemmas/geometry/L59-neck.md) · Proof draft | [A36 · Four paths through a neck](notes/neck.md) | Gives a sharp reach for two pairs of paths departing from opposite tips. | The opening cones or the separate tip comparisons are hypotheses. |
 | [L60](../../../lemmas/analysis/L60-conjugate.md) · Proof draft | [A37 · Squared boundary distances](notes/conjugate.md) | Characterizes regularity on null traces by the continuous harmonic conjugate of a squared distance. | The signed imbalance must vanish uniformly over middle points. |
+| [L61](../../../lemmas/analysis/L61-gates.md) · Proof draft | [A38 · Separating intervals](notes/gates.md) | Forces unbounded intrinsic distances in both domains for the same pairs of endpoints. | The separating intervals may be arbitrarily short. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
