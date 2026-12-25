@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96 or A97–A102. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96 or A97–A103. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -663,7 +663,7 @@ python3 threeinside.py examples/threeinside.json
 \end{verbatim}
 """
 
-    if name == "halfturn":
+    if name == "shapearcs":
         body += r"""
 \subsection{Reproducing the examples}
 Run from the square peg lab directory.
@@ -674,11 +674,16 @@ python3 diagtimes.py examples/diagtimes.json
 python3 outward.py examples/outward.json
 python3 slitmarks.py examples/slitmarks.json --audit 3
 python3 halfturn.py examples/halfturn.json
+python3 shapearcs.py examples/shapearcs.json
 \end{verbatim}
 """
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "shapearcs":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.96}\begin{document}")
+        for start in ("It is real and greater", "Each shape arc without", "In fact, in each"):
+            body = body.replace(start, r"\clearpage " + start)
     if name == "halfturn":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.965}\begin{document}")
         for start in (r"\subsection{2. A clock", "The full preimage of such",
@@ -1825,7 +1830,8 @@ COLLAPSE = (("seam", "The order of collapse times"),
             ("diagtimes", "Where the charged components meet the diagonal"),
             ("outward", "Outward hits above a strict side"),
             ("slitmarks", "Pure powers on the two boundary arcs"),
-            ("halfturn", "A balanced family of inscribed parallelograms"))
+            ("halfturn", "A balanced family of inscribed parallelograms"),
+            ("shapearcs", "Paths of shapes from the square"))
 
 
 def collapse_cover(c, starts):
@@ -1833,7 +1839,7 @@ def collapse_cover(c, starts):
     from json import loads
     import seam
 
-    frame(c, "A97 – A102", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A97 – A103", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 696, "Where the contacts collapse", 27, "Helvetica-Bold")
     line(c, 66, 667, "Boundary arcs, angular labels and families of inscribed parallelograms", 16, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"seam.json").read_text())
@@ -1866,7 +1872,7 @@ def collapse_cover(c, starts):
         line(c, 66, 388-i*16, txt, 12, "Times-Roman")
     rule(c, 306)
     for j, (_, title) in enumerate(COLLAPSE):
-        y = 280-30*j
+        y = 282-26*j
         line(c, 66, y, f"A{97+j}", 10.5, "Helvetica-Bold", TEAL)
         line(c, 106, y, title, 12, "Helvetica-Bold")
         line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
@@ -1978,6 +1984,6 @@ if __name__ == "__main__":
     volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
-    volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A102")
+    volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A103")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse)
