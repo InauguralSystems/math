@@ -78,6 +78,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can the order of turns around two punctures change the parity test? | `python3 marked.py examples/marked.json --squares` | [Exact words and retained crossings](MARKED.md) with a separate count of short marked square labelings. |
 | Can one choose a reference crossing without an isotopy? | `python3 fiber.py examples/fiber.json` | [Three-puncture words](FIBER.md) from the complete diagonal, with signed sums for three probe directions. |
 | How do the nonzero crossing words fit together? | `python3 treepath.py examples/treepath.json` | [Order the edges](TREEPATH.md) and recover their signs independently from the last region. |
+| How do the three boundary arcs locate a fourth corner? | `python3 chambers.py examples/chambers.json` | [Four states](CHAMBERS.md) with exact ordered passages and a check of each intervening hull inclusion. |
 | Can winding force a square? | `python3 annuli.py examples/winding.json` | Angular range and radius conditions on all path segments |
 | Can a straight inner path work? | `python3 annuli.py examples/transverse.json` | Transverse displacement and winding checks |
 | Does a finite spiral meet the size and count test? | `python3 spiral.py spiral-example.json` | [Piecewise linear profiles](SPIRAL.md), including errors and injectivity |
@@ -159,6 +160,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L78](../../../lemmas/topology/L78-marked.md) · Proof draft | [A55 · Marking the four triples of a square](notes/marked.md) | Restricts both contact families to a prescribed lift and forces a passage beyond the missing square corner. | The test records all four chronological triples. Unrestricted Jordan curves can have complicated subarcs between contacts. |
 | [L79](../../../lemmas/topology/L79-fiber.md) · Proof draft | [A56 · The whole diagonal fixes a four-point lift](notes/fiber.md) | Locates two families on one lift and forces every letter in a contributing word to have its vertex inside the suffix hull. | The argument leaves both families possible on a general Jordan curve. |
 | [L80](../../../lemmas/topology/L80-treepath.md) · Proof draft | [A57 · The crossing words form a path in a tree](notes/treepath.md) | Orders all nonzero lifted crossings by separation and restricts the limits of connected families with nonidentity contributions. | Both possible values of the identity count remain compatible with the path test. |
+| [L81](../../../lemmas/topology/L81-chambers.md) · Proof draft | [A58 · Where is the missing corner relative to the lifted disk?](notes/chambers.md) | Forces either an interior contact on a specified lift or two passages, one strictly inside the suffix hull. | The two possibilities may coexist. The three arcs require a common lift. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
