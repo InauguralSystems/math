@@ -147,5 +147,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L139 | [Four distances determined by the same curve](analysis/L139-fourdepth.md) | Proof draft | [L134](topology/L134-sight.md), [L138](analysis/L138-sideflux.md) |
 | L140 | [A degree that needs no observer](topology/L140-phasevolume.md) | Proof draft | [L104](topology/L104-route.md) |
 | L141 | [The degree at every small side length](topology/L141-smallturn.md) | Proof draft | [L13](topology/L13-filled-square-parity.md), [L140](topology/L140-phasevolume.md) |
+| L142 | [Counting squares between two curves](topology/L142-levelgap.md) | Proof draft | [L104](topology/L104-route.md), [L140](topology/L140-phasevolume.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

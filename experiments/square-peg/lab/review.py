@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117–A118. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107 A108–A111, A112–A116 or A117–A119. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -837,6 +837,39 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "levelgap":
+        body += r"""
+\subsection{6. Check on a polygonal annulus}
+The polygon on the cover is the inner boundary. The outer boundary has
+the same number of vertices. Triangulate each strip of edge time $t$ and
+height $a$ along $a=t$. Extend the vertex positions affinely in each triangle.
+At fixed gap $13/29$ the two residual signs on each choice of triangles
+come from two affine functions. The tool solves for their common zeros
+and reads the sign of the determinant. Heights below are rounded.
+\[
+\begin{array}{rcrcc}
+ a &\text{order}&\text{sign}&\text{nonzero defects}&(n,j,c)\\\hline
+ 0.08521&RXYH&-1&\text{none}&(0,0,0)\\
+ 0.30494&RHXY&+1&A_0=-1&(0,-1,0)\\
+ 0.53098&RYXH&-1&A_2=-1&(0,0,0)\\
+ 0.60925&RXYH&+1&\text{none}&(0,0,0)\\
+ 0.78585&RXYH&+1&\text{none}&(0,0,0)
+\end{array}
+\]
+The boundary tables from A117 give the same difference.
+\[
+\begin{array}{crrr}
+ (n,j,c)&\text{inner}&\text{outer}&\text{level sum}\\\hline
+ (-1,0,0)&1&1&0\\
+ (0,-1,0)&0&-1&1\\
+ (0,0,0)&-2&-2&0
+\end{array}
+\]
+\begin{verbatim}
+python3 levelgap.py examples/levelgap.json --details
+python3 -m unittest -v test_levelgap
+\end{verbatim}
+"""
     if name == "smallturn":
         body += r"""
 \subsection{6. Two lengths on the cover polygon}
@@ -2563,7 +2596,8 @@ def area_cover(c, starts):
 
 
 PHASE = (("phasevolume", "A degree that needs no observer"),
-         ("smallturn", "The degree at every small side length"))
+         ("smallturn", "The degree at every small side length"),
+         ("levelgap", "Counting squares between two curves"))
 
 
 def phase_cover(c, starts):
@@ -2576,7 +2610,7 @@ def phase_cover(c, starts):
     data = loads((ROOT/"examples"/"phasevolume.json").read_text())
     report = phasevolume.check(data, details=True)
     poly = [tuple(map(F, p)) for p in data["polygon"]]
-    frame(c, "A117 – A118", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A117 – A119", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 694, "A degree that needs no observer", 26, "Helvetica-Bold")
     line(c, 66, 661, "Three distance fractions and one lifted angle", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2610,9 +2644,11 @@ def phase_cover(c, starts):
     line(c, 66, 182, "The principal triple contributes -2. All other triples together contribute +1.", 13, "Times-Roman")
     line(c, 66, 149, "This example tests one gap. The global parity comparison remains open.", 13, "Times-Italic")
     rule(c, 128)
-    line(c, 66, 100, f"Page {starts[0]}    /    The angle, the signed volume and the two contact counts", 11.4,
+    line(c, 66, 107, f"Page {starts[0]}    /    The angle, the signed volume and the two contact counts", 11.4,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 78, f"Page {starts[1]}    /    A local winding at fixed length and a square size bound", 11.4,
+    line(c, 66, 87, f"Page {starts[1]}    /    A local winding at fixed length and a square size bound", 11.4,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 67, f"Page {starts[2]}    /    Comparing signed squares on the two sides of a curve", 11.4,
          "Helvetica-Bold", TEAL)
 
 
@@ -2735,6 +2771,6 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--phase", action="store_true", help="Typeset A117–A118")
+    volumes.add_argument("--phase", action="store_true", help="Typeset A117–A119")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase)
