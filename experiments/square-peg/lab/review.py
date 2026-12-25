@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96 or A97–A100. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96 or A97–A101. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -663,7 +663,7 @@ python3 threeinside.py examples/threeinside.json
 \end{verbatim}
 """
 
-    if name == "outward":
+    if name == "slitmarks":
         body += r"""
 \subsection{Reproducing the examples}
 Run from the square peg lab directory.
@@ -672,11 +672,16 @@ python3 seam.py examples/seam.json
 python3 potential.py examples/potential.json
 python3 diagtimes.py examples/diagtimes.json
 python3 outward.py examples/outward.json
+python3 slitmarks.py examples/slitmarks.json --audit 3
 \end{verbatim}
 """
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "slitmarks":
+        for start in (r"\subsection{1. A slit", r"\subsection{3. Additional",
+                      r"\subsection{4. Rotation", r"\subsection{5. From"):
+            body = body.replace(start, r"\clearpage " + start)
     if name == "outward":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.975}\begin{document}")
         for start in (r"\subsection{1. Two words", "Here is the continuation detail",
@@ -1812,7 +1817,8 @@ def exchange_cover(c, starts):
 COLLAPSE = (("seam", "The order of collapse times"),
             ("potential", "The angular labels of a required charge"),
             ("diagtimes", "Where the charged components meet the diagonal"),
-            ("outward", "Outward hits above a strict side"))
+            ("outward", "Outward hits above a strict side"),
+            ("slitmarks", "Pure powers on the two boundary arcs"))
 
 
 def collapse_cover(c, starts):
@@ -1820,7 +1826,7 @@ def collapse_cover(c, starts):
     from json import loads
     import seam
 
-    frame(c, "A97 – A100", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A97 – A101", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 65, 696, "Where the contacts collapse", 27, "Helvetica-Bold")
     line(c, 66, 667, "The order of the limits and the angular labels of observer charges", 16, "Times-Italic", TEAL)
     data = loads((ROOT/"examples"/"seam.json").read_text())
@@ -1853,7 +1859,7 @@ def collapse_cover(c, starts):
         line(c, 66, 388-i*16, txt, 12, "Times-Roman")
     rule(c, 306)
     for j, (_, title) in enumerate(COLLAPSE):
-        y = 278-40*j
+        y = 280-30*j
         line(c, 66, y, f"A{97+j}", 10.5, "Helvetica-Bold", TEAL)
         line(c, 106, y, title, 12, "Helvetica-Bold")
         line(c, 520, y, f"{starts[j]:02d}", 11, "Helvetica-Bold", TEAL)
@@ -1965,6 +1971,6 @@ if __name__ == "__main__":
     volumes.add_argument("--angles", action="store_true", help="Typeset A76 through A80")
     volumes.add_argument("--marks", action="store_true", help="Typeset A81 through A88")
     volumes.add_argument("--exchange", action="store_true", help="Typeset A89 through A96")
-    volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A100")
+    volumes.add_argument("--collapse", action="store_true", help="Typeset A97 through A101")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse)
