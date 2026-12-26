@@ -118,3 +118,5 @@ margins in (5). No uniform positive lower bound for these margins is
 known here. With $m=n=0$ the test just asks for a simultaneous upper
 record and lower record at a common abscissa. Staggered records can
 defeat such an argument, as illustrated in [L96](stagger.md).
+
+[Exact slope intervals and a repeating example](../TIPSTEP.md)
