@@ -175,5 +175,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L167 | [Prescribing a direction at a hull corner](topology/L167-tiltcut.md) | Proof draft | [L164](topology/L164-cornercone.md) |
 | L168 | [Exact centering from separation across scales](topology/L168-armgap.md) | Proof draft | [L167](topology/L167-tiltcut.md) |
 | L169 | [A square from the narrower arm at each corner](topology/L169-spanjoin.md) | Proof draft | [L159](topology/L159-archull.md), [L160](topology/L160-slabglue.md) |
+| L170 | [Three signed counts on one supporting line](topology/L170-lidjump.md) | Proof draft | [L157](topology/L157-pocket.md), [L158](topology/L158-lid.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
