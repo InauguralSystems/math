@@ -213,6 +213,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How does one square cross the local count at a spiral tip? | `python3 spiraljump.py --details` | [Numerical crossing checks](SPIRALJUMP.md) |
 | Which signed area phases occur on a polygon? | `python3 squarephase.py examples/squarephase.json --details` | [All square components](SQUAREPHASE.md) |
 | Which real square actions meet the area and width bounds? | `python3 -B directed.py examples/squarephase.json` | [Forward arc integrals and candidates](notes/sidecharts.md#6-replaying-the-real-values) for L307–309 |
+| What is the action on a convex polygon? | `python3 -B convexaction.py examples/box.json --k 1/2` | [Rational bounds and verified corners at equality](notes/convexaction.md#6-rational-checks-on-convex-polygons) for L323 |
 | Which of those squares pass the lifted angle and orientation tests? | `python3 graded.py examples/fourgood.json --summary` | [Degree and polygon test](notes/graded.md#replaying-the-polygon-test) |
 | Which of six short arcs have large signed areas? | `python3 chordphase.py examples/chordphase.json` | [Chord contacts and near-square fit](CHORDPHASE.md) |
 | Do short arcs realize every pair of small corner errors? | `python3 defect.py examples/defect.json --details` | [Four-dimensional box checker](DEFECT.md) |
@@ -551,6 +552,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L320](../../../lemmas/analysis/L320-sideorders.md) · Proof draft | [A291 · Two companion bounds at each radius above the largest square](notes/sideorders.md) | Integrate the two companion bounds above the largest square side while retaining the original square action at every test radius. | The extremal companions can belong to different families. The bounds alone give no universal contradiction. |
 | [L321](../../../lemmas/geometry/L321-conespan.md) · Proof draft | [A292 · A larger transverse span in the rotating cone](notes/conespan.md) | The rotating observer test works with transverse span strictly below $\sqrt{2+\sqrt2}$ times the clearance. | Equality can occur in the coordinate estimate. A suitable loop is still required. |
 | [L322](../../../lemmas/analysis/L322-sidetranslate.md) · Proof draft | [A293 · A linear translation test for a prescribed rectangle ratio](notes/sidetranslate.md) | Subtract a quadratic cost from the linear translation level and maximize. Equality with the quadratic level gives a rectangle at the requested ratio. | The comparison is one-sided. |
+| [L323](../../../lemmas/analysis/L323-convexaction.md) · Proof draft | [A294 · Two convex formulas for the directed action](notes/convexaction.md) | Equality holds at every ratio. Both optimizations can be read from areas of overlap. | The maximum of ray minima fails on a bent polygon. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
