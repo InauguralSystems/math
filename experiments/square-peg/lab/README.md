@@ -30,6 +30,7 @@ For your own data, use one or more input files in the same command. The renderer
 
 | Question | Example command | Interpretation |
 |---|---|---|
+| Does the shape of the convex hull give a square? | `python3 -B hullwidth.py examples/box.json` | [L294](notes/hullwidth.md) compares the invariant width with one and returns a path attaining it |
 | How far can an arc stray from its edge, even with backtracking? | `python3 -B raytubes.py examples/openhull.json` | [L291](notes/raytubes.md) gives squared Euclidean tolerance and square size bounds |
 | Does one walk certify a square on nearby curves? | `python3 -B hullwalk.py examples/box.json` | [Winding walk and exact replay](HULLWALK.md) with a uniform coordinate tolerance |
 | What is the invariant chord length of a polygon? | `python3 -B chordwidth.py input.json` | [Exact squared length](notes/chordmedian.md#4-an-exact-polygon-algorithm) with a path to the reversal and the [L290 square test](notes/widthfan.md) |
@@ -514,6 +515,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L291](../../../lemmas/analysis/L291-raytubes.md) · Proof draft | [A262 · A square of controlled size under rough changes to a polygon](notes/raytubes.md) | A computable tolerance for replacing every edge of a simple polygon by a rough arc gives a uniform lower bound on the side of a square. | A polygonal approximation can miss the required tolerance. |
 | [L292](../../../lemmas/analysis/L292-chordaction.md) · Proof draft | [A263 · Every side below the diameter on a rectifiable Jordan curve](notes/chordaction.md) | Every length strictly between zero and the diameter occurs as a rectangle side on a rectifiable Jordan curve. | The companion side may be small and need not vary continuously. |
 | [L293](../../../lemmas/analysis/L293-chordmesh.md) · Proof draft | [A264 · Prescribed sides from the number of pairs of small arcs](notes/chordmesh.md) | A bound on how many small arcs cover the curve gives a dimension bound for missing side lengths, even for infinite length. | The bound can leave exceptional lengths. |
+| [L294](../../../lemmas/analysis/L294-hullwidth.md) · Proof draft | [A265 · Measuring chords by squares that fit in the convex hull](notes/hullwidth.md) | Measuring chords by the largest square fitting in the hull in their direction strengthens L290, including the equality case. | A deep indentation may make this condition fail. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
