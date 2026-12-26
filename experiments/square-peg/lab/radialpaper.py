@@ -12,7 +12,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 REPO = Path(__file__).resolve().parents[3]
 ARTICLE = REPO / "conjectures/square-peg/Radial_Arms.md"
-BRANCH = "research/nested-contact-arcs"
+BRANCH = "main"
 INK, TEAL, RUST = "#132F42", "#006C6C", "#AC4228"
 TEX = r"""
 \documentclass[12pt,letterpaper]{article}
