@@ -141,7 +141,8 @@ $d_A(f(U)-f(a))>\tau/4$ by the circle triangle inequality.
 Join $a$ to $U$ by a simple reference path $\beta$ using one arc
 of each endpoint circle and part of a spiral of the same rate
 $\omega$ between the two radii. Use a phase different from both
-arms in the rotated model at scale $r$. On the compact normalized
+arms in the rotated model at scale $r$. Choose the spiral in normalized
+coordinates and dilate it back by $r$. On the compact normalized
 annulus $[c,C]$ this spiral has positive distance from the model
 independent of the rotation. Thus by (1) its connecting portion
 misses $\Gamma$ for all sufficiently small $r$. For equal radii

@@ -8,6 +8,8 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 [Read the problem map](conjectures/square-peg/README.md) · [Browse the 220 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
+The [current research route](conjectures/square-peg/README.md#the-next-target-is-the-phase-at-the-missing-corner) tests the signed areas of three corners on the curve against a path for the fourth. The [registered comparison](experiments/square-peg/lab/COLLARPHASE.md) records a failed prediction and the additional triples that explain it.
+
 A useful place to begin is the [tracking experiment](experiments/square-peg/tracking/README.md). Following four boundary positions found a square just 1.80% as large as the biggest one on the same polygon. An argument about the square we happen to follow can miss what the curve still contains.
 
 ![Tracking the selected square against other solutions on the same curve](experiments/square-peg/tracking/Square_Peg_Failure.png)

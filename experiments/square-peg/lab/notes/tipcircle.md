@@ -11,7 +11,8 @@ primitive $f$, lift relation $\mathcal G$ and distance $d_A$ of
 [L216](collarphase.md). Call the two punctured arcs adjacent to
 $p$ its arms. They can be shortened at will.
 
-Let $\alpha$ be any smooth regular simple arc joining the two arms,
+Let $\alpha$ be any simple arc joining the two arms, smooth and
+regular up to its endpoints,
 its interior disjoint from the trace, directed from the earlier arm
 to the later in the local traversal. Write $a,b$ for its ends.
 As $\alpha$ shrinks to $p$, there must be an **interior** point $Q$
