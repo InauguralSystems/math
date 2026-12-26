@@ -18,11 +18,17 @@ The proof drafts [L183](../../lemmas/topology/L183-capchain.md) and [L204](../..
 
 **An odd local count can survive on a square-free arc.** In [L207](../../lemmas/topology/L207-spiraljump.md) two logarithmic spiral arms carry the odd total at every small clock gap. The rest of the curve contains a square. Thus a proof that simply tries to cancel all contributions near a point using square exclusion on its neighborhood would fail.
 
-A promising next test is the [L40 winding sum](../../lemmas/analysis/L40-fixed-center.md). At the tip of the L207 example the angular spread in turns on a dyadic annulus of sufficiently small radius is at most $(\omega\log 2+\Delta)/(2\pi)$, by the two arm formulas and the angular change of the closure. Its weighted tail there tends to zero geometrically. In contrast, under the L40 argument a square-free **closed** curve would need some $\epsilon>0$ and arbitrarily late finite blocks with
-$$
-                  \sum_{j=m}^N r_j^2 b_j(p)>\epsilon .
-$$
-The same boundary center $p$ must serve for the whole block. It can vary between blocks. A concrete goal is to force a square from such blocks while allowing repeated exits and returns, the obstruction in [L47](../../lemmas/analysis/L47-thinspiral.md). There is no justification yet for identifying these centers with the point selected by L183.
+[L208](../../lemmas/topology/L208-spiralgraft.md) adds unbounded signed areas and arbitrarily large individual terms of the [L40 winding sum](../../lemmas/analysis/L40-fixed-center.md) near that same tip, while keeping the open arc square-free. The centers of the large terms vary. Neither an odd count nor its conjunction with this failure of uniform winding control forces a square on the arc.
+
+## The most promising test now
+
+**Which shrinking configurations can survive a change of approximation?** The [L209 proof draft](../../lemmas/analysis/L209-squarephase.md) uses the Asano–Ike critical value to select squares on every sufficiently fine approximation of a trace of area zero. The alternating sum of the four boundary primitives, taken modulo the enclosed area, stays away from zero. If the curve has no square, these selected squares must shrink and still carry that large sum.
+
+[L211](../../lemmas/analysis/L211-defect.md) allows independent errors in two target corners. [L212](../../lemmas/analysis/L212-localdefect.md) lets us change the polygonal approximation separately near disjoint parts of the curve. Mark the points near which arbitrarily short arcs have large signed area after chord closure. One connected component of the marked set has to produce **every sufficiently small pair of errors** on every admissible local approximation. The size of the required error neighborhood may depend on the clock span.
+
+The first case to attack is an isolated marked point. Try to replace a shrinking part around it so that any new square has alternating primitive sum tending to zero. Even one missing pair of errors tending to zero can suffice. [L212 §§5–6](../../experiments/square-peg/lab/notes/localdefect.md) shows why truncating the inserted spirals defeats the L208 example. The general step is open, particularly when a whole interval is marked.
+
+The [exact error checker](../../experiments/square-peg/lab/DEFECT.md) covers boxes by affine clock formulas or returns a missing point on a polygon. Its optional area filter uses the global period in L211. For an open patch in L212 one needs the real alternating sum. A single polygon does not settle a limit statement.
 
 ## What a proof still needs
 

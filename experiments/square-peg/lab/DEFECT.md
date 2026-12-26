@@ -53,5 +53,5 @@ For instance use windows of length twice the target span with starts
 spaced at most one target span apart. Use the actual traversal timings
 when converting to edge clocks. With `min_gap` set to 7, the
 example still covers the box of radius $3/4$. A threshold chosen
-too high can discard the phases guaranteed by L211. One missing point on one polygon is a finite result. The lemma
-requires a sequence of missing errors tending to zero.
+too high can discard the phases guaranteed by L211. One missing point
+on one polygon is a finite result. The lemma requires a sequence of missing errors tending to zero.
