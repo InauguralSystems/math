@@ -281,5 +281,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L273 | [Reading two derivatives of the rectangle action](analysis/L273-sidemoments.md) | Proof draft | [L234](analysis/L234-selector.md), [L238](analysis/L238-splitangle.md), [L272](analysis/L272-sideoffset.md) |
 | L274 | [Prescribing one side of an inscribed rectangle](analysis/L274-oneside.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md), [L238](analysis/L238-splitangle.md), [L255](analysis/L255-diskcompare.md), [L258](analysis/L258-peakreturn.md), [L272](analysis/L272-sideoffset.md) |
 | L275 | [When the two side derivatives must agree](analysis/L275-sidevolume.md) | Proof draft | [L227](analysis/L227-tipdiameter.md), [L273](analysis/L273-sidemoments.md) |
+| L276 | [Connected sets of rectangles at a fixed side offset](analysis/L276-sidetraverse.md) | Proof draft | [L227](analysis/L227-tipdiameter.md), [L228](analysis/L228-annular.md), [L229](analysis/L229-angledetour.md), [L234](analysis/L234-selector.md), [L272](analysis/L272-sideoffset.md), [L273](analysis/L273-sidemoments.md), [L274](analysis/L274-oneside.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
