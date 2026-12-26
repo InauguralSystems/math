@@ -17,12 +17,17 @@ class WidthTests(unittest.TestCase):
     def test_right_triangle(self):
         result = measure({"polygon": [[0, 0], [3, 0], [0, 1]]})
         self.assertEqual(result["width_squared"], F(9, 10))
+        self.assertFalse(result["meets_square_criterion"])
+        nearly_equilateral = measure({"xy": [(0, 0), (2, 0), (1, "7/4")]})
+        self.assertTrue(nearly_equilateral["meets_square_criterion"])
         self.assertEqual(result["area_over_diameter_squared"], F(9, 40))
 
     def test_rectangle_with_ties(self):
         for w in (1, 2, 10):
             result = measure({"xy": [(0, 0), (w, 0), (w, 1), (0, 1)]})
             self.assertEqual(result["width_squared"], 1)
+            self.assertEqual(result["diameter_squared"], w*w+1)
+            self.assertEqual(result["meets_square_criterion"], w == 1)
 
     def test_witness_inside_range(self):
         result = measure({"polygon": BEND})

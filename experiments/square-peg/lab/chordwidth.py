@@ -3,7 +3,8 @@
 Pass a JSON file or - for stdin, using {"polygon": [[0,0],[3,0],[0,1]]}.
 The output includes a path of ordered vertex indices to its reversal.
 Each step slides one endpoint on an edge. Its squared length never falls
-below the reported threshold. No discretization of the edges is used.
+below the reported threshold. The L290 sufficient test is 2*w² >= D².
+A false flag is inconclusive. The comparison uses no square search.
 """
 
 import argparse
@@ -98,6 +99,8 @@ def measure(data):
     area2 = abs(sum(x*v-y*u for (x, y), (u, v) in zip(points, closed[1:])))
     diam2 = max((x-u)**2+(y-v)**2 for x, y in points for u, v in points)
     return {"width_squared": level / scale**2,
+            "diameter_squared": Fraction(diam2, scale**2),
+            "meets_square_criterion": 2*level >= diam2,
             "area_over_diameter_squared": Fraction(area2**2, 4*diam2*scale**2),
             "path": path}
 
