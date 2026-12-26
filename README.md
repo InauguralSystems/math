@@ -6,7 +6,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 266 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 267 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 **What would a square-free curve have to contain?** The [L260 proof draft](experiments/square-peg/lab/notes/densepair.md) gives two distinct rectangles of the **same diameter** on the original Jordan curve somewhere in every sufficiently small open interval of diameters. The two shapes may agree. [L257](experiments/square-peg/lab/notes/twoangles.md) gives different shapes on a set of positive measure wherever the gap between the two selected areas varies.
 

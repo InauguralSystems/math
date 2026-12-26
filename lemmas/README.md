@@ -272,5 +272,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L264 | [The set of points without local area control under almost everywhere uniqueness](analysis/L264-roughset.md) | Proof draft | [L36](analysis/L36-summing-passages.md), [L51](analysis/L51-depth.md), [L260](analysis/L260-densepair.md), [L261](analysis/L261-peakbands.md), [L262](analysis/L262-tipreturns.md), [L263](analysis/L263-mixsteps.md) |
 | L265 | [The midpoint sets at an almost everywhere unique rectangle](analysis/L265-levelslices.md) | Proof draft | [L260](analysis/L260-densepair.md), [L261](analysis/L261-peakbands.md), [L264](analysis/L264-roughset.md) |
 | L266 | [A mean-value obstruction to loops of midpoints](analysis/L266-slicemean.md) | Proof draft | [L261](analysis/L261-peakbands.md), [L264](analysis/L264-roughset.md), [L265](analysis/L265-levelslices.md) |
+| L267 | [Moving one crossing of two planar compact sets](topology/L267-gatecross.md) | Proof draft | [L253](analysis/L253-graphhalf.md), [L266](analysis/L266-slicemean.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
