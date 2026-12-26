@@ -16,6 +16,8 @@ A useful place to begin is the [tracking experiment](experiments/square-peg/trac
 
 The [chord traversal study](experiments/square-peg/traversal/README.md) asks how much history an observer needs to recognize a continuous sweep. L14–L23 cover winding, contact, separation and reconstruction. The counterexamples test the information lost when different chord families give the same reading.
 
+[Inscribed squares and repeated visits to circles](conjectures/square-peg/Radial_Arms.md) presents L37 as the main theorem, with the single-visit case L33 and a separate extension L233. The [PDF builder](experiments/square-peg/lab/README.md#build-the-review-pdf) typesets the proof and diagrams the pairing of crossings.
+
 The [square peg lab](experiments/square-peg/lab/README.md) contains the new **Proof draft** records and their developer tools. It searches polygonal paths for exact squares, displays the witnesses offline and checks sufficient conditions on winding arcs. It also tests [continuous redraws](experiments/square-peg/lab/notes/persistence.md). Read the [radial arm argument](experiments/square-peg/lab/notes/radial.md), the [equal-radius extension](experiments/square-peg/lab/notes/fibres.md) and the [boundary angle test](experiments/square-peg/lab/notes/endpoint.md).
 
 The [conformal clock study](experiments/square-peg/conformal/README.md) tests whether square size can be read from an interior observer. Its two spiral examples separate collapse of one square, survival of another and divergence of hyperbolic distance. The polygon certificate rules out a size bound shared by all curves.

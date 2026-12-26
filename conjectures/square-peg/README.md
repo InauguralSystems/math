@@ -22,6 +22,8 @@ The proof drafts [L183](../../lemmas/topology/L183-capchain.md) and [L204](../..
 
 ## What radial information suffices
 
+Read [Inscribed squares and repeated visits to circles](Radial_Arms.md) for a unified proof draft of L37, the single-visit case L33 and the separate extension L233. [Build the review PDF](../../experiments/square-peg/lab/README.md#build-the-review-pdf) from the same source.
+
 For the single-visit arms of [L33](../../lemmas/analysis/L33-radial-growth.md), the original growth estimate already suffices for the area integral. The part of [L232](../../experiments/square-peg/lab/notes/radiallimits.md) worth testing in a shorter proof is the shape restriction. In its normalization, a nonconstant limiting angle must be a shifted logarithm. The first rise of a large unit increment removes the shift, and matching the three phases rules out the remaining profile. The compactness step still uses the quantitative interval bound.
 
 For repeated visits, [L37 §5](../../experiments/square-peg/lab/notes/fibres.md#pairing-the-crossings) pairs successive crossings of each circle. Once the first-hit angle is integrable, ordinary bounded variation of squared radius suffices for the signed integral. The short burst argument still uses return control. [L233](../../lemmas/analysis/L233-signedcoarea.md) records a separate sufficient condition using the number of early full passages.

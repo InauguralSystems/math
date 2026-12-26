@@ -15,7 +15,7 @@ ARTICLE = REPO / "conjectures/square-peg/Radial_Arms.md"
 BRANCH = "research/nested-contact-arcs"
 INK, TEAL, RUST = "#132F42", "#006C6C", "#AC4228"
 TEX = r"""
-\documentclass[11pt,letterpaper]{article}
+\documentclass[12pt,letterpaper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,microtype,xcolor,titlesec}
 \usepackage{graphicx,adjustbox,fancyhdr,lastpage,xurl}
