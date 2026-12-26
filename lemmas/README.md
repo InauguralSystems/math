@@ -182,5 +182,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L174 | [The good side count at fixed area](topology/L174-sidefan.md) | Proof draft | [L104](topology/L104-route.md), [L144](topology/L144-graphends.md), [L156](topology/L156-clocktrap.md), [L162](topology/L162-raypair.md), [L167](topology/L167-tiltcut.md) |
 | L175 | [Separating the four good corners](topology/L175-fourgood.md) | Proof draft | [L77](topology/L77-suffix.md), [L78](topology/L78-marked.md), [L104](topology/L104-route.md), [L174](topology/L174-sidefan.md) |
 | L176 | [A short rectangle side through an observer](topology/L176-observerbase.md) | Proof draft | [L77](topology/L77-suffix.md), [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md) |
+| L177 | [An interior disk chosen at a far vertex](topology/L177-movingdisk.md) | Proof draft | [L176](topology/L176-observerbase.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

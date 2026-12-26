@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152 or A153. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153 or A154. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4803,8 +4803,52 @@ def observerbases_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {OBSERVERBASES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+MOVINGDISKS = (("movingdisk", "An interior disk chosen at a far vertex"),)
+
+
+def movingdisks_cover(c, starts):
+    """A154. A disk swept around the bend in the example."""
+    import json
+    from fractions import Fraction as F
+    data = json.loads((ROOT/"examples"/"movingdisk.json").read_text())
+
+    def chart(x, y):
+        return 125+26*float(F(x)), 370+26*float(F(y))
+
+    frame(c, "A154", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "An interior disk chosen at a far vertex", 22.5, "Helvetica-Bold")
+    line(c, 66, 659, "A continuous choice of center can follow the bend of the curve.", 14.8, "Times-Italic", TEAL)
+    rule(c, 641)
+    c.saveState()
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(0.7)
+    for x, y in [(0, 0), (2, 0), (4, 0), (6, 0), (8, 0), (8, 2), (8, 4), (8, 6), (8, 8)]:
+        c.circle(*chart(x, y), 26, fill=0, stroke=1)
+    c.setLineWidth(1.9)
+    c.setStrokeColor(INK)
+    poly = data["polygon"]+data["polygon"][:1]
+    for a, b in zip(poly, poly[1:]):
+        c.line(*chart(*a), *chart(*b))
+    c.setStrokeColor(RUST)
+    c.line(*chart(0, 0), *chart(8, 0))
+    c.line(*chart(8, 0), *chart(8, 8))
+    c.setFillColor(RUST)
+    for pt in [(0, 0), (8, 0), (8, 8)]:
+        c.circle(*chart(*pt), 3.5, fill=1, stroke=0)
+    c.restoreState()
+    for i, (title, color) in enumerate([("Polygon", INK), ("Unit disks", TEAL), ("Center path", RUST)]):
+        line(c, 100, 565-i*28, title, 13, "Helvetica-Bold", color)
+    rule(c, 290)
+    for x, label, value in [(66, "Boundary edges", "13"), (224, "Max. ratio squared", "89 / 16"), (393, "Certified side", "39 / 20")]:
+        line(c, x, 255, label, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 225, value, 17, "Helvetica-Bold")
+    line(c, 66, 182, "The certificate tests every intermediate disk, including tangencies along the walls.", 12.2, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {MOVINGDISKS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4857,6 +4901,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if movingdisks:
+        selection, first = MOVINGDISKS, 154
+        title_text, draw_cover = "An interior disk chosen at a far vertex", movingdisks_cover
     if observerbases:
         selection, first = OBSERVERBASES, 153
         title_text, draw_cover = "A short side through an observer", observerbases_cover
@@ -5005,6 +5052,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--movingdisks", action="store_true", help="Typeset A154")
     volumes.add_argument("--observerbases", action="store_true", help="Typeset A153")
     volumes.add_argument("--fourgoods", action="store_true", help="Typeset A152")
     volumes.add_argument("--sidefans", action="store_true", help="Typeset A151")
@@ -5035,4 +5083,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks)
