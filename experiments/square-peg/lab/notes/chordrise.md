@@ -24,7 +24,7 @@ Thus a sufficient square test is to have **one span in one clock** at which equa
 
 ## 1. Finding the offsets
 
-Use the degree calculation of [L142 `3–4](levelgap.md). Under square exclusion, for any fixed forward gap other than a quarter, its positive cyclic type with all eight angle defects zero has odd degree on the exterior levels. The corresponding interior degree is its negative when both radii increase. Thus in **each** chosen clock there is a level of radius $\rho$ with a square of this type having first gap $1-h$. Relabel it cyclically so this is the gap from the fourth vertex back to the first. The other three gaps are positive and sum to $h$, as required. No common offsets on the two sides are assumed.
+Use the degree calculation of [L142 §3–4](levelgap.md). Under square exclusion, for any fixed forward gap other than a quarter, its positive cyclic type with all eight angle defects zero has odd degree on the exterior levels. The corresponding interior degree is its negative when both radii increase. Thus in **each** chosen clock there is a level of radius $\rho$ with a square of this type having first gap $1-h$. Relabel it cyclically so this is the gap from the fourth vertex back to the first. The other three gaps are positive and sum to $h$, as required. No common offsets on the two sides are assumed.
 
 For the exterior alone there is another input. On the connected family of [L150 §4](quartercut.md), one minus the largest successive gap varies continuously, tends to zero at the collapsing end and to $3/4$ at the round end. At value $h$ the largest gap is unique. This gives the same choice of labels.
 
