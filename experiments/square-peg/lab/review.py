@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148 or A149. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149 or A150. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4605,8 +4605,59 @@ def rectdegrees_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {RECTDEGREES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+AXISREADS = (("axisread", "Choosing an observer for an inscribed rectangle"),)
+
+
+def axisreads_cover(c, starts):
+    """A150. Midpoint geometry in the observer frame."""
+    from math import hypot
+    frame(c, "A150", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Two chords, one observer", 25, "Helvetica-Bold")
+    line(c, 66, 659, "At the midpoint fraction the two radii decrease by the same amount.", 14.5, "Times-Italic", TEAL)
+    rule(c, 641)
+    x, y, outer, inner, dy = 198, 485, 118, 30, 30
+    c.saveState()
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1.2)
+    for dx in (outer, inner):
+        c.circle(x, y, hypot(dx, dy), stroke=1, fill=0)
+    c.setStrokeColor(INK)
+    c.setLineWidth(0.9)
+    c.setDash(3, 3)
+    for dx, offset in ((outer, 0), (outer, dy), (inner, dy)):
+        c.line(x, y, x+dx, y+offset)
+    c.setDash()
+    c.setFillColor(INK)
+    c.circle(x, y, 2.6, fill=1, stroke=0)
+    c.setStrokeColor(RUST)
+    c.setFillColor(RUST)
+    c.setLineWidth(2.0)
+    c.rect(x+inner, y-dy, outer-inner, 2*dy, stroke=1, fill=0)
+    for dx, offset in ((inner, dy), (inner, -dy), (outer, dy), (outer, -dy)):
+        c.circle(x+dx, y+offset, 3.0, fill=1, stroke=0)
+    c.restoreState()
+    for dx, offset, name in [(-17, -6, "Z"), (20, 39, "S"), (20, -48, "Q"),
+                              (122, 37, "P"), (122, -47, "R")]:
+        line(c, x+dx, y+offset, name, 13, "Helvetica-Bold")
+    for top, label_text, first_text, second_text in [
+            (558, "Outer chord  PR", "R lies on the gap.", "P is on the other arc."),
+            (474, "Inner chord  SQ", "The same length,", "closer to the observer."),
+            (390, "Common axis", "Z and both midpoints", "lie on one line.")]:
+        line(c, 367, top, label_text, 12, "Helvetica-Bold", TEAL)
+        line(c, 367, top-21, first_text, 12, "Times-Roman")
+        line(c, 367, top-37, second_text, 12, "Times-Roman")
+    rule(c, 319)
+    line(c, 66, 282, "Signed counts in the six-vertex example", 15, "Helvetica-Bold")
+    for i, (location, degree) in enumerate([("1/10", "+1"), ("1/4", "0"), ("2/5", "-1"), ("1/2", "0")]):
+        col = 66+121*i
+        line(c, col, 244, f"Observer   {location}", 11.4, "Helvetica-Bold", TEAL)
+        line(c, col, 218, degree, 18, "Helvetica-Bold", RUST if degree == "-1" else INK)
+    line(c, 66, 173, "The diagram illustrates the geometry. The counts below it include square corrections.", 12, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {AXISREADS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4659,6 +4710,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if axisreads:
+        selection, first = AXISREADS, 150
+        title_text, draw_cover = "Two chords, one observer", axisreads_cover
     if rectdegrees:
         selection, first = RECTDEGREES, 149
         title_text, draw_cover = "Three rectangles, one direction", rectdegrees_cover
@@ -4795,6 +4849,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--axisreads", action="store_true", help="Typeset A150")
     volumes.add_argument("--rectdegrees", action="store_true", help="Typeset A149")
     volumes.add_argument("--raysweeps", action="store_true", help="Typeset A148")
     volumes.add_argument("--lidjumps", action="store_true", help="Typeset A147")
@@ -4821,4 +4876,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads)

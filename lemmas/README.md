@@ -178,5 +178,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L170 | [Three signed counts on one supporting line](topology/L170-lidjump.md) | Proof draft | [L157](topology/L157-pocket.md), [L158](topology/L158-lid.md) |
 | L171 | [A connected family through three quadrants](topology/L171-raysweep.md) | Proof draft | [L157](topology/L157-pocket.md), [L158](topology/L158-lid.md), [L170](topology/L170-lidjump.md) |
 | L172 | [From exterior completions to inscribed rectangles](topology/L172-rectdegree.md) | Proof draft | [L158](topology/L158-lid.md), [L167](topology/L167-tiltcut.md), [L170](topology/L170-lidjump.md), [L171](topology/L171-raysweep.md) |
+| L173 | [Choosing an observer for an inscribed rectangle](topology/L173-axisread.md) | Proof draft | [L158](topology/L158-lid.md), [L170](topology/L170-lidjump.md), [L171](topology/L171-raysweep.md), [L172](topology/L172-rectdegree.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
