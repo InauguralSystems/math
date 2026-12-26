@@ -247,5 +247,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L239 | [A connected rectangle graph with prescribed action down to zero](topology/L239-actiontower.md) | Proof draft | [L33](analysis/L33-radial-growth.md), [L230](analysis/L230-laggedradial.md) |
 | L240 | [Angles that survive every approximation](analysis/L240-persistentangles.md) | Proof draft | [L236](analysis/L236-realdiam.md), [L238](analysis/L238-splitangle.md) |
 | L241 | [A selected angle on four independent loops](analysis/L241-mixedangles.md) | Proof draft | [L228](analysis/L228-annular.md), [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md), [L237](analysis/L237-angleinterval.md), [L238](analysis/L238-splitangle.md), [L240](analysis/L240-persistentangles.md) |
+| L242 | [One component survives independent changes of all four curves](analysis/L242-localangles.md) | Proof draft | [L180](topology/L180-rhombfan.md), [L228](analysis/L228-annular.md), [L240](analysis/L240-persistentangles.md), [L241](analysis/L241-mixedangles.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
