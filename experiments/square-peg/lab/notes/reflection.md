@@ -12,7 +12,7 @@ $$
 $$
 These are **integer** equalities. The second formula computes the good side count directly. It does not take the complement of the diagonal count. The central rows 0 and 1 suffice for the good side. A fixed nonzero pair $(h,j)$ can have nonzero signed count only at $m=-h$ and $m=1+j$.
 
-The only square exclusion needed for the signed reflections and reconstruction at a single length in `2–3 is at that length itself. They also require the indicated winding labels to be binary. The global hypothesis enters when we transfer to loops.
+The only square exclusion needed for the signed reflections and reconstruction at a single length in Sections 2–3 is at that length itself. They also require the indicated winding labels to be binary. The global hypothesis enters when we transfer to loops.
 
 ## 1. Which signs and angles to use
 

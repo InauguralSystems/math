@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131 or A132. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132 or A133. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3581,8 +3581,71 @@ def reflections_cover(c, starts):
 
 
 
+CLOCKTRAPS = (("clocktrap", "Making the observer a fourth boundary point"),)
+
+
+def clocktraps_cover(c, starts):
+    """A133. Normalize one certified trapezoid by its long side."""
+    import json
+    from clocktrap import check
+
+    data = json.loads((ROOT/"examples"/"clocktrap.json").read_text())
+    row = next(h for h in check(data, True)["trapezoids"]
+               if h["outside"] and h["order"] == "PQTS")
+    v = row["fraction"]
+    v = float(v.a)+float(v.b)*float(v.d)**.5 if hasattr(v, "a") else float(v)
+    frame(c, "A133", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "A fourth point on the short side", 25, "Helvetica-Bold")
+    line(c, 66, 661, "One proper right trapezoid from the six-vertex example.",
+         16.2, "Times-Italic", TEAL)
+    rule(c, 641)
+    x, y, s = 90, 323, 263
+    p, a, q, t, r = (x, y), (x+s, y), (x+s, y+s), (x, y+v*s), (x, y+s)
+    path = c.beginPath()
+    path.moveTo(*p)
+    for pt in (a, q, t):
+        path.lineTo(*pt)
+    path.close()
+    c.setFillColor("#D3EEEA")
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(2.2)
+    c.drawPath(path, stroke=1, fill=1)
+    c.setLineWidth(1.4)
+    c.setStrokeColor(RUST)
+    c.setDash(5, 4)
+    c.line(*t, *r)
+    c.line(*r, *q)
+    c.setDash()
+    c.setLineWidth(2)
+    c.setStrokeColor(INK)
+    c.line(*p, *q)
+    c.line(*q, *t)
+    for txt, pt, dx, dy in (("P", p, -18, -16), ("S", a, 9, -16), ("Q", q, 8, 8),
+                             ("T", t, -20, -4), ("R", r, -20, 6)):
+        color = RUST if txt == "R" else TEAL if txt == "T" else INK
+        c.setFillColor(color)
+        c.circle(*pt, 4.7, stroke=0, fill=1)
+        line(c, pt[0]+dx, pt[1]+dy, txt, 14, "Helvetica-Bold", color)
+    line(c, 395, 561, "On the curve", 13.2, "Helvetica-Bold")
+    line(c, 395, 537, "P, Q, T, S in this", 13, "Times-Roman")
+    line(c, 395, 518, "traversal order.", 13, "Times-Roman")
+    line(c, 395, 465, "Strictly outside", 13.2, "Helvetica-Bold", RUST)
+    line(c, 395, 441, "R completes", 13, "Times-Roman")
+    line(c, 395, 422, "the square.", 13, "Times-Roman")
+    line(c, 395, 368, "Side ratio", 13.2, "Helvetica-Bold", TEAL)
+    line(c, 395, 344, f"PT / PR ~ {v:.3f}", 13.3, "Times-Roman")
+    rule(c, 274)
+    line(c, 66, 242, "The turn at Q", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 211, "The dark segments join the boundary samples P, Q and T. Moving", 14, "Times-Roman")
+    line(c, 66, 190, "from the first segment to the second turns by more than 135°.", 14, "Times-Roman")
+    line(c, 66, 169, "The shading marks the trapezoid. The curve itself is omitted.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {CLOCKTRAPS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3635,6 +3698,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if clocktraps:
+        selection, first = CLOCKTRAPS, 133
+        title_text, draw_cover = "A fourth point on the short side", clocktraps_cover
     if reflections:
         selection, first = REFLECTIONS, 132
         title_text, draw_cover = "What the second end recovers", reflections_cover
@@ -3720,6 +3786,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--clocktraps", action="store_true", help="Typeset A133")
     volumes.add_argument("--reflections", action="store_true", help="Typeset A132")
     volumes.add_argument("--mixedpaths", action="store_true", help="Typeset A131")
     volumes.add_argument("--clocks", action="store_true", help="Typeset A130")
@@ -3729,4 +3796,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps)
