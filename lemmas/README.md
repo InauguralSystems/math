@@ -243,5 +243,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L235 | [Attainment and strict comparison of the local selector](analysis/L235-attain.md) | Proof draft | [L234](analysis/L234-selector.md) |
 | L236 | [Genuine rectangles on a set of positive measure in each small interval](analysis/L236-realdiam.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md) |
 | L237 | [Connected sets of rectangle parameters on the original curve](analysis/L237-angleinterval.md) | Proof draft | [L229](analysis/L229-angledetour.md), [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md) |
+| L238 | [The action derivative selects a genuine angle and its phase](analysis/L238-splitangle.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md), [L237](analysis/L237-angleinterval.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
