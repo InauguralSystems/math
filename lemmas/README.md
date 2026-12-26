@@ -296,5 +296,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L288 | [A near-diameter companion at every small side from one endpoint](analysis/L288-enddiameter.md) | Proof draft | — |
 | L289 | [Two opposite side orders on one interval far above every square](analysis/L289-hubroles.md) | Proof draft | [L192](analysis/L192-hub.md), [L277](analysis/L277-longside.md), [L282](analysis/L282-chordcylinder.md), [L286](analysis/L286-chordrange.md), [L287](analysis/L287-chordmedian.md) |
 | L290 | [Reaching the invariant length with the four clocks](analysis/L290-widthfan.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L178](topology/L178-contactlift.md), [L282](analysis/L282-chordcylinder.md), [L287](analysis/L287-chordmedian.md) |
+| L291 | [A square of controlled size under rough changes to a polygon](analysis/L291-raytubes.md) | Proof draft | [L77](topology/L77-suffix.md), [L159](topology/L159-archull.md), [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

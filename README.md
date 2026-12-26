@@ -6,9 +6,11 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 290 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 291 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 **When does a chord length force a square?** The [L290 proof draft](conjectures/square-peg/README.md#testing-the-invariant-chord-length) gives a square when the invariant length is at least the diameter divided by $\sqrt2$. The [winding walk](experiments/square-peg/lab/HULLWALK.md) tests whole neighborhoods of parametrized curves using the positions of the two added corners.
+
+**How rough can an edge replacement be?** [L291](conjectures/square-peg/README.md#allowing-backtracking-near-a-polygon) gives an explicit tolerance for replacing every edge of a simple polygon by an arc that can double back arbitrarily. The marks stay near the vertices. The bound also gives a minimum size for a square on the new Jordan curve.
 
 **Can we prescribe a rectangle side?** The [chord argument](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length on a Jordan curve, in proof draft. The other side may have a different length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 

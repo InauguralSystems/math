@@ -30,6 +30,7 @@ For your own data, use one or more input files in the same command. The renderer
 
 | Question | Example command | Interpretation |
 |---|---|---|
+| How far can an arc stray from its edge, even with backtracking? | `python3 -B raytubes.py examples/openhull.json` | [L291](notes/raytubes.md) gives squared Euclidean tolerance and square size bounds |
 | Does one walk certify a square on nearby curves? | `python3 -B hullwalk.py examples/box.json` | [Winding walk and exact replay](HULLWALK.md) with a uniform coordinate tolerance |
 | What is the invariant chord length of a polygon? | `python3 -B chordwidth.py input.json` | [Exact squared length](notes/chordmedian.md#4-an-exact-polygon-algorithm) with a path to the reversal and the [L290 square test](notes/widthfan.md) |
 | Does a proposed pair of chords certify a rectangle of side s? | `python3 -B chordcylinder.py input.json` | [Rational example](notes/chordcylinder.md#7-checking-a-polygon-example) with opposite clock signs and bounds on the companion side |
@@ -510,6 +511,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L288](../../../lemmas/analysis/L288-enddiameter.md) · Proof draft | [A259 · A near-diameter companion at every small side from one endpoint](notes/enddiameter.md) | At an isolated diameter pair one controlled endpoint gives connected crossings of prescribed sides with the actual four clocks. | The companion can remain much longer than the prescribed side. |
 | [L289](../../../lemmas/analysis/L289-hubroles.md) · Proof draft | [A260 · Two opposite side orders on one interval far above every square](notes/hubroles.md) | On the L192 polygons continuous choices in both side orders share an interval of lengths growing without bound, while all squares stay bounded. | The normalized limit fails injectivity. |
 | [L290](../../../lemmas/analysis/L290-widthfan.md) · Proof draft | [A261 · Reaching the invariant length with the four clocks](notes/widthfan.md) | An invariant chord length at least the diameter divided by the square root of two suffices for a square. Under exclusion one connected family of actual rectangles realizes every sufficiently small positive side difference. | The family can still collapse as the difference vanishes. |
+| [L291](../../../lemmas/analysis/L291-raytubes.md) · Proof draft | [A262 · A square of controlled size under rough changes to a polygon](notes/raytubes.md) | A computable tolerance for replacing every edge of a simple polygon by a rough arc gives a uniform lower bound on the side of a square. | A polygonal approximation can miss the required tolerance. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
