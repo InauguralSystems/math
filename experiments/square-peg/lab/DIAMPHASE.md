@@ -153,3 +153,75 @@ must eventually contain witnesses at the same $D_n$. A proof of
 absence for either window on infinitely many indices would force
 a square. The absent side could change with the index. Neither a
 finite run nor an undecided box establishes this condition.
+
+## Corrected area at one fixed diameter
+
+For the [L256 test](notes/sharpcompare.md), run
+`python3 -B diamphase.py examples/actionwindow.json`.
+Use `min_gap` and `action_window` together. The former retains
+the unsigned **primitive** test. The latter is a closed interval
+$[l,h]$ of length strictly below $A$, repeated with period $A$.
+The endpoints can be negative or cross the period boundary.
+Use the same clockwise acute labeling as above and require
+$$
+     -B-\tfrac14 D\beta\in[l,h]+A\mathbb Z .
+$$
+Here $D$ is the full squared diagonal and $\beta$ is in radians.
+The action and primitive both scale as areas under dilation.
+
+At an actual solution with $d=u\cdot v$ and $k=\det(u,v)$,
+$$
+      \tan(\beta/2)=\frac{|k|}{D+|d|}\in[0,1].
+$$
+For each allowed sign combination take outward bounds on this
+quotient from the independent ranges above. For arguments above
+$1/2$ use
+$$
+      \arctan x=\arctan(1/2)+\arctan\frac{2x-1}{2+x}.
+$$
+The [alternating series bounds](actioncross.py) round outward on a
+rational grid. Subtract the upper correction from the lower signed
+phase and the lower correction from the upper signed phase. Reject
+only if the resulting enclosure misses all translates. Accept a
+vertex witness only when its entire enclosure lies in **one**
+translate. In that case `action_bounds` reports the two bounds
+before reduction modulo $A$. A boundary too close for the angle
+precision can give `undecided` even at large depth.
+
+In the [example](examples/actionwindow.json) the checker excludes
+$[1/2,21/10]+2\mathbb Z$ in 961 nodes. Thus for $D=13/4$ and
+primitive gap at least $1/4$, all qualifying clockwise actions
+lie in $(1/10,1/2)$ modulo 2. Changing the action window to
+$[1/4,1/3]$ finds a witness with primitive residue $5/4$ and
+corrected value between $0.29449$ and $0.29450$.
+
+### A sufficient condition from a dense set
+
+Suppose a null Jordan curve of area $\pi$ has a dense set of
+positive $r$ in some $(0,r_*)$ with the following property at
+each such **fixed** $r$. There are converging polygonal
+approximations of areas $A_n$ and tests with
+
+* full squared diagonal $D_n$ with $\pi D_n/(4A_n)\to r$,
+* positive primitive threshold $h_n$ with $h_n/A_n\to0$,
+* an excluded action window of length $A_n(1-o(1))$, with
+  arbitrary location.
+
+Then the curve has a square. Indeed under square exclusion choose
+a sufficiently small $r$ in that dense set where the levels in
+L256 are strictly separated. This is possible because the strict
+set contains an open interval at arbitrarily small scales.
+The normalized squared half-diagonals eventually lie in a compact
+interval of strict separation about $r$. Thus the two corrected
+residues are uniformly separated there.
+Both primitive gaps are also bounded below there, since the levels
+are close to $a,\pi-a$ and the angular correction is at most
+$r\pi/2$. The excluded window would confine both corrected
+residues to a complementary arc tending to length zero.
+
+It suffices to prove the property on a dense set within each of
+a sequence of open intervals tending to zero. The polygons may
+depend on $r$. A test at only one radius, or one shrinking radius
+per polygon with no fixed-radius limit, does not give this
+criterion. The exact rational checker covers only representable
+inputs. The diagonal limit allows rational approximations.

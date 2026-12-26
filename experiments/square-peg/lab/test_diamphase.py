@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from diamphase import _clockwise, _range, _window_hits, check
+from diamphase import _angle, _clockwise, _inside_window, _range, _window_hits, check
 from endpoint import cross, dot, sub
 from variation import lerp
 
@@ -141,6 +141,49 @@ class ClockwiseTests(unittest.TestCase):
                 check(dict(self.data, clockwise_window=window))
         with self.assertRaises(ValueError):
             check(dict(self.data, min_gap=1))
+
+
+class ActionWindowTests(unittest.TestCase):
+    def setUp(self):
+        path = Path(__file__).with_name("examples") / "actionwindow.json"
+        self.data = json.loads(path.read_text())
+
+    def test_confinement(self):
+        out = check(self.data)
+        self.assertEqual(out["decision"], "absent")
+        self.assertGreater(out["stats"]["window_rejected"], 0)
+        # The raw residue is in the excluded window before correction.
+        raw = {k: v for k, v in self.data.items() if k not in ("action_window", "min_gap")}
+        w = check(dict(raw, clockwise_window=[1, "3/2"]))["witness"]
+        self.assertEqual(w["clockwise_residue"], F(5, 4))
+
+    def test_corrected_witness(self):
+        for window in (["1/4", "1/3"], ["-7/4", "-5/3"]):
+            w = check(dict(self.data, action_window=window))["witness"]
+            lo, hi = w["action_bounds"]
+            self.assertTrue(F("0.29449") < lo < hi < F("0.29450"))
+            self.assertEqual(w["clockwise_residue"], F(5, 4))
+        scaled = dict(self.data, polygon=[[0,0],[4,0],[4,2],[0,2]],
+                      diagonal_squared=13, min_gap=1, action_window=[1, "4/3"])
+        self.assertEqual(check(scaled)["witness"]["action_bounds"], (4*lo, 4*hi))
+
+    def test_half_angle_and_periods(self):
+        self.assertEqual(_angle(F(0)), (0, 0))
+        lo, hi = _angle(F(1))
+        self.assertTrue(lo < F("1.57079632679") < hi)
+        self.assertTrue(hi-lo < F(1, 10**8))
+        self.assertTrue(_inside_window(-6, -5, 7, (1, 2)))
+        self.assertFalse(_inside_window(-6, 2, 7, (1, 2)))
+        self.assertFalse(_inside_window(1, 3, 7, (1, 2)))
+
+    def test_window_validation(self):
+        for window in (None, [1], [1, 0], [0, 2]):
+            with self.assertRaises(ValueError):
+                check(dict(self.data, action_window=window))
+        with self.assertRaises(ValueError):
+            check(dict(self.data, clockwise_window=[1, "3/2"]))
+        with self.assertRaises(ValueError):
+            check({k: v for k, v in self.data.items() if k != "min_gap"})
 
 
 if __name__ == "__main__":

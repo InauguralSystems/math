@@ -1,0 +1,7 @@
+{
+  "polygon": [[0,0],[2,0],[2,1],[0,1]],
+  "diagonal_squared": "13/4",
+  "min_gap": "1/4",
+  "action_window": ["1/2","21/10"],
+  "depth": 16
+}

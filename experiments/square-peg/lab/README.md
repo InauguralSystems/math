@@ -210,6 +210,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
 | Is a large phase possible at this squared diagonal? | `python3 diamphase.py examples/diamphase.json` | [Fixed-diameter exclusions and witnesses](DIAMPHASE.md) |
 | Which signed area occurs at this diagonal? | `python3 diamphase.py examples/clockwise.json` | [Clockwise phase windows](DIAMPHASE.md#signed-windows-at-a-clockwise-angle) |
+| How large a gap can be certified after the angular correction? | `python3 diamphase.py examples/actionwindow.json` | [Corrected area windows](DIAMPHASE.md#corrected-area-at-one-fixed-diameter) |
 | Can a rectangle path switch between disjoint vertex sets? | `python3 anglecross.py examples/anglecross.json` | [A transverse crossing](ANGLECROSS.md) with two different phases |
 | Can the chosen angle jump at equal action? | `python3 actioncross.py examples/actioncross.json` | [A crossing above all square scales](ACTIONCROSS.md) with distinct angles |
 | Can a whole graph carry the required action down to zero? | `python3 actiontower.py --a 1 --d 1/100 --n 3` | [Twisted rectangles with explicit control squares](notes/actiontower.md) |

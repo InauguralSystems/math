@@ -2,10 +2,12 @@
 """Test fixed diagonal lengths with an unsigned gap or a clockwise phase window."""
 import argparse
 from fractions import Fraction as F
+from functools import lru_cache
 from itertools import combinations_with_replacement, product
 import json
 from pathlib import Path
 
+from actioncross import _atan
 from components import _polygon
 from defect import _gap_bounds
 from directional import distance2, hull
@@ -64,14 +66,53 @@ def _window_hits(lo, hi, area, window):
     return ((hi-a)//area)*area + b >= lo
 
 
-def _possible_orders(corners):
-    # Cross and dot are bilinear on two copies of the convex section.
-    # Taking independent copies enlarges the ranges and is safe for rejection.
-    signs = []
+def _order_ranges(corners):
+    # Independent copies of the convex section safely enlarge both ranges.
+    possible = []
     for operation in (dot, cross):
         values = [operation(a[1], b[2]) for a, b in product(corners, repeat=2)]
-        signs.append([s for s in (-1, 1) if any(s*v > 0 for v in values)])
-    return {-d*c for d, c in product(*signs)}
+        bounds = {}
+        for sign in (-1, 1):
+            lo, hi = sorted((sign*min(values), sign*max(values)))
+            if hi > 0:
+                bounds[sign] = (max(0, lo), hi)
+        possible.append(bounds)
+    for (d, dots), (c, crosses) in product(*(p.items() for p in possible)):
+        yield -d*c, dots, crosses
+
+
+@lru_cache(maxsize=1024)
+def _angle(x):
+    """Enclose 2 atan(x) on [0,1] using arguments at most 1/2."""
+    if x <= F(1, 2):
+        lo, hi = _atan(x)
+        return 2*lo, 2*hi
+    a, b = _angle(F(1, 2))
+    lo, hi = _atan((2*x-1)/(2+x))
+    return a+2*lo, b+2*hi
+
+
+def _correction(target, dots, crosses):
+    # tan(beta/2) = |cross| / (D + |dot|) for diagonals of squared length D.
+    low = min(F(1), crosses[0]/(target+dots[1]))
+    high = min(F(1), crosses[1]/(target+dots[0]))
+    return target*_angle(low)[0]/4, target*_angle(high)[1]/4
+
+
+def _possible_phases(corners, phases, target, corrected):
+    low, high = min(phases), max(phases)
+    for sign, dots, crosses in _order_ranges(corners):
+        lo, hi = (low, high) if sign == 1 else (-high, -low)
+        if corrected:
+            a, b = _correction(target, dots, crosses)
+            lo, hi = lo-b, hi-a
+        yield lo, hi
+
+
+def _inside_window(lo, hi, area, window):
+    """Both bounds must lie in one and the same translate."""
+    a, b = window
+    return hi <= ((lo-a)//area)*area + b
 
 
 def _clockwise(points, clocks, phase):
@@ -96,9 +137,10 @@ def check(data):
     prefix = _prefix(poly)
     area = prefix[-1]
     target = _number(data.get("diagonal_squared"))
-    window = data.get("clockwise_window")
+    corrected = "action_window" in data
+    window = data.get("action_window" if corrected else "clockwise_window")
     if "clockwise_window" in data:
-        if "min_gap" in data or not isinstance(window, list) or len(window) != 2:
+        if corrected or "min_gap" in data or not isinstance(window, list) or len(window) != 2:
             raise ValueError("use only clockwise_window [lo,hi] or min_gap")
         window = tuple(map(_number, window))
         if not 0 < window[0] <= window[1] < area:
@@ -106,6 +148,12 @@ def check(data):
         threshold = min(window[0], area-window[1])
     else:
         threshold = _number(data.get("min_gap"))
+        if corrected:
+            if not isinstance(window, list) or len(window) != 2:
+                raise ValueError("use action_window [lo,hi] with min_gap")
+            window = tuple(map(_number, window))
+            if not 0 <= window[1]-window[0] < area:
+                raise ValueError("require 0 <= hi-lo < area")
     depth = data.get("depth", 8)
     if target <= 0 or not 0 < threshold <= area/2:
         raise ValueError("require diagonal_squared > 0 and 0 < min_gap <= area/2")
@@ -118,7 +166,7 @@ def check(data):
     report = dict(status="Experimental", area=area, diagonal_squared=target,
                   min_gap=threshold, depth=depth, order="XZWY", stats=stats)
     if window:
-        report["clockwise_window"] = window
+        report["action_window" if corrected else "clockwise_window"] = window
         stats["window_rejected"] = 0
     # Interchanging the two pairs negates the raw phase and preserves the gap.
     # In signed mode the two possible input pairs are tested inside each cell.
@@ -153,8 +201,8 @@ def check(data):
                 stats["length_rejected"] += 1
                 continue
             if window and not any(
-                    _window_hits(min(s*v for v in phases), max(s*v for v in phases), area, window)
-                    for s in _possible_orders(corners)):
+                    _window_hits(lo, hi, area, window)
+                    for lo, hi in _possible_phases(corners, phases, target, corrected)):
                 stats["window_rejected"] += 1
                 continue
 
@@ -169,12 +217,20 @@ def check(data):
                         if labeled is None:
                             continue
                         points, clock_values, phase = labeled
-                        if not window[0] <= phase % area <= window[1]:
+                        if corrected:
+                            d, k = abs(dot(u, v)), abs(cross(u, v))
+                            a, b = _correction(target, (d, d), (k, k))
+                            action = phase-b, phase-a
+                            if not _inside_window(*action, area, window):
+                                continue
+                        elif not window[0] <= phase % area <= window[1]:
                             continue
                     witness = dict(points=points, clocks=clock_values,
                                    phase=phase, gap=_gap(phase, area))
                     if window:
                         witness["clockwise_residue"] = phase % area
+                        if corrected:
+                            witness["action_bounds"] = action
                     return dict(report, decision="witness", witness=witness)
             if not left:
                 unresolved = dict(edges=edges, local_box=box, diagonal_ranges=lengths, gap_range=gap)
