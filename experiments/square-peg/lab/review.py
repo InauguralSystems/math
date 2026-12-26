@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135 or A136. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136 or A137. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3832,8 +3832,80 @@ def archulls_cover(c, starts):
 
 
 
+SLABGLUES = (("slabglue", "Joining projected gaps at hull corners"),)
+
+
+def slabglues_cover(c, starts):
+    """A137. Show the two support lines and the bound from the remaining arc."""
+    import json
+    from fractions import Fraction as F
+    from archull import _targets
+    from slabglue import check
+    from supportarc import _hull
+
+    data = json.loads((ROOT/"examples"/"slabglue.json").read_text())
+    result = check(data, True)
+    trial = result["joins"][1]["incoming_example"]
+    x = trial["point"]
+    arc = [x]+[tuple(p) for p in data["polygon"][5:9]]
+    d = arc[-1]
+    b, k = _targets(x, d)
+    frame(c, "A137", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "The last fold before a corner", 25, "Helvetica-Bold")
+    line(c, 66, 659, "A right angle with two gaps, enlarged at their junction.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+
+    def xy(z):
+        return 302+27*float(z[0]), 379+27*float(z[1])
+
+    def chain(points, color, width, fill=None, close=False):
+        path = c.beginPath()
+        path.moveTo(*xy(points[0]))
+        for p in points[1:]:
+            path.lineTo(*xy(p))
+        if close:
+            path.close()
+        c.setLineWidth(width)
+        c.setStrokeColor(color)
+        if fill:
+            c.setFillColor(fill)
+        c.drawPath(path, fill=int(bool(fill)), stroke=1)
+
+    chain([(-8, 0), (0, 0), (0, 9)], "#8C9FAB", 1.2)
+    chain(_hull(arc), "#8BB0AB", 1, "#D3EDE7", True)
+    c.setDash(4, 3)
+    chain([(x[0], 0), (x[0], 9)], TEAL, 1.4)
+    c.setDash()
+    chain(arc, INK, 2.6)
+    chain([x, b, k, d], RUST, 1.7, close=True)
+    for z, label, dx, dy in [(x, "X", 7, 3), (d, "D", 8, -4), (b, "B", -17, -4),
+                             (k, "C", -12, -16), ((0, 0), "O", 6, -7)]:
+        px, py = xy(z)
+        c.setFillColor(RUST if z in (b, k) else INK)
+        c.circle(px, py, 3.8, stroke=0, fill=1)
+        line(c, px+dx, py+dy, label, 12, "Helvetica-Bold")
+    line(c, 356, 573, "Two supports", 14, "Helvetica-Bold", TEAL)
+    for j, msg in enumerate(["Both red corners lie", "above the baseline", "and left of the vertical", "support through O."]):
+        line(c, 356, 548-18*j, msg, 14, "Times-Roman")
+    line(c, 356, 452, "The remaining arc", 14, "Helvetica-Bold", TEAL)
+    for j, msg in enumerate(["The shaded hull stops", "at the dashed line.", "B lies beyond it."]):
+        line(c, 356, 427-18*j, msg, 14, "Times-Roman")
+    rule(c, 350)
+    for px, name, value in [(70, "Supported marks", len(result["marks"])), (235, "Gaps", result["gaps"]),
+                            (410, "Excess at B", str(F(x[0]-b[0])))]:
+        line(c, px, 319, name, 12, "Helvetica-Bold", TEAL)
+        line(c, px, 287, str(value), 21, "Helvetica-Bold", INK)
+    rule(c, 258)
+    line(c, 66, 221, "Reading the diagram", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 193, "The dark arc runs from X through O to D. The square shows the", 14, "Times-Roman")
+    line(c, 66, 172, "two test positions for this chord. Only X and D are fixed on the curve.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {SLABGLUES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3886,6 +3958,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if slabglues:
+        selection, first = SLABGLUES, 137
+        title_text, draw_cover = "The last fold before a corner", slabglues_cover
     if archulls:
         selection, first = ARCHULLS, 136
         title_text, draw_cover = "A square across marked pieces", archulls_cover
@@ -3983,6 +4058,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--slabglues", action="store_true", help="Typeset A137")
     volumes.add_argument("--archulls", action="store_true", help="Typeset A136")
     volumes.add_argument("--lids", action="store_true", help="Typeset A135")
     volumes.add_argument("--pockets", action="store_true", help="Typeset A134")
@@ -3996,4 +4072,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues)
