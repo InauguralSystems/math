@@ -199,6 +199,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which of six short arcs have large signed areas? | `python3 chordphase.py examples/chordphase.json` | [Chord contacts and near-square fit](CHORDPHASE.md) |
 | Do short arcs realize every pair of small corner errors? | `python3 defect.py examples/defect.json --details` | [Four-dimensional box checker](DEFECT.md) |
 | Which segment points complete a square from three trace points? | `python3 completiongate.py examples/completiongate.json` | [Missing fourth corners](COMPLETIONGATE.md) |
+| Can both sides carry missing corners near a square-free tip? | `python3 spiralgates.py` | [Single-arm phase bounds](SPIRALGATES.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -413,6 +414,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L212](../../../lemmas/analysis/L212-localdefect.md) · Proof draft | [A183 · One component must survive all local approximations](notes/localdefect.md) | One connected component of the large-area set must force a full neighborhood of errors on every admissible local approximation. | The component can contain an interval. Existence of approximations missing small errors is open. |
 | [L213](../../../lemmas/analysis/L213-completiongate.md) · Proof draft | [A184 · A barrier formed by missing fourth corners on each side](notes/completiongate.md) | With one graph patch, missing fourth corners must span a collar on each side of a square-free curve. | The connected sets need not lift to connected families of triples. |
 | [L214](../../../lemmas/analysis/L214-twogates.md) · Proof draft | [A185 · Both sides near one component of the nongraph set](notes/twogates.md) | With a graph patch, one component left after removing the graph patches must support connected sets of missing corners on both sides in every neighborhood. | The component can contain an interval and the two sets can remain disjoint. |
+| [L215](../../../lemmas/topology/L215-spiralgates.md) · Proof draft | [A186 · Two paths of missing corners on a square-free spiral arc](notes/spiralgates.md) | Both sides admit continuous triples converging to the tip even with odd local count and unbounded signed areas. | Only the selected arc is square-free. Alternating primitive increments cancel on each path. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
