@@ -12,7 +12,7 @@ Use these tools to find and inspect square vertices on polygonal paths, check su
 
 The [conformal study](../conformal/README.md) complements A168 with the independent symbolic checker, two spiral constructions, the L41 endpoint example and the triangle speed estimate.
 
-[Open plan for chord records](CHORDPLAN.md) lists the missing checks for replacing the box count of L295 by a zero-area hypothesis.
+[The original plan for chord records](CHORDPLAN.md) links to the proofs of the real action estimate and the zero-area test in L298–L299.
 
 ## Inspect squares
 
@@ -522,6 +522,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L296](../../../lemmas/analysis/L296-chordoverlap.md) · Proof draft | [A267 · Size of the other rectangle side from translated overlaps](notes/chordoverlap.md) | Overlap area bounds the second side. Near a unique nondegenerate diameter the rectangle is unique and the leading constant is explicit. | The estimates do not force equal sides. |
 | [L297](../../../lemmas/analysis/L297-farcones.md) · Proof draft | [A268 · A rotating direction and the two far corners](notes/farcones.md) | A transverse span test inside the actual domain forces a square of controlled size, even for some domains with long thin arms. | The observer and direction must form a suitable loop. |
 | [L298](../../../lemmas/analysis/L298-chordtime.md) · Proof draft | [A269 · A real action gap at every prescribed side on smooth approximations](notes/chordtime.md) | At every fixed side below the diameter the smooth chart approximations have rectangles with a real chord action gap bounded away from zero. | Both chords may still converge to the same chord. |
+| [L299](../../../lemmas/analysis/L299-chordcomponent.md) · Proof draft | [A270 · A connected set of records with a topological or area obstruction](notes/chordcomponent.md) | For null curves, a missing side outside a countable set forces one connected component of its records to have positive area. | There is no exclusion of such a component in general. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

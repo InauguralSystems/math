@@ -1,7 +1,12 @@
 # Can a set of chord records of area zero suffice?
 
-**Open proof plan.** The steps below are proposed checks. None of the
-lemma records depend on them.
+**Original proof plan, retained for comparison.** The proof drafts
+[L298](notes/chordtime.md) and [L299](notes/chordcomponent.md)
+now address the target below. The checkpoints correspond to the
+[finite splitting](notes/recordsplit.md), the [return
+calculation](notes/recordreturn.md), and the real translation argument
+in its final section. The positive-area component case remains open.
+No lemma relies on the plan itself.
 
 ## Target and controls
 
