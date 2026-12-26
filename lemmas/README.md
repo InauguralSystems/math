@@ -293,5 +293,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L285 | [When a prescribed side requires two rectangles](analysis/L285-chorddegree.md) | Proof draft | [L282](analysis/L282-chordcylinder.md) |
 | L286 | [Prescribed sides up to area divided by diameter](analysis/L286-chordrange.md) | Proof draft | [L228](analysis/L228-annular.md), [L282](analysis/L282-chordcylinder.md) |
 | L287 | [The unique invariant chord level and a quantitative second side](analysis/L287-chordmedian.md) | Proof draft | [L282](analysis/L282-chordcylinder.md), [L286](analysis/L286-chordrange.md) |
+| L288 | [A near-diameter companion at every small side from one endpoint](analysis/L288-enddiameter.md) | Proof draft | — |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
