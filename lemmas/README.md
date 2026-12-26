@@ -237,5 +237,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L229 | [Connecting selected squares to prescribed diameters](analysis/L229-angledetour.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md), [L224](analysis/L224-diamphase.md), [L228](analysis/L228-annular.md) |
 | L230 | [A power of the logarithm for square-free radial arms](analysis/L230-laggedradial.md) | Proof draft | [L32](analysis/L32-isolated-winding.md), [L33](analysis/L33-radial-growth.md) |
 | L231 | [Why the interval comparison stops at power five halves](analysis/L231-logbarrier.md) | Proof draft | [L32](analysis/L32-isolated-winding.md), [L33](analysis/L33-radial-growth.md), [L230](analysis/L230-laggedradial.md) |
+| L232 | [Limiting angle profiles of square-free radial arms](analysis/L232-radiallimits.md) | Proof draft | [L32](analysis/L32-isolated-winding.md), [L33](analysis/L33-radial-growth.md), [L230](analysis/L230-laggedradial.md), [L231](analysis/L231-logbarrier.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
