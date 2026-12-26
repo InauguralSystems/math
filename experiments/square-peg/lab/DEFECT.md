@@ -4,6 +4,7 @@ Status: Experimental
 
 ~~~sh
 python3 defect.py examples/defect.json --details
+python3 defect.py examples/defect-local.json --details
 python3 -m unittest test_defect
 ~~~
 
@@ -24,6 +25,16 @@ $f(Q)-f(P)+f(S)-f(R)$ to a multiple of the polygon area is smaller
 than the threshold. The primitive uses $(x\,dy-y\,dx)/2$ in the
 input coordinates. For nonzero errors the choice of origin can matter.
 This is the quantity in L211 (2) before dividing by total area.
+
+For the local test [L212](notes/localdefect.md) use `min_absolute`.
+It compares the magnitude of the real alternating primitive sum to
+the threshold in the lifted interval, including when the clock wraps.
+The two filters are mutually exclusive. An open simple polygonal
+`path` can replace `polygon` for the absolute or unfiltered test.
+Its intervals are increasing and cannot wrap. Omitting `arcs` on a
+path uses the whole path. The [local example](examples/defect-local.json)
+gives one affine formula on the box of radius $1/8$, with exact absolute
+range $[69/8,75/8]$. The lower endpoint passes the inclusive threshold.
 
 Each choice of four edge pieces gives an affine image of a parameter
 cube. The checker uses exact rational arithmetic.

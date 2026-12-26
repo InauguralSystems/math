@@ -28,7 +28,7 @@ The proof drafts [L183](../../lemmas/topology/L183-capchain.md) and [L204](../..
 
 The first case to attack is an isolated marked point. Try to replace a shrinking part around it so that any new square has alternating primitive sum tending to zero. Even one missing pair of errors tending to zero can suffice. [L212 §§5–6](../../experiments/square-peg/lab/notes/localdefect.md) shows why truncating the inserted spirals defeats the L208 example. The general step is open, particularly when a whole interval is marked.
 
-The [exact error checker](../../experiments/square-peg/lab/DEFECT.md) covers boxes by affine clock formulas or returns a missing point on a polygon. Its optional area filter uses the global period in L211. For an open patch in L212 one needs the real alternating sum. A single polygon does not settle a limit statement.
+The [exact error checker](../../experiments/square-peg/lab/DEFECT.md) covers boxes by affine clock formulas or returns a missing point on a polygon. Use `min_gap` for the global period in L211 and `min_absolute` for the real alternating sum on an open patch in L212. A single polygon does not settle a limit statement.
 
 ## What a proof still needs
 
