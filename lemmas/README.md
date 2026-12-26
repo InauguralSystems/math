@@ -192,5 +192,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L184 | [Two narrow cones on a finite range of scales](topology/L184-coneband.md) | Proof draft | [L174](topology/L174-sidefan.md), [L179](topology/L179-arcflux.md), [L181](topology/L181-midarc.md), [L182](topology/L182-capwidth.md), [L183](topology/L183-capchain.md) |
 | L185 | [Reading the arc integer at the two base endpoints](topology/L185-basecut.md) | Proof draft | [L128](topology/L128-arcends.md), [L175](topology/L175-fourgood.md), [L178](topology/L178-contactlift.md), [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md), [L181](topology/L181-midarc.md), [L183](topology/L183-capchain.md) |
 | L186 | [Acute and obtuse rhombi at the ends of one arc](topology/L186-endfan.md) | Proof draft | [L180](topology/L180-rhombfan.md), [L183](topology/L183-capchain.md), [L185](topology/L185-basecut.md) |
+| L187 | [A fixed vertex at a tip between two graphs](topology/L187-cuspray.md) | Proof draft | [L179](topology/L179-arcflux.md), [L181](topology/L181-midarc.md), [L183](topology/L183-capchain.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

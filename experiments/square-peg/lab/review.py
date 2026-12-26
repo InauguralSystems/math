@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156, A157, A158, A159, A160, A161, A162 or A163. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156, A157, A158, A159, A160, A161, A162, A163 or A164. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -5229,8 +5229,50 @@ def endfans_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {ENDFANS[0][1]}", 11.3, "Helvetica-Bold", TEAL)
 
 
+CUSPRAYS = (("cuspray", "A fixed vertex at a tip between two graphs"),)
+
+
+def cusprays_cover(c, starts):
+    """A164. A square with both far corners between the graphs."""
+    frame(c, "A164", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Reading the count at a tip", 24, "Helvetica-Bold")
+    line(c, 66, 659, "One upper vertex stays fixed as the lower vertex moves.", 14.1, "Times-Italic", TEAL)
+    rule(c, 641)
+    c.saveState()
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(2)
+    c.bezier(76, 464, 137, 474, 99, 579, 224, 511)
+    c.bezier(224, 511, 251, 497, 270, 524, 299, 547)
+    c.bezier(76, 464, 144, 452, 114, 351, 244, 437)
+    c.bezier(244, 437, 265, 451, 279, 437, 299, 406)
+    c.setStrokeColor(RUST)
+    c.setLineWidth(1.4)
+    corners = [(224, 511), (150, 491), (170, 417), (244, 437)]
+    for a, b in zip(corners, corners[1:]+corners[:1]):
+        c.line(*a, *b)
+    c.setFillColor(INK)
+    for x, y in corners:
+        c.circle(x, y, 3, stroke=0, fill=1)
+    c.restoreState()
+    for x, y, label in [(222, 522, "V"), (134, 481, "S"), (176, 423, "Q"), (245, 418, "R")]:
+        line(c, x, y, label, 11, "Helvetica-Bold")
+    line(c, 333, 537, "On the square face", 14, "Helvetica-Bold")
+    line(c, 333, 498, "Shift both abscissae left", 12.5, "Times-Roman")
+    line(c, 333, 480, "by the vertical difference", 12.5, "Times-Roman")
+    line(c, 333, 462, "between V and R.", 12.5, "Times-Roman")
+    line(c, 333, 424, "The two graph heights at", 12.5, "Times-Roman")
+    line(c, 333, 406, "the shifted positions must", 12.5, "Times-Roman")
+    line(c, 333, 388, "then differ by even more.", 12.5, "Times-Roman")
+    rule(c, 300)
+    line(c, 66, 257, "An interval calculation", 14, "Helvetica-Bold")
+    line(c, 66, 221, "Three signed ray counts recover the same rectangle degree. The positive", 12.5, "Times-Roman")
+    line(c, 66, 201, "diagonal gives the strict increase whenever the arc value is nonzero.", 12.5, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {CUSPRAYS[0][1]}", 11.3, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False, midarcs=False, capwidths=False, capchains=False, conebands=False, basecuts=False, endfans=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False, midarcs=False, capwidths=False, capchains=False, conebands=False, basecuts=False, endfans=False, cusprays=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -5283,6 +5325,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if cusprays:
+        selection, first = CUSPRAYS, 164
+        title_text, draw_cover = "Reading the count at a tip", cusprays_cover
     if endfans:
         selection, first = ENDFANS, 163
         title_text, draw_cover = "The two ends of a rhombus test", endfans_cover
@@ -5461,6 +5506,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--cusprays", action="store_true", help="Typeset A164")
     volumes.add_argument("--endfans", action="store_true", help="Typeset A163")
     volumes.add_argument("--basecuts", action="store_true", help="Typeset A162")
     volumes.add_argument("--conebands", action="store_true", help="Typeset A161")
@@ -5501,4 +5547,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans, args.midarcs, args.capwidths, args.capchains, args.conebands, args.basecuts, args.endfans)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans, args.midarcs, args.capwidths, args.capchains, args.conebands, args.basecuts, args.endfans, args.cusprays)
