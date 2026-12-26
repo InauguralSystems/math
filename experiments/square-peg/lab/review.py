@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156, A157, A158, A159, A160, A161, A162, A163, A164 or A165. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156, A157, A158, A159, A160, A161, A162, A163, A164, A165 or A166. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -5304,8 +5304,47 @@ def cuspmeasures_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {CUSPMEASURES[0][1]}", 11.3, "Helvetica-Bold", TEAL)
 
 
+CUSPACTIONS = (("cuspaction", "A signed area barrier for two graphs"),)
+
+
+def cuspactions_cover(c, starts):
+    """A166. Close a generated path to a graph by two vertical segments."""
+    frame(c, "A166", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Area along a turning path", 24, "Helvetica-Bold")
+    line(c, 66, 659, "The path can run backwards before it reaches the chosen level.", 14, "Times-Italic", TEAL)
+    rule(c, 641)
+    c.saveState()
+    c.setLineWidth(1.8)
+    c.setStrokeColor(TEAL)
+    c.bezier(74, 535, 146, 487, 209, 594, 306, 540)
+    c.setStrokeColor(RUST)
+    c.bezier(74, 410, 163, 362, 241, 424, 189, 446)
+    c.bezier(189, 446, 126, 477, 263, 508, 306, 457)
+    c.setStrokeColor(INK)
+    c.setLineWidth(1.1)
+    c.line(74, 535, 74, 410)
+    c.line(306, 457, 306, 540)
+    for x, y, sign in [(74, 472, -1), (306, 497, 1)]:
+        c.line(x-4, y-6*sign, x, y)
+        c.line(x+4, y-6*sign, x, y)
+    c.restoreState()
+    line(c, 156, 569, "Upper graph", 11, "Helvetica-Bold", TEAL)
+    line(c, 116, 357, "Generated path", 11, "Helvetica-Bold", RUST)
+    line(c, 337, 530, "The sign of the area", 14, "Helvetica-Bold")
+    line(c, 337, 494, "Closing up the right edge", 12.2, "Times-Roman")
+    line(c, 337, 476, "gives a positive loop.", 12.2, "Times-Roman")
+    line(c, 337, 439, "The change in action equals", 12.2, "Times-Roman")
+    line(c, 337, 421, "minus the enclosed area.", 12.2, "Times-Roman")
+    rule(c, 300)
+    line(c, 66, 257, "Where to stop", 14, "Helvetica-Bold")
+    line(c, 66, 221, "A minimum of the tilted upper graph gives a strict lower bound on the", 12.5, "Times-Roman")
+    line(c, 66, 201, "terminal action, even when the product of the slope bounds is one.", 12.5, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {CUSPACTIONS[0][1]}", 11.3, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False, midarcs=False, capwidths=False, capchains=False, conebands=False, basecuts=False, endfans=False, cusprays=False, cuspmeasures=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False, midarcs=False, capwidths=False, capchains=False, conebands=False, basecuts=False, endfans=False, cusprays=False, cuspmeasures=False, cuspactions=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -5358,6 +5397,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if cuspactions:
+        selection, first = CUSPACTIONS, 166
+        title_text, draw_cover = "Area along a turning path", cuspactions_cover
     if cuspmeasures:
         selection, first = CUSPMEASURES, 165
         title_text, draw_cover = "When the area test applies", cuspmeasures_cover
@@ -5542,6 +5584,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--cuspactions", action="store_true", help="Typeset A166")
     volumes.add_argument("--cuspmeasures", action="store_true", help="Typeset A165")
     volumes.add_argument("--cusprays", action="store_true", help="Typeset A164")
     volumes.add_argument("--endfans", action="store_true", help="Typeset A163")
@@ -5584,4 +5627,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans, args.midarcs, args.capwidths, args.capchains, args.conebands, args.basecuts, args.endfans, args.cusprays, args.cuspmeasures)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans, args.midarcs, args.capwidths, args.capchains, args.conebands, args.basecuts, args.endfans, args.cusprays, args.cuspmeasures, args.cuspactions)
