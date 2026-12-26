@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121–A122. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,57 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def mixed_diagram(path):
+    """Proof draft A122. Draw one exact witness from each assignment."""
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from mixedpair import check
+    from itinerary import _at
+
+    data = loads((ROOT/"examples"/"mixedpair.json").read_text())
+    report = check(data, True)
+    p, q = [data[k]+data[k][:1] for k in ("outer", "inner")]
+    c = Canvas(str(path), pagesize=(470, 263))
+    c.setLineJoin(1)
+    for k, (name, title, paths, expected) in enumerate((
+            ("side", "Opposite sides", (p, p, q, q), 8),
+            ("diagonal", "Opposite vertices", (p, q, p, q), 2),
+            ("outer_three", "Three outer vertices", (p, p, p, q), 8),
+            ("inner_three", "Three inner vertices", (q, q, q, p), 12))):
+        panel = report[name]
+        assert panel["geometric_squares"] == expected
+        x0, y0 = 6+240*(k % 2), 166-130*(k//2)
+
+        def xy(z):
+            return x0+.108*float(z[0]), y0+.108*float(z[1])
+
+        def square(v):
+            return [_at(r, t*(len(r)-1)) for r, t in zip(paths, v["vertices"][0])]
+
+        def size(v):
+            a, b, _, _ = square(v)
+            return sum((s-t)**2 for s, t in zip(a, b))
+
+        line(c, x0, y0+78, title, 12, "Helvetica-Bold")
+        _closed_shape(c, list(map(xy, p)), "#E4ECF0", INK)
+        _closed_shape(c, list(map(xy, q)), "#DDF0ED", TEAL)
+        hit = max(panel["cells"], key=size)
+        points = list(map(xy, square(hit)))
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.6)
+        for a, b in zip(points, points[1:]+points[:1]):
+            c.line(*a, *b)
+        for pt, curve in zip(points, paths):
+            c.setFillColor(INK if curve is p else TEAL)
+            c.setStrokeColor("#FFFFFF")
+            c.setLineWidth(.7)
+            c.circle(*pt, 3.2, fill=1, stroke=1)
+        line(c, x0, y0-19, f"{expected} squares", 10, "Helvetica-Bold", TEAL)
+        line(c, x0+75, y0-19, f"Degrees    {panel['degrees']}", 9.6)
+    c.save()
+
 
 
 def third_diagram(path):
@@ -880,6 +931,33 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "mixedpair":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        mixed_diagram(work/"mixed-example.pdf")
+        body += r"""
+\subsection{7. A finite check of all four assignments}
+The same nested triangles are used in all four drawings. The dark
+vertices lie on the outer triangle and the teal vertices on the inner.
+Each picture shows one largest square in its assignment. The signed
+tables count all solutions in geometric clock order, with the two
+diagonal labelings counted separately.
+
+\noindent\includegraphics[width=\linewidth]{mixed-example.pdf}
+
+The lab example splits the base of each triangle into four edges.
+Use equal time per edge and cut at half a lap. The side windings are
+both $+1$. With $o=(460,160)$, the two exterior classes in the
+short-short side sector each give $-1$. The four exterior classes
+for three inner vertices have degrees $+1,-1,-1,+1$ in row order.
+Moving the point to $(800,200)$ changes these tables. The example
+tests the computations on a fixed pair. It cannot test the assumed
+absence of squares on the limiting Jordan curve.
+
+\begin{verbatim}
+python3 mixedpair.py examples/mixedpair.json --details
+python3 -m unittest -v test_mixedpair
+\end{verbatim}
+"""
     if name == "graphends":
         preamble = preamble.replace(r"\begin{document}", r"\linespread{0.96}\begin{document}")
         preamble = preamble.replace(r"\parskip}{5pt", r"\parskip}{3pt")
@@ -2757,7 +2835,8 @@ def phase_cover(c, starts):
 
 
 
-GRAPHENDS = (("graphends", "Stromquist’s theorem at the two ends"),)
+GRAPHENDS = (("graphends", "Stromquist’s theorem at the two ends"),
+             ("mixedpair", "Squares on two nested curves"))
 
 
 def graphends_cover(c, starts):
@@ -2768,9 +2847,9 @@ def graphends_cover(c, starts):
     data = loads((ROOT/"examples"/"graphends.json").read_text())
     result = graphends.check(data)
     assert all(result[k]["covered"] and result[k]["selected"] == 0 for k in "SD")
-    frame(c, "A121", "InauguralSystems / math     ·     For mathematical review", 1)
-    line(c, 66, 693, "Stromquist’s theorem at the two ends", 25, "Helvetica-Bold")
-    line(c, 66, 659, "One shrinking chord, two ways to exclude a contact", 17, "Times-Italic", TEAL)
+    frame(c, "A121 – A122", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Local graphs and nested curves", 25, "Helvetica-Bold")
+    line(c, 66, 659, "Stromquist’s theorem at the two ends of the chord cylinder", 17, "Times-Italic", TEAL)
     rule(c, 638)
     line(c, 66, 606, "01    /    The side at 1 - h", 14, "Helvetica-Bold")
     line(c, 324, 606, "02    /    The diagonal at h", 14, "Helvetica-Bold")
@@ -2829,7 +2908,9 @@ def graphends_cover(c, starts):
     line(c, 66, 130, "The parity contradiction uses the hypothesis that the curve has no square.", 13, "Times-Roman")
     line(c, 66, 111, "Only under that hypothesis may the two counts be transferred freely between loops.", 13,
          "Times-Roman")
-    line(c, 66, 73, f"Page {starts[0]}    /    The two lifts, the convex hull and the local graph argument", 11.3,
+    line(c, 66, 81, f"Page {starts[0]}    /    The two lifts, the convex hull and the local graph argument", 11.3,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 62, f"Page {starts[1]}    /    Twelve squares on a nested pair under square exclusion", 11.3,
          "Helvetica-Bold", TEAL)
 
 
@@ -2890,7 +2971,7 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
         title_text, draw_cover = "Area and the square angle", area_cover
     if graphends:
         selection, first = GRAPHENDS, 121
-        title_text, draw_cover = "Stromquist’s theorem at the two ends", graphends_cover
+        title_text, draw_cover = "Local graphs and nested curves", graphends_cover
     if phase:
         selection, first = PHASE, 117
         title_text, draw_cover = "A degree that needs no observer", phase_cover
@@ -2955,7 +3036,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--graphends", action="store_true", help="Typeset A121")
+    volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A122")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends)

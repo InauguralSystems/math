@@ -150,5 +150,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L142 | [Counting squares between two curves](topology/L142-levelgap.md) | Proof draft | [L104](topology/L104-route.md), [L140](topology/L140-phasevolume.md) |
 | L143 | [The order of the third corner](analysis/L143-thirdtime.md) | Proof draft | [L142](topology/L142-levelgap.md) |
 | L144 | [Stromquist’s theorem at the two ends](topology/L144-graphends.md) | Proof draft | [L104](topology/L104-route.md) |
+| L145 | [Squares on two nested curves](topology/L145-mixedpair.md) | Proof draft | [L83](topology/L83-orders.md), [L104](topology/L104-route.md), [L142](topology/L142-levelgap.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
