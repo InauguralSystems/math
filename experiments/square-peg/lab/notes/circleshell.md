@@ -140,3 +140,17 @@ the triangle inequality, enlarging the constant in (1) by two. Use a
 finite subcover to choose a common positive traversal tolerance. All
 blocks used lie in a single compact interior subinterval. The tolerance
 can shrink without bound as the scale decreases.
+
+## 5. Checking a prescribed pair
+
+Run `python3 -B circledefect.py 1/100 0 0 1/100` from the lab. The
+four rational arguments are the two components of $u$ followed by the
+two of $v$. The [checker](../circledefect.py) uses two rational
+half-angle charts, outward dyadic square-root bounds, opposite endpoint
+signs and an interval for the angular derivative excluding zero.
+The output includes a lower bound for the absolute four-clock Jacobian
+determinant. The chart and bracket can be checked again using the
+function `bracket`. The finite search can be inconclusive. It only
+certifies individual inputs on the unit circle. The [tests](../test_circledefect.py)
+include cancellation of each leading harmonic, a nearly singular
+prescribed root, exact zero and rational errors of order $10^{-90}$.
