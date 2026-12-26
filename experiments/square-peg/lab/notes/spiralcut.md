@@ -215,3 +215,5 @@ extreme values of $h,\omega$ in each term. The
 [tests](../test_spiralcut.py) include a separate expansion of the two
 normal derivatives. These computations check inequalities for the
 example. The conclusions about the cut use the continuous family.
+
+[Keeping the branch while removing every square from the arms](spiralphase.md)
