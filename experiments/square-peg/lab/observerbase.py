@@ -19,13 +19,13 @@ def _scale(c, v):
     return c*v[0], c*v[1]
 
 
-def _cells(poly):
+def _cells(poly, wrap=False):
     """Eliminate the base clocks at reciprocal aspect X in four ordered edges."""
     n = len(poly)-1
     edges = [sub(b, a) for a, b in pairwise(poly)]
     for i in range(n):
-        for j, k, l in combinations_with_replacement(range(i, i+n), 3):
-            if i == k or j == l:
+        for j, k, l in combinations_with_replacement(range(i, i+n+int(wrap)), 3):
+            if i == k or j == l or (l == i+n and (j == i or k == l)):
                 continue  # No three rectangle vertices are collinear.
             ix = [t % n for t in (i, j, k, l)]
             v, s, q, r = [poly[t] for t in ix]
@@ -90,7 +90,7 @@ def _good(poly, ids, pts, scale, sign):
     return True
 
 
-def _hits(poly, cells, observer=None, area=None):
+def _hits(poly, cells, observer=None, area=None, angle=None, classify=None):
     n = len(poly)-1
     for ids, pts, clocks, den, v, r in cells:
         w = sub(r, v)
@@ -99,7 +99,10 @@ def _hits(poly, cells, observer=None, area=None):
         else:
             o = _scale(den, observer)
             first, second = sub(v, o), sub(r, o)
-            equation = cross(first, second)
+            # Phase from R to V, in coordinates relative to the requested ray.
+            ray = (-1, 0) if angle is None else angle
+            phase = dot(second, first), cross(second, first)
+            equation = cross(ray, phase)
         if not equation:
             raise Irregular("incident along a full cell")
         for cut in cuts(equation):
@@ -107,7 +110,7 @@ def _hits(poly, cells, observer=None, area=None):
             sd = sign(den)
             if not sd or sign(dot(w, w)) <= 0:
                 continue
-            if observer is not None and sign(dot(first, second)) >= 0:
+            if observer is not None and sign(dot(ray, phase)) <= 0:
                 continue
             scale = X*den
             if observer is None:
@@ -119,6 +122,8 @@ def _hits(poly, cells, observer=None, area=None):
             if any(ids[j] == ids[j+1] and sign(clocks[j+1]-clocks[j])*sd <= 0
                    for j in range(3)):
                 continue
+            if ids[-1] == ids[0]+n and sd*sign(clocks[3]-clocks[0]) >= 0:
+                continue
             if any(not sign(z) or not sign(scale-z) for z in clocks):
                 raise Irregular("rectangle at a vertex")
             if not _good(poly, ids, pts, scale, sign):
@@ -128,9 +133,10 @@ def _hits(poly, cells, observer=None, area=None):
                 raise Irregular("multiple selected root")
             if observer is None:
                 orientation = -orientation
+            extra = {} if classify is None else classify(ids, pts, scale, sign)
             while cut.lo == 0 or cut.hi == 1 or cut.hi-cut.lo > F(1, 10000):
                 cut.refine()
-            yield dict(edges=[i % n for i in ids], sign=orientation,
+            yield dict(edges=[i % n for i in ids], sign=orientation, **extra,
                        reciprocal_aspect=dict(coefficients=list(equation),
                                               interval=(cut.lo, cut.hi)))
 

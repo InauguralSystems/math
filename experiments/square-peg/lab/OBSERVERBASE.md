@@ -4,7 +4,7 @@ Status: Proof draft
 
 Run `python3 observerbase.py examples/observerbase.json --details` in this directory. Use `python3 -m unittest test_observerbase` for the regression tests. Only the standard library is required.
 
-Supply a positive simple polygon, an array `observers` of strictly interior points and an optional array `areas` as in [A152](FOURGOOD.md). Use integers or quoted rational numbers. The clock assigns one unit to each edge. The program compares two direct rectangle computations with separate predictions from the rational square enumeration in `fourgood.py`. See [A153](notes/observerbase.md) for the degree conventions.
+Supply a positive simple polygon, an array `observers` of strictly interior points and a nonempty array `areas` as in [A152](FOURGOOD.md). Use integers or quoted rational numbers. The clock assigns one unit to each edge. The program compares two direct rectangle computations with separate predictions from the rational square enumeration in `fourgood.py`. See [A153](notes/observerbase.md) for the degree conventions.
 
 ## Four edges and one real root
 
