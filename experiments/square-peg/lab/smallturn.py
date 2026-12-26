@@ -65,7 +65,8 @@ def _det(edges, z):
     return dot(b, jz)*cross(a, c) - dot(c, sub(jz, z))*cross(a, b)
 
 
-def _hits(poly, o, length):
+def _triangles(poly, length, include_interior=False):
+    """Regular fixed-side triangles with sign for (-delta(X),delta(Y),delta(H))."""
     edges = [sub(v, u) for u, v in pairwise(poly)]
     zero = (0, 0)
     for i, j, k in product(range(len(edges)), repeat=3):
@@ -93,7 +94,7 @@ def _hits(poly, o, length):
             status = _loc(poly, r)
             if not status:
                 raise Irregular("square at prescribed length")
-            if status > 0:
+            if status > 0 and not include_interior:
                 continue
             if not all(0 < t < 1 for t in uvw):
                 raise Irregular("vertex incidence")
@@ -101,16 +102,21 @@ def _hits(poly, o, length):
             if not det:
                 raise Irregular("zero determinant")
             times = [q+t for q, t in zip((i, j, k), uvw)]
-            if o is None:
-                n = None
-                label, c = direct_winding(_arc(poly, times[1], times[2]), r), _defect(poly, *times, None)
-            else:
-                n, label, c = _reading(poly, o, times, x, r)
-            local, other = _short_turn(poly, times, x, r)
-            if local is not None and other-local != label-c:
-                raise ArithmeticError("short arc and angle labels disagree")
-            yield dict(times=times, sign=1 if det > 0 else -1, N=n, short=local, j=label, c=c,
-                       X=x, Y=y, H=h, R=r)
+            yield times, (x, y, h, r), status, (1 if det > 0 else -1)
+
+
+def _hits(poly, o, length):
+    for times, (x, y, h, r), _, sign in _triangles(poly, length):
+        if o is None:
+            n = None
+            label, c = direct_winding(_arc(poly, times[1], times[2]), r), _defect(poly, *times, None)
+        else:
+            n, label, c = _reading(poly, o, times, x, r)
+        local, other = _short_turn(poly, times, x, r)
+        if local is not None and other-local != label-c:
+            raise ArithmeticError("short arc and angle labels disagree")
+        yield dict(times=times, sign=sign, N=n, short=local, j=label, c=c,
+                   X=x, Y=y, H=h, R=r)
 
 
 def _clearance_squared(poly, o):

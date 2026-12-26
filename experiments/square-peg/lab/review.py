@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124 or A125. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124 or A125–A126. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,55 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def type_diagram(path):
+    """A126. Draw an enumerated larger square in each of the three type orbits."""
+    from fractions import Fraction as F
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from typetable import _angles, _orbit
+    from search import search
+
+    data = loads((ROOT/"examples"/"typetable.json").read_text())
+    poly = [tuple(map(F, z)) for z in data["polygon"]]
+    n = len(poly)
+    groups = {}
+    for row in search(data)["squares"]:
+        size = F(row["side_squared"])
+        if size <= data["length"]**2:
+            continue
+        z = [(e+F(t)) % n for e, t in zip(row["segments"], row["parameters"])]
+        key = _angles(poly+poly[:1], None, tuple(z[j] for j in (0, 3, 1, 2)))
+        square = [tuple(map(F, row["vertices"][k])) for k in "XWYZ"]
+        groups.setdefault(min(_orbit(key)), []).append((size, square))
+    ordered = sorted(groups, key=lambda k: -len(groups[k]))
+    assert [len(groups[k]) for k in ordered] == [7, 4, 1]
+    c = Canvas(str(path), pagesize=(468, 294))
+    c.setLineJoin(1)
+    for i, key in enumerate(ordered):
+        x = 78+156*i
+        count = len(groups[key])
+        color = TEAL if count % 2 else INK
+        size, square = max(groups[key])
+        left = x-65
+        line(c, left, 276, f"{count} larger square"+("s" if count > 1 else ""),
+             12.5, "Helvetica-Bold", color)
+        line(c, left, 259, ("Odd, symmetric", "Even, noncyclic", "Odd, noncyclic")[i],
+             11.1, "Helvetica", color)
+        for shape, ink, width in ((poly, INK, 1.1), (square, RUST, 1.7)):
+            c.setLineWidth(width)
+            c.setStrokeColor(ink)
+            pts = [(x+(float(u)-439)*.252, 30+(float(v)-38)*.252) for u, v in shape]
+            for a, b in zip(pts, pts[1:]+pts[:1]):
+                c.line(*a, *b)
+            if shape == square:
+                c.setFillColor(RUST)
+                for a, b in pts:
+                    c.circle(a, b, 2.15, stroke=0, fill=1)
+        line(c, left, 8, f"Side length   {float(size)**.5:.2f}", 10.8, "Helvetica", RUST)
+    c.save()
+
 
 
 def sharp_diagram(path):
@@ -1030,6 +1079,20 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "typetable":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        type_diagram(work/"type-orbits.pdf")
+        body = body.replace(r"\subsection{7. An exact", r"\clearpage\subsection{7. An exact")
+        body += r"""
+\subsection{What cancels at this length?}
+The twelve larger squares fall in three orbits of angular types.
+The largest square in each group is drawn below. The seven in the first group
+all have type $T_0$. In the middle group the representative with bits $0011$
+has $\alpha=(-1,0,0,0)$ and $\beta=(0,0,0,0)$. The lone square in the last group
+gives the signed entry above. Side lengths in the drawing are rounded.
+
+\noindent\includegraphics[width=\linewidth]{type-orbits.pdf}
+"""
     if name == "sharparc":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         sharp_diagram(work/"sharp-example.pdf")
@@ -3069,7 +3132,8 @@ def graphends_cover(c, starts):
         line(c, 66, 116-18*j, f"Page {starts[j]}    /    {description}", 11.3, "Helvetica-Bold", TEAL)
 
 
-EXACT = (("exactleg", "Prescribing the base and the longer leg"),)
+EXACT = (("exactleg", "Prescribing the base and the longer leg"),
+         ("typetable", "Recovering all angular types at one length"))
 
 
 def exact_cover(c, starts):
@@ -3078,8 +3142,8 @@ def exact_cover(c, starts):
     import exactleg
 
     examples = loads((ROOT/"examples"/"exactleg.json").read_text())
-    frame(c, "A125", "InauguralSystems / math     ·     For mathematical review", 1)
-    line(c, 66, 693, "Three points at exact lengths", 26, "Helvetica-Bold")
+    frame(c, "A125 – A126", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Triangles at one side length", 26, "Helvetica-Bold")
     line(c, 66, 659, "Where does the short arc meet the extended diagonal?", 17, "Times-Italic", TEAL)
     rule(c, 640)
     c.setLineJoin(1)
@@ -3192,7 +3256,7 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
         title_text, draw_cover = "Area and the square angle", area_cover
     if exact:
         selection, first = EXACT, 125
-        title_text, draw_cover = "Three points at exact lengths", exact_cover
+        title_text, draw_cover = "Triangles at one side length", exact_cover
     if graphends:
         selection, first = GRAPHENDS, 121
         title_text, draw_cover = "Local graphs and nested curves", graphends_cover
@@ -3260,7 +3324,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--exact", action="store_true", help="Typeset A125")
+    volumes.add_argument("--exact", action="store_true", help="Typeset A125–A126")
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
