@@ -160,5 +160,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L152 | [Equal chords on the original curve](topology/L152-chordrise.md) | Proof draft | [L142](topology/L142-levelgap.md), [L150](topology/L150-quartercut.md) |
 | L153 | [Holding the first corner fixed](topology/L153-clockbridge.md) | Proof draft | [L142](topology/L142-levelgap.md), [L152](topology/L152-chordrise.md) |
 | L154 | [Joining the inside and outside contacts](topology/L154-mixedpath.md) | Proof draft | [L104](topology/L104-route.md), [L133](topology/L133-splitpole.md), [L149](topology/L149-typetable.md), [L150](topology/L150-quartercut.md), [L151](topology/L151-sideloops.md) |
+| L155 | [Recovering both signed counts from outside](topology/L155-reflection.md) | Proof draft | [L104](topology/L104-route.md), [L133](topology/L133-splitpole.md), [L151](topology/L151-sideloops.md), [L154](topology/L154-mixedpath.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130 or A131. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131 or A132. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3536,8 +3536,53 @@ def mixedpaths_cover(c, starts):
 
 
 
+REFLECTIONS = (("reflection", "Recovering both signed counts from outside"),)
+
+
+def reflections_cover(c, starts):
+    """A132. First moments in a formal example, without a polygon assumption."""
+    import json
+    from reflection import project
+
+    data = json.loads((ROOT/"examples"/"reflection.json").read_text())
+    result = project({(tuple(a), tuple(b)): n for a, b, n in data["formal"]})
+    frame(c, "A132", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "What the second end recovers", 25, "Helvetica-Bold")
+    line(c, 66, 661, "Signed exterior counts at the pole pair (–1, 0).",
+         16.2, "Times-Italic", TEAL)
+    rule(c, 641)
+    for key, title, y in (("short", "Short forward gap", 538),
+                          ("long", "Long forward gap", 347)):
+        line(c, 66, y+66, title, 15, "Helvetica-Bold")
+        values = {m: n for m, h, j, n in result[key] if (h, j) == (-1, 0)}
+        moment = sum(m*n for m, n in values.items())
+        line(c, 375, y+66, f"First moment    {moment}", 12.4, "Helvetica-Bold", TEAL)
+        c.setStrokeColor("#91B8B6")
+        c.setLineWidth(1)
+        c.line(92, y, 493, y)
+        for m in range(3):
+            x = 150+140*m
+            n = values.get(m, 0)
+            color = RUST if n < 0 else TEAL if n else INK
+            c.setFillColor(color)
+            if n:
+                c.rect(x-21, y, 42, 20*n, stroke=0, fill=1)
+                line(c, x-7, y+20*n+(-15 if n < 0 else 7), f"{n:+}", 12.5, "Helvetica-Bold", color)
+            else:
+                c.circle(x, y, 3, fill=1, stroke=0)
+                line(c, x-3, y+10, "0", 12, "Helvetica", INK)
+            line(c, x-15, y-76, f"m = {m}", 12.5, "Times-Italic")
+    rule(c, 244)
+    line(c, 66, 213, "Formal example", 13.5, "Helvetica-Bold", TEAL)
+    line(c, 66, 188, "The same two side entries cancel at the short gap. At the long gap", 14, "Times-Roman")
+    line(c, 66, 168, "their opposite signs occur at different indices, revealing the count.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {REFLECTIONS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3590,6 +3635,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if reflections:
+        selection, first = REFLECTIONS, 132
+        title_text, draw_cover = "What the second end recovers", reflections_cover
     if mixedpaths:
         selection, first = MIXEDPATHS, 131
         title_text, draw_cover = "Two ends of one diagonal path", mixedpaths_cover
@@ -3672,6 +3720,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--reflections", action="store_true", help="Typeset A132")
     volumes.add_argument("--mixedpaths", action="store_true", help="Typeset A131")
     volumes.add_argument("--clocks", action="store_true", help="Typeset A130")
     volumes.add_argument("--chords", action="store_true", help="Typeset A129")
@@ -3680,4 +3729,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections)
