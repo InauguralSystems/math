@@ -133,3 +133,135 @@ $$
           (l+D-\min_{\mathcal Y}\phi+3/8,\ h-D-\max_{\mathcal Y}\phi-3/8).
 $$
 Its length exceeds $2nL$.
+
+## 5. Matching the angles on one connected set
+
+For each $s\in\mathcal Y$ take ordered target levels $A\le t_1\le\cdots\le t_{2n}\le C$, independent middle times $q_j\in[q_-,q_+]$ and ordered inner times $0\le w_1\le\cdots\le w_n\le T(C)$. Set
+$$
+ y=r(s),\quad x_i=r(w_i),\quad u_i=t_{2i-1},\quad v_i=t_{2i},
+ \quad S_i=u_i+v_i-y .
+$$
+Label $(a_i,b_i)=(u_i,v_i)$ for odd $i$, reversing the labels for even $i$. With $X_i=z(w_i)$ and $Y=z(s)$ form $Z_i,W_i=(X_i+Y\pm i(Y-X_i))/2$. Since $x_i\le C<y$, their phases relative to $Y$ have continuous lifts in $(-3/8,3/8)$ even at $X_i=0$. Assign these phases to the targets labeled $a_i,b_i$ respectively, obtaining $p_j$.
+
+Write $G_j=\sigma(\phi(q_j)-\phi(s)-p_j-n_j)$. On the product of the three domains use the continuous map
+$$
+ t\mapsto\Pi(t-G),\qquad
+ q_j\mapsto[q_j+t_j-r(q_j)]_{[q_-,q_+]},\qquad
+ w\mapsto\Pi\big(w+(S_i-x_i)_i\big),
+$$
+where brackets clamp and $\Pi$ projects to the corresponding closed ordered simplex.
+
+**At a fixed point** $r(q_j)=t_j$, even at the ends. We may now compare angles at equal levels. At $t_1=A$ we have $G_1<0$, at $t_{2n}=C$ we have $G_{2n}>0$, and at $t_j=t_{j+1}$ we have $G_{j+1}-G_j\le D+3/4-L<0$.
+
+Projection gives $\langle G,t'-t\rangle\ge0$ for all admissible $t'$. In an interior block of equal targets the first may decrease and the last increase, forcing the first residual nonpositive and the last nonnegative. Strict decrease excludes a tie. At the lower end increase the last target of its block, and at the upper end decrease the first, contradicting the endpoint signs. Thus $G=0$ with strict ordering. The $S_i$ now increase strictly and $S_n<C$. In an interior block of equal $w_i$, projection forces the first $S_i-x_i$ nonnegative and the last nonpositive, again excluding ties. The upper end is impossible, and a block at zero has all $S_i\le0$. Hence $x_i=\max(0,S_i)$.
+
+**Continuation.** The compact fixed set has a connected component meeting both ends of $\mathcal Y$. Otherwise, since components in a compact metric space are intersections of clopen neighborhoods, a finite clopen separation puts the two end sets in disjoint compact parts. Adjoin to the map a clamped update of $s$ by a continuous scalar positive on the first part and negative on the second. Brouwer gives a joint fixed point, impossible at either end or in the interior.
+
+## 6. Counting passages by matching inner times
+
+On this component $\Delta_i=2\operatorname{Im}(\overline Y X_i)-a_i+b_i$ never vanishes. At $x_i=0$ use strict ordering. Otherwise vanishing gives the required squared radii of $Z_i,W_i$ since $x_i+y=a_i+b_i$, and $G=0$ gives their angles. This would give a square. At the far end all $x_i=0$, so $\Delta_i$ is positive for odd $i$ and negative for even $i$ throughout.
+
+Let $s_*$ be the first time on $\mathcal Y$ with $r=1.5$. Restrict to a compact connected subset $E$ spanning $[s_0,s_*]$ inside this slab. Otherwise a clopen separation of the intersection as in §5 gives a nonempty clopen part of the original component missing $s_*$. On $E$, $1/2\le x_i<C$ and both $w_i,x_i$ increase strictly with $i$. Put $e_i=v_i-u_i$. The signs of $\Delta_i$ imply
+$$
+ m_i-e_i\le F_i:=\phi(w_i)-\phi(s)\le m_i+1/2+e_i,\qquad
+ x_j-x_i=e_i+2(u_j-v_i)+e_j>e_i+e_j\quad(i<j).
+$$
+Here $m_i$ is integral for odd $i$ and half-integral with fractional part $1/2$ for even $i$. Indeed the sine condition enlarges the indicated half-turns at each end by $\arcsin(e_i/(2\sqrt{x_i y}))/(2\pi)<e_i$. Enlargements by $d$ are disjoint for a fixed sign, so the indices are constant on $E$.
+
+Write $\alpha_i=\min_E w_i$ and $J_i=[\alpha_i,\alpha_{i+1})$. For $i<j$, while $w_i(P_0)\ge\alpha_j$ at a state $P_0$, choose $P_1$ with $w_j(P_1)=w_i(P_0)$ by connectedness. Iterate. At each match $x_j$ drops by $x_j-x_i$ at the old state, uniformly positive by compactness. The terminal $w_i$ belongs to $[\alpha_i,\alpha_j)$.
+
+Take $j=i+1$. Starting at $s_*$ shows that $J_i$ contains a level at most $0.5+2d$. If it also reaches $0.9$ it contains a full passage. Otherwise $m_j\ge m_i+1/2$. Indeed the reverse inequality $m_i\ge m_j+1/2$ would allow matches from $s_0$ losing at most $e_i(P_0)+e_j(P_1)$ in outer angle per step, by equality of the inner times. Their sum is at most the total drop of $x_j$ plus $d<0.02$ by telescoping, hence less than one. Yet terminal $x_i<0.9$ implies $y>1.1$, costing at least four turns.
+
+Group $J_i,J_{i+1}$ for odd $i\le n-2$. If neither already contains a passage, $m_{i+2}\ge m_i+1$. Match $i$ to $i+2$ starting separately at $y=1.10,1.40$. Each step lowers the outer angle by at least $0.48$ and $x_i$ by at most $2d$. In at most $3P$ steps the level loses at most $6dP\le0.006$. The two terminal levels are at least $0.894$ and at most $0.62$, respectively. Each group therefore contains a passage. There are $Q+1$ disjoint groups, contradicting the definition of $Q$. This proves (4) and hence (3).
+
+## 7. Summing the first-hit oscillations
+
+Return to the original units. Take $u_j=u_0(1.005)^{-j}$, $j\ge0$, with $0<u_0<1/8$. Put $D_j=B(u_j/2)$, $Q_j=Q(u_j)$, $N_j=10+\lceil\log_2(1/u_j)\rceil$ and $U_j=\operatorname{osc}_{[u_j,u_{j-1}]}g$ for $j\ge1$. We need
+$$
+             \sum_{j\ge1}u_j U_j<\infty,\qquad vB(v)\to0,
+             \qquad r\text{ of bounded variation}.              \tag{5}
+$$
+
+**The power hypothesis.** Here $D_j=O(u_j^{-a})$, so in (3) both terms without $Q_j$ are summable after multiplication by $u_j$. Trim each passage to stay inside $[0.65u_j,0.85u_j]$. Its cost in variation of $r^{1-a}$ is at least
+$$
+                 (0.85^{1-a}-0.65^{1-a})u_j^{1-a}.
+$$
+Split the indices into finitely many residue classes with bands disjoint within each class. In a class all trimmed time intervals have disjoint interiors, so the variation assumption gives $\sum_j u_j^{1-a}Q_j<\infty$. This proves the sum in (5). The endpoint bound follows from $a<1$, and $r$ is a Lipschitz function of $r^{1-a}$ on $[0,1]$.
+
+**One turn between consecutive visits.** For any two consecutive visits to a positive level, let $d$ be their signed lift difference. Distinct endpoints imply $d\notin\mathbb Z$. Close the intervening arc in each of the two ways along the circle. Both closures are Jordan since the open arc misses that circle. Their winding numbers about zero are $\lfloor d\rfloor$ and $\lceil d\rceil$. Both have magnitude at most one. Thus $|d|<1$.
+
+**The visit hypothesis.** Write $M$ for the decreasing majorant, allowing equality. Then $B(u)\le M(u)$ by adding consecutive differences. Every passage visits its middle level, so $Q_j\le M(0.75u_j)$. Also $vM(v)^2\le\int_0^v M^2$, giving $D_j=O(u_j^{-1/2})$ and the endpoint bound. The passage term in (3), with its weight, is at most a constant times $u_j(1+M(u_j/2))^2$. Sum by integrating $(1+M)^2$ over the disjoint intervals $[u_{j+1}/2,u_j/2]$. Finally each partition variation of $r$ is the integral of the number of partition edges straddling a level, bounded by $\int_0^1 M$. This proves (5).
+
+**First hits.** On $[u_j,u_{j-1}]$ we have $|g(v)|\le|g(u_0)|+\sum_{i=1}^j U_i$. These bounds are summable with weights $u_j$ since $\sum_{j\ge i}u_j=O(u_i)$. Thus $g\in L^1$, $vg(v)\to0$, and comparison at equal radii gives $r(t)\phi(t)\to0$.
+
+## 8. Pairing crossings in the area integral
+
+Once $g\in L^1(0,1)$ and $r$ has bounded variation, the improper integral exists and
+$$
+ \left|\int_0^t\phi\,dr-\int_0^{r(t)}g(v)\,dv\right|
+     \le\frac{\operatorname{Var}_{[0,t]}r-r(t)}2.               \tag{6}
+$$
+This step uses simplicity of the arc. It requires no square exclusion or quantitative bound on the number of returns.
+
+<!-- pairing-diagram -->
+
+**Counting levels.** On any fixed time interval, almost every level has finitely many visits, all strict crossings. To see this, use nested finite partitions of vanishing mesh. Omit their endpoint levels and local extremum values. The latter form a countable set by taking extrema on intervals with rational endpoints. The counts of straddling partition edges increase to the number of visits. Indeed any finite set of visits has disjoint neighborhoods each containing mesh values on both sides. Integrating the counts gives the partition variations, which tend to total variation. This proves the assertion and identifies the integral of the visit count.
+
+On compact positive time intervals, $\int\phi\,dr$ equals the level integral of the sum of crossing angles signed by direction. Apply left-endpoint Stieltjes sums on the same partitions. Their signed straddling sums converge almost everywhere and are bounded by the visit count times $\sup|\phi|$.
+
+**Pairing.** On $[0,t]$ form the signed level sum directly. It is measurable by taking compact lower time cutoffs tending to zero. Each positive level eventually has all its visits included. The signs alternate starting with $+1$. For odd counts leave the first hit unpaired, exactly when $v<r(t)$ up to null sets. Pair all remaining visits consecutively. Each pair costs less than one turn by §7. The integral of the number of pairs is the right side of (6).
+
+The signed sum is therefore integrable. Its integral $P(t)$ satisfies (6) in place of $\int_0^t\phi\,dr$ and tends to zero by continuity of the variation function. Subtracting prefixes gives $P(t)-P(s)=\int_s^t\phi\,dr$ for $s>0$. This proves (6) including the improper limit.
+
+## 9. From the primitive to a square
+
+Write $z=x+iy$. By §§7–8 the function
+$$
+       \mathcal P(t)=\frac{x(t)y(t)}2
+                 -\pi\left(r(t)\phi(t)-\int_0^t\phi\,dr\right)
+$$
+extends continuously by $\mathcal P(0)=0$. We explain why it is a Liouville primitive. All numbered results in this section are from Asano and Ike [1].
+
+**Away from the endpoint.** Divide any compact positive time interval into finitely many closed pieces on which the lift stays in an open strip of width less than one turn. On each piece $(r,\phi)$ is a Jordan arc with first coordinate of bounded variation. Proposition 3.7 supplies $C^1$ embeddings converging uniformly to it with primitives converging uniformly to the Stieltjes integral $\int\phi\,dr$.
+
+Their images under the polar map $(v,\theta)\mapsto\sqrt v\,e^{2\pi i\theta}$ are still embeddings for sufficiently late approximations. The compact image stays inside a chart with $v>0$. On the approximations direct differentiation gives
+$$
+                  y\,dx=d(xy/2-\pi r\phi)+\pi\phi\,dr.
+$$
+Consequently the normalized primitives converge uniformly to differences of $\mathcal P$. Proposition 2.6 concatenates the pieces.
+
+**At the endpoint.** For $0<\epsilon<|z(1)|$ take the last hit $t_\epsilon$ of ordinary radius $\epsilon$. Replace the prefix up to that time by the straight segment from zero to $z(t_\epsilon)$. The rest stays strictly outside the disk except at the join. Each truncated arc is therefore a regular Jordan arc by the same concatenation result.
+
+Injectivity and compactness give $t_\epsilon\to0$. The arcs converge uniformly. The straight part contributes at most $\epsilon^2$ to its primitive in absolute value. On the retained part the only change to $\mathcal P$ is a constant tending to zero. Continuity at zero now gives uniform convergence of the primitives on the full interval. Lemma 2.1 yields Liouville regularity of the original arc.
+
+**Closing the curve.** Regularity is unchanged by reversing the parametrization (Lemma 2.3), translating or rescaling. If the closed curve in the main theorem had no square, every constituent arm would meet the square exclusion hypothesis. All pieces would then be Liouville regular. Proposition 2.7 and Corollary 2.8 give a rectangle in every prescribed similarity class, in particular a square. This proves the main theorem.
+
+## 10. Trading angular spread against passages (L233)
+
+Retain the notation of the theorem. Define $B_+(u)$ just like $B(u)$ but compare visits at a level $v\ge u$ only up to $T(4v)$, dropping the time cutoff if $4v>1$. In original units $Q(u)$ counts full passages across $[0.65u,0.85u]$ up to $T(1.01u)$.
+
+**Extension.** Suppose $r$ has bounded variation and $vB(v)\to0$. A square-free arm is Liouville regular if
+$$
+ B_+(u)=O(u^{-a}),\qquad Q(u)=O(u^{-b}),\qquad
+                    a,b\ge0,\quad a+b<1.
+$$
+The same closed-curve conclusion follows. With the global spread $B$ in the power bound the endpoint condition is automatic.
+
+More generally set $D_j=B_+(u_j/2)$ in §7. It suffices that
+$$
+                \sum_{j\ge1}u_j(1+D_j)(N_j^{3/2}+Q_j)<\infty.   \tag{7}
+$$
+
+**Why the cutoff works.** In §§1–3 each comparison between first hits and a crossing is on a band of endpoint ratio at most four. The iteration itself uses (1) directly on crossings. In §§4–5 the middle and outer comparisons are at levels at least $pu$ before $T(2p(1+d)u)$, including limits of first hits within these bands. In §6 matching uses identical inner times. Thus $B_+(u/2)$ suffices throughout (3).
+
+Condition (7) gives $D_j=O(1/u_j)$, as required for §3. Since $\sum_j u_j N_j^{5/2}<\infty$, (3) gives (5). The global endpoint hypothesis covers late returns when comparing $\phi$ with $g$. Sections 8–9 now apply. The power condition implies (7) by geometric summation.
+
+For instance, [an arm with many short reversals](../../experiments/square-peg/lab/notes/signedcoarea.md#6-a-strict-difference-in-the-hypotheses) has $B(u)=O(u^{-1/2})$ and at most one full passage per band, yet fails both hypotheses in the main theorem. This extension still needs control of the product in (7).
+
+### References
+
+[1] Tomohiro Asano and Yuichi Ike. [Liouville Regular Jordan Curves](https://arxiv.org/pdf/2609.11598v3). Definition 1.5, Lemmas 2.1 and 2.3, Propositions 2.6, 2.7 and 3.7, Corollary 2.8.
+
+[2] Tomohiro Asano and Yuichi Ike. [The Rectifiable Rectangular Peg Problem](https://arxiv.org/pdf/2412.21057v5). Theorem 1.3. See also [1], Remark 1.3.
+
+For background on single-visit arms see [Jandhyala, Proposition 1.12](https://hexagonmath.org/pdf/2612.02851v1). The [radial checks](../../experiments/square-peg/lab/RADIAL.md) cover finite examples.
