@@ -189,5 +189,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L181 | [The two far vertices give the same arc integer](topology/L181-midarc.md) | Proof draft | [L178](topology/L178-contactlift.md), [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md) |
 | L182 | [Width forced on a single arc between disk contacts](topology/L182-capwidth.md) | Proof draft | [L178](topology/L178-contactlift.md), [L181](topology/L181-midarc.md) |
 | L183 | [Nested odd arcs at every small radius](topology/L183-capchain.md) | Proof draft | [L178](topology/L178-contactlift.md), [L181](topology/L181-midarc.md), [L182](topology/L182-capwidth.md) |
+| L184 | [Two narrow cones on a finite range of scales](topology/L184-coneband.md) | Proof draft | [L174](topology/L174-sidefan.md), [L179](topology/L179-arcflux.md), [L181](topology/L181-midarc.md), [L182](topology/L182-capwidth.md), [L183](topology/L183-capchain.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
