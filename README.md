@@ -8,7 +8,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 [Read the problem map](conjectures/square-peg/README.md) · [Browse the 237 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
-The [current research route](conjectures/square-peg/README.md#the-next-target-is-the-phase-at-the-missing-corner) tests the signed areas of three corners on the curve against a path for the fourth. The [registered comparison](experiments/square-peg/lab/COLLARPHASE.md) records a failed prediction and the additional triples that explain it.
+The [current proof drafts](conjectures/square-peg/README.md#follow-rectangles-across-a-fixed-interval-of-diameters) ask what a square-free curve would have to contain at small diameters. [L236](lemmas/analysis/L236-realdiam.md) predicts a positive measure of genuine rectangle diameters in every small interval. [L237](lemmas/analysis/L237-angleinterval.md) gives two ways the diameters and angles can occur together. The [equal-action test](experiments/square-peg/lab/ACTIONCROSS.md) explains why a continuous action can still switch between different rectangles.
 
 A useful place to begin is the [tracking experiment](experiments/square-peg/tracking/README.md). Following four boundary positions found a square just 1.80% as large as the biggest one on the same polygon. An argument about the square we happen to follow can miss what the curve still contains.
 
