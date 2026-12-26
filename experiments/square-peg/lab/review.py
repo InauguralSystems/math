@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134 or A135. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135 or A136. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3767,8 +3767,73 @@ def lids_cover(c, starts):
 
 
 
+ARCHULLS = (("archull", "A cyclic square from the hulls of forward arcs"),)
+
+
+def archulls_cover(c, starts):
+    """A136. Show the marked pieces and a certified square on the input polygon."""
+    import json
+    from fractions import Fraction
+    from archull import check
+    from search import search
+
+    data = json.loads((ROOT/"examples"/"archull.json").read_text())
+    poly = data["polygon"]
+    result = check(data)
+    row, = [r for r in search(data)["squares"] if Fraction(r["side_squared"]) == Fraction(21, 8)**2]
+    pts = [[float(Fraction(v)) for v in row["vertices"][k]] for k in "ZXWY"]
+    frame(c, "A136", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "A square across marked pieces", 25, "Helvetica-Bold")
+    line(c, 66, 659, "Eight marks on an octagon with a folded lower arc.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+
+    def xy(pt):
+        return 306+22.4*pt[0], 529+22.4*pt[1]
+
+    def shape(points, fill, stroke):
+        path = c.beginPath()
+        path.moveTo(*xy(points[0]))
+        for z in points[1:]:
+            path.lineTo(*xy(z))
+        path.close()
+        c.setStrokeColor(stroke)
+        c.setFillColor(fill)
+        c.drawPath(path, fill=1, stroke=1)
+
+    c.setLineWidth(1.8)
+    shape(poly, "#EDF2F5", INK)
+    c.setLineWidth(2.8)
+    shape(pts, "#BCE6DF", TEAL)
+    c.setStrokeColor(RUST)
+    for a, b in zip(poly[:4], poly[1:5]):
+        c.line(*xy(a), *xy(b))
+    for i in data["marks"]:
+        x, y = xy(poly[i])
+        c.setFillColor(INK)
+        c.circle(x, y, 4, stroke=0, fill=1)
+    for pt in pts:
+        c.setFillColor(TEAL)
+        c.circle(*xy(pt), 3.7, stroke=0, fill=1)
+    line(c, 100, 458, "A", 13, "Helvetica-Bold")
+    line(c, 504, 458, "B", 13, "Helvetica-Bold")
+    line(c, 84, 402, "The red arc from A to B is a single piece. The square has two", 14, "Times-Roman")
+    line(c, 84, 380, "vertices there and two on the opposite horizontal piece.", 14, "Times-Roman")
+    rule(c, 350)
+    for x, name, value in [(70, "Moving edges", result["edges"]), (235, "Sign intervals", result["intervals"]),
+                           (410, "Square side", "21 / 8")]:
+        line(c, x, 319, name, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 287, str(value), 21, "Helvetica-Bold", INK)
+    rule(c, 258)
+    line(c, 66, 221, "The arc test", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 193, "At every step one of the two added corners stays out of the open", 14, "Times-Roman")
+    line(c, 66, 172, "interior of the current arc hull. A separate search finds this square.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {ARCHULLS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3821,6 +3886,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if archulls:
+        selection, first = ARCHULLS, 136
+        title_text, draw_cover = "A square across marked pieces", archulls_cover
     if lids:
         selection, first = LIDS, 135
         title_text, draw_cover = "Why strict inequalities matter", lids_cover
@@ -3915,6 +3983,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--archulls", action="store_true", help="Typeset A136")
     volumes.add_argument("--lids", action="store_true", help="Typeset A135")
     volumes.add_argument("--pockets", action="store_true", help="Typeset A134")
     volumes.add_argument("--clocktraps", action="store_true", help="Typeset A133")
@@ -3927,4 +3996,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls)

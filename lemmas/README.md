@@ -164,5 +164,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L156 | [Making the observer a fourth boundary point](topology/L156-clocktrap.md) | Proof draft | [L104](topology/L104-route.md), [L134](topology/L134-sight.md) |
 | L157 | [Counting squares from one exterior pocket](topology/L157-pocket.md) | Proof draft | [L104](topology/L104-route.md), [L108](geometry/L108-faces.md) |
 | L158 | [Including both ends of the hull chord](topology/L158-lid.md) | Proof draft | [L157](topology/L157-pocket.md) |
+| L159 | [A cyclic square from the hulls of forward arcs](topology/L159-archull.md) | Proof draft | [L77](topology/L77-suffix.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
