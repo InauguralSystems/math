@@ -186,5 +186,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L178 | [An integer on arcs between disk contacts](topology/L178-contactlift.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L176](topology/L176-observerbase.md) |
 | L179 | [Reading the arc integer at a fixed gap](topology/L179-arcflux.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L178](topology/L178-contactlift.md) |
 | L180 | [From an acute rhombus to an obtuse one at a fixed gap](topology/L180-rhombfan.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L179](topology/L179-arcflux.md) |
+| L181 | [The two far vertices give the same arc integer](topology/L181-midarc.md) | Proof draft | [L178](topology/L178-contactlift.md), [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
