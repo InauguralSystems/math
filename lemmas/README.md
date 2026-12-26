@@ -217,5 +217,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L209 | [A nonzero area phase for squares on every approximation](analysis/L209-squarephase.md) | Proof draft | [L2](analysis/L02-physical-limit.md) |
 | L210 | [Near-squares with large signed areas on the original trace](analysis/L210-chordphase.md) | Proof draft | [L51](analysis/L51-depth.md), [L61](analysis/L61-gates.md), [L209](analysis/L209-squarephase.md) |
 | L211 | [A neighborhood of independent errors in the square equations](analysis/L211-defect.md) | Proof draft | [L51](analysis/L51-depth.md), [L209](analysis/L209-squarephase.md), [L210](analysis/L210-chordphase.md) |
+| L212 | [One component must survive all local approximations](analysis/L212-localdefect.md) | Proof draft | [L51](analysis/L51-depth.md), [L208](topology/L208-spiralgraft.md), [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
