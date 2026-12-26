@@ -201,6 +201,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which segment points complete a square from three trace points? | `python3 completiongate.py examples/completiongate.json` | [Missing fourth corners](COMPLETIONGATE.md) |
 | Can both sides carry missing corners near a square-free tip? | `python3 spiralgates.py` | [Single-arm phase bounds](SPIRALGATES.md) |
 | Which missing corners block a path at a specified phase? | `python3 collarbarrier.py examples/collarphase.json` | [Exact thresholds, passages and registered comparison](COLLARPHASE.md) |
+| How many times does the trace visit each circle about a vertex? | `python3 tipvisits.py examples/tipvisits.json` | [Circle counts and exact endpoint conventions](TIPVISITS.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -418,6 +419,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L215](../../../lemmas/topology/L215-spiralgates.md) · Proof draft | [A186 · Two paths of missing corners on a square-free spiral arc](notes/spiralgates.md) | Both sides admit continuous triples converging to the tip even with odd local count and unbounded signed areas. | Only the selected arc is square-free. Alternating primitive increments cancel on each path. |
 | [L216](../../../lemmas/analysis/L216-collarphase.md) · Proof draft | [A187 · A phase test on both sides of one arc](notes/collarphase.md) | Some collar base must force the same positive phase on all sufficiently shallow passages on both sides. | Requires graph patches at the cuts. Connected marked crossings can fail the argument if section counts grow too fast. |
 | [L217](../../../lemmas/analysis/L217-tipcircle.md) · Proof draft | [A188 · Every small circle at one isolated tip](notes/tipcircle.md) | Every small circular gap joining opposite arms at one exceptional tip must supply the target phase. | Requires local graph charts off finitely many tips. The three old vertices can have different radii. |
+| [L218](../../../lemmas/analysis/L218-tipvisits.md) · Proof draft | [A189 · Crowded circles near every small scale](notes/tipvisits.md) | At isolated tips approaching lines, uniformly bounded visits on selected annuli of fixed radius ratio suffice for a square. | Requires graph patches off the tips. The bound between the chosen annuli is unrestricted. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

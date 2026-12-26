@@ -349,4 +349,6 @@ retains a multiplicity term. Neither connectedness of a collection of
 missing corners nor a finite polygonal clearance settles the existence
 of a passage satisfying (1) on a limiting Jordan curve.
 
+[First hits on finitely many rays and a limit of the horizontal test](collar-rays.md)
+
 [Polygonal clearance and exact barrier thresholds](../COLLARPHASE.md)
