@@ -157,5 +157,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L149 | [Recovering all angular types at one length](topology/L149-typetable.md) | Proof draft | [L142](topology/L142-levelgap.md), [L145](topology/L145-mixedpair.md), [L146](topology/L146-lengthbins.md), [L148](geometry/L148-exactleg.md) |
 | L150 | [A parity test without an observer](topology/L150-quartercut.md) | Proof draft | [L77](topology/L77-suffix.md), [L149](topology/L149-typetable.md) |
 | L151 | [Two winding numbers on one circuit](topology/L151-sideloops.md) | Proof draft | [L104](topology/L104-route.md), [L146](topology/L146-lengthbins.md), [L149](topology/L149-typetable.md), [L150](topology/L150-quartercut.md) |
+| L152 | [Equal chords on the original curve](topology/L152-chordrise.md) | Proof draft | [L142](topology/L142-levelgap.md), [L150](topology/L150-quartercut.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

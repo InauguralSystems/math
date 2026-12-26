@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127 or A128. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128 or A129. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -485,6 +485,9 @@ def render_chapter(work, name):
     body = subprocess.check_output(
         ["pandoc","-f","markdown+tex_math_dollars","-t","latex","--wrap=none"],
         input=source, text=True)
+    if name == "chordrise":
+        start = r"\subsection{5. A square on a Cassini oval}"
+        body = body.replace(start, r"\clearpage " + start)
     if name == "sideloops":
         start = r"\subsection{6. A finite check}"
         body = body.replace(start, r"\clearpage " + start)
@@ -3303,8 +3306,79 @@ def circuits_cover(c, starts):
 
 
 
+CHORDS = (("chordrise", "Equal chords on the original curve"),)
+
+
+def chords_cover(c, starts):
+    """A129. Compare the equal chords at two translations on one Cassini oval."""
+    import cmath
+    from math import atan, degrees
+
+    frame(c, "A129", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Equal chords on a Cassini oval", 26, "Helvetica-Bold")
+    line(c, 66, 661, "Can the turn between two equal chords exceed 180°?", 17, "Times-Italic", TEAL)
+    rule(c, 641)
+
+    def point(angle):
+        z = cmath.exp(1j*angle)
+        return z*cmath.sqrt(1+.96/z**2)
+
+    delta = atan(1/3)
+    beta, alpha = (tau/2-delta)/2, (tau/4-delta)/2
+    for col, angle in enumerate((0, tau/4)):
+        x = 181+245*col
+        line(c, x-106, 607, ("Original position", "Quarter-turn in the clock")[col],
+             13.5, "Helvetica-Bold")
+
+        def coord(z):
+            return x+78*z.real, 524+78*z.imag
+        path = c.beginPath()
+        path.moveTo(*coord(point(0)))
+        for j in range(1, 481):
+            path.lineTo(*coord(point(j*tau/480)))
+        path.close()
+        c.setStrokeColor(INK)
+        c.setLineWidth(1.2)
+        c.drawPath(path)
+        vertices = [point(t+angle) for t in (-beta, -alpha, alpha, beta)]
+        offsets = (((-10, -16), (6, -11), (6, 5), (-10, 7)),
+                   ((7, -4), (-2, 9), (-6, 9), (-16, -4)))[col]
+        for i, (dx, dy) in enumerate(offsets):
+            a, b = coord(vertices[i])
+            line(c, a+dx, b+dy, "ABCD"[i], 11, "Helvetica-Bold")
+        for i, color in ((0, TEAL), (2, RUST)):
+            a, b = coord(vertices[i])
+            d, e = coord(vertices[i+1])
+            t = cmath.phase(vertices[i+1]-vertices[i])
+            c.setStrokeColor(color)
+            c.setFillColor(color)
+            c.setLineWidth(2.4)
+            c.line(a, b, d, e)
+            for u in (-.45, .45):
+                c.line(d, e, d-8*cos(t+u), e-8*sin(t+u))
+            c.circle(a, b, 2.8, fill=1, stroke=0)
+        u, w = vertices[1]-vertices[0], vertices[3]-vertices[2]
+        rise = 180+degrees(cmath.phase(-w/u))
+        line(c, x-106, 424, f"Rise      {rise:.2f}°", 14, "Helvetica-Bold", (RUST, TEAL)[col])
+        line(c, x-106, 402, f"Both chord lengths      {abs(u):.4f}", 12.5, "Times-Roman")
+    rule(c, 374)
+    line(c, 66, 345, "The same four times move together", 14.1, "Helvetica-Bold")
+    for j, txt in enumerate((
+            "Both panels use the original oval with coefficient 24/25. The arrows follow",
+            "the first chord AB and the last chord CD. Reflection gives equal lengths",
+            "in each panel. The turn from AB to CD changes by nearly a right angle.",
+            "On a slightly larger conformal level the first four times give a square.",
+            "The proof transfers its angle and length tests back to the original oval.",
+            "The displayed measurements are rounded. Section 5 proves both signs.")):
+        line(c, 66, 317-18*j, txt, 12.8, "Times-Roman")
+    rule(c, 189)
+    for j, (_, title) in enumerate(CHORDS):
+        line(c, 66, 164-21*j, f"Page {starts[j]}    /    {title}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3357,6 +3431,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if chords:
+        selection, first = CHORDS, 129
+        title_text, draw_cover = "Equal chords on a Cassini oval", chords_cover
     if circuits:
         selection, first = CIRCUITS, 128
         title_text, draw_cover = "Two turns on one circuit", circuits_cover
@@ -3430,9 +3507,10 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--chords", action="store_true", help="Typeset A129")
     volumes.add_argument("--circuits", action="store_true", help="Typeset A128")
     volumes.add_argument("--exact", action="store_true", help="Typeset A125–A127")
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords)
