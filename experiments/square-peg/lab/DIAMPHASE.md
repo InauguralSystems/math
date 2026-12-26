@@ -89,3 +89,67 @@ children covering the parent. If the depth limit is reached without
 a decision, report the surviving box. Separate ranges can overlap
 the targets at different points, so their overlap alone never
 establishes existence.
+
+## Signed windows at a clockwise angle
+
+Run `python3 -B diamphase.py examples/clockwise.json` for the
+[clockwise example](examples/clockwise.json). Replace `min_gap`
+by `clockwise_window` with endpoints $0<l\le h<A$. This mode
+considers only nonsquare rectangles. It chooses the labeling in
+[L252](notes/tworectangles.md) for which $u=X-Z$ rotates clockwise
+by a strictly acute angle to $v=W-Y$. It requires
+$$
+              (-B\bmod A)\in[l,h],\qquad
+        -B=f(X)+f(Z)-f(W)-f(Y).
+$$
+Use ordinary area units and the full squared diagonal. In L252
+the variable $r$ denotes the **squared** half-diagonal, so $D=4r$
+before scaling. The window tests the primitive alone. The extra
+term $-r\beta$ in that note tends to zero on shrinking scales.
+
+The report's `min_gap` is the implied lower bound
+$\min(l,A-h)$. On a witness the points and clocks are relabeled
+in clockwise diagonal order, and `clockwise_residue` gives the
+representative in $[0,A)$. An unresolved box keeps its original
+edge order, before relabeling.
+
+For any initial order write $d=u\cdot v$ and $k=\det(u,v)$.
+If either vanishes, the diagonals give a square or a repetition.
+Reversing one diagonal changes both signs. Exchanging diagonals
+negates $k$ and the phase. Thus the required phase is the original
+one multiplied by $-\operatorname{sign}(dk)$. Bound each possible
+sign by pairing the first vector at **every** slice vertex with the
+second at **every** slice vertex. By bilinearity this bounds the
+value on the entire slice, including its interior. Keep all sign
+combinations. For each, test the signed affine interval against
+all period translates of $[l,h]$. Discard only when none intersect.
+The independent bounds can give extra survivors.
+
+On the example, $A=2$ and $D=13/4$. The window $[1/4,3/4]$ gives
+`absent` after 399 nodes and 29 signed rejections. Replacing it
+with $[5/4,7/4]$ gives an exact witness of residue $5/4$. Keeping
+the first window and changing $D$ to $5/4$ gives a witness of
+residue $1/4$. The polygon itself has squares. This comparison
+illustrates information lost by the unsigned gap.
+
+### What an infinite sequence could prove
+
+Suppose simple polygons converge as traversals to a null Jordan
+curve with a graph patch. Let $A_n$ be their areas, and choose
+$D_n\to0$ strictly above the largest squared diagonal of a square
+on each polygon. If the limit is square-free, [L253](notes/graphhalf.md)
+and [L252](notes/tworectangles.md) imply that the normalized
+clockwise residues include values tending to $\sigma$ and
+$1-\sigma$, with $0<\sigma=a/\pi<1/2$ after normalizing the
+limit area to $\pi$. Indeed $A_n$ tends to the positive enclosed
+area by winding convergence, and rescaling to area $\pi$ multiplies
+both the squared diagonal and the primitive by $\pi/A_n$.
+
+Thus for **any** $0<h_n<1/4$ tending to zero, both windows
+$$
+       A_n[h_n,1/2-h_n],\qquad A_n[1/2+h_n,1-h_n]
+$$
+must eventually contain witnesses at the same $D_n$. A proof of
+absence for either window on infinitely many indices would force
+a square. The absent side could change with the index. Neither a
+finite run nor an undecided box establishes this condition.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify absence of rectangles with fixed diagonal and a prescribed minimum phase gap."""
+"""Test fixed diagonal lengths with an unsigned gap or a clockwise phase window."""
 import argparse
 from fractions import Fraction as F
 from itertools import combinations_with_replacement, product
@@ -9,7 +9,7 @@ from pathlib import Path
 from components import _polygon
 from defect import _gap_bounds
 from directional import distance2, hull
-from endpoint import dot, sub
+from endpoint import cross, dot, sub
 from search import _cube_vertices, _number, _reduce
 from squarephase import _gap, _prefix
 from variation import lerp
@@ -58,6 +58,36 @@ def _corner(poly, prefix, edges, times):
     return points, sub(x, z), sub(w, y), f[0]+f[1]-f[2]-f[3]
 
 
+def _window_hits(lo, hi, area, window):
+    """Does [lo,hi] meet any period translate of the closed window?"""
+    a, b = window
+    return ((hi-a)//area)*area + b >= lo
+
+
+def _possible_orders(corners):
+    # Cross and dot are bilinear on two copies of the convex section.
+    # Taking independent copies enlarges the ranges and is safe for rejection.
+    signs = []
+    for operation in (dot, cross):
+        values = [operation(a[1], b[2]) for a, b in product(corners, repeat=2)]
+        signs.append([s for s in (-1, 1) if any(s*v > 0 for v in values)])
+    return {-d*c for d, c in product(*signs)}
+
+
+def _clockwise(points, clocks, phase):
+    """Return the acute clockwise labeling, skipping squares and repetitions."""
+    x, z, w, y = points
+    u, v = sub(x, z), sub(w, y)
+    if not cross(u, v) or not dot(u, v):
+        return None
+    if cross(u, v)*dot(u, v) > 0:
+        points, clocks = points[2:]+points[:2], clocks[2:]+clocks[:2]
+        phase = -phase
+    if dot(u, v) < 0:
+        points, clocks = points[:2]+points[2:][::-1], clocks[:2]+clocks[2:][::-1]
+    return points, clocks, phase
+
+
 def check(data):
     raw, scale, orientation = _polygon(data, None)
     if orientation != "ccw":
@@ -66,7 +96,16 @@ def check(data):
     prefix = _prefix(poly)
     area = prefix[-1]
     target = _number(data.get("diagonal_squared"))
-    threshold = _number(data.get("min_gap"))
+    window = data.get("clockwise_window")
+    if "clockwise_window" in data:
+        if "min_gap" in data or not isinstance(window, list) or len(window) != 2:
+            raise ValueError("use only clockwise_window [lo,hi] or min_gap")
+        window = tuple(map(_number, window))
+        if not 0 < window[0] <= window[1] < area:
+            raise ValueError("require 0 < lo <= hi < area")
+        threshold = min(window[0], area-window[1])
+    else:
+        threshold = _number(data.get("min_gap"))
     depth = data.get("depth", 8)
     if target <= 0 or not 0 < threshold <= area/2:
         raise ValueError("require diagonal_squared > 0 and 0 < min_gap <= area/2")
@@ -78,7 +117,11 @@ def check(data):
                  empty=0, gap_rejected=0, length_rejected=0, splits=0)
     report = dict(status="Experimental", area=area, diagonal_squared=target,
                   min_gap=threshold, depth=depth, order="XZWY", stats=stats)
+    if window:
+        report["clockwise_window"] = window
+        stats["window_rejected"] = 0
     # Interchanging the two pairs negates the raw phase and preserves the gap.
+    # In signed mode the two possible input pairs are tested inside each cell.
     for first, second in combinations_with_replacement(reversed(pairs), 2):
         edges = first+second
         stats["systems"] += 1
@@ -109,14 +152,29 @@ def check(data):
             if any(not lo <= target <= hi for lo, hi in lengths):
                 stats["length_rejected"] += 1
                 continue
+            if window and not any(
+                    _window_hits(min(s*v for v in phases), max(s*v for v in phases), area, window)
+                    for s in _possible_orders(corners)):
+                stats["window_rejected"] += 1
+                continue
 
             for ts, (points, u, v, phase) in zip(times, corners):
                 if dot(u, u) == target == dot(v, v) and _gap(phase, area) >= threshold:
                     x, z, w, y = points
                     if sub(x, w) != sub(y, z) or len(set(points)) != 4:
                         raise ArithmeticError("failed rectangle check")
-                    witness = dict(points=points, clocks=[i+t for i, t in zip(edges, ts)],
+                    clock_values = [i+t for i, t in zip(edges, ts)]
+                    if window:
+                        labeled = _clockwise(points, clock_values, phase)
+                        if labeled is None:
+                            continue
+                        points, clock_values, phase = labeled
+                        if not window[0] <= phase % area <= window[1]:
+                            continue
+                    witness = dict(points=points, clocks=clock_values,
                                    phase=phase, gap=_gap(phase, area))
+                    if window:
+                        witness["clockwise_residue"] = phase % area
                     return dict(report, decision="witness", witness=witness)
             if not left:
                 unresolved = dict(edges=edges, local_box=box, diagonal_ranges=lengths, gap_range=gap)

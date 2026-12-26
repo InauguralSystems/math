@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from diamphase import _range, check
+from diamphase import _clockwise, _range, _window_hits, check
 from endpoint import cross, dot, sub
 from variation import lerp
 
@@ -83,6 +83,64 @@ class DiagonalPhaseTests(unittest.TestCase):
                        dict(depth=-1), dict(depth=True), dict(polygon=self.data["polygon"][::-1])):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 check(dict(self.data, **change))
+
+
+class ClockwiseTests(unittest.TestCase):
+    def setUp(self):
+        path = Path(__file__).with_name("examples") / "clockwise.json"
+        self.data = json.loads(path.read_text())
+
+    def test_one_side_only(self):
+        out = check(self.data)
+        self.assertEqual(out["decision"], "absent")
+        stats = out["stats"]
+        self.assertGreater(stats["window_rejected"], 0)
+        self.assertEqual(stats["systems"]+stats["splits"], stats["empty"]+
+                         sum(stats[k+"_rejected"] for k in ("gap", "length", "window")))
+        data = dict(self.data, clockwise_window=["5/4", "7/4"])
+        w = check(data)["witness"]
+        self.assertEqual(w["clockwise_residue"], F(5, 4))
+        x, z, y1, y2 = w["points"]
+        self.assertGreater(dot(sub(x, z), sub(y1, y2)), 0)
+        self.assertLess(cross(sub(x, z), sub(y1, y2)), 0)
+        p = self.data["polygon"]+self.data["polygon"][:1]
+        area = 0
+        for t, q, sign in zip(w["clocks"], w["points"], (1, 1, -1, -1)):
+            i = min(int(t), 3)
+            self.assertEqual(lerp(p[i], p[i+1], t-i), q)
+            arc = p[:i+1]+[q]
+            area += sign*sum(cross(a,b) for a,b in zip(arc, arc[1:]))/F(2)
+        self.assertEqual(area, w["phase"])
+
+    def test_different_diagonal(self):
+        w = check(dict(self.data, diagonal_squared="5/4"))["witness"]
+        self.assertEqual(w["clockwise_residue"], F(1, 4))
+        self.assertEqual(check(dict(self.data, depth=0))["decision"], "undecided")
+
+    def test_clockwise_relabeling(self):
+        first, second = [(2,1), (-2,-1)], [(2,-1), (-2,1)]
+        for a in (first, first[::-1]):
+            for b in (second, second[::-1]):
+                for pts, signed in ((a+b, 7), (b+a, -7)):
+                    q, labels, phase = _clockwise(pts, list(range(4)), signed)
+                    self.assertEqual(phase, 7)
+                    self.assertEqual(q, [pts[i] for i in labels])
+                    self.assertCountEqual(q[:2], first)
+                    self.assertLess(cross(q[0], q[2]), 0)
+                    self.assertGreater(dot(q[0], q[2]), 0)
+        self.assertIsNone(_clockwise(first+first, list(range(4)), 1))
+        self.assertIsNone(_clockwise(first+[(-1,2),(1,-2)], list(range(4)), 1))
+
+    def test_window_laps_and_validation(self):
+        for n in (-12, 0, 15):
+            self.assertTrue(_window_hits(7*n, 7*n+2, 7, (2,4)))
+            self.assertFalse(_window_hits(7*n+5, 7*n+8, 7, (2,4)))
+            self.assertTrue(_window_hits(7*n+4, 7*n+4, 7, (2,4)))
+        for window in ([0,1], [1,2], [1,0], None, [1]):
+            with self.assertRaises(ValueError):
+                check(dict(self.data, clockwise_window=window))
+        with self.assertRaises(ValueError):
+            check(dict(self.data, min_gap=1))
 
 
 if __name__ == "__main__":

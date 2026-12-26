@@ -209,6 +209,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How many times does the trace visit each circle about a vertex? | `python3 tipvisits.py examples/tipvisits.json` | [Circle counts and exact endpoint conventions](TIPVISITS.md) |
 | Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
 | Is a large phase possible at this squared diagonal? | `python3 diamphase.py examples/diamphase.json` | [Fixed-diameter exclusions and witnesses](DIAMPHASE.md) |
+| Which signed area occurs at this diagonal? | `python3 diamphase.py examples/clockwise.json` | [Clockwise phase windows](DIAMPHASE.md#signed-windows-at-a-clockwise-angle) |
 | Can a rectangle path switch between disjoint vertex sets? | `python3 anglecross.py examples/anglecross.json` | [A transverse crossing](ANGLECROSS.md) with two different phases |
 | Can the chosen angle jump at equal action? | `python3 actioncross.py examples/actioncross.json` | [A crossing above all square scales](ACTIONCROSS.md) with distinct angles |
 | Can a whole graph carry the required action down to zero? | `python3 actiontower.py --a 1 --d 1/100 --n 3` | [Twisted rectangles with explicit control squares](notes/actiontower.md) |
