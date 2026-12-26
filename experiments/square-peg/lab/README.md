@@ -191,6 +191,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How do straight configurations affect the signed step count? | `python3 stepgap.py examples/fourgood.json --details` | [Flat intervals and reversed squares](STEPGAP.md) |
 | Which tilted lines work at a graph tip across repeated scales? | `python3 tipstep.py examples/tipstep.json` | [Exact slope intervals](TIPSTEP.md) |
 | Do reverse rectangles account for the difference across a gap range? | `python3 stepbalance.py examples/stepbalance.json --balance` | [Signed reverse counts](STEPBALANCE.md) |
+| Which supporting extreme carries the count at a projection width? | `python3 stepwidth.py examples/stepwidth.json --details` | [Signed width calculations](STEPWIDTH.md) |
 | Can the two individual prescriptions miss a joint cut? | `python3 steppeaks.py` | [Oscillating graphs](STEPPEAKS.md) |
 | Can rotating projection cuts avoid aligned bases? | `python3 spiralcut.py` | [Two logarithmic spirals](notes/spiralcut.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
@@ -398,6 +399,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L203](../../../lemmas/topology/L203-stepchain.md) · Proof draft | [A174 · The equal-step count on nested disk gaps](notes/stepchain.md) | One noncontact point lies in nested gaps with odd equal-step count at every small accessible radius. | Excluding these gaps for arbitrary curves remains open. |
 | [L204](../../../lemmas/topology/L204-stepbalance.md) · Proof draft | [A175 · The rectangle and equal-step integers agree on every contact arc](notes/stepbalance.md) | The signed rectangle and three-step counts agree locally, so the same nested gaps carry both. | The individual configurations can differ. |
 | [L205](../../../lemmas/topology/L205-stepdiam.md) · Proof draft | [A176 · Positive circular steps at every small diameter and enclosing radius](notes/stepdiam.md) | A compact family links an elongated rectangle to three positive circle steps at each small span diameter or enclosing radius. | A tiny angle requires a base much shorter than the span. |
+| [L206](../../../lemmas/topology/L206-stepwidth.md) · Proof draft | [A177 · Splitting the signed count by a projection](notes/stepwidth.md) | At each ordinary projection width the signed contributions at a minimum and at a maximum are the same for rectangles and circular progressions. | Internal extrema can interrupt transport as the direction varies. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
