@@ -125,3 +125,5 @@ extreme points each lacking this configuration would suffice for a square.
 The step size can depend on the loop or arc. The argument does not
 exclude inward folds that realize the equal-radius turns, or prove
 that three failing extreme points always exist.
+
+[Signed polygon comparison](../CIRCLESTEP.md)

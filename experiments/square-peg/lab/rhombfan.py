@@ -35,7 +35,7 @@ def _hits(poly, gap, factors):
     yield from _piece_hits(poly, pieces, factors)
 
 
-def _piece_hits(poly, pieces, factors, strict=False):
+def _piece_hits(poly, pieces, factors, strict=False, fixed_vertex=None):
     """Solve on affine base pieces with increasing piece parameter."""
     n = len(poly)-1
     den, s, q = factors
@@ -85,7 +85,8 @@ def _piece_hits(poly, pieces, factors, strict=False):
                 if any(ids[m] == ids[m+1] and sd*sign(clocks[m+1]-clocks[m]) <= 0
                        for m in range(3)):
                     continue
-                if any(not sign(y) or not sign(scale-y) for y in clocks):
+                if any(not sign(y) or not sign(scale-y)
+                       for position, y in enumerate(clocks) if position != fixed_vertex):
                     raise Irregular("hit at polygon vertex")
                 if not _good(poly, ids, pts, scale, sign):
                     continue
