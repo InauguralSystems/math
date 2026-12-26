@@ -6,7 +6,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 257 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 258 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 **Can two rectangles converge to the same four points?** Start with a hypothetical square-free Jordan curve. At a dense open set of small diameters, the [L256 proof draft](experiments/square-peg/lab/notes/sharpcompare.md) forces two rectangles at the same diameter on every sufficiently close normalized polygon. Their areas, corrected for the angle between diagonals, stay apart as the polygon approaches the curve. The [action checker](experiments/square-peg/lab/DIAMPHASE.md#corrected-area-at-one-fixed-diameter) tests this at one diameter.
 
