@@ -88,7 +88,10 @@ lower end for sufficiently small $\epsilon$, and positive at the
 upper end. Thus its degree modulo two is the fixed-gap parity by
 homotopy to an increasing affine function of $g$ with one interior
 zero. Alternatively eliminate $t$ by this equation as in L174 §4.
-The resulting count is $Y_B$ of L175, odd by its orbit formula (2)
+Uniform collapse excludes selected hits of area $B$ over the entire
+interval $0<g\le\epsilon$. Gaps at least $1/2$ are outside the
+definition of $Y_B$. The resulting count is therefore the full
+$Y_B$ of L175, odd by its orbit formula (2)
 under the stated exclusion.
 
 On each compact band $1/j\le g\le1-1/j$, $j\ge3$, some component

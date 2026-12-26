@@ -160,6 +160,9 @@ counting a rational operation as one step. From the lab directory run
 echo '{"polygon":[[0,0],[6,0],[6,1],[1,1],[1,2],[6,2],[6,3],[0,3]]}' | python3 -B chordwidth.py -
 ```
 
-This gives $w^2=2$ and $(A/D)^2=169/45$. So the singled-out length
+The output field `meets_square_criterion` tests $2w^2\ge D^2$ by
+[L290](widthfan.md). A false value is inconclusive.
+
+This example gives $w^2=2$ and $(A/D)^2=169/45$. So the singled-out length
 really can lie in the L286 range. Here it still occurs as a side.
 The points $(0,1),(1,0),(2,1),(1,2)$ form a square on the polygon.
