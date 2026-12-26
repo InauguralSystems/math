@@ -227,5 +227,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L219 | [Many visits can miss almost every test circle in an annulus](topology/L219-crowdedwedge.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md), [L218](analysis/L218-tipvisits.md) |
 | L220 | [How much of an annulus must the crowded circles cover?](analysis/L220-visitwidth.md) | Proof draft | [L217](analysis/L217-tipcircle.md), [L218](analysis/L218-tipvisits.md), [L219](topology/L219-crowdedwedge.md) |
 | L221 | [Four curves with balanced areas around an arbitrary Jordan curve](analysis/L221-balancedlevels.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md) |
+| L222 | [Dense primitive phases in both gaps of every small circle](topology/L222-doublefold.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L207](topology/L207-spiraljump.md), [L208](topology/L208-spiralgraft.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

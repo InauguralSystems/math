@@ -202,6 +202,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can both sides carry missing corners near a square-free tip? | `python3 spiralgates.py` | [Single-arm phase bounds](SPIRALGATES.md) |
 | Which missing corners block a path at a specified phase? | `python3 collarbarrier.py examples/collarphase.json` | [Exact thresholds, passages and registered comparison](COLLARPHASE.md) |
 | How many times does the trace visit each circle about a vertex? | `python3 tipvisits.py examples/tipvisits.json` | [Circle counts and exact endpoint conventions](TIPVISITS.md) |
+| Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -423,6 +424,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L219](../../../lemmas/topology/L219-crowdedwedge.md) · Proof draft | [A190 · Many visits can miss almost every test circle in an annulus](notes/crowdedwedge.md) | Large counts near every small scale and two paths of missing corners coexist with small phase on most test circles. | Only the local arc is square-free. |
 | [L220](../../../lemmas/analysis/L220-visitwidth.md) · Proof draft | [A191 · How much of an annulus must the crowded circles cover?](notes/visitwidth.md) | After enlargement by the model error the heavily visited radii must cover a positive fraction of the scale. | Uses the ray or spiral models of L218. A large number of very short exceptional intervals can still suffice. |
 | [L221](../../../lemmas/analysis/L221-balancedlevels.md) · Proof draft | [A192 · Four curves with balanced areas around an arbitrary Jordan curve](notes/balancedlevels.md) | Four small profile changes with equal area sums on opposite pairs force a square when the four profiles have no common point. | Under square exclusion on the original curve. The new squares can shrink in the limit. |
+| [L222](../../../lemmas/topology/L222-doublefold.md) · Proof draft | [A193 · Dense primitive phases in both gaps of every small circle](notes/doublefold.md) | A square-free arc can approximate every target phase in both cross-arm gaps of every small centered circle. | The closure contains a square. Arbitrary smooth crosscuts remain open. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

@@ -47,6 +47,7 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C39 · Proof draft | Odd local count together with failure of uniform winding tails forces a square on the arc. | [L208](../lemmas/topology/L208-spiralgraft.md) inserts interleaved spirals arbitrarily close to a tip with odd count. Only the arms are square-free. |
 | C40 · Proof draft | Odd count, large signed areas and two paths of missing corners at one tip force a square on the arc. | [L215](../lemmas/topology/L215-spiralgates.md) gives continuous triples on both sides, even with unbounded area on the paths. The closure has a square. |
 | C41 · Proof draft | Many nearby circle visits and two continuous paths of completions force a large phase on each small circle. | [L219](../lemmas/topology/L219-crowdedwedge.md) confines possible large phases from local triples to intervals occupying a vanishing fraction of the radii. The closure has a square. |
+| C42 · Proof draft | The circular tests of L217 on both sides at every small radius force a square on the arc. | [L222](../lemmas/topology/L222-doublefold.md) realizes even dense phases by two spiral branches. The closing arc has a unit square. |
 
 ## Inconclusive or conditional results
 
