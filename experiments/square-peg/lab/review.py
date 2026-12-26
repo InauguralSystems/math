@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121–A123. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121–A124. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,58 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def sharp_diagram(path):
+    """Proof draft A124. Only the arc from X to C is shown."""
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from sharparc import check
+
+    data = loads((ROOT/"examples"/"sharparc.json").read_text())
+    c = Canvas(str(path), pagesize=(468, 271))
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for i, key in enumerate(("trapezoid", "sweep")):
+        example = data[key]
+        r = check(example)
+        assert r["kind"] == key
+        origin, scale = ((30, 58), 1.51) if not i else ((306, 121), .825)
+
+        def xy(p):
+            return origin[0]+scale*float(p[0]), origin[1]+scale*float(p[1])
+
+        def chain(vertices, color, lw, dash=False):
+            c.setStrokeColor(color)
+            c.setLineWidth(lw)
+            c.setDash([3, 3] if dash else [])
+            for a, b in zip(vertices, vertices[1:]):
+                c.line(*xy(a), *xy(b))
+            c.setDash([])
+
+        x = 9+233*i
+        line(c, x, 249, ("Right trapezoid", "Turn about A")[i], 13.2, "Helvetica-Bold")
+        line(c, x, 231, ("X precedes A, B and C.", "The arc from B to C winds twice.")[i],
+             11.8, "Times-Roman")
+        square = list(r["corners"])
+        chain(square+square[:1], INK, .8, True)
+        chain(example["polygon"][:example["abc"][2]+1], TEAL, 2.5 if not i else 1.55)
+        triple = r["triple"]
+        chain(triple, RUST, 2)
+        chain([triple[-1], triple[0]], RUST, 1.15, True)
+        for j, (a, b) in enumerate(map(xy, square+[r["X"]])):
+            dx, dy = ((-12, -12), (5, -11), (5, 3), (-12, 3), (-3, 7))[j]
+            if i and j < 2:
+                dx, dy = -3, -13
+            line(c, a+dx, b+dy, "ABCDX"[j], 9.5, "Helvetica-Bold")
+        for pt in triple:
+            c.setStrokeColor("#FFFFFF")
+            c.setLineWidth(.8)
+            c.setFillColor(RUST)
+            c.circle(*xy(pt), 3.1, fill=1, stroke=1)
+        line(c, x, 13, f"Squared ratio      {r['ratio_squared']}", 11, "Helvetica-Bold", RUST)
+    c.save()
+
 
 
 def length_diagram(path):
@@ -978,6 +1030,33 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "sharparc":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        sharp_diagram(work/"sharp-example.pdf")
+        body += r"""
+\newpage
+\subsection{5. Two local checks}
+Both pictures use $A=(0,0)$, $B=(100,0)$, $C=(100,100)$,
+$D=(0,100)$ and $X=(25,100)$. The interior point is $(50,950)$.
+Only the arc from $X$ to $C$ is drawn. The red triple has solid legs
+and a dashed base. The exact squared ratios lie between $2$ and $9/4$.
+
+\noindent\includegraphics[width=\linewidth]{sharp-example.pdf}
+
+The trapezoid has exterior defects $(-1,-1)$. The adjusted first
+point is $(225/16,225/4)$ and the other two are $A,C$. In the turn
+example the defects are $(-3,1)$. The opposite ray at $A$ meets the
+arc at $(-16,0)$. The selected triple is $A,B,(26,-251/4)$.
+To keep endpoints rational the computation can move a short base
+into $(s/k,s/\sqrt2)$ and take the lesser of $kb$ and the maximum
+leg reached at $Y$. Both choices exceed $\sqrt2 b$ and are at least $s$.
+
+\begin{verbatim}
+python3 sharparc.py examples/sharparc.json --case trapezoid
+python3 sharparc.py examples/sharparc.json --case sweep
+python3 -m unittest -v test_sharparc
+\end{verbatim}
+"""
     if name == "lengthbins":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         length_diagram(work/"length-example.pdf")
@@ -2911,7 +2990,8 @@ def phase_cover(c, starts):
 
 GRAPHENDS = (("graphends", "Stromquist’s theorem at the two ends"),
              ("mixedpair", "Squares on two nested curves"),
-             ("lengthbins", "Detecting large squares from one side length"))
+             ("lengthbins", "Detecting large squares from one side length"),
+             ("sharparc", "Three points at a prescribed scale"))
 
 
 def graphends_cover(c, starts):
@@ -2922,7 +3002,7 @@ def graphends_cover(c, starts):
     data = loads((ROOT/"examples"/"graphends.json").read_text())
     result = graphends.check(data)
     assert all(result[k]["covered"] and result[k]["selected"] == 0 for k in "SD")
-    frame(c, "A121 – A123", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A121 – A124", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 66, 693, "Local graphs and nested curves", 25, "Helvetica-Bold")
     line(c, 66, 659, "Stromquist’s theorem at the two ends of the chord cylinder", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2979,17 +3059,14 @@ def graphends_cover(c, starts):
         for x, val in [(66, name), (192, result["certified_through"][key]), (362, result[key]["contacts"]),
                        (468, result[key]["selected"])]:
             line(c, x, y, str(val), 12.5, "Helvetica")
-    rule(c, 157)
-    line(c, 66, 139, "The parity contradiction uses the hypothesis that the curve has no square.", 13, "Times-Roman")
-    line(c, 66, 122, "Only under that hypothesis may the two counts be transferred freely between loops.", 13,
+    rule(c, 160)
+    line(c, 66, 139, "Under square exclusion the two zero counts transfer to the support loop of L104.", 13,
          "Times-Roman")
-    line(c, 66, 99, f"Page {starts[0]}    /    The two lifts, the convex hull and the local graph argument", 11.3,
-         "Helvetica-Bold", TEAL)
-    line(c, 66, 81, f"Page {starts[1]}    /    Twelve squares on a nested pair under square exclusion", 11.3,
-         "Helvetica-Bold", TEAL)
-    line(c, 66, 63, f"Page {starts[2]}    /    Detecting larger squares from exterior contacts at one length", 11.3,
-         "Helvetica-Bold", TEAL)
-
+    for j, description in enumerate(("The two lifts, the convex hull and the local graph argument",
+                                     "Twelve squares on a nested pair under square exclusion",
+                                     "Detecting larger squares from exterior contacts at one length",
+                                     "Three points at a prescribed scale on the original curve")):
+        line(c, 66, 116-18*j, f"Page {starts[j]}    /    {description}", 11.3, "Helvetica-Bold", TEAL)
 
 
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
@@ -3113,7 +3190,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A123")
+    volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends)
