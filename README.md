@@ -6,7 +6,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 248 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 249 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 **Can a square keep its selected area and turning as it shrinks?** The [L247 proof draft](experiments/square-peg/lab/notes/graded.md) puts both conditions on the same square on each sufficiently close smooth or polygonal approximation. The integer used to lift the area also corrects the turns of the four tangents. [L248](experiments/square-peg/lab/notes/gradedangles.md) gives a weaker bound for rectangles at a prescribed limiting angle. The missing step is to control cancellation between large individual turns.
 
