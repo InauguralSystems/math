@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154 or A155. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155 or A156. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4892,8 +4892,55 @@ def contactlifts_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {CONTACTLIFTS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+ARCFLUXES = (("arcflux", "Reading the arc integer at a fixed gap"),)
+
+
+def arcfluxes_cover(c, starts):
+    """A156. One transfer between adjacent clock intervals."""
+    frame(c, "A156", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Reading the arc integer at a fixed gap", 22, "Helvetica-Bold")
+    line(c, 66, 659, "A crossing of the shared endpoint transfers one unit between arcs.", 14.4, "Times-Italic", TEAL)
+    rule(c, 641)
+    line(c, 66, 599, "First far vertex on the boundary clock", 14, "Helvetica-Bold")
+    line(c, 66, 574, "Detail of one edge at a gap of 2.3 edge units", 12, "Times-Roman", TEAL)
+    c.saveState()
+    def clockpos(t):
+        return 86+420*(t-1.39)/0.13
+    c.setStrokeColor(INK)
+    c.setLineWidth(0.8)
+    c.line(86, 445, 506, 445)
+    for k in range(140, 153, 2):
+        x = clockpos(k/100)
+        c.line(x, 440, x, 449)
+        line(c, x-11, 422, f"{k/100:.2f}", 10.5, "Helvetica")
+    cut = clockpos(1.45)
+    c.setStrokeColor(RUST)
+    c.setLineWidth(1.6)
+    c.setDash(4, 3)
+    c.line(cut, 385, cut, 523)
+    c.setDash()
+    line(c, cut-23, 531, "Cut 1.45", 11.2, "Helvetica-Bold", RUST)
+    c.setStrokeColor(TEAL)
+    c.setFillColor(TEAL)
+    a, b = clockpos(1.416), clockpos(1.470)
+    c.rect(a-5, 440, 10, 10, fill=1, stroke=0)
+    c.circle(b, 445, 5.6, fill=1, stroke=0)
+    line(c, a-35, 473, "Square", 12.5, "Helvetica-Bold", TEAL)
+    line(c, b+3, 473, "Rectangle", 12.5, "Helvetica-Bold", TEAL)
+    c.restoreState()
+    rule(c, 351)
+    for x, title in [(66, "Clock interval"), (225, "Squares"), (326, "Correction"), (444, "Total")]:
+        line(c, x, 307, title, 12, "Helvetica-Bold", TEAL)
+    for y, label, sq, jump, result in [(270, "0.50 to 1.45", "1", "-1", "0"), (239, "1.45 to 1.55", "0", "+1", "1")]:
+        for x, value in [(66, label), (225, sq), (326, jump), (444, result)]:
+            line(c, x, y, value, 13, "Helvetica-Bold")
+    line(c, 66, 187, "The plotted clocks are rounded. The signs and degree comparison use exact arithmetic.", 11.6, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {ARCFLUXES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4946,6 +4993,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if arcfluxes:
+        selection, first = ARCFLUXES, 156
+        title_text, draw_cover = "Reading the arc integer at a fixed gap", arcfluxes_cover
     if contactlifts:
         selection, first = CONTACTLIFTS, 155
         title_text, draw_cover = "An integer on boundary arcs", contactlifts_cover
@@ -5100,6 +5150,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--arcfluxes", action="store_true", help="Typeset A156")
     volumes.add_argument("--contactlifts", action="store_true", help="Typeset A155")
     volumes.add_argument("--movingdisks", action="store_true", help="Typeset A154")
     volumes.add_argument("--observerbases", action="store_true", help="Typeset A153")
@@ -5132,4 +5183,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes)
