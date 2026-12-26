@@ -6,7 +6,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 246 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 247 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 The [current proof drafts](conjectures/square-peg/README.md#follow-rectangles-across-a-fixed-interval-of-diameters) lead to a local test. On a curve without a square, [L244](experiments/square-peg/lab/notes/pointangles.md) predicts one point whose every neighborhood contains genuine rectangles at a positive measure of arbitrarily small scales. For each selected scale, every sufficiently close polygonal approximation of that arc must have a nearby rectangle with a prescribed signed area modulo the enclosed area. [L243](experiments/square-peg/lab/notes/samecomponent.md) explains how the same component of rectangles survives different tests. The missing step is to show that these requirements force a square.
 
