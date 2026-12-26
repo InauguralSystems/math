@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132 or A133. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133 or A134. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3644,8 +3644,68 @@ def clocktraps_cover(c, starts):
 
 
 
+POCKETS = (("pocket", "Counting squares from one exterior pocket"),)
+
+
+def pockets_cover(c, starts):
+    """A134. The three actual squares, in order of their distinguished vertex."""
+    import json
+    from fractions import Fraction
+    from itinerary import _at
+    from pocket import check
+
+    data = json.loads((ROOT/"examples"/"pocket.json").read_text())
+    poly = [tuple(map(Fraction, p)) for p in data["polygon"]]
+    poly.append(poly[0])
+    report = check(data, True)
+    frame(c, "A134", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Three squares, one signed change", 24.5, "Helvetica-Bold")
+    line(c, 66, 661, "The same angle pair at all three contacts on the six-vertex polygon.",
+         15.2, "Times-Italic", TEAL)
+    rule(c, 641)
+    total = report["endpoints"][0]["counts"][0]["degrees"][0]
+    for k, row in enumerate(report["squares"]):
+        x = 68+165*k
+
+        def scale(p):
+            return x+12+0.28*(float(p[0])-240), 352+0.28*(float(p[1])-38)
+
+        def fill(points, color, stroke):
+            path = c.beginPath()
+            path.moveTo(*scale(points[0]))
+            for point in points[1:]:
+                path.lineTo(*scale(point))
+            path.close()
+            c.setFillColor(color)
+            c.setStrokeColor(stroke)
+            c.drawPath(path, stroke=1, fill=1)
+
+        c.setLineWidth(1.15)
+        fill(poly, "#EDF2F5", INK)
+        fill([poly[i] for i in (4, 5, 0, 1)], "#F9DDD1", RUST)
+        square = [_at(poly, t) for t in row["times"]]
+        c.setLineWidth(2.1)
+        fill(square, "#BBE4DF", TEAL)
+        for i, pt in enumerate(square):
+            c.setFillColor([INK, TEAL, TEAL, RUST][i])
+            c.circle(*scale(pt), 4.1 if i in (0, 3) else 2.8, stroke=0, fill=1)
+        line(c, x+16, 605, f"V at {float(row['times'][0]):.6f}", 12.3, "Helvetica-Bold")
+        sign = row["sign"]
+        line(c, x+18, 317, f"Sign    {sign:+d}", 14, "Helvetica-Bold", RUST if sign < 0 else TEAL)
+        line(c, x+18, 291, f"Count    {total}   to   {total+sign}", 12.5, "Times-Roman")
+        total += sign
+    rule(c, 268)
+    line(c, 66, 238, "Reading the signs", 14.5, "Helvetica-Bold", TEAL)
+    line(c, 66, 209, "The dark point V moves along the left edge. The rust point R lies on", 14, "Times-Roman")
+    line(c, 66, 188, "the arc bounding the shaded exterior pocket. Each square is shown", 14, "Times-Roman")
+    line(c, 66, 167, "at its own clock. Two of the signed contributions cancel.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {POCKETS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3698,6 +3758,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if pockets:
+        selection, first = POCKETS, 134
+        title_text, draw_cover = "Three squares, one signed change", pockets_cover
     if clocktraps:
         selection, first = CLOCKTRAPS, 133
         title_text, draw_cover = "A fourth point on the short side", clocktraps_cover
@@ -3786,6 +3849,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--pockets", action="store_true", help="Typeset A134")
     volumes.add_argument("--clocktraps", action="store_true", help="Typeset A133")
     volumes.add_argument("--reflections", action="store_true", help="Typeset A132")
     volumes.add_argument("--mixedpaths", action="store_true", help="Typeset A131")
@@ -3796,4 +3860,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets)
