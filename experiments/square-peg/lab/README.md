@@ -194,6 +194,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which supporting extreme carries the count at a projection width? | `python3 stepwidth.py examples/stepwidth.json --details` | [Signed width calculations](STEPWIDTH.md) |
 | Can the two individual prescriptions miss a joint cut? | `python3 steppeaks.py` | [Oscillating graphs](STEPPEAKS.md) |
 | Can rotating projection cuts avoid aligned bases? | `python3 spiralcut.py` | [Two logarithmic spirals](notes/spiralcut.md) |
+| How does one square cross the local count at a spiral tip? | `python3 spiraljump.py --details` | [Numerical crossing checks](SPIRALJUMP.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -400,6 +401,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L204](../../../lemmas/topology/L204-stepbalance.md) · Proof draft | [A175 · The rectangle and equal-step integers agree on every contact arc](notes/stepbalance.md) | The signed rectangle and three-step counts agree locally, so the same nested gaps carry both. | The individual configurations can differ. |
 | [L205](../../../lemmas/topology/L205-stepdiam.md) · Proof draft | [A176 · Positive circular steps at every small diameter and enclosing radius](notes/stepdiam.md) | A compact family links an elongated rectangle to three positive circle steps at each small span diameter or enclosing radius. | A tiny angle requires a base much shorter than the span. |
 | [L206](../../../lemmas/topology/L206-stepwidth.md) · Proof draft | [A177 · Splitting the signed count by a projection](notes/stepwidth.md) | At each ordinary projection width the signed contributions at a minimum and at a maximum are the same for rectangles and circular progressions. | Internal extrema can interrupt transport as the direction varies. |
+| [L207](../../../lemmas/topology/L207-spiraljump.md) · Proof draft | [A178 · A square-free spiral arc with odd total local count](notes/spiraljump.md) | Two spiral arms contain no square yet carry odd total rectangle and circular progression counts at every small gap. | The closing arc contains a square. Global information is still needed. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

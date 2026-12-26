@@ -43,6 +43,7 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C35 · Proof draft | The two limits of L191's boundary moment formula can always be reversed. | With independent uniform points on the [unit circle, §6](../experiments/square-peg/lab/notes/sizelaw.md), the two orders give squared sides 2 and 0. |
 | C36 · Proof draft | Prescribing either middle point of a circular progression separately suffices for every joint prefix cut. | [Two oscillating graphs](../experiments/square-peg/lab/notes/steppeaks.md) allow each separate prescription but no cut at any peak. The example has arbitrarily small squares. |
 | C37 · Proof draft | A continuous rotating projection cut can avoid aligned bases on every local family of positive steps. | [Two spirals](../experiments/square-peg/lab/notes/spiralcut.md) force alignment on a shrinking family of local degree +1, even with [square-free arms](../experiments/square-peg/lab/notes/spiralphase.md). The closure contains a unit square. |
+| C38 · Proof draft | No square on an open arc forces its total signed short-gap rectangle count to vanish. | [L207](../lemmas/topology/L207-spiraljump.md) gives a square-free arc with odd count at every sufficiently small gap. The closing arc has a square. |
 
 ## Inconclusive or conditional results
 

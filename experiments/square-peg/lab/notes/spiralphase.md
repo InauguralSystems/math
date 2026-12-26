@@ -209,3 +209,5 @@ The closing detour retains its unit square. The construction defeats
 an argument using only square exclusion on the two arms and the
 existence of this branch. A proof using a global signed count might
 still control other branches or cancellations.
+
+[An odd total local count on a different square-free spiral arc](spiraljump.md)
