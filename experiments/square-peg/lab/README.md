@@ -208,6 +208,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which missing corners block a path at a specified phase? | `python3 collarbarrier.py examples/collarphase.json` | [Exact thresholds, passages and registered comparison](COLLARPHASE.md) |
 | How many times does the trace visit each circle about a vertex? | `python3 tipvisits.py examples/tipvisits.json` | [Circle counts and exact endpoint conventions](TIPVISITS.md) |
 | Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
+| Do two prescribed arcs force thin rectangles under perturbation? | `python3 peakreturn.py examples/peakreturn.json` | [Interior distance extrema](PEAKRETURN.md) |
 | Is a large phase possible at this squared diagonal? | `python3 diamphase.py examples/diamphase.json` | [Fixed-diameter exclusions and witnesses](DIAMPHASE.md) |
 | Which signed area occurs at this diagonal? | `python3 diamphase.py examples/clockwise.json` | [Clockwise phase windows](DIAMPHASE.md#signed-windows-at-a-clockwise-angle) |
 | How large a gap can be certified after the angular correction? | `python3 diamphase.py examples/actionwindow.json` | [Corrected area windows](DIAMPHASE.md#corrected-area-at-one-fixed-diameter) |

@@ -85,3 +85,5 @@ $$
 Every limit of times from $P_n$ lies in the closed set of angles on the original arcs in the compact neighborhood, including zero, by §4 and the convergence of the charts. Hence that set has length at least $(1-\epsilon/\delta)T$, by taking arbitrarily small open neighborhoods of it before passing to the limit. Here $\delta$ was fixed before $\epsilon$, and this works for every sufficiently small $T$ depending on $\epsilon$. This proves the density claim.
 
 A band of squared half-diagonals admitting a uniform positive lower bound on all genuine angles therefore has **no such product maximum or minimum** on any two disjoint closed subarcs with all pair values in the band. The angle conclusion alone gives no control on how far the diameters are from the extremal one.
+
+[Check both distance gaps on rational polygon arcs with a uniform error allowance](../PEAKRETURN.md).
