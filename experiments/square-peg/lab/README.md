@@ -190,6 +190,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How many circular progressions use a marked extreme vertex? | `python3 circlestep.py examples/circlestep.json --details` | [Signed comparison](CIRCLESTEP.md) |
 | How do straight configurations affect the signed step count? | `python3 stepgap.py examples/fourgood.json --details` | [Flat intervals and reversed squares](STEPGAP.md) |
 | Which tilted lines work at a graph tip across repeated scales? | `python3 tipstep.py examples/tipstep.json` | [Exact slope intervals](TIPSTEP.md) |
+| Can the two individual prescriptions miss a joint cut? | `python3 steppeaks.py` | [Oscillating graphs](STEPPEAKS.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |

@@ -41,6 +41,7 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C33 · Proof draft | A logarithmic modulus with exponent $1/4$ in either L41 clock suffices for Liouville regularity. | [L196](../lemmas/analysis/L196-quartermodulus.md) attains the exponent and violates the signed radial criterion on one radius. This curve has squares. |
 | C34 · Proof draft | The triangle speed bound implies a positive lower bound on absolute radial speed at the same scale. | The [Möbius example](../lemmas/analysis/L197-trianglespeed.md) has a moving square with stationary radius and side at one instant. |
 | C35 · Proof draft | The two limits of L191's boundary moment formula can always be reversed. | With independent uniform points on the [unit circle, §6](../experiments/square-peg/lab/notes/sizelaw.md), the two orders give squared sides 2 and 0. |
+| C36 · Proof draft | Prescribing either middle point of a circular progression separately suffices for every joint prefix cut. | [Two oscillating graphs](../experiments/square-peg/lab/notes/steppeaks.md) allow each separate prescription but no cut at any peak. The example has arbitrarily small squares. |
 
 ## Inconclusive or conditional results
 
