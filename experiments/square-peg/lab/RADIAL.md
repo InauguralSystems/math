@@ -38,6 +38,8 @@ The [transport example](examples/transport.json) starts with two oscillations of
 
 The output is JSON. Status 0 means the data satisfy a sufficient condition in the linked proof draft. It gives an existence argument without coordinates for a particular square. Status 1 is inconclusive. Status 2 includes invalid parameters, insufficient domain and requests for an iteration outside the width condition. Try smaller starting intervals for a width failure. The finite checker does not certify that a general input curve is radial, establish convergence of any infinite tail, or verify the proof drafts.
 
+[The delayed iteration](LAGGEDRADIAL.md) uses a pair from earlier steps and checks the construction in [L230](notes/laggedradial.md). The example reaches a strict violation at step nine. [L231](notes/logbarrier.md) explains why passing the interval tests alone cannot certify square exclusion. [L232](notes/radiallimits.md) uses the three angular equations to classify the possible nonconstant limits after rescaling.
+
 ## Allowing the radius to reverse
 
 Run `python3 returns.py examples/returns.json` for the finite test from [A11, section 3](notes/returns.md). The [example](examples/returns.json) gives successive pairs of squared radius and unwrapped turns. Both variables interpolate linearly in **time**, one time unit per segment. Start at zero squared radius. All later squared radii must be positive. The first hits of $u$ and $v$ delimit the middle time interval, where the key `burst` contains $[u,v]$, with $0<u<v\le 1.01u$. The outer time interval ends at the first hit of $2v$. The maximum squared radius must exceed $4u$.
@@ -65,3 +67,14 @@ Run `python3 fibres.py examples/fibres.json` for [A14](notes/fibres.md), using t
 The first-visit angle on $[u,v]$ can have jumps. The tool takes the first value at $u$ and then follows only segments on which the squared radius exceeds all previous values. Each newly attained interval is open on the left, so the oscillation includes the right-hand limit there. Its value at the first hit is still used. The [tests](test_fibres.py) cover jumps, constant radii, a maximum at the cutoff, and a reversal invisible in the first-visit profile.
 
 In the [example](examples/fibres.json) an inward trip spans $9999.9$ turns. The maximum discrepancy on a common circle is only $1/5$ turn. The burst of 51 turns exceeds the A14 threshold of $254/5$. The same profile is inconclusive under A12. This comparison tests the finite inequality only.
+
+## Signed area on returns
+
+Run `python3 signedcoarea.py examples/signedcoarea.json` for
+[the pairing argument](notes/fibres.md#pairing-the-crossings).
+The [exact checker](SIGNEDCOAREA.md) compares direct integration
+with the signed level sum. At time $7/3$ the two corrections
+are $+1/16$ and $-1/16$. The first-hit term accounts for the
+whole signed integral even though both pairs have nonzero cost.
+The check applies to finite profiles. The convergence criterion
+for an infinite tail is in [A204](notes/signedcoarea.md).

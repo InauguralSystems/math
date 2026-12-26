@@ -8,6 +8,8 @@ Use these tools to find and inspect square vertices on polygonal paths, check su
 
 **Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [A14](notes/fibres.md) gives a sufficient condition based on the number of visits to circles. [Run the finite checks](RADIAL.md) on the sample profiles. [A15](notes/endpoint.md) gives a second approach using angular changes about boundary points.
 
+**Repeated visits.** [Pairing the crossings](notes/fibres.md#pairing-the-crossings) controls the signed area using ordinary variation of the squared radius once the first-hit angle is integrable. [A204](notes/signedcoarea.md) gives a separate criterion for that integrability. The short burst argument in A14 still needs return control.
+
 The [conformal study](../conformal/README.md) complements A168 with the independent symbolic checker, two spiral constructions, the L41 endpoint example and the triangle speed estimate.
 
 ## Inspect squares
@@ -33,10 +35,12 @@ For your own data, use one or more input files in the same command. The renderer
 | Does square parity survive a redraw? | `python3 persistence.py examples/box.json --subdivisions 2` | [Uniform error in matching time](notes/persistence.md) with a squared side bound |
 | Can a square cover a particular observer? | `python3 directional.py examples/box.json --sectors` | [Four-ray test](notes/directional.md) for circumdisk coverage and minimum size |
 | Does a winding burst suffice? | `python3 radial.py examples/burst.json` | [Exact lift checks](RADIAL.md) for a piecewise affine angle in squared radius |
+| How far does a pair of oscillations propagate? | `python3 laggedradial.py examples/laggedradial.json --details` | [Delayed interval comparisons](LAGGEDRADIAL.md) and a sparse search for the initial pieces |
 | What if the radius reverses? | `python3 returns.py examples/returns.json` | [Return angles](RADIAL.md#allowing-the-radius-to-reverse) and first-hit intervals |
 | How many inner passages occur? | `python3 crossings.py examples/crossings.json` | [Count passages](RADIAL.md#counting-inner-passages) and test narrow bursts |
 | Where is the narrow burst? | `python3 concentrate.py examples/concentrate.json` | [Subdivision](RADIAL.md#locating-a-burst) and finite comparisons |
 | How far apart are visits to one circle? | `python3 fibres.py examples/fibres.json` | [Equal-radius spreads](RADIAL.md#equal-radii) and first-visit oscillation |
+| How much cancels on radial returns? | `python3 signedcoarea.py examples/signedcoarea.json` | [Signed integrals](SIGNEDCOAREA.md) and the one-turn bound |
 | What is the winding of a chord closure? | `python3 endpoint.py examples/endpoint.json` | [Visible point and endpoint angles](ENDPOINT.md) compared to a direct count |
 | How many points can one circle meet? | `python3 circles.py examples/circles.json` | [Maximum over all boundary centers](CIRCLES.md) at a specified radius |
 | How large is the winding sum at one point? | `python3 tails.py examples/tails.json` | [Rational bounds on the infinite tail](TAILS.md) at a specified boundary point |
@@ -204,6 +208,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How many times does the trace visit each circle about a vertex? | `python3 tipvisits.py examples/tipvisits.json` | [Circle counts and exact endpoint conventions](TIPVISITS.md) |
 | Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
 | Is a large phase possible at this squared diagonal? | `python3 diamphase.py examples/diamphase.json` | [Fixed-diameter exclusions and witnesses](DIAMPHASE.md) |
+| Can a rectangle path switch between disjoint vertex sets? | `python3 anglecross.py examples/anglecross.json` | [A transverse crossing](ANGLECROSS.md) with two different phases |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
