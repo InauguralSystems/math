@@ -14,6 +14,8 @@ $$
 $$
 for sufficiently small $u$. In particular $|f(u)|=O(u^{-b})$ for every $b>0$. A Jordan curve formed by finite cyclic concatenation of these radial arms and Liouville regular arcs would therefore inscribe a square.
 
+[L230](L230-laggedradial.md) sharpens this to $|f(u)|=O_f((1+\log(1/u))^{5/2})$ and bounds the centered primitive. It replaces the block iteration below while retaining the oscillation comparison and L32. [L231](L231-logbarrier.md) shows why those scalar estimates stop there. [L232](L232-radiallimits.md) uses the three angular equations to sharpen both bounds to little-o.
+
 ## Argument
 
 Fix a small $u$, scale squared radii by $1/u$ and put $R=1/u$. Write $\omega$ for oscillation of $f(u\,\cdot)$. For disjoint ordered intervals $I<J$ with $T=J+J-I\subset[1,R]$ and $|J|^2<\min I\min T$, the completion and angle comparison of L1 and L24 give

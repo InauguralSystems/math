@@ -1,0 +1,6 @@
+{
+  "polygon": [[0, 0], [2, 0], [2, 1], [0, 1]],
+  "diagonal_squared": "5/4",
+  "min_gap": "3/4",
+  "depth": 8
+}

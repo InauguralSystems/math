@@ -6,13 +6,31 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 197 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 326 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+
+**When does a chord length force a square?** The [L290 proof draft](conjectures/square-peg/README.md#testing-the-invariant-chord-length) gives a square when the invariant length is at least the diameter divided by $\sqrt2$. The [winding walk](experiments/square-peg/lab/HULLWALK.md) tests whole neighborhoods of parametrized curves using the positions of the two added corners.
+
+**How rough can an edge replacement be?** [L291](conjectures/square-peg/README.md#allowing-backtracking-near-a-polygon) gives an explicit tolerance for replacing every edge of a simple polygon by an arc that can double back arbitrarily. The marks stay near the vertices. The bound also gives a minimum size for a square on the new Jordan curve.
+
+**Can we prescribe a rectangle side?** The [prescribed-side drafts](conjectures/square-peg/README.md#prescribing-one-side-exactly) give every length strictly between zero and the diameter on a rectifiable Jordan curve and every sufficiently small positive length on any Jordan curve. The other side may have a different length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
+
+**What would a square-free curve have to contain?** Two geometrically distinct rectangles of the **same diameter** on the original Jordan curve, for a set of diameters of positive measure in every $(0,d)$. This is the [L268 proof draft](experiments/square-peg/lab/notes/pairmeasure.md). [L260](experiments/square-peg/lab/notes/densepair.md) also gives density near zero. Their shapes may agree. [L257](experiments/square-peg/lab/notes/twoangles.md) gives different shapes on a set of positive measure wherever the gap between the two selected areas varies.
+
+**Where do the thin rectangles occur?** [L262](experiments/square-peg/lab/notes/tipreturns.md) brings the radial argument back into play. Near each point without a Liouville regular arc neighborhood, a square-free curve would have to contain rectangles of arbitrarily small opening at a positive measure of small diameters. The [distance checker](experiments/square-peg/lab/PEAKRETURN.md) tests one way these arise on a pair of arcs, allowing uniform error in the positions.
+
+**How does the proof handle a rough crossing?** [L266](experiments/square-peg/lab/notes/slicemean.md) rules out small closed curves of possible midpoints around certain point components by comparing two disk averages. [L267](experiments/square-peg/lab/notes/gatecross.md) moves a crossing into arcs where short boundary pieces have small area. [L263](experiments/square-peg/lab/notes/mixsteps.md) keeps the selected angles positive at the exact input diameter during this change. The remaining problem is to force a right angle between diagonals of positive length.
+
+**Can a square keep its selected area and turning as it shrinks?** The [L247 proof draft](experiments/square-peg/lab/notes/graded.md) puts both conditions on the same square on each sufficiently close smooth or polygonal approximation. The integer used to lift the area also corrects the turns of the four tangents. [L248](experiments/square-peg/lab/notes/gradedangles.md) gives a weaker bound for rectangles at a prescribed limiting angle. The missing step is to control cancellation between large individual turns on shrinking squares.
+
+The [local rectangle tests](conjectures/square-peg/README.md#follow-rectangles-across-a-fixed-interval-of-diameters) alone have a counterexample. In [L246](experiments/square-peg/lab/notes/spiralpairs.md) reflected spirals on one square-free open arc realize the required angles and areas at every small scale. The completed curve contains a square. Those particular rectangles accumulate too many turns to pass the new bound. But [L250](experiments/square-peg/lab/notes/cancelturns.md) uses unequal radii to cancel the turns while keeping the area. The stronger local rectangle test still passes. The test on approximating squares fails.
 
 A useful place to begin is the [tracking experiment](experiments/square-peg/tracking/README.md). Following four boundary positions found a square just 1.80% as large as the biggest one on the same polygon. An argument about the square we happen to follow can miss what the curve still contains.
 
 ![Tracking the selected square against other solutions on the same curve](experiments/square-peg/tracking/Square_Peg_Failure.png)
 
 The [chord traversal study](experiments/square-peg/traversal/README.md) asks how much history an observer needs to recognize a continuous sweep. L14–L23 cover winding, contact, separation and reconstruction. The counterexamples test the information lost when different chord families give the same reading.
+
+[Inscribed squares and repeated visits to circles](conjectures/square-peg/Radial_Arms.md) presents L37 as the main theorem, with the single-visit case L33 and a separate extension L233. The [PDF builder](experiments/square-peg/lab/README.md#build-the-review-pdf) typesets the proof and diagrams the pairing of crossings.
 
 The [square peg lab](experiments/square-peg/lab/README.md) contains the new **Proof draft** records and their developer tools. It searches polygonal paths for exact squares, displays the witnesses offline and checks sufficient conditions on winding arcs. It also tests [continuous redraws](experiments/square-peg/lab/notes/persistence.md). Read the [radial arm argument](experiments/square-peg/lab/notes/radial.md), the [equal-radius extension](experiments/square-peg/lab/notes/fibres.md) and the [boundary angle test](experiments/square-peg/lab/notes/endpoint.md).
 

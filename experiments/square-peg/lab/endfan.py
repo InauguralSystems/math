@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Proof draft A163. The two rhombi and five leg ratios on endpoint faces."""
+"""A163 and A169. Signed endpoint counts for rhombi and trapezoids."""
 import argparse
 from fractions import Fraction as F
 from itertools import pairwise
@@ -11,6 +11,7 @@ from basecut import check as rectangles
 from components import _polygon
 from endpoint import sub
 from itinerary import Irregular, _at
+from rootcuts import X
 from rhombfan import _piece_hits, _rays
 
 
@@ -29,7 +30,18 @@ def _faces(poly, a, b):
     return first, last
 
 
-def check(data, details=False):
+def _paths(tilts):
+    if tilts is None:
+        yield from _rays()
+        return
+    # X=t/(1+t). The two horizontal components have opposite signs.
+    for k in dict.fromkeys(tilts):
+        if not isinstance(k, (F, int)) or k <= 0:
+            raise ValueError("tilts must be positive rational numbers")
+        yield f"tilt {k}", 1-X, (-k*X, -1), (k*X, -1)
+
+
+def check(data, details=False, tilts=None):
     reference = rectangles(data)
     raw, scale, _ = _polygon(data, None)
     poly = [tuple(F(x, scale) for x in p) for p in raw]
@@ -38,7 +50,7 @@ def check(data, details=False):
         a, b = base["start"], base["end"]
         first, last = _faces(poly, a, b)
         probes = []
-        for name, *factors in _rays():
+        for name, *factors in _paths(tilts):
             left = list(_piece_hits(poly, first, factors, strict=True))
             right = list(_piece_hits(poly, last, factors, strict=True))
             u, v = (sum(h["sign"] for h in part) for part in (left, right))
@@ -59,9 +71,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--details", action="store_true")
+    parser.add_argument("--tilt", type=F, action="append", dest="tilts",
+                        help="probe L198 at positive rational k instead (repeatable)")
     args = parser.parse_args()
     try:
-        print(json.dumps(check(json.loads(args.input.read_text()), args.details),
+        print(json.dumps(check(json.loads(args.input.read_text()), args.details, args.tilts),
                          default=str, indent=2))
     except (ArithmeticError, ValueError, Irregular, OSError) as exc:
         print(f"endfan: {exc}", file=sys.stderr)

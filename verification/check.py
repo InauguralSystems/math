@@ -14,7 +14,7 @@ SOURCE = ROOT / "experiments" / "square-peg"
 # Each list specifies a group of related checks. Every script runs from its own
 # experiment's root unless a different working directory is indicated by @.
 SUITES = {
-    "lab": ["-m unittest discover -v", "audit.py"],
+    "lab": ["-m unittest discover -v", "audit.py", "collarablation.py --check"],
     "conformal": ["-m unittest discover -v"],
     "tracking": ["verify.py", "selftest_audit.py", "parallel_check.py",
                  "../parallel_check.py@check", "controls.py"],

@@ -21,7 +21,7 @@ In particular the second hypothesis includes any fixed finite bound on the numbe
 
 Use the oscillation of the function giving the angle at the first visit to each radius. Its jumps are controlled by $B$. In the fixed point equations order the target radii and use separate time variables to realize them. When target radii coincide, the angular discrepancy is at most $B$, so choosing offsets farther apart forces strict ordering at a fixed point. In each pair of successive time intervals either a full radial passage already occurs or the angular indices increase twice, forcing a passage by L35. This supplies the local estimate needed for the weighted summation in L36.
 
-Between consecutive visits to a circle the arc closes by a circular segment into a Jordan curve. Hence the two lifts differ by at most $3/2$ turns. A square-integrable visit bound then controls both the equal-radius spread and its integral against radial variation by Cauchy–Schwarz.
+Close each excursion between consecutive visits along both complementary arcs of the circle. The two winding numbers force a change of less than one turn. In the signed integral the crossings alternate. Pair them, leaving only the first visit at levels below the terminal squared radius. The total correction is at most half the radial variation in excess of that terminal value. The [pairing argument](../../experiments/square-peg/lab/notes/fibres.md#pairing-the-crossings) uses ordinary bounded variation once the first-hit lift is integrable. The short burst estimate still needs control of returns.
 
 ## Scope
 
