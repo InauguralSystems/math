@@ -302,5 +302,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L294 | [Measuring chords by squares that fit in the convex hull](analysis/L294-hullwidth.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L176](topology/L176-observerbase.md), [L287](analysis/L287-chordmedian.md), [L290](analysis/L290-widthfan.md) |
 | L295 | [Prescribed sides from a box cover of the trace](analysis/L295-chordboxes.md) | Proof draft | [L292](analysis/L292-chordaction.md), [L293](analysis/L293-chordmesh.md) |
 | L296 | [Size of the other rectangle side from translated overlaps](analysis/L296-chordoverlap.md) | Proof draft | [L287](analysis/L287-chordmedian.md), [L288](analysis/L288-enddiameter.md), [L292](analysis/L292-chordaction.md), [L295](analysis/L295-chordboxes.md) |
+| L297 | [A rotating direction and the two far corners](analysis/L297-farcones.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L176](topology/L176-observerbase.md), [L177](topology/L177-movingdisk.md), [L178](topology/L178-contactlift.md), [L294](analysis/L294-hullwidth.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
