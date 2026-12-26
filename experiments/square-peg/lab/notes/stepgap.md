@@ -6,8 +6,8 @@ Status: Proof draft
 
 Assume a positive Jordan traversal $\gamma$ of period one inscribes
 **no square in any order**. On every loop of distinct ordered chords
-of nonzero first clock winding we can prescribe the base $V,R$ from
-the loop and find points on the curve in clock order $V,S,Q,R$ with
+of nonzero first clock winding, **some** chord $V,R$ on the loop
+admits points on the curve in clock order $V,S,Q,R$ with
 $$
  w=R-V,\quad S=V-e^{i\delta}w,\quad Q=R+e^{-i\delta}w,\qquad
                -\pi/2<\delta<\pi/2 .                            \tag{1}
