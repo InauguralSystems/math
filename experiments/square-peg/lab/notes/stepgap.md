@@ -134,3 +134,5 @@ strictly inside the projected span of $VR$, whereas (1) gives
 $Q-S=(1+2\cos\delta)w$. The excess can tend to zero with the scale.
 An obstruction to all the equal-step returns on general folded arcs
 remains open.
+
+[Exact signed checks including flat intervals](../STEPGAP.md)

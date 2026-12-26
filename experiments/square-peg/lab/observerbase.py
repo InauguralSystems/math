@@ -79,13 +79,14 @@ def _winding(path, pole, sign):
     return total
 
 
-def _good(poly, ids, pts, scale, sign):
+def _good(poly, ids, pts, scale, sign, *, reverse_step=False):
     n = len(poly)-1
     for i, (a, b) in enumerate(pairwise(ids+(ids[0]+n,))):
         path = [pts[i]]+[_scale(scale, poly[t % n]) for t in range(a+1, b+1)]
         path.append(pts[(i+1) % 4])
         for j in ((i+2) % 4, (i+3) % 4):
-            if _winding(path, pts[j], sign):
+            expected = int(reverse_step and i == 1)  # L201, S to Q about V and R
+            if _winding(path, pts[j], sign) != expected:
                 return False
     return True
 

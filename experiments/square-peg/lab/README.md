@@ -188,6 +188,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How does the signed count split between the two ends as the shape changes? | `python3 endfan.py examples/endfan.json --details` | [Endpoint shape checker](ENDFAN.md) |
 | Is a strictly obtuse ordered pair possible at either end of an arc? | `python3 strictpair.py examples/strictpair.json` | [Continuous edge test](STRICTPAIR.md) |
 | How many circular progressions use a marked extreme vertex? | `python3 circlestep.py examples/circlestep.json --details` | [Signed comparison](CIRCLESTEP.md) |
+| How do straight configurations affect the signed step count? | `python3 stepgap.py examples/fourgood.json --details` | [Flat intervals and reversed squares](STEPGAP.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |

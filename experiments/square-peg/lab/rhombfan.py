@@ -29,13 +29,13 @@ def _rays():
         yield f"legs {a},{b}", 1-X, (0, X-1-a*X), (0, X-1-b*X)
 
 
-def _hits(poly, gap, factors):
+def _hits(poly, gap, factors, select=_good):
     pieces = ((int(left+width/2), int(left+width/2+gap), v, r, dv, dr)
               for left, width, v, r, dv, dr in _pieces(poly, gap))
-    yield from _piece_hits(poly, pieces, factors)
+    yield from _piece_hits(poly, pieces, factors, select=select)
 
 
-def _piece_hits(poly, pieces, factors, strict=False, fixed_vertex=None):
+def _piece_hits(poly, pieces, factors, strict=False, fixed_vertex=None, select=_good):
     """Solve on affine base pieces with increasing piece parameter."""
     n = len(poly)-1
     den, s, q = factors
@@ -88,7 +88,7 @@ def _piece_hits(poly, pieces, factors, strict=False, fixed_vertex=None):
                 if any(not sign(y) or not sign(scale-y)
                        for position, y in enumerate(clocks) if position != fixed_vertex):
                     raise Irregular("hit at polygon vertex")
-                if not _good(poly, ids, pts, scale, sign):
+                if not select(poly, ids, pts, scale, sign):
                     continue
                 if strict and (not sign(top) or not sign(bottom-top)):
                     raise Irregular("hit at base piece endpoint")
