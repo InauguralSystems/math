@@ -167,5 +167,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L159 | [A cyclic square from the hulls of forward arcs](topology/L159-archull.md) | Proof draft | [L77](topology/L77-suffix.md) |
 | L160 | [Joining projected gaps at hull corners](topology/L160-slabglue.md) | Proof draft | [L108](geometry/L108-faces.md), [L159](topology/L159-archull.md) |
 | L161 | [The sharp angle for the forward arc hull test](topology/L161-turnbarrier.md) | Proof draft | [L159](topology/L159-archull.md), [L160](topology/L160-slabglue.md) |
+| L162 | [Two independent extensions from a support point](topology/L162-raypair.md) | Proof draft | [L104](topology/L104-route.md), [L157](topology/L157-pocket.md), [L160](topology/L160-slabglue.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

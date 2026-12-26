@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137 or A138. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138 or A139. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -1120,6 +1120,8 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "raypair":
+        preamble = preamble.replace(r"\begin{document}", r"\linespread{0.94}\begin{document}")
     if name == "quartercut":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         quarter_diagram(work/"chord.pdf")
@@ -3973,8 +3975,72 @@ def turnbarriers_cover(c, starts):
 
 
 
+RAYPAIRS = (("raypair", "Two independent extensions from a support point"),)
+
+
+def raypairs_cover(c, starts):
+    """A139. Two members of one exact family on the same polygonal arc."""
+    import json
+    from raypair import check, _input, _rays
+    from itinerary import _at
+    from sight import _step
+    from endpoint import sub
+
+    data = json.loads((ROOT/"examples"/"raypair.json").read_text())
+    result = check(data, True)
+    row, = [z for z in result["families"] if len(z["meets"]) == 2]
+    poly, p, lo, hi = _input(data)
+    frame(c, "A139", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "A family on two rays", 25, "Helvetica-Bold")
+    line(c, 66, 659, "Two extensions on the same arc, with the same pivot.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+    for x0, key, title in [(90, "S", "Only Q moves farther"), (345, "Q", "Only S moves farther")]:
+        end = row["ends"][key]
+        v = poly[p]
+        r = _at(poly, end["R"])
+        s, q = _rays(sub(r, v))
+        a, d = end["scales"]
+        pts = [v, _step(v, s, a), _step(v, q, d), r]
+
+        def xy(z):
+            return x0+17*float(z[0]), 448+17*float(z[1])
+
+        def path(points, color, width):
+            c.setLineWidth(width)
+            c.setStrokeColor(color)
+            for x, y in zip(points, points[1:]):
+                c.line(*xy(x), *xy(y))
+
+        line(c, x0-16, 596, title, 14, "Helvetica-Bold", TEAL)
+        c.setDash(3, 3)
+        path([pts[0], _step(v, s, 1), _step(v, q, 1), r, v], "#96ADBA", 1)
+        c.setDash()
+        path(poly[:5], INK, 2)
+        path(pts+[pts[0]], TEAL, 1.3)
+        path([v, pts[2]], TEAL, .85)
+        for j, (z, name, dx, dy) in enumerate(zip(pts, "VSQR", [-6, 4, -6, -15], [-17, -15, 9, 6])):
+            px, py = xy(z)
+            c.setFillColor(RUST if name in "SQ" and name != key else TEAL)
+            c.circle(px, py, 3.3, stroke=0, fill=1)
+            line(c, px+dx, py+dy, name, 10, "Helvetica-Bold")
+        line(c, x0-16, 391, f"Factors     {a}    and    {d}", 12, "Times-Roman")
+    rule(c, 362)
+    for x, title, number in [(69, "Clock intervals", result["cells"]),
+                             (226, "Components", len(result["families"])),
+                             (389, "Joining both faces", result["spanning"])]:
+        line(c, x, 328, title, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 296, str(number), 21, "Helvetica-Bold")
+    rule(c, 263)
+    line(c, 66, 224, "What stays fixed", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 196, "All four vertices stay on the polygon in the order V, S, Q, R.", 14, "Times-Roman")
+    line(c, 66, 175, "Dashes mark the edges of the square before extension.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {RAYPAIRS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4027,6 +4093,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if raypairs:
+        selection, first = RAYPAIRS, 139
+        title_text, draw_cover = "A family on two rays", raypairs_cover
     if turnbarriers:
         selection, first = TURNBARRIERS, 138
         title_text, draw_cover = "A limit of the hull test", turnbarriers_cover
@@ -4130,6 +4199,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--raypairs", action="store_true", help="Typeset A139")
     volumes.add_argument("--turnbarriers", action="store_true", help="Typeset A138")
     volumes.add_argument("--slabglues", action="store_true", help="Typeset A137")
     volumes.add_argument("--archulls", action="store_true", help="Typeset A136")
@@ -4145,4 +4215,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs)
