@@ -6,7 +6,7 @@ Depends on: L227, L228, L229, L234, L272, L273, L274
 
 ## Statement
 
-For a Jordan curve regular $C^1$ off a countable compact set, or regular $C^2$ off a compact set of upper box dimension below $1/2$, almost every sufficiently small offset $s>0$ works simultaneously for all $k$ in any preassigned bounded interval of nonnegative coefficients in $x=s+ky$. Near any fixed positive coefficient, the attainable pairs $(k,y)$ include a compact connected set spanning a fixed coefficient interval.
+For a Jordan curve regular $C^1$ off a countable compact set, or regular $C^2$ off a compact set of upper box dimension below $1/2$, almost every sufficiently small offset $s>0$ works simultaneously for all $k\ge0$ in $x=s+ky$. Near any fixed positive coefficient, the attainable pairs $(k,y)$ include a compact connected set spanning a fixed coefficient interval.
 
 ## Argument
 

@@ -15,10 +15,10 @@ Use ordered positive side lengths $x,y$. There is a single null set
 $N\subset(0,\infty)$ depending only on the curve and $B$ with the
 following properties.
 
-1. For each finite $K>0$, for all sufficiently small $s>0$ outside $N$
-   and **every** $0\le k\le K$, there is an inscribed rectangle with
-   $x=s+ky$. The other side $y$ can be bounded below uniformly for
-   that $s,K$.
+1. For all sufficiently small $s>0$ outside $N$ and **every** $k\ge0$,
+   there is an inscribed rectangle with $x=s+ky$. The smallness
+   threshold is independent of $k$. At each such $s$ the other side
+   $y$ can be bounded below uniformly on each bounded range of $k$.
 2. Fix $k_*>0$. There are $\eta>0$ and $s_0>0$ such that for
    $s\in(0,s_0)\setminus N$ the set of pairs $(k,y)$ satisfying
    $|k-k_*|\le\eta$, $y>0$, with $(s+ky,y)$ genuine rectangle sides
@@ -88,7 +88,7 @@ of $k$ and the late approximant. Otherwise a subsequence with
 $y\to0$ has $x\to s$, the phase correction tends to zero and (1)
 holds by the margin for that $s$, impossible for $s\notin N$.
 Uniform convergence of the selectors used here follows from L234 (1)
-and the half-turn version in L274 §2. Taking limits proves part 1.
+and the half-turn version in L274 §2. Taking limits proves part 1 on any preassigned bounded range.
 
 ## 4. A path with turns in both coordinates
 
@@ -228,3 +228,43 @@ fixed path. Below $j$ the mandatory hit of §4 would be on the initial
 segment and satisfy (1), already excluded. This contradiction proves
 the crossing. Map $(k,J)$ to $(k,y)$ using the continuous positive
 solution of $(s+ky)^2+y^2=4J$ on this box. Its image gives part 2.
+
+## 6. One threshold even for arbitrarily large coefficients
+
+Here we finish part 1. Write $D=\operatorname{diam}\Gamma$.
+Take $0<s<D/4$ and $k$ large. Exchange the roles of the side lengths
+in the angle convention. Use the half-turn reference of L274 with
+perturbation
+$$
+                 g(J)=-\int_0^J\beta_{s,k}(u)\,du ,
+$$
+with the usual cutoff. The total angle is $\pi-\beta_{s,k}(J)$,
+so the two lengths are exactly the desired pair in reverse order.
+Below and at $4J=s^2$ this motion exchanges the endpoints with zero
+contact increment. The cost is $O(1/k)$ independent of $s$ since
+$0\le\beta_{s,k}\le2\arctan(1/k)$. Take a fixed $K_0\ge1$ large
+enough that for all $k\ge K_0$ these kernels are in the half-turn
+ball with room to spare and the levels are above $\pi/2$.
+
+We need a strict upper bound below $\pi$ at each finite $k$.
+Take the model bump of [L274 §5](oneside.md) near a diameter pair,
+supported so that $2\sqrt J>3D/4$ on its physical images under
+all late smooth charts. There $-g(J)$ is bounded below by a positive
+number for fixed $k$, uniformly for $s<D/4$. Indeed integrate on
+$D/2\le 2\sqrt u\le 2D/3$ and use the law with $s=D/4$ as a
+positive lower bound for the angle. Thus $\chi g\le-t V_n$ with
+$t>0$ as small as required by L274 (4). That comparison and passage
+to the limit put the selector at most at $\pi-t$. The same $t$
+works on any compact range of these finite $k$ by taking the
+smallest angle at the largest $k$.
+
+Now use the fixed-parameter spectral argument on the approximations
+as in §3. Near $4J=s^2$ the contact increment $g-Jg'$ tends to
+zero by continuity. Thus a match at the selected level on a late
+approximation cannot be on the exchange plateau. If the positive
+sides $y$ were to tend to zero at fixed $s$ and bounded $k$, the
+other sides would tend to $s$, so $4J$ would tend to $s^2$ and
+(1) would follow. Section 2 excludes this for $s\notin N$.
+Taking limits gives the required rectangles. Combine this argument
+with §3 for $[0,K_0]$ to obtain a single smallness threshold.
+No positive lower bound on $y$ can hold over all $k$ since $ky<D$.
