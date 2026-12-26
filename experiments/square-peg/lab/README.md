@@ -209,6 +209,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
 | Is a large phase possible at this squared diagonal? | `python3 diamphase.py examples/diamphase.json` | [Fixed-diameter exclusions and witnesses](DIAMPHASE.md) |
 | Can a rectangle path switch between disjoint vertex sets? | `python3 anglecross.py examples/anglecross.json` | [A transverse crossing](ANGLECROSS.md) with two different phases |
+| Can the chosen angle jump at equal action? | `python3 actioncross.py examples/actioncross.json` | [A crossing above all square scales](ACTIONCROSS.md) with distinct angles |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -442,6 +443,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L231](../../../lemmas/analysis/L231-logbarrier.md) · Proof draft | [A202 · Why the interval comparison stops at power five halves](notes/logbarrier.md) | A lift saturates L230 while passing both scalar tests. Simultaneous phase matching forces squares on its every tail. | The logarithmic growth conclusion needs small relative error on large increments. |
 | [L232](../../../lemmas/analysis/L232-radiallimits.md) · Proof draft | [A203 · Limiting angle profiles of square-free radial arms](notes/radiallimits.md) | The three angular equations improve both logarithmic power bounds in L230 to little-o. | The compactness argument depends on the scale of the L230 bound. |
 | [L233](../../../lemmas/analysis/L233-signedcoarea.md) · Proof draft | [A204 · Signed area with repeated visits to centered circles](notes/signedcoarea.md) | Pairing consecutive visits removes the return weight from radial variation. First-hit estimates use only early full passages. | The product of angular spread and passage count must still be controlled. |
+| [L234](../../../lemmas/analysis/L234-selector.md) · Proof draft | [A205 · A local spectral selector for perturbations of the square equations](notes/selector.md) | The same reference class selects a Lipschitz action for all small changes in the product and the Hamiltonian. | Equality of two actions still allows a jump in the realizing vertices. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
