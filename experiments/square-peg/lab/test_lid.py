@@ -1,10 +1,12 @@
 """Proof draft A135. Strict half-plane tests and exact cancellation certificates."""
 from fractions import Fraction as F
+from itertools import pairwise
 import json
 from pathlib import Path
 import unittest
 
-from lid import _strict, check
+from endpoint import intersects
+from lid import _strict, check, height_cut
 from pocket import _corners
 from supportarc import _at
 
@@ -13,6 +15,35 @@ class LidTest(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((Path(__file__).parent/"examples"/"lid.json").read_text())
         self.poly = self.data["polygon"]
+
+    def test_plateau_cut_from_both_ends(self):
+        poly = [(0, 0), (-1, 1), (-3, 1), (-4, 2), (-4, 5), (24, 5), (24, 2),
+                (23, 1), (21, 1), (20, 0), (26, 1), (26, 7), (-6, 7), (-6, 1), (0, 0)]
+        for x0, toward in [(0, 1), (20, -1)]:
+            start, bend, foot = height_cut(poly, x0, toward, F(3, 2), 3)
+            self.assertEqual(start, (x0-toward, 1))
+            self.assertEqual((bend, foot), ((x0+toward, 1), (x0+toward, 0)))
+            # The opposite tied choice runs through the plateau midpoint.
+            wrong = (x0-toward*F(3, 2), 1)
+            mid = (x0-toward*F(5, 4), 1)
+            self.assertTrue(intersects(wrong, bend, mid, mid))
+            self.assertTrue(any(intersects(a, b, mid, mid) for a, b in pairwise(poly)))
+            for a, b in pairwise(poly):
+                self.assertFalse(intersects(a, b, bend, foot))
+                if intersects(a, b, start, bend):
+                    self.assertIn(start, (a, b))
+                    other = b if start == a else a
+                    self.assertTrue(other[1] != 1 or toward*(other[0]-start[0]) < 0)
+            # With a tighter strip the maximum lies inside the sloping edge.
+            self.assertEqual(height_cut(poly, x0, toward, F(1, 3), 3)[0],
+                             (x0-toward*F(1, 3), F(1, 3)))
+
+    def test_separated_maximizers(self):
+        poly = [(0, 0), (-1, 1), (-2, F(3, 4)), (-3, 1), (-6, 5),
+                (10, 5), (10, 0), (12, 7), (-8, 7), (-8, 1), (0, 0)]
+        self.assertEqual(height_cut(poly, 0, 1, 3, 4)[0], (-1, 1))
+        with self.assertRaisesRegex(ValueError, "top"):
+            height_cut(poly, 0, 1, 3, 6)
 
     def test_zero_constant_excludes_strict(self):
         out = check(self.data, True)

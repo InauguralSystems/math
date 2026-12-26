@@ -12,7 +12,7 @@ In coordinates with the hull above the horizontal chord, choose the orientation 
 
 ## Argument
 
-Near either endpoint there are cuts of the pocket having a locally empty quadrant at every point, with a fixed neighborhood for all cuts. Use a vertical cut at a height minimum, or a bent cut when the local disk stays on the other side. A bad pole cannot lie on sufficiently small cuts, by the angle test in the collapsed and noncollapsed limits. Keep the middle chamber for the degree of L157 and continue the fixed vertex to the endpoints. A signed crossing argument gives the second convex restriction.
+Near either endpoint there are cuts of the pocket having a locally empty quadrant at every point, with a fixed neighborhood for all cuts. Use a vertical cut at a height minimum, or a bent cut when the local disk stays on the other side. For a bent cut chosen at maximal height, take the maximizer nearest the chord in horizontal projection, rightmost at the left end and leftmost at the right end. This keeps the outgoing horizontal segment clear even at a tied height. A bad pole cannot lie on sufficiently small cuts, by the angle test in the collapsed and noncollapsed limits. Keep the middle chamber for the degree of L157 and continue the fixed vertex to the endpoints. A signed crossing argument gives the second convex restriction.
 
 ## Scope
 

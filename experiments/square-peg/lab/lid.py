@@ -2,15 +2,49 @@
 """Proof draft A135. Strict tests on a hull gap, including both endpoints."""
 import argparse
 from fractions import Fraction as F
-from itertools import product
+from itertools import pairwise, product
 import json
 from pathlib import Path
 import sys
 
 from components import _polygon
+from endpoint import direct_winding, intersects
 from faces import _gaps
 from pocket import _corners
 from supportarc import _at, _eliminate_x, _hull, _lines
+
+
+def height_cut(poly, x0, toward, epsilon, radius):
+    """Case 2 height choice on a closed rational polygon with support y=0.
+
+    Use a local box of half-width radius. Require the top to miss the disk
+    and the local disk to stay on the outer side, with no vertical contact.
+    The returned points are the start, bend and foot in the original frame.
+    """
+    if toward not in (-1, 1) or not 0 < epsilon < radius or poly[0] != poly[-1]:
+        raise ValueError("expected a closed polygon, direction +1 or -1 and 0 < epsilon < radius")
+    points = [(toward*(F(x)-x0), F(y)) for x, y in poly]
+    if (0, 0) not in points or any(y < 0 for _, y in points):
+        raise ValueError("the marked endpoint must be on the lower support")
+    top = (-epsilon, radius), (radius, radius)
+    if any(intersects(a, b, *top) for a, b in pairwise(points)) or direct_winding(points[:-1], top[0]):
+        raise ValueError("the top of the test box must miss the disk")
+
+    # A maximum lies on the boundary. Clip every edge to the vertical strip
+    # before comparing heights, including both ends of any horizontal tie.
+    candidates = [(x, y) for x, y in points if -epsilon <= x <= radius and y < radius]
+    for (x, y), (u, v) in pairwise(points):
+        for c in (-epsilon, radius):
+            if min(x, u) < c < max(x, u):
+                h = y+(v-y)*(c-x)/(u-x)
+                if h < radius:
+                    candidates.append((c, h))
+    if any(x >= 0 and (x, y) != (0, 0) for x, y in candidates):
+        raise ValueError("use the local maximum case with no vertical contact")
+    x, y = max(candidates, key=lambda p: (p[1], p[0]))
+    if not y:
+        raise ValueError("no positive local height")
+    return (x0+toward*x, y), (x0+toward*y, y), (x0+toward*y, F(0))
 
 
 def _strict(rows):
