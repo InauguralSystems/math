@@ -18,15 +18,25 @@ and imaginary parts of $Q-m-iw$ followed by those of $S-m+iw$.
 The test box is centered at zero with the given `radius` in each real
 coordinate. The default subdivision `depth` is one.
 
+The optional `min_gap` is a nonnegative rational in **area units**.
+It discards tuples where the distance of
+$f(Q)-f(P)+f(S)-f(R)$ to a multiple of the polygon area is smaller
+than the threshold. The primitive uses $(x\,dy-y\,dx)/2$ in the
+input coordinates. For nonzero errors the choice of origin can matter.
+This is the quantity in L211 (2) before dividing by total area.
+
 Each choice of four edge pieces gives an affine image of a parameter
 cube. The checker uses exact rational arithmetic.
 
 * `covered` means every leaf box is contained in some full-rank image.
   With `--details` the certificate gives four affine clock functions
-  per leaf in the original error coordinates.
+  per leaf in the original error coordinates. With the gap filter,
+  it also gives the affine primitive sum and exact gap range.
 * `uncovered` gives a point outside all images. The test includes
   singular cells by intersecting the preimage with the closed parameter
-  cube and checking its vertices.
+  cube and checking its vertices. When filtering, it uses the entire
+  interval of primitive sums on this convex section, since the maximum
+  gap may be attained between two vertex values.
 * `undecided` leaves boxes for which neither argument succeeded.
   Greater depth can help. The number of boxes can grow by a factor of
   16 per level, and the number of cells is the sum of fourth powers
@@ -41,6 +51,7 @@ For the short-tuple test in [L211](notes/defect.md), make sure every
 short clock interval of interest lies in at least one listed arc.
 For instance use windows of length twice the target span with starts
 spaced at most one target span apart. Use the actual traversal timings
-when converting to edge clocks. This tool does not filter by signed
-area. One missing point on one polygon is a finite result. The lemma
+when converting to edge clocks. With `min_gap` set to 7, the
+example still covers the box of radius $3/4$. A threshold chosen
+too high can discard the phases guaranteed by L211. One missing point on one polygon is a finite result. The lemma
 requires a sequence of missing errors tending to zero.
