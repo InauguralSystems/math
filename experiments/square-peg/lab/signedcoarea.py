@@ -111,7 +111,7 @@ def check(data):
     if not isinstance(times, list) or not times:
         raise ValueError("Supply a nonempty list of prefix times")
     rows = [_evaluate(_prefix(knots, t), t) for t in map(_number, times)]
-    ok = all(row["consecutive_bound_ok"] for row in rows)
+    ok = all(row["unit_bound_ok"] for row in rows)
     return {"status": "certified" if ok else "inconclusive", "prefixes": rows}
 
 

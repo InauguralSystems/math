@@ -64,8 +64,21 @@ class SignedCoareaTests(unittest.TestCase):
             self.assertEqual(after["consecutive_sup"], F(delta))
             self.assertEqual(after["unit_bound_ok"], unit)
             self.assertEqual(after["consecutive_bound_ok"], ok)
-            self.assertEqual(result["status"], "certified" if ok else "inconclusive")
+            self.assertEqual(result["status"], "certified" if unit else "inconclusive")
             self.assertEqual(after["paired_cost"], F(delta))
+
+    def test_simple_arc_approaches_the_unit_bound(self):
+        # Out on one ray, almost all the way around, then in on the other.
+        for sign in (-1, 1):
+            gap = sign * (1 - F(1, 10**12))
+            result = check({"knots": [[0, 0], [2, 0], [2, gap], [1, gap]]})
+            self.assertEqual(result["status"], "certified")
+            row, = result["prefixes"]
+            self.assertEqual(row["pair_mass"], 1)
+            self.assertEqual(row["consecutive_sup"], abs(gap))
+            self.assertEqual(row["paired_cost"], abs(gap))
+            self.assertEqual(row["first_hit"], 0)
+            self.assertEqual(row["direct"], -gap)
 
     def test_unpaired_neighbor_can_break_bound(self):
         # On (1,2) the paired crossings agree identically. The first and

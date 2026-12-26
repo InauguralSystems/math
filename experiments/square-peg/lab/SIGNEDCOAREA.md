@@ -29,7 +29,7 @@ $$
 
 The tool computes the supremum $D$ of the absolute differences between **all** consecutive visits, including neighbors outside the chosen pairs. It tests the endpoint limits in every band. A nonzero supremum has a witness giving a band, two zero-based segment indices and a limiting level. The limit may be unattained. Two visits at a knot level with no intervening visit bound an excursion strictly to one side of that level. On this finite profile, nearby levels on that side have consecutive visits approaching the two endpoints. Thus the limits cover such excursions too. A flat segment contributes zero to the integral and contains no consecutive pair of distinct times.
 
-The check verifies $|\text{paired}|\le\text{paired cost}\le DP$, where `observed_bound` is $DP$. When $D\le3/2$, the cost is at most $3P/2\le3\operatorname{Var}r/4$. The field `unit_bound_ok` also checks $D\le1$, which gives cost at most $P$.
+The check verifies $|\text{paired}|\le\text{paired cost}\le DP$, where `observed_bound` is $DP$. When $D\le3/2$, the cost is at most $3P/2\le3\operatorname{Var}r/4$. The primary test `unit_bound_ok` checks $D\le1$, which gives cost at most $P$.
 
 For a Jordan arc the unit bound follows by closing the intervening excursion with each of the two complementary arcs of the level circle. Both closures are Jordan. The difference $d$ in turns between the two visits is nonintegral because the endpoints are distinct. The winding numbers of the closures are $\lfloor d\rfloor$ and $\lceil d\rceil$, each of absolute value at most one. Thus $|d|<1$ for each pair.
 
@@ -37,4 +37,12 @@ For a Jordan arc the unit bound follows by closing the intervening excursion wit
 
 The [example](examples/signedcoarea.json) travels from squared radius 0 to 3, returns to 1 and goes out to 4. At time $7/3$ the terminal squared radius is 2. The two bands $(1,2)$ and $(2,3)$ contribute $+1/16$ and $-1/16$ to the paired integral. The direct and first-hit integrals both equal 200, while the paired cost is $1/8$. At the earlier and later requested times the signed corrections are $-1/4$ and $+1/4$.
 
-Exit 0 (`certified`) means the identities and the $3/2$ comparison hold on every requested prefix. Exit 1 (`inconclusive`) means a comparison failed. The exact integrals are still reported. Exit 2 denotes invalid input. This checker does not test simplicity, an infinite tail or existence of a square.
+The unit constant is sharp. Take the simple arc with knots
+$[(0,0),(2,0),(2,1-\epsilon),(1,1-\epsilon)]$
+for $0<\epsilon<1$. It goes out along a ray, almost all the way
+around a circle for small $\epsilon$, then in along a second
+ray. The pair mass is one and both the absolute correction and
+the consecutive supremum equal $1-\epsilon$. The tests use
+$\epsilon=10^{-12}$ in both orientations.
+
+Exit 0 (`certified`) means the identities and the $D\le1$ comparison hold on every requested prefix. The older $3/2$ comparison is reported separately in `consecutive_bound_ok`. Exit 1 (`inconclusive`) means a comparison failed. The exact integrals are still reported. Exit 2 denotes invalid input. This checker does not test simplicity, an infinite tail or existence of a square.
