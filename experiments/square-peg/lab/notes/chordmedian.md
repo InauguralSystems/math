@@ -112,3 +112,54 @@ $s-\delta\le w\le s+\delta$. This proves (2).
 The proof does not show that the preimage $Z$ is connected at fixed
 length. In particular it gives no continuous passage from a rectangle
 with long companion to one with short companion.
+
+## 4. An exact polygon algorithm
+
+On a simple rational polygon the value $w^2$ is rational.
+Use the graph of ordered distinct vertex pairs. An edge holds one
+endpoint fixed and slides the other to an adjacent vertex. Give the
+edge the squared distance from the fixed vertex to the entire
+closed segment of the move. Then $w^2$ is the highest threshold at
+which some ordered pair is connected to its reversal using only
+edges of at least that weight.
+
+Here is the reduction to the graph. For $c>0$ consider the closed
+set $f^2\ge c$ on the clock torus. It misses the diagonal. A path
+of the indicated moves at threshold $c$ together with its exchanged
+copy gives an invariant continuum there. Conversely take a connected
+invariant subset there. Decompose the clock torus into closed squares
+of edge pairs, with affine clocks on each edge. In any such square
+the discarded set $f^2<c$ is relatively open and convex since the
+difference vector is affine. If it is nonempty, project the retained
+set radially onto the boundary from an interior point of the discarded
+set. The projection is continuous, fixes the retained boundary, and
+stays in the retained set by convexity. If nothing is discarded the
+whole boundary is connected.
+
+On a boundary edge the surviving pieces are intervals each touching
+a surviving vertex, by the same convexity. Whenever they join both
+vertices the whole edge survives. Thus label each retained boundary
+point by the component of the threshold graph at a vertex it reaches.
+Include isolated vertices satisfying the threshold in this graph.
+The labeling is locally constant on the retained boundary. Extend it
+to the retained part of each square by the projection just described,
+using a constant label on a full square. The maps agree on shared
+edges, so give a continuous map to a finite discrete set. This map
+respects exchange since every point can be joined within the retained
+set to a vertex of its label. The invariant connected subset therefore
+has one label fixed by exchange, giving the desired graph connection.
+Equation (1) finishes the reduction.
+
+The [checker](../chordwidth.py) sweeps edges and their exchanged
+copies in decreasing order with union-find, then recovers a witnessing
+path by breadth-first search. For $n$ vertices it uses $O(n^2)$
+storage and $O(n^2\log n)$ arithmetic and comparison operations,
+counting a rational operation as one step. From the lab directory run
+
+```sh
+echo '{"polygon":[[0,0],[6,0],[6,1],[1,1],[1,2],[6,2],[6,3],[0,3]]}' | python3 -B chordwidth.py -
+```
+
+This gives $w^2=2$ and $(A/D)^2=169/45$. So the singled-out length
+really can lie in the L286 range. Here it still occurs as a side.
+The points $(0,1),(1,0),(2,1),(1,2)$ form a square on the polygon.

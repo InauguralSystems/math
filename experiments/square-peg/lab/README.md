@@ -30,6 +30,7 @@ For your own data, use one or more input files in the same command. The renderer
 
 | Question | Example command | Interpretation |
 |---|---|---|
+| What is the invariant chord length of a polygon? | `python3 -B chordwidth.py input.json` | [Exact squared length](notes/chordmedian.md#4-an-exact-polygon-algorithm) and a path of vertex pairs to the reversal |
 | Does a proposed pair of chords certify a rectangle of side s? | `python3 -B chordcylinder.py input.json` | [Rational example](notes/chordcylinder.md#7-checking-a-polygon-example) with opposite clock signs and bounds on the companion side |
 | Is a prescribed error pair realized transversely on the unit circle? | `python3 -B circledefect.py 1/100 0 0 1/100` | [Rational bracket](notes/circleshell.md#5-checking-a-prescribed-pair) with a Jacobian bound or an inconclusive search |
 | Which segments contain a square? | `python3 search.py --either-order examples/transverse.json` | [Exact solver](SEARCH.md) with degenerate cases and family samples |
