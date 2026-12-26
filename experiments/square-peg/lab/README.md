@@ -198,6 +198,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which signed area phases occur on a polygon? | `python3 squarephase.py examples/squarephase.json --details` | [All square components](SQUAREPHASE.md) |
 | Which of six short arcs have large signed areas? | `python3 chordphase.py examples/chordphase.json` | [Chord contacts and near-square fit](CHORDPHASE.md) |
 | Do short arcs realize every pair of small corner errors? | `python3 defect.py examples/defect.json --details` | [Four-dimensional box checker](DEFECT.md) |
+| Which segment points complete a square from three trace points? | `python3 completiongate.py examples/completiongate.json` | [Missing fourth corners](COMPLETIONGATE.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -410,6 +411,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L210](../../../lemmas/analysis/L210-chordphase.md) · Proof draft | [A181 · Near-squares with large signed areas on the original trace](notes/chordphase.md) | A square-free curve would have near-squares with large signed areas on three pairs at a vertex or all four sides. | The four points need only approximate a square. Both patterns remain possible. |
 | [L211](../../../lemmas/analysis/L211-defect.md) · Proof draft | [A182 · A neighborhood of independent errors in the square equations](notes/defect.md) | A square-free curve would require short arcs on every late approximant to realize all sufficiently small independent shifts of two corners with large chord areas. | Coincidences are allowed. The neighborhood can shrink with the clock scale. |
 | [L212](../../../lemmas/analysis/L212-localdefect.md) · Proof draft | [A183 · One component must survive all local approximations](notes/localdefect.md) | One connected component of the large-area set must force a full neighborhood of errors on every admissible local approximation. | The component can contain an interval. Existence of approximations missing small errors is open. |
+| [L213](../../../lemmas/analysis/L213-completiongate.md) · Proof draft | [A184 · A barrier formed by missing fourth corners on each side](notes/completiongate.md) | With one graph patch, missing fourth corners must span a collar on each side of a square-free curve. | The connected sets need not lift to connected families of triples. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
