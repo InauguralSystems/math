@@ -78,6 +78,10 @@ For null traces, [L303](../../experiments/square-peg/lab/notes/sideinitial.md) a
 
 [L319](../../experiments/square-peg/lab/notes/circleequality.md) gives a square of side $r>0$ if $\lambda(1)=B(r)+r^2/2$. On a trace of area zero, equality at the lower crossing also suffices. [L320](../../experiments/square-peg/lab/notes/sideorders.md) keeps the original quadratic shear through the largest square side and bounds the action using both orders of rectangle companions at every larger radius. For square exclusion this recovers the zero-start comparison in L316.
 
+## A test using translations
+
+[L322](../../experiments/square-peg/lab/notes/sidetranslate.md) uses the action $\mu(v)$ for a translation $v$ of the curve. On any null trace, $\lambda(k)\ge\max_v(\mu(v)-|v|^2/(2k))$. **Equality at $k=1$ gives a square**, with sides $-iv,v$ at every maximizing translation. The right-hand side is at least $A-\rho^2/(2k)$, with $\rho$ the infimum length of a translation displacing the closed domain.
+
 ## Testing the invariant chord length
 
 The [L290 proof draft](../../experiments/square-peg/lab/notes/widthfan.md) gives a direct square criterion. If $2w^2\ge D^2$, the curve inscribes a positive cyclic square. Here $w$ is the unique length at which a connected component of ordered chords is preserved by reversal. The [exact polygon program](../../experiments/square-peg/lab/chordwidth.py) compares squared lengths. The [winding walk](../../experiments/square-peg/lab/HULLWALK.md) uses more information about where the two completed corners land. It can certify a whole neighborhood of rough curves.
@@ -203,6 +207,7 @@ A contradiction here would follow from balanced loops with no common point and n
 | Product bound at a tip (Proof draft) | [L189](../../lemmas/topology/L189-cuspaction.md) the L187 continuum is impossible when the two Lipschitz constants have product at most one. | The function inequality uses no assumption about squares. Larger products remain open here. |
 | Ordered slopes at a tip (Proof draft) | [L188](../../lemmas/topology/L188-cuspmeasure.md) one 1-Lipschitz bank with upward turns bounded by 45 degrees forces the arc value to vanish. | The other bank can be any continuous graph. Larger upward turns can reverse the area sign. |
 | Two continuous graphs (Proof draft) | [L187](../../lemmas/topology/L187-cuspray.md) a nonzero arc value forces a connected family of strict increases in graph height difference. | The shifted pair need not be in the family. |
+| What would equality in a translation bound give? (Proof draft) | [L322](../../lemmas/analysis/L322-sidetranslate.md) · Subtract a quadratic cost from the linear translation level and maximize. Equality with the quadratic level gives a rectangle at the requested ratio. | The comparison is one-sided. |
 | A wider allowed span in the rotating cone (Proof draft) | [L321](../../lemmas/geometry/L321-conespan.md) · The rotating observer test works with transverse span strictly below $\sqrt{2+\sqrt2}$ times the clearance. | Equality can occur in the coordinate estimate. A suitable loop is still required. |
 | Both orders above the largest square (Proof draft) | [L320](../../lemmas/analysis/L320-sideorders.md) · Integrate the two companion bounds above the largest square side while retaining the original square action at every test radius. | The extremal companions can belong to different families. The bounds alone give no universal contradiction. |
 | Equality at a prescribed length (Proof draft) | [L319](../../lemmas/analysis/L319-circleequality.md) · Equality in either circle bound at a positive radius forces a rectangle of that first side and the chosen ratio on a null trace. | A slightly oblong box has squares while the upper bound stays strict. |
