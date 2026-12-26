@@ -30,12 +30,17 @@ def _rays():
 
 
 def _hits(poly, gap, factors):
+    pieces = ((int(left+width/2), int(left+width/2+gap), v, r, dv, dr)
+              for left, width, v, r, dv, dr in _pieces(poly, gap))
+    yield from _piece_hits(poly, pieces, factors)
+
+
+def _piece_hits(poly, pieces, factors, strict=False):
+    """Solve on affine base pieces with increasing piece parameter."""
     n = len(poly)-1
     den, s, q = factors
     edges = [sub(b, a) for a, b in pairwise(poly)]
-    for left, width, v, r, dv, dr in _pieces(poly, gap):
-        # The open base piece is in one pair of edges, including after a lap.
-        i, l = int(left+width/2), int(left+width/2+gap)
+    for i, l, v, r, dv, dr in pieces:
         w, dw = sub(r, v), sub(dr, dv)
         u, z = _add(_scale(den, v), _mul(s, w)), _add(_scale(den, r), _mul(q, w))
         du = _add(_scale(den, dv), _mul(s, dw))
@@ -84,6 +89,8 @@ def _hits(poly, gap, factors):
                     raise Irregular("hit at polygon vertex")
                 if not _good(poly, ids, pts, scale, sign):
                     continue
+                if strict and (not sign(top) or not sign(bottom-top)):
+                    raise Irregular("hit at base piece endpoint")
                 direction = -sign(equation.derivative())
                 if not direction:
                     raise Irregular("multiple selected hit")

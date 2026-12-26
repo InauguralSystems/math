@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156, A157, A158, A159, A160, A161 or A162. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156, A157, A158, A159, A160, A161, A162 or A163. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -5186,8 +5186,51 @@ def basecuts_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {BASECUTS[0][1]}", 11.3, "Helvetica-Bold", TEAL)
 
 
+ENDFANS = (("endfan", "Acute and obtuse rhombi at the ends of one arc"),)
+
+
+def endfans_cover(c, starts):
+    """A163. The disk over an adjacent accessible gap."""
+    frame(c, "A163", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "The two ends of a rhombus test", 24, "Helvetica-Bold")
+    line(c, 66, 659, "A common interior disk prevents a cut crossing as the angle closes.", 14.1, "Times-Italic", TEAL)
+    rule(c, 641)
+    c.saveState()
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1.5)
+    c.circle(190, 490, 120, stroke=1, fill=0)
+    c.setStrokeColor(RUST)
+    c.setDash(3, 3)
+    c.rect(118, 394, 144, 144, stroke=1, fill=0)
+    c.setDash()
+    c.setStrokeColor(INK)
+    c.line(118, 394, 262, 394)
+    c.setFillColor(INK)
+    for x in (118, 262):
+        c.circle(x, 394, 3, stroke=0, fill=1)
+    c.setFillColor(TEAL)
+    c.circle(190, 490, 3, stroke=0, fill=1)
+    c.restoreState()
+    line(c, 99, 385, "A", 12, "Helvetica-Bold")
+    line(c, 273, 385, "Y", 12, "Helvetica-Bold")
+    line(c, 198, 485, "O", 11, "Helvetica-Bold", TEAL)
+    line(c, 333, 537, "A short contact chord", 14, "Helvetica-Bold")
+    line(c, 333, 500, "The disk contains the region", 12.2, "Times-Roman")
+    line(c, 333, 482, "above the chord up to a height", 12.2, "Times-Roman")
+    line(c, 333, 464, "equal to its length.", 12.2, "Times-Roman")
+    line(c, 333, 426, "At a cut crossing, one of the", 12.2, "Times-Roman")
+    line(c, 333, 408, "two remaining corners would", 12.2, "Times-Roman")
+    line(c, 333, 390, "have to lie in this region.", 12.2, "Times-Roman")
+    rule(c, 300)
+    line(c, 66, 257, "When one endpoint suffices", 14, "Helvetica-Bold")
+    line(c, 66, 221, "If the two ends of the arc never form the base together, one endpoint", 12.5, "Times-Roman")
+    line(c, 66, 201, "carries both an acute and an obtuse rhombus.", 12.5, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {ENDFANS[0][1]}", 11.3, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False, midarcs=False, capwidths=False, capchains=False, conebands=False, basecuts=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False, midarcs=False, capwidths=False, capchains=False, conebands=False, basecuts=False, endfans=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -5240,6 +5283,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if endfans:
+        selection, first = ENDFANS, 163
+        title_text, draw_cover = "The two ends of a rhombus test", endfans_cover
     if basecuts:
         selection, first = BASECUTS, 162
         title_text, draw_cover = "The two endpoint counts", basecuts_cover
@@ -5415,6 +5461,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--endfans", action="store_true", help="Typeset A163")
     volumes.add_argument("--basecuts", action="store_true", help="Typeset A162")
     volumes.add_argument("--conebands", action="store_true", help="Typeset A161")
     volumes.add_argument("--capchains", action="store_true", help="Typeset A160")
@@ -5454,4 +5501,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans, args.midarcs, args.capwidths, args.capchains, args.conebands, args.basecuts)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans, args.midarcs, args.capwidths, args.capchains, args.conebands, args.basecuts, args.endfans)
