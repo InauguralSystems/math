@@ -155,5 +155,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L147 | [Three points at a prescribed scale](geometry/L147-sharparc.md) | Proof draft | [L146](topology/L146-lengthbins.md) |
 | L148 | [Prescribing the base and the longer leg](geometry/L148-exactleg.md) | Proof draft | [L142](topology/L142-levelgap.md), [L145](topology/L145-mixedpair.md), [L146](topology/L146-lengthbins.md) |
 | L149 | [Recovering all angular types at one length](topology/L149-typetable.md) | Proof draft | [L142](topology/L142-levelgap.md), [L145](topology/L145-mixedpair.md), [L146](topology/L146-lengthbins.md), [L148](geometry/L148-exactleg.md) |
+| L150 | [A parity test without an observer](topology/L150-quartercut.md) | Proof draft | [L77](topology/L77-suffix.md), [L149](topology/L149-typetable.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

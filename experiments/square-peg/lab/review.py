@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124 or A125–A126. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124 or A125–A127. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,38 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def quarter_diagram(path):
+    """A127. The two placements of a vertical chord on a unit circle."""
+    from reportlab.pdfgen.canvas import Canvas
+
+    c = Canvas(str(path), pagesize=(468, 210))
+    for i, name in enumerate(("Inside completion", "Outside completion")):
+        x, y, scale = (113 if not i else 375), 100, 68
+        line(c, (22 if not i else 256), 190, name, 13.6, "Helvetica-Bold", TEAL)
+        c.setLineWidth(1.45)
+        c.setStrokeColor(INK)
+        c.circle(x, y, scale)
+        u = x+(-1 if i else 1)*scale*3**.5/2
+        points = [(u-scale, y-scale/2), (u, y-scale/2),
+                  (u, y+scale/2), (u-scale, y+scale/2)]
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.6)
+        for p, q in zip(points, points[1:]+points[:1]):
+            c.line(*p, *q)
+        c.setStrokeColor(TEAL)
+        c.setLineWidth(2.4)
+        c.line(*points[1], *points[2])
+        for j, (a, b) in enumerate(points):
+            c.setFillColor(TEAL if j in (1, 2) else RUST)
+            c.circle(a, b, 3.45, fill=1, stroke=0)
+            dx = [6, 7, 7, 6][j] if not i else [-14, 6, 6, -14][j]
+            dy = [-15, -12, 5, 6][j] if not i else [-12, -3, -3, 5][j]
+            line(c, a+dx, b+dy, "ABCD"[j], 11.3, "Helvetica-Bold")
+        line(c, (22 if not i else 256), 5, "One boundary pair, no triangle", 11.5, "Times-Roman")
+    c.save()
+
 
 
 def type_diagram(path):
@@ -1079,6 +1111,18 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "quartercut":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        quarter_diagram(work/"chord.pdf")
+        body += r"""
+\subsection{The pair term on a circle}
+On a unit circle take $\ell=1$ and $\theta_0=0$. The vertical side
+$BC$ has horizontal coordinate $\pm\sqrt3/2$. Translate it one unit
+to the left to get $AD$. Each picture contributes one to its own pair
+count. The inscribed square side is $\sqrt2$, above the cut.
+
+\noindent\includegraphics[width=\linewidth]{chord.pdf}
+"""
     if name == "typetable":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         type_diagram(work/"type-orbits.pdf")
@@ -3133,7 +3177,8 @@ def graphends_cover(c, starts):
 
 
 EXACT = (("exactleg", "Prescribing the base and the longer leg"),
-         ("typetable", "Recovering all angular types at one length"))
+         ("typetable", "Recovering all angular types at one length"),
+         ("quartercut", "A parity test without an observer"))
 
 
 def exact_cover(c, starts):
@@ -3142,7 +3187,7 @@ def exact_cover(c, starts):
     import exactleg
 
     examples = loads((ROOT/"examples"/"exactleg.json").read_text())
-    frame(c, "A125 – A126", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A125 – A127", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 66, 693, "Triangles at one side length", 26, "Helvetica-Bold")
     line(c, 66, 659, "Where does the short arc meet the extended diagonal?", 17, "Times-Italic", TEAL)
     rule(c, 640)
@@ -3324,7 +3369,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--exact", action="store_true", help="Typeset A125–A126")
+    volumes.add_argument("--exact", action="store_true", help="Typeset A125–A127")
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
