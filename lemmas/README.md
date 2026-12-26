@@ -298,5 +298,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L290 | [Reaching the invariant length with the four clocks](analysis/L290-widthfan.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L178](topology/L178-contactlift.md), [L282](analysis/L282-chordcylinder.md), [L287](analysis/L287-chordmedian.md) |
 | L291 | [A square of controlled size under rough changes to a polygon](analysis/L291-raytubes.md) | Proof draft | [L77](topology/L77-suffix.md), [L159](topology/L159-archull.md), [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md) |
 | L292 | [Every side below the diameter on a rectifiable Jordan curve](analysis/L292-chordaction.md) | Proof draft | [L174](topology/L174-sidefan.md), [L282](analysis/L282-chordcylinder.md) |
+| L293 | [Prescribed sides from the number of pairs of small arcs](analysis/L293-chordmesh.md) | Proof draft | [L292](analysis/L292-chordaction.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
