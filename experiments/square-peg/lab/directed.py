@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the real directed square actions on a rational polygon (L307–308).
+"""List the real directed square actions on a rational polygon (L307–309).
 
 Use python3 -B directed.py examples/squarephase.json or pass - for stdin.
 Both readings use positive boundary orientation, even on clockwise inputs.
@@ -31,7 +31,7 @@ def _width_squared(points, scale):
     return min(values)
 
 
-def _readings(row, signed_area, period, lower, family):
+def _readings(row, signed_area, period, width2, family):
     area = abs(signed_area)
     sign = 1 if signed_area > 0 else -1
     times = row["times"]
@@ -56,7 +56,7 @@ def _readings(row, signed_area, period, lower, family):
         raise ArithmeticError("opposite actions disagree with clock order")
     return dict(family=family, sample_times=times, sample_side_squared=row["side_squared"],
                 forward_turns=turns, actions=readings,
-                candidates=[a for a in readings if lower <= a < area])
+                candidates=[a for a in readings if 0 < a < area and (area-a)**2 <= 2*width2*a])
 
 
 def check(data):
@@ -65,12 +65,13 @@ def check(data):
     solved = phases(data, details=True)
     area = solved["area"]
     lower = min(area**2/(8*width2), area/2)
-    rows = [_readings(row, solved["oriented_area"], len(closed)-1, lower, False)
+    rows = [_readings(row, solved["oriented_area"], len(closed)-1, width2, False)
             for row in solved["rows"]]
-    rows.extend(_readings(item["sample"], solved["oriented_area"], len(closed)-1, lower, True)
+    rows.extend(_readings(item["sample"], solved["oriented_area"], len(closed)-1, width2, True)
                 for item in solved["families"])
     candidates = sorted({c for row in rows for c in row["candidates"]})
-    return dict(area=area, min_width_squared=width2, lower=lower,
+    return dict(area=area, min_width_squared=width2, l307_lower=lower,
+                l307_candidates=sorted({a for row in rows for a in row["actions"] if lower <= a < area}),
                 candidates=candidates, rows=rows)
 
 

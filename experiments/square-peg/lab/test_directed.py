@@ -20,15 +20,27 @@ class DirectedTest(unittest.TestCase):
     def test_square_and_oblong_families(self):
         box = check(example("box"))
         self.assertEqual(box["candidates"], [F(1, 2)])
-        self.assertEqual(box["lower"], F(1, 8))
+        self.assertEqual(box["l307_lower"], F(1, 8))
         for a in [F(101, 100), F(4), F(1000)]:
             result = check({"xy": [(0, 0), (a, 0), (a, 1), (0, 1)]})
             row, = result["rows"]
             self.assertTrue(row["family"])
             self.assertCountEqual(row["actions"], [F(1, 2), a-F(1, 2)])
             self.assertEqual(result["min_width_squared"], 1)
-            self.assertEqual(result["lower"], min(a*a/8, a/2))
+            self.assertEqual(result["l307_lower"], min(a*a/8, a/2))
             self.assertEqual(len(result["candidates"]), 1 if a >= 4 else 2)
+
+    def test_stronger_bound(self):
+        out = check({"xy": [(0, 0), (F(5, 2), 0), (F(5, 2), 1), (0, 1)]})
+        self.assertEqual(out["candidates"], [2])
+        self.assertEqual(out["l307_candidates"], [2])
+        # At area 7/4, the old bound admits 1/2, but (A-1/2)^2 > 1.
+        out = check({"xy": [(0, 0), ("7/4", 0), ("7/4", 1), (0, 1)]})
+        self.assertEqual(out["l307_candidates"], [F(1, 2), F(5, 4)])
+        self.assertEqual(out["candidates"], [F(5, 4)])
+        # Equality at the lower bound must be retained.
+        out = check({"xy": [(0, 0), ("3/2", 0), ("3/2", 1), (0, 1)]})
+        self.assertEqual(out["candidates"], [F(1, 2), 1])
 
     def test_clock_wraps(self):
         turns = set()
@@ -53,7 +65,7 @@ class DirectedTest(unittest.TestCase):
         self.assertTrue(result["candidates"])
         rotated = [(F(3*x-4*y, 7), F(4*x+3*y, 7)) for x, y in tri]
         other = check({"xy": rotated+rotated[:1]})
-        for key in ("lower", "min_width_squared", "area"):
+        for key in ("l307_lower", "min_width_squared", "area"):
             self.assertEqual(other[key], F(25, 49)*result[key])
         self.assertEqual(other["candidates"], [F(25, 49)*x for x in result["candidates"]])
 

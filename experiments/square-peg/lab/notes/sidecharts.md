@@ -240,12 +240,15 @@ convex hull edge normals. Between successive changes of support
 vertices the projection width is a positive sinusoid, so its
 minimum is at an endpoint.
 
-The candidate list retains precisely the distinct actions between
+The list `l307_candidates` retains the distinct actions between
 the numerical lower bound of (2) inclusive and $A$ exclusive.
+The list `candidates` uses the sharper [L309 (7)](sideratio.md).
+It tests $(A-c)^2\le 2m^2c$ for $0<c<A$ with exact rationals.
 For the $4$ by $1$ box the readings are $1/2$ and $7/2$, so the
-bound $2$ leaves only $7/2$. In a run over all twenty archived
-polygons, all lists were nonempty. Their lengths ranged from two
-to seventy, across 396 component orbits in total. The numerical
-filter alone does not single out the selected value in those
-cases. The [tests](../test_directed.py) include the three possible
+bound $2$ leaves only $7/2$. On the $7/4$ by $1$ box only the sharper test
+excludes $1/2$. In a run over all twenty archived polygons,
+the improved test reduced the sum of the list lengths from
+447 to 278 over 396 component orbits. Eleven lists shrank.
+The new lengths ranged from two to thirty-six, so there is
+still no unique candidate in any archived case. The [tests](../test_directed.py) include the three possible
 lap counts and an independent check of scaling on a rotated triangle.
