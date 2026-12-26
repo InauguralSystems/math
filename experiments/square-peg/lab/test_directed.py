@@ -17,6 +17,19 @@ def example(name):
 
 
 class DirectedTest(unittest.TestCase):
+    def test_translation_gap(self):
+        result = check(example("translation-gap"))
+        area = result["area"]
+        self.assertEqual(area, F(299, 20))
+        self.assertEqual(len(result["rows"]), 5)
+        # An inner disk of radius 57/100 gives alpha > 1/2. The
+        # translation by (1,1) gives alpha <= 1. See L325.
+        self.assertGreater(F(31, 10)*F(57, 100)**2, 1)
+        choices = [(area-c, row["sample_side_squared"]) for row in result["rows"]
+                   for c in row["actions"] if F(1, 2) < area-c <= 1]
+        self.assertEqual(choices, [(F(751, 780), F(2965, 1521))])
+        self.assertEqual(1-choices[0][0], F(29, 780))
+
     def test_square_and_oblong_families(self):
         box = check(example("box"))
         self.assertEqual(box["candidates"], [F(1, 2)])
