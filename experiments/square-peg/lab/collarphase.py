@@ -131,19 +131,12 @@ def _crosscut(route, xs, ys):
     return path, maximum
 
 
-def check(data, details=False):
+def _domain(data, grid):
     raw, scale, orientation = _polygon(data, None)
     if orientation != "ccw":
         raise ValueError("use a counterclockwise polygon")
     poly = [tuple(F(c, scale) for c in p) for p in raw]
     prefix = _prefix(poly)
-    area = prefix[-1]
-    f0, h = _number(data.get("f0")), _number(data.get("h"))
-    if h <= 0:
-        raise ValueError("h must be positive")
-    grid = data.get("grid", [16, 16])
-    if not isinstance(grid, list) or len(grid) != 2 or any(type(i) is not int or i < 1 for i in grid):
-        raise ValueError("grid must give two positive integers")
     band = data.get("band")
     if not isinstance(band, list) or len(band) != 2 or any(
             not isinstance(v, list) or len(v) != 2 for v in band):
@@ -159,6 +152,20 @@ def check(data, details=False):
         if _clip(_clip([a, b], 0, xs[0], xs[-1]), 1, ys[0], ys[-1]):
             raise ValueError("closed band meets the trace")
 
+    return raw, scale, prefix, xs, ys
+
+
+def check(data, details=False):
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    f0, h = _number(data.get("f0")), _number(data.get("h"))
+    if h <= 0:
+        raise ValueError("h must be positive")
+    grid = data.get("grid", [16, 16])
+    if not isinstance(grid, list) or len(grid) != 2 or any(type(i) is not int or i < 1 for i in grid):
+        raise ValueError("grid must give two positive integers")
+    raw, scale, prefix, xs, ys = _domain(data, grid)
+    area = prefix[-1]
     anchor = xs[0], ys[0], f0
     gaps = {}
     singular_hits = 0

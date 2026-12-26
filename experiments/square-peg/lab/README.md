@@ -200,6 +200,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Do short arcs realize every pair of small corner errors? | `python3 defect.py examples/defect.json --details` | [Four-dimensional box checker](DEFECT.md) |
 | Which segment points complete a square from three trace points? | `python3 completiongate.py examples/completiongate.json` | [Missing fourth corners](COMPLETIONGATE.md) |
 | Can both sides carry missing corners near a square-free tip? | `python3 spiralgates.py` | [Single-arm phase bounds](SPIRALGATES.md) |
+| Which missing corners block a path at a specified phase? | `python3 collarbarrier.py examples/collarphase.json` | [Exact thresholds, passages and registered comparison](COLLARPHASE.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |

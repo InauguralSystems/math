@@ -20,7 +20,7 @@ DENOMINATORS = (16, 8)
 BOTTOM, TOP = F(5, 4), F(7, 4)
 
 
-def case(a, b, variant, grid, denominator):
+def fixture(a, b, variant, grid, denominator):
     detour = F(a*b, 8) if variant != "base" else F(0)
     area = F(a*b, 2) + detour
     polygon = [[0, 0]]
@@ -32,6 +32,12 @@ def case(a, b, variant, grid, denominator):
     f0 = F(5, 8) + (detour if variant == "early" else 0)
     data = dict(polygon=polygon, f0=f0, h=area/denominator, grid=[grid, grid],
                 band=[[1, 2], [BOTTOM, TOP]])
+    return data, detour, area
+
+
+def case(a, b, variant, grid, denominator):
+    data, detour, area = fixture(a, b, variant, grid, denominator)
+    polygon = data["polygon"]
     full = check(data)
     frozen = check(dict(data, f0=F(5, 8))) if variant == "early" else full
     if full["area"] != area or frozen["area"] != area or full["raw_marked"] != frozen["raw_marked"]:
