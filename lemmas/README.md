@@ -256,5 +256,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L248 | [Keeping the tangent turns when the action selects the angle](analysis/L248-gradedangles.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L237](analysis/L237-angleinterval.md), [L238](analysis/L238-splitangle.md), [L240](analysis/L240-persistentangles.md), [L247](analysis/L247-graded.md) |
 | L249 | [A transverse rectangle also controls the lifted turns on arbitrary approximations](analysis/L249-gradedpatch.md) | Proof draft | [L245](analysis/L245-transversephase.md), [L247](analysis/L247-graded.md) |
 | L250 | [Unequal spiral radii cancel the turns but keep the area](topology/L250-cancelturns.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L245](analysis/L245-transversephase.md), [L246](topology/L246-spiralpairs.md), [L247](analysis/L247-graded.md), [L248](analysis/L248-gradedangles.md), [L249](analysis/L249-gradedpatch.md) |
+| L251 | [Two thresholds through the same intermediate object](analysis/L251-twosided.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
