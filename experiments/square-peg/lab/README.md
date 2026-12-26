@@ -197,6 +197,7 @@ For your own data, use one or more input files in the same command. The renderer
 | How does one square cross the local count at a spiral tip? | `python3 spiraljump.py --details` | [Numerical crossing checks](SPIRALJUMP.md) |
 | Which signed area phases occur on a polygon? | `python3 squarephase.py examples/squarephase.json --details` | [All square components](SQUAREPHASE.md) |
 | Which of six short arcs have large signed areas? | `python3 chordphase.py examples/chordphase.json` | [Chord contacts and near-square fit](CHORDPHASE.md) |
+| Do short arcs realize every pair of small corner errors? | `python3 defect.py examples/defect.json --details` | [Four-dimensional box checker](DEFECT.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -407,6 +408,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L208](../../../lemmas/topology/L208-spiralgraft.md) · Proof draft | [A179 · Odd rectangle count and unbounded winding costs at the same tip](notes/spiralgraft.md) | A square-free arc combines odd local count with arbitrarily large single terms in the winding test near one tip. | Each fixed-center sum still converges. The closing arc contains a square. |
 | [L209](../../../lemmas/analysis/L209-squarephase.md) · Proof draft | [A180 · A nonzero area phase for squares on every approximation](notes/squarephase.md) | One positive normalized area phase is approached by actual squares on every smooth or polygonal approximation of a null trace. | Two adjacent sides can retain large signed chord areas even for short squares. |
 | [L210](../../../lemmas/analysis/L210-chordphase.md) · Proof draft | [A181 · Near-squares with large signed areas on the original trace](notes/chordphase.md) | A square-free curve would have near-squares with large signed areas on three pairs at a vertex or all four sides. | The four points need only approximate a square. Both patterns remain possible. |
+| [L211](../../../lemmas/analysis/L211-defect.md) · Proof draft | [A182 · A neighborhood of independent errors in the square equations](notes/defect.md) | A square-free curve would require short arcs on every late approximant to realize all sufficiently small independent shifts of two corners with large chord areas. | Coincidences are allowed. The neighborhood can shrink with the clock scale. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
