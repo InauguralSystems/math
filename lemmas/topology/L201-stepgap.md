@@ -14,6 +14,6 @@ Continue the angular readings through the collinear configuration up to a square
 
 ## Scope
 
-This requires exclusion of squares in both orientations. The new arc count may differ from the rectangle count. The conclusion allows either sign of the angular step and includes three exactly equal straight steps.
+This requires exclusion of squares in both orientations. L204 identifies this arc count with the rectangle count. The conclusion allows either sign of the angular step and includes three exactly equal straight steps.
 
 [Proof and scale prescriptions, A172](../../experiments/square-peg/lab/notes/stepgap.md)

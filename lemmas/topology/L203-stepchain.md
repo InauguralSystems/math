@@ -14,6 +14,6 @@ Use an angular cutoff at each contact and approach its observer within a fixed e
 
 ## Scope
 
-The integer belongs to the three-step family. Equality with the rectangle integer on arbitrary arcs and exclusion of the nested gaps remain open.
+The integer belongs to the three-step family. L204 identifies it with the rectangle integer. Exclusion of the nested gaps remains open.
 
 [Proof and angular cuts, A174](../../experiments/square-peg/lab/notes/stepchain.md)

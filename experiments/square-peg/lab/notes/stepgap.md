@@ -30,7 +30,7 @@ these configurations occur at every sufficiently small prescribed
 These prescriptions are separate. The straight alternative has **all**
 spacings equal, in contrast to the contact-arc conclusion of
 [L200](circlestep.md). Here we do not require the base to be anchored.
-The point need not be the one selected by L183.
+The point can be chosen as in L183 by [L204](stepbalance.md).
 
 ## 2. A degree continued through the straight configuration
 
