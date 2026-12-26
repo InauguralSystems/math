@@ -12,6 +12,18 @@ Hold a candidate center $M$ fixed. Rotate the curve about $M$ through zero, one,
 
 This lets an observer test a proposed center. If $M$ lies on the curve, it appears in all four renderings automatically. If a proposed center fails, the test gives no general direction in which to move it. The [completion equations](../../lemmas/geometry/L01-square-completion.md) avoid the need to choose the center first.
 
+## Where the local count stops helping
+
+The proof drafts [L183](../../lemmas/topology/L183-capchain.md) and [L204](../../lemmas/topology/L204-stepbalance.md) locate a single point where a hypothetical counterexample must have odd rectangle and equal-step counts on the same shrinking arcs. [L205](../../lemmas/topology/L205-stepdiam.md) forces a positive circular progression at every sufficiently small span diameter there.
+
+**An odd local count can survive on a square-free arc.** In [L207](../../lemmas/topology/L207-spiraljump.md) two logarithmic spiral arms carry the odd total at every small clock gap. The rest of the curve contains a square. Thus a proof that simply tries to cancel all contributions near a point using square exclusion on its neighborhood would fail.
+
+A promising next test is the [L40 winding sum](../../lemmas/analysis/L40-fixed-center.md). At the tip of the L207 example the angular spread in turns on a dyadic annulus of sufficiently small radius is at most $(\omega\log 2+\Delta)/(2\pi)$, by the two arm formulas and the angular change of the closure. Its weighted tail there tends to zero geometrically. In contrast, under the L40 argument a square-free **closed** curve would need some $\epsilon>0$ and arbitrarily late finite blocks with
+$$
+                  \sum_{j=m}^N r_j^2 b_j(p)>\epsilon .
+$$
+The same boundary center $p$ must serve for the whole block. It can vary between blocks. A concrete goal is to force a square from such blocks while allowing repeated exits and returns, the obstruction in [L47](../../lemmas/analysis/L47-thinspiral.md). There is no justification yet for identifying these centers with the point selected by L183.
+
 ## What a proof still needs
 
 | Route | What would suffice | What remains to show |
