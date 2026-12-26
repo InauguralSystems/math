@@ -383,6 +383,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L189](../../../lemmas/topology/L189-cuspaction.md) · Proof draft | [A166 · A signed area barrier for two graphs](notes/cuspaction.md) | The L187 continuum is impossible when the two Lipschitz constants have product at most one. | The function inequality uses no assumption about squares. Larger products remain open here. |
 | [L190](../../../lemmas/topology/L190-cuspfold.md) · Proof draft | [A167 · A one-sided slope test at a graph tip](notes/cuspfold.md) | With a 1-Lipschitz lower bank only its drops and the upper rises need a product bound. | Arbitrarily steep upper drops are allowed. The proof uses signed lower degree. |
 | [L191](../../../lemmas/analysis/L191-sizelaw.md) · Proof draft | [A168 · Four corners with size](notes/sizelaw.md) | Mixed contour moments recover the side vectors of squares at fixed clock offsets in a clean annulus. | A separate boundary moment limit allows all offsets. Its positivity remains open. |
+| [L198](../../../lemmas/topology/L198-strictpair.md) · Proof draft | [A169 · Two strictly obtuse base angles on a contact arc](notes/strictpair.md) | Both legs tilt outward for every positive ratio of overhang to height excess. | The cuts depend on the ratio range. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
