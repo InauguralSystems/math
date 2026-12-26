@@ -119,3 +119,5 @@ last condition has not been proved in general.
 The cuts in §3 depend on $m$. Even at large $k$, a hit could have $t$
 so small that $kt$ stays small. No limit at $k=\infty$, continuous
 choice of hits, or passage through a square follows from the argument.
+
+[Exact polygonal test for (2)](../STRICTPAIR.md)
