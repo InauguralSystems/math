@@ -221,5 +221,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L213 | [A barrier formed by missing fourth corners on each side](analysis/L213-completiongate.md) | Proof draft | [L1](geometry/L01-square-completion.md), [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md), [L212](analysis/L212-localdefect.md) |
 | L214 | [Both sides near one component of the nongraph set](analysis/L214-twogates.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L212](analysis/L212-localdefect.md), [L213](analysis/L213-completiongate.md) |
 | L215 | [Two paths of missing corners on a square-free spiral arc](topology/L215-spiralgates.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L207](topology/L207-spiraljump.md), [L208](topology/L208-spiralgraft.md), [L214](analysis/L214-twogates.md) |
+| L216 | [A phase test on both sides of one arc](analysis/L216-collarphase.md) | Proof draft | [L51](analysis/L51-depth.md), [L53](analysis/L53-crosscuts.md), [L209](analysis/L209-squarephase.md), [L212](analysis/L212-localdefect.md), [L213](analysis/L213-completiongate.md), [L214](analysis/L214-twogates.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
