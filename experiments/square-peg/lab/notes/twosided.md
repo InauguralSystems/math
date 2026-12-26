@@ -51,7 +51,12 @@ Translating and shifting as needed, take the product $z w$. At the reference the
 
 But the middle composite $i_G j_G$ is the structure map of cost $8p$ on $G$. By naturality the product just calculated is the comparison of $zw$ with this additional cost. Thus $zw$ is nonzero already at $c+d$.
 
-Recall $R^2 E\simeq E[1]$ and $T_\pi=[2]$ by AI pp. 6, 12–15. The rotation by $\pi$ exchanges the coordinates and commutes with applying the same area chart to both. If $c+d>\pi$, lowering this product to a sufficiently small positive level uses a structure map across a full period, zero by AI Corollary 3.7 and the chart equivalence. This also kills the compared product in the positive germ by naturality, a contradiction. This proves (1).
+Recall $R^2 E\simeq E[1]$ and $T_\pi=[2]$ by AI pp. 6, 12–15. The rotation by $\pi$ exchanges the coordinates and commutes with applying the same area chart to both. Since $c,d\le a+2p$ we have $c+d<2\pi$. If $c+d>\pi$, conjugate by the inverse product chart. The two circle lifts can match only at integer multiples of $\pi$. By [L234 §2](selector.md), the product group at $c+d$ is therefore isomorphic to the one at $2\pi$, since there is no match on $[c+d,2\pi)$. But
+$$
+ H^2\operatorname{Hom}(F_0,T_{-2\pi}F_0[1])
+            =H^{-1}\operatorname{End}(F_0)=0
+$$
+by the circle endomorphism calculation of AI §3. This contradicts nonvanishing at the original level, before the comparison costs are incurred. This proves (1).
 
 ## 4. Equality forces a topological obstruction
 
