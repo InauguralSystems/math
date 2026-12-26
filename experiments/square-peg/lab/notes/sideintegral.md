@@ -244,3 +244,30 @@ The integral controls the **largest** companion separately at
 each side. Two values of this maximum on opposite sides of the
 line $Y=s$ need not lie on the same continuous family. The
 argument gives no equality in (6) for a general curve.
+
+## 6. Checking a polygon
+
+Run [sideintegral.py](../sideintegral.py) in the lab.
+
+```sh
+python3 -B sideintegral.py examples/box.json --min-ratio 299/1000
+python3 -B sideintegral.py ../observer/curves.json --min-ratio 3/10
+```
+
+Write $\alpha=A/D^2$. The certificate encloses the **solution of
+the equality** in (6), in the variable $q=(m/D)^2$, by rational
+numbers. Only the lower endpoint gives a bound on the geometric
+maximum. The box certifies $m/D>0.299$, compared with $0.25$ from
+the elementary bound. Its actual maximum ratio is $1/\sqrt 2$.
+In the twenty archived polygons only `distorted-1-32` clears $0.3$
+with this test. A missed threshold is inconclusive.
+
+The program compares $\sqrt q\,T(q)$ with $\alpha+q$, where
+$T(q)=2\int_0^1\sqrt{1-qt^2}\,dt$. After the constant term in the
+integrated binomial expansion all terms are negative, and the ratios
+of successive magnitudes are below $q\le1/2$. Thus twice the first
+omitted magnitude bounds the remainder. The function
+`replay(data, report["certificate"])` recomputes both endpoint
+comparisons and checks the claimed precision. The
+[tests](../test_sideintegral.py) independently use a half-angle
+arctangent formula.
