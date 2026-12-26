@@ -142,3 +142,19 @@ Indeed in the transverse calculation $V^*RU=(S+iI)P$ with $P$ real invertible. T
 The tests extend to a positively oriented simple polygon of area $P_0$. In (1) use $B=\pi[f]/P_0$ for the unscaled polygon primitive and keep $c$ in the normalization of area $\pi$. Lift edge directions by the signed turns of magnitude below $\pi$. At vertices allow the full closed interval swept by the turn. There is some labeled square satisfying (1) and (5) with a common choice of directions and $0<c\le\pi/2$. Indeed use the polygon itself after area normalization as the L234 reference. Smooth on the clock with a positive mollifier supported on intervals shorter than half the shortest edge clock. Near a vertex the velocity is a convex combination of adjacent velocities, and the lifted angle stays between the indicated endpoints. Embeddedness and uniform convergence of primitives follow as in [L209 §5](squarephase.md). Area renormalization preserves directions. Pass to a limit as in §4 with $c$ tending to the reference action. If a clock approaches the first vertex from the previous edge use the same lap correction for its angle and primitive.
 
 On sequences of polygons converging to a common reference, one may use that reference instead. For each late polygon take a limit along its smoothings. This gives $0<c<\pi$ on the individual polygons with $c\to a$ along the sequence by L234. The individual values in this version could lie slightly above $\pi/2$.
+
+### Replaying the polygon test
+
+~~~sh
+python3 graded.py examples/fourgood.json --summary
+python3 graded.py examples/fourgood.json
+python3 -m unittest test_graded
+~~~
+
+The [checker](../graded.py) reads the same rational polygon input as [the phase calculation](../squarephase.py). It normalizes the traversal to positive orientation. In counterclockwise geometric order starting at the lexicographically first point, it tries both possible input diagonals. For each it takes $c/\pi=(-[f]/P_0)\bmod 1$, $k=[f]/P_0+c/\pi$, and requires positive $c$. The reference column also requires $c/\pi\le1/2$.
+
+The reported corrected turn is $\mathcal T+\pi/2-2k\pi$. Each endpoint is a pair giving the integer floor in quarter turns and the nonnegative rational tangent of the residual angle. Addition uses the complex product, carrying a quarter turn when the real part becomes nonpositive. Thus the comparisons involve no floating point angles.
+
+Condition (5) uses the determinant of the matrix of crosses between each output direction and the corresponding block of $R$ applied to each input direction. Dropping positive normalizing factors, this determinant is multilinear in the four real vectors. At a vertex every intermediate direction is a positive scaling of a convex combination of the two incident directions of travel. Checking the minimum sign over the endpoint choices therefore suffices for this sign test. The angle interval and sign are checked **separately**, so a retained vertex case may require incompatible choices of directions. For transverse edge interiors the inequalities are strict. A passing result only identifies a candidate. Nonisolated families get one sample each, excluded from the isolated counts.
+
+On [fourgood](../examples/fourgood.json) all 13 isolated squares have positive phase gap. Ten pass for some labeling and seven pass as candidates for the polygon's own reference action. There are no nonisolated families here. Among the individual labels there are cases failing only the sign and cases failing only the turn interval.

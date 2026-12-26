@@ -200,6 +200,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can rotating projection cuts avoid aligned bases? | `python3 spiralcut.py` | [Two logarithmic spirals](notes/spiralcut.md) |
 | How does one square cross the local count at a spiral tip? | `python3 spiraljump.py --details` | [Numerical crossing checks](SPIRALJUMP.md) |
 | Which signed area phases occur on a polygon? | `python3 squarephase.py examples/squarephase.json --details` | [All square components](SQUAREPHASE.md) |
+| Which of those squares pass the lifted angle and orientation tests? | `python3 graded.py examples/fourgood.json --summary` | [Degree and polygon test](notes/graded.md#replaying-the-polygon-test) |
 | Which of six short arcs have large signed areas? | `python3 chordphase.py examples/chordphase.json` | [Chord contacts and near-square fit](CHORDPHASE.md) |
 | Do short arcs realize every pair of small corner errors? | `python3 defect.py examples/defect.json --details` | [Four-dimensional box checker](DEFECT.md) |
 | Which segment points complete a square from three trace points? | `python3 completiongate.py examples/completiongate.json` | [Missing fourth corners](COMPLETIONGATE.md) |
