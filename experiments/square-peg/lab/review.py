@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144 or A145. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145 or A146. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4374,8 +4374,61 @@ def armgaps_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {ARMGAPS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+SPANJOINS = (("spanjoin", "A square from the narrower arm at each corner"),)
+
+
+def spanjoins_cover(c, starts):
+    """A146. The oscillating side in section 4, at the true aspect ratio."""
+    from math import sin
+
+    frame(c, "A146", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "A square despite overlapping rays", 24, "Helvetica-Bold")
+    line(c, 66, 659, "One edge has infinite length. The other three are straight.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+    c.saveState()
+    c.setStrokeColor(INK)
+    c.setLineWidth(1.6)
+    c.line(86, 504, 305, 558.75)
+    c.line(86, 504, 305, 449.25)
+    c.line(305, 449.25, 524, 504)
+    c.saveState()
+    c.setStrokeColor("#99ACB5")
+    c.setLineWidth(.85)
+    c.setDash(3, 3)
+    c.line(305, 558.75, 524, 504)
+    c.restoreState()
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(1.15)
+    path = c.beginPath()
+    path.moveTo(305, 558.75)
+    u = 1.
+    while u > .03:
+        u -= min(.002, .09*u**3)
+        h = (1-u)**2*sin(1/u**2)+u
+        path.lineTo(524-219*u, 504+54.75*u*h)
+    path.lineTo(524, 504)
+    c.drawPath(path)
+    c.setFillColor(RUST)
+    c.circle(524, 504, 3, stroke=0, fill=1)
+    c.restoreState()
+    line(c, 67, 519, "(-4, 0)", 11, "Helvetica")
+    line(c, 291, 572, "(0, 1)", 11, "Helvetica")
+    line(c, 290, 427, "(0, -1)", 11, "Helvetica")
+    line(c, 505, 519, "(4, 0)", 11, "Helvetica-Bold", RUST)
+    line(c, 66, 385, "The dashed line is the hull chord. Oscillations are truncated at the right tip.", 12.3, "Times-Roman")
+    rule(c, 356)
+    line(c, 66, 316, "Limiting directions at the right tip", 15, "Helvetica-Bold", TEAL)
+    line(c, 66, 274, "Incoming", 12.6, "Helvetica-Bold")
+    line(c, 166, 274, "One ray along the lower side", 12.6, "Helvetica")
+    line(c, 66, 245, "Outgoing", 12.6, "Helvetica-Bold")
+    line(c, 166, 245, "Every ray between the two hull sides", 12.6, "Helvetica")
+    line(c, 66, 194, "The narrower width is zero while the joint spread is positive.", 14, "Times-Italic", TEAL)
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {SPANJOINS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4428,6 +4481,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if spanjoins:
+        selection, first = SPANJOINS, 146
+        title_text, draw_cover = "A square despite overlapping rays", spanjoins_cover
     if armgaps:
         selection, first = ARMGAPS, 145
         title_text, draw_cover = "Separation across scales", armgaps_cover
@@ -4552,6 +4608,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--spanjoins", action="store_true", help="Typeset A146")
     volumes.add_argument("--armgaps", action="store_true", help="Typeset A145")
     volumes.add_argument("--tiltcuts", action="store_true", help="Typeset A144")
     volumes.add_argument("--pairareas", action="store_true", help="Typeset A143")
@@ -4574,4 +4631,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins)
