@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121–A122. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121–A123. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -43,6 +43,53 @@ TEX = r"""
 \setlength{\abovedisplayskip}{6pt}
 \setlength{\belowdisplayskip}{6pt}
 """
+
+
+def length_diagram(path):
+    """Proof draft A123. Larger squares with different traversal orders."""
+    from json import loads
+    from reportlab.pdfgen.canvas import Canvas
+    from lengthbins import check
+    from itinerary import _at
+
+    data = loads((ROOT/"examples"/"lengthbins.json").read_text())
+    report = check(data, details=True, compare=True)
+    assert report["degrees"] == [[0, 1], [-1, 0]] and report["comparison"]
+    p = data["polygon"]+data["polygon"][:1]
+    c = Canvas(str(path), pagesize=(462, 247))
+    c.setLineJoin(1)
+    for k, key in enumerate(("cyclic_odd", "noncyclic")):
+        subset = [s for s in report["catalog"]["squares"] if s["kind"] == key]
+        row = max(subset, key=lambda s: s["side_squared"])
+        t = row["times"]
+        order = "".join("ABCD"[i] for i in sorted(range(4), key=t.__getitem__))
+        x0 = 9+229*k
+
+        def xy(z):
+            return x0+10+10.6*float(z[0]-5), 27+10.6*float(z[1])
+
+        _closed_shape(c, list(map(xy, p)), "#DDF0ED", TEAL)
+        pts = [xy(_at(p, v)) for v in t]
+        c.setStrokeColor(RUST)
+        c.setLineWidth(1.5)
+        for a, b in zip(pts, pts[1:]+pts[:1]):
+            c.line(*a, *b)
+        mx, my = [sum(v)/4 for v in zip(*pts)]
+        for (x, y), label in zip(pts, "ABCD"):
+            c.setFillColor(RUST)
+            c.circle(x, y, 2.5, fill=1, stroke=0)
+            dx, dy = x+.45*(mx-x), y+.45*(my-y)
+            c.setFillColor("#FFFFFF")
+            c.circle(dx, dy, 5.2, fill=1, stroke=0)
+            line(c, dx-3, dy-3, label, 8.6, "Helvetica-Bold", RUST)
+        line(c, x0, 230, ("Cyclic order", "Noncyclic order")[k], 12.5, "Helvetica-Bold")
+        line(c, x0+109, 150, "Traversal order", 10.2, "Helvetica-Bold", TEAL)
+        line(c, x0+109, 131, order, 13, "Helvetica")
+        line(c, x0+109, 101, "Side length", 10.2, "Helvetica-Bold", TEAL)
+        line(c, x0+109, 82, f"{float(row['side_squared'])**.5:.4f}", 12)
+        line(c, x0, 6, f"{len(subset)} larger squares in this class", 11, "Times-Italic")
+    c.save()
+
 
 
 def mixed_diagram(path):
@@ -931,6 +978,33 @@ python3 armmatch.py examples/armmatch.json --squares
 
     tex = work/(name+".tex")
     preamble = TEX
+    if name == "lengthbins":
+        preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
+        length_diagram(work/"length-example.pdf")
+        body += r"""
+\subsection{7. An independent check on the six-vertex polygon}
+Use the polygon on the cover with $o=(7,9)$ and $\ell=6/5$.
+The squared clearance is $196/85$. The sixteen exterior contacts give
+\[
+ n=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ (P_{-1}/2,Q_{-1})=(-1,0),\quad (P_0/2,Q_0)=(1,-1).
+\]
+The first entry is even and the first row has odd sum. The prediction
+is at least one larger square in each of the two classes in (3).
+An independent search gives the following examples, with lengths rounded.
+
+\noindent\includegraphics[width=\linewidth]{length-example.pdf}
+
+The twelve-vertex example from A118 at length $1/2$ tests the converse.
+Its diagonal entries are $+1$ and the other two are $-1$. All the signed
+rows in (4) vanish. The search still finds 76 larger squares.
+Run the following from the lab directory.
+\begin{verbatim}
+python3 lengthbins.py examples/lengthbins.json --compare --details
+python3 lengthbins.py examples/smallturn.json --compare
+python3 -m unittest -v test_lengthbins
+\end{verbatim}
+"""
     if name == "mixedpair":
         preamble = preamble.replace(r"\begin{document}", r"\usepackage{graphicx}\begin{document}")
         mixed_diagram(work/"mixed-example.pdf")
@@ -2836,7 +2910,8 @@ def phase_cover(c, starts):
 
 
 GRAPHENDS = (("graphends", "Stromquist’s theorem at the two ends"),
-             ("mixedpair", "Squares on two nested curves"))
+             ("mixedpair", "Squares on two nested curves"),
+             ("lengthbins", "Detecting large squares from one side length"))
 
 
 def graphends_cover(c, starts):
@@ -2847,7 +2922,7 @@ def graphends_cover(c, starts):
     data = loads((ROOT/"examples"/"graphends.json").read_text())
     result = graphends.check(data)
     assert all(result[k]["covered"] and result[k]["selected"] == 0 for k in "SD")
-    frame(c, "A121 – A122", "InauguralSystems / math     ·     For mathematical review", 1)
+    frame(c, "A121 – A123", "InauguralSystems / math     ·     For mathematical review", 1)
     line(c, 66, 693, "Local graphs and nested curves", 25, "Helvetica-Bold")
     line(c, 66, 659, "Stromquist’s theorem at the two ends of the chord cylinder", 17, "Times-Italic", TEAL)
     rule(c, 638)
@@ -2905,12 +2980,14 @@ def graphends_cover(c, starts):
                        (468, result[key]["selected"])]:
             line(c, x, y, str(val), 12.5, "Helvetica")
     rule(c, 157)
-    line(c, 66, 130, "The parity contradiction uses the hypothesis that the curve has no square.", 13, "Times-Roman")
-    line(c, 66, 111, "Only under that hypothesis may the two counts be transferred freely between loops.", 13,
+    line(c, 66, 139, "The parity contradiction uses the hypothesis that the curve has no square.", 13, "Times-Roman")
+    line(c, 66, 122, "Only under that hypothesis may the two counts be transferred freely between loops.", 13,
          "Times-Roman")
-    line(c, 66, 81, f"Page {starts[0]}    /    The two lifts, the convex hull and the local graph argument", 11.3,
+    line(c, 66, 99, f"Page {starts[0]}    /    The two lifts, the convex hull and the local graph argument", 11.3,
          "Helvetica-Bold", TEAL)
-    line(c, 66, 62, f"Page {starts[1]}    /    Twelve squares on a nested pair under square exclusion", 11.3,
+    line(c, 66, 81, f"Page {starts[1]}    /    Twelve squares on a nested pair under square exclusion", 11.3,
+         "Helvetica-Bold", TEAL)
+    line(c, 66, 63, f"Page {starts[2]}    /    Detecting larger squares from exterior contacts at one length", 11.3,
          "Helvetica-Bold", TEAL)
 
 
@@ -3036,7 +3113,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
-    volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A122")
+    volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A123")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
     build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends)
