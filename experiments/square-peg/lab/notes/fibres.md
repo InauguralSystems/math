@@ -140,22 +140,111 @@ $$
 $$
 by $m+4\le10W$ and $2^{-m}\le2^{-40}W^{-3}$. Inequality (2) therefore yields the same bound as A13 (2) with $W$ in place of its size parameter. In particular the coefficient of the passage count is $O(1+B(u/2))$.
 
-Thus under either stated hypothesis on $B$ and variation we get the sum (4) of A13 with $U(u)=\operatorname{osc}_{[u,(1+1/200)u]}g$ in original units. A13 §4 uses only this sum and the bound $|\phi(t)-g(r(t))|\le B(r(t))$, which compares equal radii. This gives the integral and endpoint estimates, Liouville regularity and the closed-curve conclusion.
+Under the power or variable return and variation bounds
+of A13 with $B$ in place of $C$, the passage summation in
+A13 §§3 and 5 gives $\sum_j u_j U(u_j)<\infty$ with
+$U(u)=\operatorname{osc}_{[u,1.005u]}g$ in original units.
+Summing first-hit increments as in A13 §4 yields
+$g\in L^1(0,1)$ and $vg(v)\to0$. Both hypotheses also give
+$vB(v)\to0$. Thus $r(t)\phi(t)\to0$ by comparison at equal
+radii. We still need to justify the integral at zero.
+
+### Pairing the crossings
+
+For this part assume only $r\in BV$ and $g\in L^1(0,1)$.
+The improper integral exists and
+$$
+ \left|\int_0^t\phi\,dr-\int_0^{r(t)} g(v)\,dv\right|
+                         \le \tfrac12\left(\operatorname{Var}_{[0,t]}r-r(t)\right).
+                                                                    \tag{6}
+$$
+In particular the left integral tends to zero at the initial
+point. Absolute convergence of the original Stieltjes integral
+is unnecessary.
+
+Here are details of the one-dimensional counting argument.
+For any fixed time interval, almost every level has finitely
+many visits, all strict crossings. Indeed omit endpoint levels,
+values on a countable dense time mesh and local extremum
+values. The last set is countable by taking maxima and minima
+on intervals with rational endpoints. Counts of straddling
+mesh edges on nested refining partitions tend increasingly
+to the number of visits. Any finite set of distinct visits
+can be put in disjoint neighborhoods, each containing mesh
+values on both sides of the level. The counts integrate to
+the partition variations, tending to total variation by
+continuity. This proves both finiteness almost everywhere
+and the integrated count formula. An isolated nonextremal
+visit is a strict crossing.
+
+On a compact interval of positive times, the integral of
+$\phi\,dr$ equals the level integral of the sum of the visit
+angles with signs $+1$ for upward and $-1$ for downward
+crossings. Indeed use left-endpoint Stieltjes sums on the
+same mesh. Their signed straddling sums converge almost
+everywhere and are dominated by the visit count times the
+supremum of $|\phi|$ on the compact interval.
+
+Now take a prefix $[0,t]$ and form its signed level sum
+directly. At almost every positive level $v$ the signs
+alternate starting with $+1$ if there are visits. Leave the
+first visit unpaired if the count is odd, precisely when
+$v<r(t)$. Pair the rest consecutively. Each pair has absolute
+angle difference **less than one turn**. In fact close the
+intervening arc in both ways along the level circle. Both
+closures are Jordan since the visits are consecutive. If
+the signed difference in turns is $D$, the endpoints are
+distinct, so $D$ is nonintegral. The two closing angles
+lie in $(-1,0)$ and $(0,1)$, giving winding numbers
+$\lfloor D\rfloor$ and $\lceil D\rceil$ about zero. Each
+has magnitude at most one. Hence $-1<D<1$.
+
+Thus the signed sum differs from $\mathbf1_{v<r(t)}g(v)$
+by at most half the visit count less half $\mathbf1_{v<r(t)}$.
+It is measurable, for instance by taking compact lower time
+cutoffs decreasing to zero. For each fixed positive level
+no sufficiently early visits occur.
+
+Its level integral $P(t)$ therefore satisfies the bound (6)
+in place of $\int_0^t\phi\,dr$, and $P(t)\to0$ by integrability
+of $g$ and continuity of the variation function. Subtracting
+prefixes gives $P(t)-P(s)=\int_s^t\phi\,dr$ for $0<s<t$ by the
+compact formula. This proves (6) including the improper limit.
+
+In the power case, $r$ has bounded variation because it is
+a Lipschitz function of $r^{1-a}$ on $[0,1]$. In the variable
+case this is assumed. Thus (6) applies and
+$$
+ \frac{xy}{2}-\pi\left(r\phi-\int_0^t\phi\,dr\right)
+$$
+extends continuously by zero. The compact polar charts and
+last-hit straight truncations of [A11 §4](returns.md) give
+Liouville regularity, and the same concatenation argument gives
+the closed-curve conclusion. Only the passage summation above
+uses the weight on variation. The pairing itself requires no
+control on the number of full passages.
 
 ## 6. A condition on the number of visits
 
-Suppose $\#r^{-1}(v)\le M(v)$ with $M$ nonincreasing and square integrable. Between consecutive visits to a fixed level $v>0$ the open arc misses that circle. Close this subarc by a shorter circular arc between the distinct endpoints. This gives a Jordan curve avoiding zero, with winding number of absolute value at most one. The closing arc costs at most half a turn, so the difference at consecutive visits is at most $3/2$ turns. Hence $B(u)\le 3M(u)/2$.
+Suppose $\#r^{-1}(v)\le M(v)$ with $M$ nonincreasing and square
+integrable. The consecutive-visit bound of §5 gives $B(u)\le M(u)$.
+Counting straddling edges on any time partition and integrating
+over levels gives $\operatorname{Var}r\le\int_0^1 M(v)\,dv<\infty$.
+Monotonicity gives $vM(v)^2\le\int_0^v M(x)^2\,dx$, so
+$B(v)=O(v^{-1/2})$ and $vB(v)\to0$.
 
-For any nonnegative Borel function $f$ we have
-$$
- \int f(r(t))\,|dr|(t)\le\int_0^1 f(v)M(v)\,dv. \tag{6}
-$$
-First, for any time partition, the number of partition intervals whose endpoints straddle $v$ is at most $M(v)$ off the finite set of endpoint levels. Integrate to get bounded variation of $r$, since $M$ is integrable. For continuous $f\ge0$ apply the same argument to the variation of $F(r)$ with $F(x)=\int_0^x f(v)\,dv$. The BV chain rule gives (6), and domination of finite measures extends it to Borel functions. The value at zero is irrelevant since $r^{-1}(0)=\{0\}$ and the variation has no atom there. By Cauchy–Schwarz, $\int_0^1(1+M(v/2))M(v)\,dv<\infty$. This gives the weighted variation in A13 (5).
-
-For its other condition, monotonicity implies $vM(v)^2\le\int_0^v M(x)^2\,dx$, so $B(v)=O(v^{-1/2})$. The geometric sum with factor $2^{20 n_j}$ in A13 (5) converges since that factor grows more slowly than every positive power of $1/u_j$. This proves the visit-count criterion.
+For the first-hit sum, use the estimate from A13 §5 before
+summing, with $B$ in place of $C$. Its geometric term
+$u_j2^{20n_j}(1+B(u_j/2))$ is summable by the preceding power
+bound. Each full passage across $[0.65u_j,0.85u_j]$ visits
+$0.75u_j$ in its interior, so $Q(u_j)\le M(0.75u_j)$. The
+remaining term is bounded by $u_j(1+M(u_j/2))^2$, summable by
+integrating $(1+M)^2$ over the disjoint intervals
+$[u_{j+1}/2,u_j/2]$. This gives the required first-hit sum
+and completes the proof by §5.
 
 ## 7. An example with large inward winding
 
 To illustrate the difference from A11, choose $u_1=1/4$, $v_n=\exp(-1/u_n)$ and $u_{n+1}=v_n/2$. On each disjoint time interval $[v_n,u_n]$ let $r(t)$ traverse $v_n,u_n,v_n,u_n$ linearly on equal thirds, and elsewhere put $r(t)=t$. Take $\phi(t)=1/r(t)+t/4$. This defines a Jordan arc since at equal radii distinct times have lift difference strictly between zero and one in absolute value. Each radius has at most three visits and the spread is at most $1/4$. Yet the inward excursion starting at $u_n$ costs at least $1/v_n-1/u_n-1/4$ turns, beyond every power of $1/u_n$. Thus no A11 bound on the earlier radius is available. Here $r\phi$ tends to one, so the endpoint conclusion forces squares on every initial tail of this example.
 
-[The finite test](../RADIAL.md#equal-radii) checks (2) on an explicit profile. Sections 1–4 only use continuity and avoidance of the initial point after departure. The conversion from visit counts in §6 uses injectivity. An arbitrary Jordan arc may have large spread on one circle and no integrable majorant for its visit counts.
+[The finite test](../RADIAL.md#equal-radii) checks (2) on an explicit profile. Sections 1–4 only use continuity and avoidance of the initial point after departure. The one-turn estimate in §5 uses injectivity. [Exact prefix checks](../SIGNEDCOAREA.md) illustrate the cancellation. An arbitrary Jordan arc may have large spread on one circle and no integrable majorant for its visit counts.

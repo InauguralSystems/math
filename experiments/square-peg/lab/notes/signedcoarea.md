@@ -54,54 +54,19 @@ In particular the left integral tends to zero at the initial
 point. Absolute convergence of the original Stieltjes integral
 is unnecessary.
 
-Here are details of the one-dimensional counting argument.
-For any fixed time interval, almost every level has finitely
-many visits, all strict crossings. Indeed omit endpoint levels,
-values on a countable dense time mesh and local extremum
-values. The last set is countable by taking maxima and minima
-on intervals with rational endpoints. Counts of straddling
-mesh edges on nested refining partitions tend increasingly
-to the number of visits. Any finite set of distinct visits
-can be put in disjoint neighborhoods, each containing mesh
-values on both sides of the level. The counts integrate to
-the partition variations, tending to total variation by
-continuity. This proves both finiteness almost everywhere
-and the integrated count formula. An isolated nonextremal
-visit is a strict crossing.
+The [pairing proof in L37 §5](fibres.md#pairing-the-crossings)
+uses only the Jordan property, bounded variation of $r$ and
+integrability of the first-hit lift. At almost every level, the
+crossing signs alternate. Leave the first hit unpaired exactly
+when $v<r(t)$. Each remaining pair costs less than one turn
+by closing it along both complementary arcs of the circle.
+Integrating the number of pairs gives the right side of (3).
 
-On a compact interval of positive times, the integral of
-$\phi\,dr$ equals the level integral of the sum of the visit
-angles with signs $+1$ for upward and $-1$ for downward
-crossings. Indeed use left-endpoint Stieltjes sums on the
-same mesh. Their signed straddling sums converge almost
-everywhere and are dominated by the visit count times the
-supremum of $|\phi|$ on the compact interval.
-
-Now take a prefix $[0,t]$ and form its signed level sum
-directly. At almost every positive level $v$ the signs
-alternate starting with $+1$ if there are visits. Leave the
-first visit unpaired if the count is odd, precisely when
-$v<r(t)$. Pair the rest consecutively. Each pair has absolute
-angle difference **less than one turn**. In fact close the
-intervening arc in both ways along the level circle. Both
-closures are Jordan since the visits are consecutive. If
-the signed difference in turns is $D$, the endpoints are
-distinct, so $D$ is nonintegral. The two closing angles
-lie in $(-1,0)$ and $(0,1)$, giving winding numbers
-$\lfloor D\rfloor$ and $\lceil D\rceil$ about zero. Each
-has magnitude at most one. Hence $-1<D<1$.
-
-Thus the signed sum differs from $\mathbf1_{v<r(t)}g(v)$
-by at most half the visit count less half $\mathbf1_{v<r(t)}$.
-It is measurable, for instance by taking compact lower time
-cutoffs decreasing to zero. For each fixed positive level
-no sufficiently early visits occur.
-
-Its level integral $P(t)$ therefore satisfies the bound (3)
-in place of $\int_0^t\phi\,dr$, and $P(t)\to0$ by integrability
-of $g$ and continuity of the variation function. Subtracting
-prefixes gives $P(t)-P(s)=\int_s^t\phi\,dr$ for $0<s<t$ by the
-compact formula. This proves (3) including the improper limit.
+The constant is sharp. Use the [profile format](../SIGNEDCOAREA.md)
+with knots $(0,0),(1,0),(1,1-\epsilon),(1/2,1-\epsilon)$.
+For $0<\epsilon<1$ this is a simple arc consisting of two radial
+segments and an intervening circular arc. At the end the
+absolute correction is $(1-\epsilon)/2$ and the bound is $1/2$.
 
 ## 3. The angular error need only be paid at the starting intervals
 
