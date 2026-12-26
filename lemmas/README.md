@@ -292,5 +292,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L284 | [The left derivative of the Asano–Ike action at the half turn](analysis/L284-actionendpoint.md) | Proof draft | [L234](analysis/L234-selector.md), [L236](analysis/L236-realdiam.md), [L247](analysis/L247-graded.md), [L274](analysis/L274-oneside.md) |
 | L285 | [When a prescribed side requires two rectangles](analysis/L285-chorddegree.md) | Proof draft | [L282](analysis/L282-chordcylinder.md) |
 | L286 | [Prescribed sides up to area divided by diameter](analysis/L286-chordrange.md) | Proof draft | [L228](analysis/L228-annular.md), [L282](analysis/L282-chordcylinder.md) |
+| L287 | [The unique invariant chord level and a quantitative second side](analysis/L287-chordmedian.md) | Proof draft | [L282](analysis/L282-chordcylinder.md), [L286](analysis/L286-chordrange.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
