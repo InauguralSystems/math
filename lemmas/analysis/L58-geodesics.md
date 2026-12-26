@@ -20,4 +20,6 @@ Apply Green's theorem on a circular sector to relate changes of the primitives o
 
 A square-free curve would force large integrals on radial segments of vanishing diameter, with a quantitative lower bound on the logarithmic parameter range. The direction may change from one segment to the next.
 
+[L196](L196-quartermodulus.md) computes a nonzero integral on arbitrarily short terminal segments of a single radius at the L41 power endpoint.
+
 [Full argument, A35](../../experiments/square-peg/lab/notes/geodesics.md) · [Sector calculations](../../experiments/square-peg/lab/GEODESICS.md)

@@ -18,4 +18,6 @@ Normalize the proposed third vertex relative to the first two. At fixed times it
 
 The local order theorem uses no oddness assumption. Under global exclusion L142 gives odd total. Thus on either face at least one chronological interval forces opposite witness orders in the two clocks at all nonquarter gaps. The ordering refers to different parametrizations and need not separate the two sets of contacts.
 
+[L197](L197-trianglespeed.md) gives a speed estimate along differentiable branches of the interior shape equation and a counterexample to its radial interpretation.
+
 [Full proof, A120](../../experiments/square-peg/lab/notes/thirdtime.md) · [Exact conformal examples](../../experiments/square-peg/lab/THIRDTIME.md)

@@ -8,6 +8,8 @@ Use these tools to find and inspect square vertices on polygonal paths, check su
 
 **Main draft.** [A10](notes/radial.md) gives a proposed square theorem for Jordan curves assembled from finitely many radial and Liouville regular arcs. A radial arm must meet each centered circle in its range exactly once, but its angle can reverse arbitrarily. The key local estimate is [A9](notes/recurrence.md). [A11](notes/returns.md) allows repeated crossings under additional bounds. [A14](notes/fibres.md) gives a sufficient condition based on the number of visits to circles. [Run the finite checks](RADIAL.md) on the sample profiles. [A15](notes/endpoint.md) gives a second approach using angular changes about boundary points.
 
+The [conformal study](../conformal/README.md) complements A168 with the independent symbolic checker, two spiral constructions, the L41 endpoint example and the triangle speed estimate.
+
 ## Inspect squares
 
 Run from this directory. Open the resulting HTML file locally in a browser. All data and drawing code are embedded.

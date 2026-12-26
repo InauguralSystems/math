@@ -26,6 +26,8 @@ For boundary times $t_i$ let $d_{ij}=\min_{m\in\mathbb Z}\lvert t_i-t_j-m\rvert$
 
 Then $g\le h\le H$. A subscript “max” means supremum over eligible nondegenerate squares, with zero for the empty set. [L3](../lemmas/analysis/L03-time-separation.md) transfers positivity along a subsequence for uniform convergence to an injective traversal. Numerical bounds on these statistics need separate proofs. Compare [the perimeter counterexample](../experiments/square-peg/clocks/other/perimeter.md).
 
+In [L191 and the conformal clock study](../experiments/square-peg/conformal/README.md), $m=g$ in the fixed source clock and $H$ locally denotes a hyperbolic quantity. It is the minimum over pairs of $\sinh(d_{\mathbb D}(z_i,z_j)/2)$ for the curvature $-1$ disk distance. On $|z|=r$ it equals $2r\sin(\pi m)/(1-r^2)$. This $H$ can diverge even when all four marks approach one point.
+
 ## The observer and its measurements
 
 - An observer $O$ has clearance $d_O=\operatorname{dist}(O,\Gamma)$. It has inside bit $b=1$ on $\Omega$ and $b=0$ outside the closure. Boundary observers need separate treatment.

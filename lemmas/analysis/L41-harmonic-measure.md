@@ -26,4 +26,6 @@ $$
 $$
 The proof does not exclude such subarcs. The modulus assumption concerns the specified parametrizations.
 
+[L196](L196-quartermodulus.md) gives a curve attaining the logarithmic exponent $1/4$ without Liouville regularity for both clocks. The exact normalized limit 2 is for the interior clock. The curve still has squares.
+
 [Full argument, A18](../../experiments/square-peg/lab/notes/modulus.md) · [Build the review volume](../../experiments/square-peg/lab/README.md#build-the-review-pdf)

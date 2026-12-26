@@ -22,4 +22,6 @@ Count the first triangles as in L143, subtracting the inner winding from the out
 
 Separate triangle counts and their scalar means at both cuts can agree while the joint answers differ. A square can also first appear on the original boundary at the specified offsets. Section 6 of the proof gives a separate formula for the largest boundary side using two ordered limits of moments. Positivity of that limit for all Jordan curves remains open in this argument.
 
+The [conformal study](../../experiments/square-peg/conformal/README.md) collects size and speed tests. Its [independent symbolic checker](../../experiments/square-peg/conformal/check_square_size.py) reconstructs the side polynomial from matrix traces and checks the nonquarter residues. On the uniform circle reversing the two boundary limits gives zero instead of two for the squared side.
+
 [Full proof, A168](../../experiments/square-peg/lab/notes/sizelaw.md) · [Exact checks](../../experiments/square-peg/lab/SIZELAW.md)

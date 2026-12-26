@@ -7,6 +7,7 @@ Each directory documents its own assumptions and replay commands. For an interac
 | Study | What changes | What the check establishes | Interactive or figure |
 |---|---|---|---|
 | [Square peg lab](lab/README.md) · Proof draft | Polygonal paths, spiral profiles and based loops | Exact square search and independent checks of sufficient conditions | [Witness inspector](lab/README.md#inspect-squares) |
+| [Conformal clocks](conformal/README.md) · Proof draft | Levels, observers and the physical scale of inscribed squares | Polygon obstruction, two spiral constructions, logarithmic endpoint, triangle speed and symbolic controls | [Reproduction](conformal/README.md#reproduction) |
 | [Tracking](tracking/README.md) | Refinements and restart rules | 9,793 squares on 87 polygons across the original set and holdout | [Failure plot](tracking/Square_Peg_Failure.png) |
 | [Clocks](clocks/README.md) | Clock and permissible refinements | 383 squares across 63 levels, nine continuation certificates and separate triangle controls | [Clock plot](clocks/Square_Peg_Clocks.png) |
 | [Degree](degree/README.md) | A shrinking family and a stable witness | Six candidate roots checked numerically, with a separate local argument | [Degree](degree/Square_Peg_Degree.html) |

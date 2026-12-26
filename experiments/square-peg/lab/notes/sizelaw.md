@@ -22,7 +22,7 @@ Sections 1–3 collect the exact identities and bounds. Sections 4–6 prove the
 **Bounds and sufficient conditions**
 
 * Koebe's quarter and distortion theorems compare the scale at the seat with the boundary distance and control individual chords. They give no lower bound here on a chord selected by both square equations.
-* Schwarz–Pick for the twice-punctured plane bounds the rate of change of the triangle shape in §3. It gives no direction for the motion of the fourth corner.
+* Schwarz–Pick for the twice-punctured plane bounds the rate of change of the triangle shape in §3. [L197](../../../../lemmas/analysis/L197-trianglespeed.md) gives an explicit lower bound on disk speed and an example with zero radial speed.
 * [L183](capchain.md) through [L190](cuspfold.md) constrain limiting contacts and give geometric tests that exclude some returns at tips.
 
 For example, at a length $\ell$ with no square of exactly that size, L150 gives
@@ -47,7 +47,7 @@ $$
 $$
 The denominator is the antipodal maximum for a **pair**. The maximum possible minimum for four points is $\sqrt2\,r/(1-r^2)$ because $m\le1/4$. Under that normalization the ratio is $\sqrt2\sin(\pi m)$.
 
-For squares on levels $r\to1$ of one fixed map, side $\to0$ iff $m\to0$, and positive lower limit of side iff positive lower limit of $m$. Indeed uniform continuity works in both directions on the compact source disk and its image. One coalescing image pair forces a square's side to vanish. These statements also give the corresponding subsequence tests. Oscillation is possible in a selected sequence. Divergence of $H$ alone does not imply survival.
+For squares on levels $r\to1$ of one fixed map, side $\to0$ iff $m\to0$, and positive lower limit of side iff positive lower limit of $m$. Indeed uniform continuity works in both directions on the compact source disk and its image. One coalescing image pair forces a square's side to vanish. These statements also give the corresponding subsequence tests. Oscillation is possible in a selected sequence. [L195](../../../../lemmas/analysis/L195-crowded.md) gives a single continuous collapsing family with $H\to\infty$.
 
 For $0<a<2\pi$ put $v=e^{ia}$ and $\Delta(z)=f(vz)-f(z)$. The function $\Delta(z)/z$ is holomorphic and zero-free after filling in $(v-1)f'(0)$ at zero. Its log modulus is harmonic. Hence for $0<r\le1$,
 $$
@@ -196,6 +196,8 @@ Both indices are positive integers. For fixed $k$ the inner limit as $n\to\infty
 For fixed $k,n$ the integrand is polynomial in the points and conjugates. Expanding and using independence expresses the expectation as a finite sum of products of one-point moments $\int Z^p\bar Z^q\,d\mu$. No list of square locations is required. This identity holds for every choice of full-support clock and also for an individual fixed level. The intermediate moments depend on the chosen clock. There is no claim of a finite exact algorithm for arbitrary continuous input.
 
 **The quantifiers matter.** For $L>0$ the condition $M\ge L$ is equivalent to the following. For every $0<b<L^2$ and every $k\ge1$, there is an $n\ge1$ with $\mathbb E[X^nY^{kn}]>b^n$. A single finite pair of exponents cannot replace these quantifiers. For a line segment, $U_3=\overline{U_1}$ after moving it to the real axis, so $Y\le1-X/(2B^2)$ and $\max XY^k\le2B^2/(k+1)$. That maximum is positive for every finite $k$ on a nontrivial segment even though the limit is zero. This tests the moment formula on a compact set outside the Jordan class.
+
+**Reversing the limits fails on the unit circle.** Take uniform arclength and $B=2$. We have $X\le2$ and a quarter-turn tuple attains $X=2$, $Y=1$. Thus the inner limit in $n$ equals 2 for every fixed $k$. Conversely, $Y=1$ implies $U_2=0$, fixing at most one fourth point given the first three. This event has probability zero. For every fixed $n$, dominated convergence with bound $2^n$ gives $\mathbb E[X^nY^{kn}]\to0$ as $k\to\infty$. Taking the $n$th root first for each finite pair does not change that conclusion. Reversing the limits therefore gives zero. On a finite atomic square the event has positive probability, so that control alone misses the failure.
 
 ## 7. What remains
 
