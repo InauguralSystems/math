@@ -259,5 +259,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L251 | [Two thresholds through the same intermediate object](analysis/L251-twosided.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md) |
 | L252 | [Two different rectangles at a prescribed scale on polygonal approximations](analysis/L252-tworectangles.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L236](analysis/L236-realdiam.md), [L244](analysis/L244-pointangles.md), [L251](analysis/L251-twosided.md) |
 | L253 | [A graph point missing from every square gives a strict half-area bound](analysis/L253-graphhalf.md) | Proof draft | [L223](analysis/L223-localenergy.md), [L234](analysis/L234-selector.md), [L236](analysis/L236-realdiam.md), [L251](analysis/L251-twosided.md), [L252](analysis/L252-tworectangles.md) |
+| L254 | [Two rectangles on the curve at almost every small diameter](analysis/L254-midpointpair.md) | Proof draft | [L227](analysis/L227-tipdiameter.md), [L252](analysis/L252-tworectangles.md), [L253](analysis/L253-graphhalf.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
