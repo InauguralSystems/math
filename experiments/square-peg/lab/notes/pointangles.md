@@ -2,6 +2,8 @@
 
 Status: Proof draft
 
+**Scope of the local obstruction.** [L246](spiralpairs.md) gives a square-free open arc passing these tests at every small scale. [L250](cancelturns.md) also retains a bounded alternating turn. Both completed curves have a square elsewhere.
+
 ## 1. Statement
 
 Suppose $\gamma$ is a positive period-one Jordan traversal without a square. Its trace $\Gamma$ is null and we normalize open area to $\pi$. Use the action $C$ of [L236](realdiam.md), $a=C(0)$ and $\Theta=\pi/2$. Let
