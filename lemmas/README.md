@@ -291,5 +291,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L283 | [The opposite switch and an obstruction in degree two](analysis/L283-downswitch.md) | Proof draft | [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md), [L237](analysis/L237-angleinterval.md), [L238](analysis/L238-splitangle.md), [L255](analysis/L255-diskcompare.md), [L256](analysis/L256-sharpcompare.md), [L273](analysis/L273-sidemoments.md), [L276](analysis/L276-sidetraverse.md), [L280](analysis/L280-sideswitch.md), [L281](analysis/L281-switchrank.md) |
 | L284 | [The left derivative of the Asano–Ike action at the half turn](analysis/L284-actionendpoint.md) | Proof draft | [L234](analysis/L234-selector.md), [L236](analysis/L236-realdiam.md), [L247](analysis/L247-graded.md), [L274](analysis/L274-oneside.md) |
 | L285 | [When a prescribed side requires two rectangles](analysis/L285-chorddegree.md) | Proof draft | [L282](analysis/L282-chordcylinder.md) |
+| L286 | [Prescribed sides up to area divided by diameter](analysis/L286-chordrange.md) | Proof draft | [L228](analysis/L228-annular.md), [L282](analysis/L282-chordcylinder.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
