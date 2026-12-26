@@ -30,7 +30,7 @@ The first case to attack is an isolated marked point. Try to replace a shrinking
 
 The [exact error checker](../../experiments/square-peg/lab/DEFECT.md) covers boxes by affine clock formulas or returns a missing point on a polygon. Use `min_gap` for the global period in L211 and `min_absolute` for the real alternating sum on an open patch in L212. A single polygon does not settle a limit statement.
 
-### The next target is the phase at the missing corner
+### The phase at the missing corner
 
 Let $T$ consist of all positions that complete three trace points to a positive square. [L213](../../lemmas/analysis/L213-completiongate.md) and [L214](../../lemmas/analysis/L214-twogates.md) predict two-sided barriers of such positions on a square-free curve with a graph patch. [L215](../../lemmas/topology/L215-spiralgates.md) gives a local square-free arc with paths of completions on both sides, odd local count and unbounded signed areas. Its closure contains a square.
 
@@ -40,7 +40,21 @@ For curves locally given by graphs except at finitely many tips, [L217](../../le
 
 [L219](../../lemmas/topology/L219-crowdedwedge.md) shows why counting visits near a radius loses information. Its square-free wedge has enormous counts near every scale, yet most test circles miss the large phases of local triples. [L220](../../lemmas/analysis/L220-visitwidth.md) bounds how much of each annulus the heavily visited radii must cover after allowing for the error in a ray or spiral model. The [circle counter](../../experiments/square-peg/lab/TIPVISITS.md) checks all levels in a polygonal example.
 
-**The next geometric question** is whether the radii that carry the required phase can cover a whole interval when the trace folds back many times. L220 still allows a dense collection of very thin folds. Its proof also needs the old corners to stay at comparable distances from the tip. For general Jordan curves there may be no open graph patch for L216. The approximation test of L212 remains available in that case.
+[L222](../../lemmas/topology/L222-doublefold.md) answers the question about covering a whole interval of radii. A square-free open arc can approximate **every phase in both gaps of every sufficiently small circle**. Its closing arc contains a square. The [two-fold check](../../experiments/square-peg/lab/DOUBLEFOLD.md) verifies the parameter inequalities. The example leaves the arbitrary crosscut test in L217 open.
+
+### Follow rectangles across a fixed interval of diameters
+
+**My first choice for the next proof attempt is [L229](../../lemmas/analysis/L229-angledetour.md).** Suppose the limiting curve contains no square. On every late approximation consider the set of pairs consisting of a rectangle’s squared half-diagonal and the angle between its diagonals. A square has angle $\pi/2$. For any sufficiently small diameter above the largest square diameter, the proof draft connects a square to a rectangle of that prescribed diameter in this parameter plane. Both ends carry the positive phase from L209 to prescribed tolerance. [L224](../../lemmas/analysis/L224-diamphase.md) also permits changes of the test shape.
+
+There are two distinct ways to lose information. Rectangles at the same parameter pair may have unrelated vertices. And as the approximation improves the diagonals at the prescribed diameter may merge. [L227](../../lemmas/analysis/L227-tipdiameter.md) rules out the second loss at almost every small fixed diameter for curves regular off a sufficiently small exceptional set. For example, at a single tip and with $C^1$ regularity elsewhere, merging would force a critical value of distance from the tip. This still leaves the possibility of very small opening angles at successive scales.
+
+The next specific test is to separate components in the angle and diameter plane while keeping track of **which** rectangles supply their phases. [L229 §1](../../experiments/square-peg/lab/notes/angledetour.md) gives the signed-area correction required on a path that winds. [L229 §6](../../experiments/square-peg/lab/notes/angledetour.md) controls it at the boundary. To rule out a square-free limit it would suffice to find one sequence of violating paths on finer and finer approximations at scales tending to zero. The [exact diagonal checker](../../experiments/square-peg/lab/DIAMPHASE.md) tests a straight cut at one prescribed diameter.
+
+### Vary all four curves independently
+
+A second test has no graph-patch hypothesis. Under square exclusion [L228](../../lemmas/analysis/L228-annular.md) predicts that in a sufficiently thin collar **any four essential Jordan curves** with equal sums of enclosed areas on opposite pairs admit the prescribed square. A common point allows a constant tuple. Each test loop must separate the two edges of the collar, but it can wind back and forth arbitrarily. [L221](../../lemmas/analysis/L221-balancedlevels.md), [L225](../../lemmas/analysis/L225-fourcurves.md) and [L226](../../lemmas/analysis/L226-windingtests.md) give simpler arguments for progressively larger classes of loops. [L223](../../lemmas/analysis/L223-localenergy.md) bounds the cost of separating the product from its rotation.
+
+A contradiction here would follow from balanced loops with no common point and no assigned square in arbitrarily thin collars. For a finite trial use [the four-path solver](../../experiments/square-peg/lab/SEARCH.md). To implement the counterclockwise assignment in L228 put its $X,Z,Y,W$ on the input paths `Q`, `T`, `P1`, `P2` respectively, repeating each first vertex at the end. Check the area balance and absence of common points separately.
 
 ## What a proof still needs
 
