@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155 or A156. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151, A152, A153, A154, A155, A156 or A157. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4939,8 +4939,46 @@ def arcfluxes_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {ARCFLUXES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+RHOMBFANS = (("rhombfan", "From an acute rhombus to an obtuse one at a fixed gap"),)
+
+
+def rhombfans_cover(c, starts):
+    """A157. Two rhombi with unequal parallel sides allowed in between."""
+    import math
+    frame(c, "A157", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Two rhombi at the same gap", 24, "Helvetica-Bold")
+    line(c, 66, 659, "How one family can join the two angle tests without a square.", 14.8, "Times-Italic", TEAL)
+    rule(c, 641)
+    line(c, 66, 600, "Three shapes along the comparison", 14, "Helvetica-Bold")
+    c.saveState()
+    for x, angle, a, b, label in [(85, 58, 1, 1, "Acute at V"), (268, 90, 1.25, 1.7, "Unequal sides"),
+                                  (457, 122, 1, 1, "Obtuse at V")]:
+        u = 67*math.cos(math.radians(angle))
+        v = -67*math.sin(math.radians(angle))
+        pts = [(x, 535), (x+a*u, 535+a*v), (x+67+b*u, 535+b*v), (x+67, 535)]
+        for i, (p, q) in enumerate(zip(pts, pts[1:]+pts[:1])):
+            c.setStrokeColor(TEAL if i % 2 == 0 else INK)
+            c.setLineWidth(2.2 if i % 2 == 0 else 1.1)
+            c.line(*p, *q)
+        c.setFillColor(RUST)
+        c.circle(x, 535, 3.3, stroke=0, fill=1)
+        line(c, x-5, 547, "V", 11, "Helvetica-Bold", RUST)
+        line(c, x+63, 547, "R", 11, "Helvetica-Bold")
+        line(c, x+u*0.5-3, 387, label, 11, "Helvetica-Bold", TEAL)
+    c.restoreState()
+    rule(c, 352)
+    line(c, 66, 311, "Seven paths on one polygon", 14, "Helvetica-Bold")
+    line(c, 66, 281, "At a gap of 4.9 edge units, the signed count is +1 on all seven paths.", 12.4, "Times-Roman")
+    for x, label, number in [(66, "Acute rhombi", "7"), (225, "Rectangles", "9"), (385, "Obtuse rhombi", "5")]:
+        line(c, x, 232, label, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 204, number, 18, "Helvetica-Bold")
+    line(c, 66, 171, "The diagram shows shapes only. The numbers count hits before applying signs.", 11.7, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {RHOMBFANS[0][1]}", 10.7, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False, observerbases=False, movingdisks=False, contactlifts=False, arcfluxes=False, rhombfans=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4993,6 +5031,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if rhombfans:
+        selection, first = RHOMBFANS, 157
+        title_text, draw_cover = "Two rhombi at the same gap", rhombfans_cover
     if arcfluxes:
         selection, first = ARCFLUXES, 156
         title_text, draw_cover = "Reading the arc integer at a fixed gap", arcfluxes_cover
@@ -5150,6 +5191,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--rhombfans", action="store_true", help="Typeset A157")
     volumes.add_argument("--arcfluxes", action="store_true", help="Typeset A156")
     volumes.add_argument("--contactlifts", action="store_true", help="Typeset A155")
     volumes.add_argument("--movingdisks", action="store_true", help="Typeset A154")
@@ -5183,4 +5225,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods, args.observerbases, args.movingdisks, args.contactlifts, args.arcfluxes, args.rhombfans)
