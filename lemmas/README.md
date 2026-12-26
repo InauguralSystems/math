@@ -208,5 +208,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L200 | [Three equal steps on a circle or a line](topology/L200-circlestep.md) | Proof draft | [L104](topology/L104-route.md), [L175](topology/L175-fourgood.md), [L178](topology/L178-contactlift.md), [L180](topology/L180-rhombfan.md), [L185](topology/L185-basecut.md), [L186](topology/L186-endfan.md), [L198](topology/L198-strictpair.md) |
 | L201 | [Three equal steps at every small scale near one point](topology/L201-stepgap.md) | Proof draft | [L104](topology/L104-route.md), [L175](topology/L175-fourgood.md), [L180](topology/L180-rhombfan.md), [L200](topology/L200-circlestep.md) |
 | L202 | [A circular progression through each early graph point](topology/L202-tipstep.md) | Proof draft | [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md), [L187](topology/L187-cuspray.md), [L200](topology/L200-circlestep.md), [L201](topology/L201-stepgap.md) |
+| L203 | [The equal-step count on nested disk gaps](topology/L203-stepchain.md) | Proof draft | [L181](topology/L181-midarc.md), [L183](topology/L183-capchain.md), [L201](topology/L201-stepgap.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
