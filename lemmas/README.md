@@ -241,5 +241,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L233 | [Signed area with repeated visits to centered circles](analysis/L233-signedcoarea.md) | Proof draft | [L33](analysis/L33-radial-growth.md), [L34](analysis/L34-radial-returns.md), [L36](analysis/L36-summing-passages.md), [L37](analysis/L37-equal-radii.md), [L230](analysis/L230-laggedradial.md) |
 | L234 | [A local spectral selector for perturbations of the square equations](analysis/L234-selector.md) | Proof draft | [L209](analysis/L209-squarephase.md) |
 | L235 | [Attainment and strict comparison of the local selector](analysis/L235-attain.md) | Proof draft | [L234](analysis/L234-selector.md) |
+| L236 | [Genuine rectangles on a set of positive measure in each small interval](analysis/L236-realdiam.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L234](analysis/L234-selector.md), [L235](analysis/L235-attain.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
