@@ -268,3 +268,25 @@ is never radial, so the four vertices are distinct and noncollinear.
 For the circular loop this argument prescribes one Euclidean side
 exactly. It gives no comparison between that length and the distance
 between the two midpoints.
+
+## 7. Checking a polygon example
+
+The [rational checker](../chordcylinder.py) takes a proposed pair of
+ordered edge pairs and an interval in the unit direction chart
+$e=(1-t^2,2t)/(1+t^2)$. On nonparallel edges the two endpoint
+parameters of one chord are quadratic polynomials divided by
+$1+t^2$. Check the edge and half-lap inequalities on the **whole**
+interval by extrema of quadratics. Opposite signs and a strict sign
+change of the difference of record heights then certify a rectangle
+by the intermediate value theorem. The clock takes equal time per edge.
+
+For example, from the lab directory run
+
+```sh
+echo '{"polygon":[[0,0],[1,0],[1,1],[0,1]],"s":"1/2","pairs":[[0,1],[3,2]],"t":["1/3","1/2"]}' | python3 -B chordcylinder.py -
+```
+
+The two height differences are $3/50$ and $-3/50$. The refinement
+brackets $t=\sqrt2-1$ and bounds the square of the companion length
+$\sqrt2-1/2$. Failure of this certificate only concerns the given
+edges and bracket. It cannot exclude a tangency or a rectangle elsewhere.
