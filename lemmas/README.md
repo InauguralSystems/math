@@ -300,5 +300,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L292 | [Every side below the diameter on a rectifiable Jordan curve](analysis/L292-chordaction.md) | Proof draft | [L174](topology/L174-sidefan.md), [L282](analysis/L282-chordcylinder.md) |
 | L293 | [Prescribed sides from the number of pairs of small arcs](analysis/L293-chordmesh.md) | Proof draft | [L292](analysis/L292-chordaction.md) |
 | L294 | [Measuring chords by squares that fit in the convex hull](analysis/L294-hullwidth.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L176](topology/L176-observerbase.md), [L287](analysis/L287-chordmedian.md), [L290](analysis/L290-widthfan.md) |
+| L295 | [Prescribed sides from a box cover of the trace](analysis/L295-chordboxes.md) | Proof draft | [L292](analysis/L292-chordaction.md), [L293](analysis/L293-chordmesh.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
