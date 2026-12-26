@@ -1,0 +1,73 @@
+"""Directed action checks for labeled squares and connected families."""
+from fractions import Fraction as F
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+from directed import check
+
+
+LAB = Path(__file__).resolve().parent
+
+
+def example(name):
+    return json.loads((LAB/"examples"/(name+".json")).read_text())
+
+
+class DirectedTest(unittest.TestCase):
+    def test_square_and_oblong_families(self):
+        box = check(example("box"))
+        self.assertEqual(box["candidates"], [F(1, 2)])
+        self.assertEqual(box["lower"], F(1, 8))
+        for a in [F(101, 100), F(4), F(1000)]:
+            result = check({"xy": [(0, 0), (a, 0), (a, 1), (0, 1)]})
+            row, = result["rows"]
+            self.assertTrue(row["family"])
+            self.assertCountEqual(row["actions"], [F(1, 2), a-F(1, 2)])
+            self.assertEqual(result["min_width_squared"], 1)
+            self.assertEqual(result["lower"], min(a*a/8, a/2))
+            self.assertEqual(len(result["candidates"]), 1 if a >= 4 else 2)
+
+    def test_clock_wraps(self):
+        turns = set()
+        for name in ("fourgood", "stepgap"):
+            p = example(name)["polygon"]
+            result = check({"polygon": p})
+            self.assertTrue(result["candidates"])
+            for row in result["rows"]:
+                turns.add(row["forward_turns"])
+                self.assertEqual(sum(row["actions"]), (2-row["forward_turns"])*result["area"])
+            for changed in [p[::-1], p[1:]+p[:1], [(x+17, y-9) for x, y in p]]:
+                other = check({"polygon": changed})
+                self.assertEqual(other["candidates"], result["candidates"])
+                self.assertCountEqual([sorted(r["actions"]) for r in result["rows"]],
+                                      [sorted(r["actions"]) for r in other["rows"]])
+        self.assertEqual(turns, {1, 2, 3})
+
+    def test_triangle_width_and_scaling(self):
+        tri = [(0, 0), (3, 0), (0, 4)]
+        result = check({"xy": tri})
+        self.assertEqual(result["min_width_squared"], F(144, 25))
+        self.assertTrue(result["candidates"])
+        rotated = [(F(3*x-4*y, 7), F(4*x+3*y, 7)) for x, y in tri]
+        other = check({"xy": rotated+rotated[:1]})
+        for key in ("lower", "min_width_squared", "area"):
+            self.assertEqual(other[key], F(25, 49)*result[key])
+        self.assertEqual(other["candidates"], [F(25, 49)*x for x in result["candidates"]])
+
+    def test_small_square_and_cli(self):
+        out = subprocess.check_output([sys.executable, "-B", str(LAB/"directed.py"), "-"],
+                                      input=json.dumps(example("squarephase")), text=True)
+        row = json.loads(out)["rows"][0]
+        self.assertEqual(row["sample_side_squared"], "1")
+        self.assertEqual(row["actions"], ["20001/2"]*2)
+
+    def test_crossed_input(self):
+        with self.assertRaises(ValueError):
+            check({"xy": [[0, 0], [1, 1], [0, 1], [1, 0]]})
+
+
+if __name__ == "__main__":
+    unittest.main()

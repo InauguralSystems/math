@@ -88,8 +88,9 @@ from the open disk. Push forward by the closed inclusion, use
 the restriction map from $E$ to its closed-disk restriction
 pushed forward, and the natural map from open extension by zero
 to the full target. This gives a witness for (3). Hence
-$\lambda_j\le B_j(s)+s^2/2$. Take the limit at each $s$ and
-use [L303](sideinitial.md) for strictness of the right end of
+$\lambda_j\le B_j(s)+s^2/2$. The uniform convergence of the lifetimes
+from L298 and L300 includes $s=D$ since we extend by zero past
+each diameter. Take the limit at each $s$ and use [L303](sideinitial.md) for strictness of the right end of
 (1).
 
 ## 3. A lower bound by restriction to one line

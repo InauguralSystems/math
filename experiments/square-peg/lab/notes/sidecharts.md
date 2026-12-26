@@ -210,3 +210,42 @@ In particular the chosen real value occurs **exactly** on a
 fixed polygon, by taking a constant sequence and compactness
 away from collapse as above. This last observation does not
 control the size of the selected squares along varying polygons.
+
+## 6. Replaying the real values
+
+Run [directed.py](../directed.py) in the lab, for example
+
+```sh
+python3 -B directed.py examples/squarephase.json
+echo '{"xy":[[0,0],[4,0],[4,1],[0,1]]}' | python3 -B directed.py -
+```
+
+The tool takes the exact component samples from
+[squarephase.py](../squarephase.py). It returns both real actions,
+starting the geometric labeling at two successive vertices. Starting
+two vertices later only exchanges the two forward integrals in
+the sum. Each action is constant throughout a connected labeled
+family. Indeed it is continuous as a real function on distinct
+vertices even as an arc passes the clock origin, and constant
+modulo area by [L209 §7](squarephase.md). A sample side length
+need not be constant on a family.
+
+Let $k$ count the full positive laps taken by concatenating the
+four forward arcs in geometric order. The two actions sum to
+$(2-k)A$. The tool checks this and also computes both sums
+independently from the four arc areas after closing each with
+its chord. It normalizes clockwise inputs to positive boundary
+orientation. Minimum width squared is computed exactly from the
+convex hull edge normals. Between successive changes of support
+vertices the projection width is a positive sinusoid, so its
+minimum is at an endpoint.
+
+The candidate list retains precisely the distinct actions between
+the numerical lower bound of (2) inclusive and $A$ exclusive.
+For the $4$ by $1$ box the readings are $1/2$ and $7/2$, so the
+bound $2$ leaves only $7/2$. In a run over all twenty archived
+polygons, all lists were nonempty. Their lengths ranged from two
+to seventy, across 396 component orbits in total. The numerical
+filter alone does not single out the selected value in those
+cases. The [tests](../test_directed.py) include the three possible
+lap counts and an independent check of scaling on a rotated triangle.
