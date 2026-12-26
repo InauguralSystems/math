@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142 or A143. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143 or A144. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4253,8 +4253,77 @@ def pairareas_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {PAIRAREAS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+TILTCUTS = (("tiltcut", "Prescribing a direction at a hull corner"),)
+
+
+def tiltcuts_cover(c, starts):
+    """A144. Projection stops and the corresponding paths in the two clocks."""
+    import json
+    from tiltcut import _input, check
+
+    data = json.loads((ROOT/"examples"/"tiltcut.json").read_text())
+    arms, _, _ = _input(data)
+    case = check(data, True)["cuts"][0]
+    frame(c, "A144", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Two paths force a heading", 25, "Helvetica-Bold")
+    line(c, 66, 659, "One path for each sign of the projection.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+    line(c, 72, 603, "Folded arms", 15, "Helvetica-Bold", TEAL)
+    line(c, 331, 603, "Paths in the two clocks", 15, "Helvetica-Bold", TEAL)
+
+    def physical(z):
+        return 167+10*float(z[0]), 417+10*float(z[1])
+
+    def clock(z):
+        return 339+31*float(z[0]), 410+31*float(z[1])
+
+    def draw(path, xy, color, weight, dots=False):
+        c.saveState()
+        c.setStrokeColor(color)
+        c.setFillColor(color)
+        c.setLineWidth(weight)
+        for p, q in zip(path, path[1:]):
+            c.line(*xy(p), *xy(q))
+        if dots:
+            for z in path:
+                c.circle(*xy(z), 3.7, stroke=0, fill=1)
+        c.restoreState()
+
+    for arm in arms:
+        draw(arm, physical, INK, 1.6)
+    draw([(0, 5.3), (0, 0), (5.3, 0)], clock, INK, 1)
+    line(c, 143, 409, "O", 11, "Helvetica")
+    line(c, 72, 548, "X", 11, "Helvetica-Bold")
+    line(c, 253, 548, "Y", 11, "Helvetica-Bold")
+    line(c, 327, 573, "c", 11, "Times-Italic")
+    line(c, 507, 405, "b", 11, "Times-Italic")
+    for key, color in [("positive", TEAL), ("negative", RUST)]:
+        legs = case[key]["legs"]
+        b, d = (leg["clock"] for leg in legs)
+        draw([(b, 0), (b, d), (0, d)], clock, color, 2.5, True)
+        for leg in legs:
+            if "signed_height" in leg:
+                height = float(leg["signed_height"])
+                draw([(x, (height+2*x)/3) for x in (-4, 7)], physical, color, 1.2)
+                break
+        for leg in legs:
+            draw([leg["stop"]], physical, color, 1, True)
+    rule(c, 362)
+    line(c, 66, 326, "Ray (3, 2)     /     first hits measured from O", 14, "Helvetica-Bold")
+    for j, (key, color, title) in enumerate([("positive", TEAL, "Above"), ("negative", RUST, "Below")]):
+        legs = case[key]["legs"]
+        b, d = (leg["clock"] for leg in legs)
+        y = 282-36*j
+        line(c, 66, y, title, 13, "Helvetica-Bold", color)
+        line(c, 167, y, f"Incoming clock   {b}", 12, "Helvetica")
+        line(c, 366, y, f"Outgoing clock   {d}", 12, "Helvetica")
+    line(c, 66, 195, "On the lower cut, X reaches the outer circle. Its fixed leg is excluded by size.", 12.4, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {TILTCUTS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4307,6 +4376,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if tiltcuts:
+        selection, first = TILTCUTS, 144
+        title_text, draw_cover = "Two paths force a heading", tiltcuts_cover
     if pairareas:
         selection, first = PAIRAREAS, 143
         title_text, draw_cover = "Equal area with multiplicity", pairareas_cover
@@ -4425,6 +4497,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--tiltcuts", action="store_true", help="Typeset A144")
     volumes.add_argument("--pairareas", action="store_true", help="Typeset A143")
     volumes.add_argument("--legcrossings", action="store_true", help="Typeset A142")
     volumes.add_argument("--cornercones", action="store_true", help="Typeset A141")
@@ -4445,4 +4518,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts)
