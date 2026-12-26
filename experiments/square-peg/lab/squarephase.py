@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exact primitive phases for isolated inscribed squares, regardless of clock order."""
+"""Exact primitive phases for components of inscribed squares, regardless of clock order."""
 import argparse
 from fractions import Fraction as F
 from itertools import pairwise
@@ -91,19 +91,22 @@ def check(data, details=False):
     primitive = _prefix(poly)
     solved = components(data)
     rows = []
-    families = 0
+    families = []
     for orbit in solved["R_orbits"]:
         record = solved["components"][orbit[0]]
-        if not record["isolated"]:
-            families += 1
-            continue
-        if len(orbit) != 4:
+        if record["isolated"] and len(orbit) != 4:
             raise ArithmeticError("isolated square has fewer than four cyclic labels")
         times = [F(t) for t in record["sample"]["times"]]
-        rows.append(_record(poly, primitive, times, details))
+        sample = _record(poly, primitive, times, details)
+        if record["isolated"]:
+            rows.append(sample)
+        else:
+            # L209 §7. Only gap and gap_fraction are asserted across the orbit.
+            families.append(dict(gap=sample["gap"], gap_fraction=sample["gap_fraction"],
+                                 sample=sample, component_ids=orbit))
     rows.sort(key=lambda r: (r["side_squared"], r["gap"], r["clock_order"], r["phase"]))
     return dict(status="Proof draft", oriented_area=primitive[-1], area=abs(primitive[-1]),
-                isolated=len(rows), nonisolated_components=families, rows=rows)
+                isolated=len(rows), nonisolated_components=len(families), families=families, rows=rows)
 
 
 def main():

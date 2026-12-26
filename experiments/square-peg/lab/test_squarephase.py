@@ -1,4 +1,4 @@
-"""Exact isolated-square phase and chord area regressions."""
+"""Exact square phase and chord area regressions."""
 from fractions import Fraction as F
 import json
 from pathlib import Path
@@ -80,6 +80,20 @@ class SquarePhaseTest(unittest.TestCase):
         rectangle = check(dict(polygon=[[0, 0], [4, 0], [4, 1], [0, 1]]))
         self.assertEqual(rectangle["nonisolated_components"], 1)
         self.assertEqual(rectangle["rows"], [])
+        family, = rectangle["families"]
+        self.assertEqual(family["gap"], F(1, 2))
+        self.assertEqual(family["gap_fraction"], F(1, 8))
+        self.assertEqual(len(mixed["families"]), 1)
+
+    def test_family_resampling(self):
+        # Cutting the same long edges at new vertices changes the cells.
+        for extra in (1, 2, 3):
+            polygon = [[0, 0], [extra, 0], [5, 0], [5, 2], [extra+1, 2], [0, 2]]
+            out = check(dict(polygon=polygon), details=True)
+            family, = out["families"]
+            self.assertEqual(family["gap"], 2)
+            self.assertEqual(family["gap_fraction"], F(1, 5))
+            self.assertEqual(out["rows"], [])
 
     def test_relabel_and_representatives(self):
         values = [0, F(1, 3), F(-8, 3), F(4, 3)]

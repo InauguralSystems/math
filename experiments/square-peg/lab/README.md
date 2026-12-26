@@ -195,6 +195,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Can the two individual prescriptions miss a joint cut? | `python3 steppeaks.py` | [Oscillating graphs](STEPPEAKS.md) |
 | Can rotating projection cuts avoid aligned bases? | `python3 spiralcut.py` | [Two logarithmic spirals](notes/spiralcut.md) |
 | How does one square cross the local count at a spiral tip? | `python3 spiraljump.py --details` | [Numerical crossing checks](SPIRALJUMP.md) |
+| Which signed area phases occur on a polygon? | `python3 squarephase.py examples/squarephase.json --details` | [All square components](SQUAREPHASE.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -403,6 +404,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L206](../../../lemmas/topology/L206-stepwidth.md) · Proof draft | [A177 · Splitting the signed count by a projection](notes/stepwidth.md) | At each ordinary projection width the signed contributions at a minimum and at a maximum are the same for rectangles and circular progressions. | Internal extrema can interrupt transport as the direction varies. |
 | [L207](../../../lemmas/topology/L207-spiraljump.md) · Proof draft | [A178 · A square-free spiral arc with odd total local count](notes/spiraljump.md) | Two spiral arms contain no square yet carry odd total rectangle and circular progression counts at every small gap. | The closing arc contains a square. Global information is still needed. |
 | [L208](../../../lemmas/topology/L208-spiralgraft.md) · Proof draft | [A179 · Odd rectangle count and unbounded winding costs at the same tip](notes/spiralgraft.md) | A square-free arc combines odd local count with arbitrarily large single terms in the winding test near one tip. | Each fixed-center sum still converges. The closing arc contains a square. |
+| [L209](../../../lemmas/analysis/L209-squarephase.md) · Proof draft | [A180 · A nonzero area phase for squares on every approximation](notes/squarephase.md) | One positive normalized area phase is approached by actual squares on every smooth or polygonal approximation of a null trace. | Two adjacent sides can retain large signed chord areas even for short squares. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
