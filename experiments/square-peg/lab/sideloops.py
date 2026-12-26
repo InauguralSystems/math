@@ -66,19 +66,27 @@ def _vector(a, length):
     return z
 
 
-def _sample(poly, edges, i, j, z, first=None):
-    """Return the common side of the two extra vertices, or zero if mixed."""
+def _pair(poly, edges, i, j, z, first):
     p, q, a, b = poly[i], poly[j], edges[i], edges[j]
     if first is None:
         rhs = sub(sub(q, p), z)
         first = cross(rhs, b)/cross(a, b)
         last = cross(rhs, a)/cross(a, b)
         if not 0 < first < 1 or not 0 < last < 1:
-            return 0
+            return None
     u = _step(p, a, first)
     v = _step(u, z, 1)
     if cross(b, sub(v, q)) or not 0 < dot(b, sub(v, q)) < dot(b, b):
         raise ArithmeticError("bad edge sample")
+    return u, v
+
+
+def _sample(poly, edges, i, j, z, first=None):
+    """Return the common side of the two extra vertices, or zero if mixed."""
+    pair = _pair(poly, edges, i, j, z, first)
+    if pair is None:
+        return 0
+    u, v = pair
     w = _rot(z)
     x = _loc(poly, _step(u, w, 1))
     y = _loc(poly, _step(v, w, 1))
@@ -87,11 +95,11 @@ def _sample(poly, edges, i, j, z, first=None):
     return x if x == y else 0
 
 
-def _events(poly, length, triangles):
-    """Split each edge pair at polygon vertices and at all third contacts."""
+def _edge_events(poly, length):
+    """Split an ordered chord at polygon vertices before adding third contacts."""
     edges = [sub(v, u) for u, v in pairwise(poly)]
     n = len(edges)
-    cells, points, connectors = defaultdict(list), [], []
+    cells, points = defaultdict(list), []
 
     def event(i, j, u, v, node):
         z = sub(v, u)
@@ -120,6 +128,12 @@ def _events(poly, length, triangles):
                     event(k, j, p, w, node)
                     event(j, k, w, p, node+1)
 
+    return cells, edges, points, event
+
+
+def _events(poly, length, triangles):
+    cells, edges, points, event = _edge_events(poly, length)
+    connectors = []
     for h, (times, (a, b, c, _), side, _) in enumerate(triangles):
         i, j, k = map(int, times)
         node = len(points)
@@ -131,7 +145,7 @@ def _events(poly, length, triangles):
     return cells, edges, points, connectors
 
 
-def _arcs(poly, length, edges, cells):
+def _arcs(poly, length, edges, cells, sample=_sample):
     for (i, j, branch), events in cells.items():
         events.sort(key=cmp_to_key(lambda a, b: _cmp(a[0], b[0])))
         if not branch:
@@ -140,9 +154,9 @@ def _arcs(poly, length, edges, cells):
         for (lo, start, z), (hi, end, _) in pairwise(events):
             t = _between(lo, hi)
             if branch:
-                side = _sample(poly, edges, i, j, z, t)
+                side = sample(poly, edges, i, j, z, t)
             else:
-                side = _sample(poly, edges, i, j, _vector(t, length))
+                side = sample(poly, edges, i, j, _vector(t, length))
             if side:
                 yield side, start, end, int(not branch and hi >= 4), None
 

@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129 or A130. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130 or A131. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3453,8 +3453,91 @@ def clocks_cover(c, starts):
 
 
 
+MIXEDPATHS = (("mixedpath", "Joining the inside and outside contacts"),)
+
+
+def mixedpaths_cover(c, starts):
+    """A131. Draw the two ends of a certified path in one polygon window."""
+    from fractions import Fraction
+    import json
+    from mixedpath import check
+    from smallturn import _triangles
+
+    data = json.loads((ROOT/"examples"/"mixedpath.json").read_text())
+    result = check(data)
+    join, = [v for v in result["intervals"] if v["weight"] and v["sides"][0] != v["sides"][1]]
+    poly = [tuple(map(Fraction, p)) for p in data["polygon"]]
+    hits = list(_triangles(poly+poly[:1], Fraction(data["length"]), include_interior=True))
+
+    frame(c, "A131", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Two ends of one diagonal path", 25, "Helvetica-Bold")
+    line(c, 66, 661, "A square of side 60 moves between opposite third contacts.",
+         16.2, "Times-Italic", TEAL)
+    rule(c, 641)
+
+    def coord(p):
+        return 66+1.31*(float(p[0])-390), 173+1.31*(float(p[1])-190)
+
+    def number(x):
+        if hasattr(x, "d"):
+            return float(x.a)+float(x.b)*float(x.d)**.5
+        return float(x)
+
+    c.saveState()
+    path = c.beginPath()
+    path.rect(66, 173, 228, 432)
+    c.clipPath(path, stroke=0)
+    path = c.beginPath()
+    path.moveTo(*coord(poly[0]))
+    for p in poly[1:]:
+        path.lineTo(*coord(p))
+    path.close()
+    c.setFillColor("#D3EEEA")
+    c.setStrokeColor(INK)
+    c.setLineWidth(1.5)
+    c.drawPath(path, stroke=1, fill=1)
+    for idx in join["ends"]:
+        _, labels, side, _ = hits[idx-1]
+        if side > 0:
+            labels = labels[2:]+labels[:2]
+        ps = [coord(tuple(map(number, p))) for p in labels]
+        c.setStrokeColor("#AE7010")
+        c.setLineWidth(2.2)
+        for a, b in zip(ps, ps[1:]+ps[:1]):
+            c.line(*a, *b)
+        c.setLineWidth(1)
+        c.setDash(4, 3)
+        c.line(*ps[0], *ps[2])
+        c.setDash()
+        for j, (x, y) in enumerate(ps):
+            color = (INK, TEAL, INK, RUST)[j]
+            c.setFillColor(color)
+            c.circle(x, y, 4.5, fill=1, stroke=0)
+            dx, dy = ((-17, -5), (7, -10), (8, -4), (-16, 6))[j]
+            line(c, x+dx, y+dy, "PSQR"[j], 12, "Helvetica-Bold", color)
+    c.restoreState()
+    x = 319
+    for j, title in enumerate(("Inside contact", "Outside contact")):
+        y = 586-293*j
+        line(c, x, y, f"Switch {join['ends'][j]}   /   {title}", 13, "Helvetica-Bold")
+        line(c, x, y-26, ("R reaches the boundary.", "S reaches the boundary.")[j],
+             13, "Times-Roman")
+        line(c, x, y-46, ("S stays inside.", "R stays outside.")[j], 13, "Times-Roman")
+    line(c, x, 458, "Between contacts", 13, "Helvetica-Bold", TEAL)
+    for j, txt in enumerate(("P and Q stay on the boundary.",
+                             "The clearances of S and R agree",
+                             "somewhere along the path.",
+                             "The shaded region is the polygon",
+                             "interior in this enlarged window.")):
+        line(c, x, 433-j*18, txt, 12.7, "Times-Roman")
+    rule(c, 151)
+    for j, (_, title) in enumerate(MIXEDPATHS):
+        line(c, 66, 127-19*j, f"Page {starts[j]}    /    {title}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3507,6 +3590,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if mixedpaths:
+        selection, first = MIXEDPATHS, 131
+        title_text, draw_cover = "Two ends of one diagonal path", mixedpaths_cover
     if clocks:
         selection, first = CLOCKS, 130
         title_text, draw_cover = "One curve, two clocks", clocks_cover
@@ -3586,6 +3672,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--mixedpaths", action="store_true", help="Typeset A131")
     volumes.add_argument("--clocks", action="store_true", help="Typeset A130")
     volumes.add_argument("--chords", action="store_true", help="Typeset A129")
     volumes.add_argument("--circuits", action="store_true", help="Typeset A128")
@@ -3593,4 +3680,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths)
