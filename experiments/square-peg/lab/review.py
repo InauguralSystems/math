@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136 or A137. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137 or A138. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3904,8 +3904,77 @@ def slabglues_cover(c, starts):
 
 
 
+TURNBARRIERS = (("turnbarrier", "The sharp angle for the forward arc hull test"),)
+
+
+def turnbarriers_cover(c, starts):
+    """A138. The two arms project between their respective hull contacts."""
+    import json
+    from math import sin, cos, pi
+    from turnbarrier import check
+
+    result = check(json.loads((ROOT/"examples"/"turnbarrier.json").read_text()))
+    k = float(result["k"])
+    radius, e, w = 40, .04, 80-2*k+.01
+    frame(c, "A138", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "A limit of the hull test", 25, "Helvetica-Bold")
+    line(c, 66, 659, "Two gaps obstruct every winding loop of chords.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+
+    def xy(x, y):
+        return 100+5.25*x, 596-5.25*y
+
+    def draw(points, color, width):
+        path = c.beginPath()
+        path.moveTo(*xy(*points[0]))
+        for z in points[1:]:
+            path.lineTo(*xy(*z))
+        c.setStrokeColor(color)
+        c.setLineWidth(width)
+        c.drawPath(path, stroke=1, fill=0)
+
+    outer, inner = [], []
+    for j in range(241):
+        t = pi*j/240
+        x, y = radius-k-radius*cos(t), 4+radius*sin(t)
+        outer.append((x, y))
+        inner.append((x+k*cos(t)+e*sin(t), y-k*sin(t)+e*cos(t)))
+    c.setDash(4, 4)
+    draw([(-k, 1), (0, 0), (w, 0)], "#7995A2", 1)
+    c.setDash()
+    draw([(-k, 1)]+outer+[(80-k, 1-.01/k), (w, 0)], TEAL, 2)
+    draw([(0, 0), (1, 1), (-k, 1)], TEAL, 1.8)
+    draw([(0, 0), (1, 1), (0, 1)]+inner+[(80-2*k, 1-.01/k-e), (w, 0)], RUST, 1.7)
+    for pt, tag in [((0, 0), "q"), ((w, 0), "p")]:
+        px, py = xy(*pt)
+        c.setFillColor(INK)
+        c.circle(px, py, 3.5, stroke=0, fill=1)
+        line(c, px-4, py+10, tag, 13, "Helvetica-Bold")
+    for j, (color, name) in enumerate([(TEAL, "Outer arm"), (RUST, "Inner arm")]):
+        y = 546-23*j
+        c.setStrokeColor(color)
+        c.setLineWidth(2)
+        c.line(230, y, 256, y)
+        line(c, 268, y-4, name, 13, "Helvetica-Bold", color)
+    line(c, 192, 475, "The arms start together at q and end", 14, "Times-Roman")
+    line(c, 192, 454, "at p. The small oscillations near q", 14, "Times-Roman")
+    line(c, 192, 433, "are too fine to show at this scale.", 14, "Times-Roman")
+    rule(c, 345)
+    for x, name, value in [(70, "Larger turns", 2), (220, "Maximum tangent", str(result["max_turn_tangent"])),
+                           (410, "Square side", str(result["k"]))]:
+        line(c, x, 315, name, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 284, str(value), 20, "Helvetica-Bold", INK)
+    rule(c, 254)
+    line(c, 66, 221, "What fails", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 193, "Every winding loop has a chord with both added corners strictly in", 14, "Times-Roman")
+    line(c, 66, 172, "its forward arc hull. The vertical segments near q still carry a square.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {TURNBARRIERS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3958,6 +4027,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if turnbarriers:
+        selection, first = TURNBARRIERS, 138
+        title_text, draw_cover = "A limit of the hull test", turnbarriers_cover
     if slabglues:
         selection, first = SLABGLUES, 137
         title_text, draw_cover = "The last fold before a corner", slabglues_cover
@@ -4058,6 +4130,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--turnbarriers", action="store_true", help="Typeset A138")
     volumes.add_argument("--slabglues", action="store_true", help="Typeset A137")
     volumes.add_argument("--archulls", action="store_true", help="Typeset A136")
     volumes.add_argument("--lids", action="store_true", help="Typeset A135")
@@ -4072,4 +4145,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers)
