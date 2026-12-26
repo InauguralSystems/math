@@ -250,5 +250,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L242 | [One component survives independent changes of all four curves](analysis/L242-localangles.md) | Proof draft | [L180](topology/L180-rhombfan.md), [L228](analysis/L228-annular.md), [L240](analysis/L240-persistentangles.md), [L241](analysis/L241-mixedangles.md) |
 | L243 | [The same rectangle component carries the phase on every approximation](analysis/L243-samecomponent.md) | Proof draft | [L238](analysis/L238-splitangle.md), [L240](analysis/L240-persistentangles.md), [L241](analysis/L241-mixedangles.md), [L242](analysis/L242-localangles.md) |
 | L244 | [One point with a local rectangle test at positive scales](analysis/L244-pointangles.md) | Proof draft | [L212](analysis/L212-localdefect.md), [L236](analysis/L236-realdiam.md), [L238](analysis/L238-splitangle.md), [L242](analysis/L242-localangles.md), [L243](analysis/L243-samecomponent.md) |
+| L245 | [A transverse rectangle keeps its real phase through arbitrary polygonal approximations](analysis/L245-transversephase.md) | Proof draft | [L53](analysis/L53-crosscuts.md), [L223](analysis/L223-localenergy.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
