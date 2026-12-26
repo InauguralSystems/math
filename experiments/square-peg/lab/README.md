@@ -203,6 +203,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which missing corners block a path at a specified phase? | `python3 collarbarrier.py examples/collarphase.json` | [Exact thresholds, passages and registered comparison](COLLARPHASE.md) |
 | How many times does the trace visit each circle about a vertex? | `python3 tipvisits.py examples/tipvisits.json` | [Circle counts and exact endpoint conventions](TIPVISITS.md) |
 | Can two spiral folds supply different sides at once? | `python3 doublefold.py` | [Algebraic signs and sector checks](DOUBLEFOLD.md) |
+| Is a large phase possible at this squared diagonal? | `python3 diamphase.py examples/diamphase.json` | [Fixed-diameter exclusions and witnesses](DIAMPHASE.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
@@ -426,6 +427,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L221](../../../lemmas/analysis/L221-balancedlevels.md) · Proof draft | [A192 · Four curves with balanced areas around an arbitrary Jordan curve](notes/balancedlevels.md) | Four small profile changes with equal area sums on opposite pairs force a square when the four profiles have no common point. | Under square exclusion on the original curve. The new squares can shrink in the limit. |
 | [L222](../../../lemmas/topology/L222-doublefold.md) · Proof draft | [A193 · Dense primitive phases in both gaps of every small circle](notes/doublefold.md) | A square-free arc can approximate every target phase in both cross-arm gaps of every small centered circle. | The closure contains a square. Arbitrary smooth crosscuts remain open. |
 | [L223](../../../lemmas/analysis/L223-localenergy.md) · Proof draft | [A194 · A lower bound for moving the product off its rotation](notes/localenergy.md) | Arbitrary Hamiltonian changes in a thin band force intersections and a connected set of balanced heights and angular differences. | Connectedness is in the projection. Individual squares may collapse. |
+| [L224](../../../lemmas/analysis/L224-diamphase.md) · Proof draft | [A195 · A prescribed diagonal on every late approximation](notes/diamphase.md) | Above the largest square diameter a whole interval of prescribed rectangle diameters must carry a common positive phase. | The diagonal angle can still collapse. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
