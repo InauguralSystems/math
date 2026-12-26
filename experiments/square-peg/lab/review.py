@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140 or A141. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141 or A142. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4145,8 +4145,67 @@ def cornercones_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {CORNERCONES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+LEGCROSSINGS = (("legcross", "Two lines through the missing corner"),)
+
+
+def legcrossings_cover(c, starts):
+    """A142. Both intersections with the opposite line in the exact example."""
+    import json
+    from legcross import _input, check
+    from itinerary import _at
+    from split import _mix
+
+    data = json.loads((ROOT/"examples"/"legcross.json").read_text())
+    result = check(data, True)
+    poly, pocket, v, s, q, r = _input(data)
+    pts = [_at(poly, v), _at(poly, s), _at(poly, q), r]
+    hits = result["readings"]["S on QR"]["crossings"]
+    a, b = [_mix(pts[2], r, row["interval"][0]) for row in hits]
+    frame(c, "A142", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "When one side stays outside", 25, "Helvetica-Bold")
+    line(c, 66, 659, "Two crossings on the other line, both on the arc from S to A.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+
+    def xy(z):
+        return 287+40*float(z[0]), 348+40*float(z[1])
+
+    def path(vertices, color, width):
+        c.setStrokeColor(color)
+        c.setLineWidth(width)
+        for x, y in zip(vertices, vertices[1:]):
+            c.line(*xy(x), *xy(y))
+
+    boundary = c.beginPath()
+    boundary.moveTo(*xy(pocket[0]))
+    for z in pocket[1:]:
+        boundary.lineTo(*xy(z))
+    boundary.close()
+    c.setFillColor("#EAF5F4")
+    c.drawPath(boundary, stroke=0, fill=1)
+    path(poly, "#9FB0BA", 1.2)
+    path(pocket[:-1], INK, 2)
+    c.setDash(4, 4)
+    path([pocket[0], pocket[-2]], TEAL, 1)
+    c.setDash()
+    path(pts+[pts[0]], TEAL, 1.8)
+    path([pts[2], b], RUST, 1.6)
+    for name, point, x, y in zip(["A", "S", "Q", "R", "T", "U"], pts+[a, b],
+                                  [-3, 9, -14, -18, -13, -17], [-17, -11, 7, 6, 9, -8]):
+        c.setFillColor(RUST if name in "TU" else TEAL)
+        c.circle(*xy(point), 3.6, stroke=0, fill=1)
+        u, w = xy(point)
+        line(c, u+x, w+y, name, 11, "Helvetica-Bold")
+    rule(c, 303)
+    line(c, 66, 267, "The parameter on the line from Q through R", 14, "Helvetica-Bold", TEAL)
+    for x, text, value in [(70, "Q", "0"), (191, "T", "1 / 2"), (314, "R", "1"), (438, "U", "8 / 5")]:
+        line(c, x, 230, text, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 199, value, 20, "Helvetica-Bold")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {LEGCROSSINGS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4199,6 +4258,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if legcrossings:
+        selection, first = LEGCROSSINGS, 142
+        title_text, draw_cover = "When one side stays outside", legcrossings_cover
     if cornercones:
         selection, first = CORNERCONES, 141
         title_text, draw_cover = "Two circles at one corner", cornercones_cover
@@ -4311,6 +4373,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--legcrossings", action="store_true", help="Typeset A142")
     volumes.add_argument("--cornercones", action="store_true", help="Typeset A141")
     volumes.add_argument("--gapreturns", action="store_true", help="Typeset A140")
     volumes.add_argument("--raypairs", action="store_true", help="Typeset A139")
@@ -4329,4 +4392,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings)

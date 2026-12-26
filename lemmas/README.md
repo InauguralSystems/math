@@ -170,5 +170,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L162 | [Two independent extensions from a support point](topology/L162-raypair.md) | Proof draft | [L104](topology/L104-route.md), [L157](topology/L157-pocket.md), [L160](topology/L160-slabglue.md) |
 | L163 | [Three returns to the same open gap](topology/L163-gapreturn.md) | Proof draft | [L144](topology/L144-graphends.md), [L157](topology/L157-pocket.md), [L158](topology/L158-lid.md), [L162](topology/L162-raypair.md) |
 | L164 | [Two concentric chords at a hull corner](topology/L164-cornercone.md) | Proof draft | [L104](topology/L104-route.md), [L144](topology/L144-graphends.md), [L157](topology/L157-pocket.md), [L158](topology/L158-lid.md), [L160](topology/L160-slabglue.md), [L162](topology/L162-raypair.md) |
+| L165 | [Two lines through the missing corner](topology/L165-legcross.md) | Proof draft | [L144](topology/L144-graphends.md), [L157](topology/L157-pocket.md), [L163](topology/L163-gapreturn.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
