@@ -196,5 +196,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L188 | [An area test with one controlled graph](topology/L188-cuspmeasure.md) | Proof draft | [L116](geometry/L116-limitmap.md), [L183](topology/L183-capchain.md), [L184](topology/L184-coneband.md), [L187](topology/L187-cuspray.md) |
 | L189 | [A signed area barrier for two graphs](topology/L189-cuspaction.md) | Proof draft | [L183](topology/L183-capchain.md), [L184](topology/L184-coneband.md), [L187](topology/L187-cuspray.md) |
 | L190 | [A one-sided slope test at a graph tip](topology/L190-cuspfold.md) | Proof draft | [L183](topology/L183-capchain.md), [L184](topology/L184-coneband.md), [L187](topology/L187-cuspray.md), [L188](topology/L188-cuspmeasure.md), [L189](topology/L189-cuspaction.md) |
+| L191 | [Four corners with size](analysis/L191-sizelaw.md) | Proof draft | [L143](analysis/L143-thirdtime.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

@@ -1,0 +1,25 @@
+# L191 · Four corners with size
+
+Status: Proof draft
+
+Depends on: L143
+
+## Statement
+
+Fix an interior conformal clock, four distinct offsets and an open annulus compactly contained in the punctured disk. Write $A,B,C,D$ for the images at these offsets, $\Delta=B-A$, $P=D-A-i\Delta$ and $Q=C-A-(1+i)\Delta$. Suppose $P$ has no zeros on either cut.
+
+Contour integrals on the two cuts determine the monic polynomial whose roots are the side vectors $\Delta$ at simultaneous zeros of $P,Q$ in the annulus, counted with the multiplicity of $P$. For any $L>0$ they determine the nonnegative sum
+$$
+             \sum_{\rm joint}\log^+(|\Delta|/L).
+$$
+It is positive exactly when some square with those marks has side greater than $L$.
+
+## Argument
+
+Count the first triangles as in L143, subtracting the inner winding from the outer one. For a count $N$, integrate $(Q+t\Delta)^j$ against $dP/(2\pi i P)$ on the oriented boundary for $1\le j\le N$. These power sums recover $\prod(w-Q-t\Delta)$ over the first triangles by Newton's identities. Substitute $w=tX$. Each factor with $Q=0$ contributes $t(X-\Delta)$ and each remaining factor has nonzero constant term. Making the first nonzero coefficient in $t$ monic in $X$ gives the side polynomial. Apply the circle mean formula to its factors.
+
+## Scope
+
+Separate triangle counts and their scalar means at both cuts can agree while the joint answers differ. A square can also first appear on the original boundary at the specified offsets. Section 6 of the proof gives a separate formula for the largest boundary side using two ordered limits of moments. Positivity of that limit for all Jordan curves remains open in this argument.
+
+[Full proof, A168](../../experiments/square-peg/lab/notes/sizelaw.md) · [Exact checks](../../experiments/square-peg/lab/SIZELAW.md)
