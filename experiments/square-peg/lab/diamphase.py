@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Certify absence of rectangles with fixed diagonal and a prescribed minimum phase gap."""
+import argparse
+from fractions import Fraction as F
+from itertools import combinations_with_replacement, product
+import json
+from pathlib import Path
+
+from components import _polygon
+from defect import _gap_bounds
+from directional import distance2, hull
+from endpoint import dot, sub
+from search import _cube_vertices, _number, _reduce
+from squarephase import _gap, _prefix
+from variation import lerp
+
+
+def _range(vectors):
+    """Exact squared norm range on a convex hull, including lines and points."""
+    return distance2(hull(vectors)), max(dot(v, v) for v in vectors)
+
+
+def _pairs(poly, target):
+    for i, j in combinations_with_replacement(range(len(poly)-1), 2):
+        differences = [sub(a, b) for a, b in product(poly[i:i+2], poly[j:j+2])]
+        lo, hi = _range(differences)
+        if lo <= target <= hi:
+            yield i, j
+
+
+def _system(raw, edges):
+    # X,Z,W,Y in that order. Common midpoint is two real affine conditions.
+    rows = []
+    for k in (0, 1):
+        pairs = [(s*raw[i][k], s*raw[i+1][k]) for s, i in zip((1, 1, -1, -1), edges)]
+        rows.append([b-a for a, b in pairs]+[-sum(a for a, _ in pairs)])
+    return _reduce(rows)
+
+
+def _split(rows, box, j):
+    """Substitute t_j=(child+bit)/2 in the local clock and clear denominators."""
+    a, b = box[j]
+    mid = (a+b)/2
+    for bit, interval in enumerate(((a, mid), (mid, b))):
+        new = []
+        for row in rows:
+            r = [2*x for x in row]
+            r[j] = row[j]
+            r[-1] -= bit*row[j]
+            new.append(r)
+        yield new, box[:j]+(interval,)+box[j+1:]
+
+
+def _corner(poly, prefix, edges, times):
+    points = [lerp(poly[i], poly[i+1], t) for i, t in zip(edges, times)]
+    f = [prefix[i]+t*(prefix[i+1]-prefix[i]) for i, t in zip(edges, times)]
+    x, z, w, y = points
+    return points, sub(x, z), sub(w, y), f[0]+f[1]-f[2]-f[3]
+
+
+def check(data):
+    raw, scale, orientation = _polygon(data, None)
+    if orientation != "ccw":
+        raise ValueError("use a counterclockwise polygon")
+    poly = [tuple(F(x, scale) for x in p) for p in raw]
+    prefix = _prefix(poly)
+    area = prefix[-1]
+    target = _number(data.get("diagonal_squared"))
+    threshold = _number(data.get("min_gap"))
+    depth = data.get("depth", 8)
+    if target <= 0 or not 0 < threshold <= area/2:
+        raise ValueError("require diagonal_squared > 0 and 0 < min_gap <= area/2")
+    if type(depth) is not int or depth < 0:
+        raise ValueError("depth must be a nonnegative integer")
+
+    pairs = list(_pairs(poly, target))
+    stats = dict(edge_pairs=len(pairs), systems=0, rank_one=0, nodes=0,
+                 empty=0, gap_rejected=0, length_rejected=0, splits=0)
+    report = dict(status="Experimental", area=area, diagonal_squared=target,
+                  min_gap=threshold, depth=depth, order="XZWY", stats=stats)
+    # Interchanging the two pairs negates the raw phase and preserves the gap.
+    for first, second in combinations_with_replacement(reversed(pairs), 2):
+        edges = first+second
+        stats["systems"] += 1
+        rows, pivots = _system(raw, edges)
+        if rows is None:
+            stats["empty"] += 1
+            continue
+        if len(pivots) == 1:
+            stats["rank_one"] += 1
+        free = tuple(j for j in range(4) if j not in pivots)
+        pending = [(rows, ((F(0), F(1)),)*4, depth)]
+
+        while pending:
+            rows, box, left = pending.pop()
+            stats["nodes"] += 1
+            clocks = sorted(set(_cube_vertices(rows, 4-len(free))))
+            if not clocks:
+                stats["empty"] += 1
+                continue
+            times = [tuple(a+t*(b-a) for (a, b), t in zip(box, ts)) for ts in clocks]
+            corners = [_corner(poly, prefix, edges, ts) for ts in times]
+            phases = [c[3] for c in corners]
+            gap = _gap_bounds(min(phases), max(phases), area)
+            if gap[1] < threshold:
+                stats["gap_rejected"] += 1
+                continue
+            lengths = [_range([c[k] for c in corners]) for k in (1, 2)]
+            if any(not lo <= target <= hi for lo, hi in lengths):
+                stats["length_rejected"] += 1
+                continue
+
+            for ts, (points, u, v, phase) in zip(times, corners):
+                if dot(u, u) == target == dot(v, v) and _gap(phase, area) >= threshold:
+                    x, z, w, y = points
+                    if sub(x, w) != sub(y, z) or len(set(points)) != 4:
+                        raise ArithmeticError("failed rectangle check")
+                    witness = dict(points=points, clocks=[i+t for i, t in zip(edges, ts)],
+                                   phase=phase, gap=_gap(phase, area))
+                    return dict(report, decision="witness", witness=witness)
+            if not left:
+                unresolved = dict(edges=edges, local_box=box, diagonal_ranges=lengths, gap_range=gap)
+                return dict(report, decision="undecided", unresolved=unresolved)
+
+            # Split a free clock. The old pivot columns stay independent in both
+            # children and the local equations remain reduced in these columns.
+            j = max(free, key=lambda i: max(t[i] for t in times)-min(t[i] for t in times))
+            stats["splits"] += 1
+            for child, bounds in _split(rows, box, j):
+                pending.append((child, bounds, left-1))
+    return dict(report, decision="absent")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", type=Path)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(check(json.loads(args.input.read_text(), parse_float=F)),
+                         default=str, indent=2))
+    except (ValueError, ArithmeticError, OSError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()
