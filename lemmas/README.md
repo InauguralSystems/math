@@ -305,5 +305,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L297 | [A rotating direction and the two far corners](analysis/L297-farcones.md) | Proof draft | [L174](topology/L174-sidefan.md), [L175](topology/L175-fourgood.md), [L176](topology/L176-observerbase.md), [L177](topology/L177-movingdisk.md), [L178](topology/L178-contactlift.md), [L294](analysis/L294-hullwidth.md) |
 | L298 | [A real action gap at every prescribed side on smooth approximations](analysis/L298-chordtime.md) | Proof draft | [L296](analysis/L296-chordoverlap.md) |
 | L299 | [A connected set of records with a topological or area obstruction](analysis/L299-chordcomponent.md) | Proof draft | [L287](analysis/L287-chordmedian.md), [L293](analysis/L293-chordmesh.md), [L295](analysis/L295-chordboxes.md), [L298](analysis/L298-chordtime.md) |
+| L300 | [The enclosed area bounds an integral of rectangle sides](analysis/L300-sideintegral.md) | Proof draft | [L296](analysis/L296-chordoverlap.md), [L298](analysis/L298-chordtime.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
