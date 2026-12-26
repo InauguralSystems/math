@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124 or A125–A127. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127 or A128. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -485,6 +485,9 @@ def render_chapter(work, name):
     body = subprocess.check_output(
         ["pandoc","-f","markdown+tex_math_dollars","-t","latex","--wrap=none"],
         input=source, text=True)
+    if name == "sideloops":
+        start = r"\subsection{6. A finite check}"
+        body = body.replace(start, r"\clearpage " + start)
     if name == "aperture":
         body += r"""
 \subsection{Reproducing the tests}
@@ -3245,8 +3248,63 @@ def exact_cover(c, starts):
 
 
 
+CIRCUITS = (("sideloops", "Two winding numbers on one circuit"),)
+
+
+def circuits_cover(c, starts):
+    """A128. Diagram the ordered switches from the exact polygon run."""
+    from json import loads
+    from sideloops import check
+
+    data = loads((ROOT/"examples"/"sideloops.json").read_text())
+    r = check(data, details=True)
+    frame(c, "A128", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Two turns on one circuit", 26, "Helvetica-Bold")
+    line(c, 66, 661, "The center winds once. How often does the side turn?", 17, "Times-Italic", TEAL)
+    rule(c, 641)
+    for i, side in enumerate(("interior", "exterior")):
+        row, = r[side]["loops"]
+        x, y = 179+243*i, 474
+        line(c, x-110, 609, side.capitalize()+" completions", 14, "Helvetica-Bold")
+        line(c, x-110, 588, f"{row['changes']} switches at side length 60", 12.5, "Times-Roman")
+        visits = row["triangles"]
+        n = len(visits)
+        c.setLineWidth(1)
+        c.setStrokeColor(INK)
+        c.circle(x, y, 83)
+        for j, h in enumerate(visits):
+            angle = tau*(.25-j/n)
+            u, v = x+83*cos(angle), y+83*sin(angle)
+            c.setFillColor(TEAL if h > 0 else RUST)
+            c.circle(u, v, 10, stroke=0, fill=1)
+            line(c, u-3.8, v-4.5, "+" if h > 0 else "–", 13.5, "Helvetica-Bold", "#FFFFFF")
+            label = r["labels"][abs(h)-1]
+            k = label["second" if h > 0 else "first"]
+            if k:
+                c.setLineWidth(3.6)
+                c.setStrokeColor("#CA8918")
+                c.arc(x-83, y-83, x+83, y+83, (angle/tau)*360-8, -360/n+16)
+        line(c, x-42, y+8, f"Position      {row['position']}", 12.7, "Helvetica-Bold")
+        line(c, x-42, y-14, f"Heading      {row['heading']}", 12.7, "Helvetica-Bold")
+        line(c, x-96, 347, f"Signed angle sum     {row['angle']:+d}", 12.1, "Helvetica-Bold", TEAL)
+        line(c, x-96, 326, f"Signed arc sum         {row['lap']:+d}", 12.1, "Helvetica-Bold", RUST)
+    rule(c, 303)
+    line(c, 66, 276, "Reading the switches clockwise from the top", 14.1, "Helvetica-Bold")
+    for j, txt in enumerate((
+            "A plus sign changes AB to BC. A minus sign reverses that quarter-turn.",
+            "Gold segments mark a forward arc winding of one between switches.",
+            "On the interior circuit two gold segments join switches of the same sign.",
+            "Each of these two segments has exactly one bad endpoint.",
+            "These circles show the order of events, with equal spacing for readability.")):
+        line(c, 66, 250-18*j, txt, 12.7, "Times-Roman")
+    rule(c, 152)
+    for j, (_, title) in enumerate(CIRCUITS):
+        line(c, 66, 130-18*j, f"Page {starts[j]}    /    {title}", 11.4, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3299,6 +3357,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if circuits:
+        selection, first = CIRCUITS, 128
+        title_text, draw_cover = "Two turns on one circuit", circuits_cover
     if exact:
         selection, first = EXACT, 125
         title_text, draw_cover = "Triangles at one side length", exact_cover
@@ -3369,8 +3430,9 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--circuits", action="store_true", help="Typeset A128")
     volumes.add_argument("--exact", action="store_true", help="Typeset A125–A127")
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits)
