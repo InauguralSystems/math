@@ -1,0 +1,7 @@
+{
+  "status": "Proof draft", "test": "A97", "lemma": "L120",
+  "families": [
+    {"order": "PQU", "limits": [["1/8"], [], ["1/2"]]},
+    {"order": "QPU", "limits": [[], ["1/4"], ["3/8"]]}
+  ]
+}

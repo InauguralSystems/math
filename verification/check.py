@@ -14,6 +14,8 @@ SOURCE = ROOT / "experiments" / "square-peg"
 # Each list specifies a group of related checks. Every script runs from its own
 # experiment's root unless a different working directory is indicated by @.
 SUITES = {
+    "lab": ["-m unittest discover -v", "audit.py"],
+    "conformal": ["-m unittest discover -v"],
     "tracking": ["verify.py", "selftest_audit.py", "parallel_check.py",
                  "../parallel_check.py@check", "controls.py"],
     "clocks": ["check.py", "replay.py", "clock/triangle_controls.py", "other/perimeter.py"],
@@ -55,6 +57,16 @@ def run(suite, verbose):
     with TemporaryDirectory(prefix="peg-") as tmp:
         work = Path(tmp) / suite
         shutil.copytree(source, work, ignore=shutil.ignore_patterns("__pycache__"))
+        if suite == "lab":
+            for path in ("observer/curves.json", "observer/observers.csv", "hull/hull_audit.csv"):
+                target = work.parent / path
+                target.parent.mkdir(exist_ok=True)
+                shutil.copyfile(SOURCE / path, target)
+        if suite == "conformal":
+            lab = work.parent / "lab"
+            lab.mkdir()
+            for name in ("search.py", "sizelaw.py"):
+                shutil.copyfile(SOURCE / "lab" / name, lab / name)
         reports = REPORTS.get(suite, [])
         for path in reports:
             (work / path).unlink()
@@ -68,7 +80,7 @@ def run(suite, verbose):
             print(f"  {suite} / {step}", flush=True)
             p = subprocess.run([interpreter, *argv], cwd=work / cwd, env=env,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-            if verbose or p.returncode:
+            if verbose or p.returncode or (suite == "conformal" and "skipped=" in p.stdout):
                 print(p.stdout, end="")
             p.check_returncode()
         for path in reports:

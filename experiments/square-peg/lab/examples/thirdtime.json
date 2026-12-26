@@ -1,0 +1,7 @@
+{
+  "status": "Proof draft", "test": "A120", "lemma": "L143",
+  "exponent": -1, "coefficient": ["1/2", 0],
+  "side": ["-3/5", "4/5"],
+  "start": ["-99/101", "20/101"],
+  "end": ["-99/101", "-20/101"]
+}

@@ -1,0 +1,6 @@
+{
+  "note": "Proof draft A32 (L55), rectangle with two vertical caps",
+  "upper": [[0,0],[0,1],[2048,1],[2048,0]],
+  "lower": [[0,0],[0,-1],[2048,-1],[2048,0]],
+  "centers": ["1/2","4095/2"]
+}

@@ -11,10 +11,12 @@ python3 verification/check.py --suite traversal --verbose
 python3 verification/check.py
 ```
 
-The default runs the [catalog check](catalog.py) and 50 commands in [12 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
+The default runs the [catalog check](catalog.py) and 53 commands in [14 suites](../experiments/square-peg/README.md). Each suite works in a fresh temporary copy and leaves the committed results untouched. A nonzero exit means a check failed. Use `--suite NAME --verbose` with any directory name in the experiment index to inspect one run.
 
 ## What gets checked
 
+- The [lab](../experiments/square-peg/lab/README.md) (Proof draft) checks rational square witnesses, sufficient conditions and the offline report builder. It also compares exact square counts and both coverage counts across the 500 archived probes. Run just its tests with `python3 verification/check.py --suite lab --verbose`.
+- The [conformal study](../experiments/square-peg/conformal/README.md) tests L191–L197. Run `python3 verification/check.py --suite conformal --verbose`. Install SymPy and mpmath for the independent symbolic and interval tests. The standard-library tests run without them. Missing packages produce explicit skips.
 - Record IDs, dependency references, cycles, the generated lemma index and simple local Markdown link targets. External links and mathematical correctness are outside the catalog check.
 - The scripts and expected outputs listed in [check.py](check.py). Eight CSV reports are deleted in the temporary copies, regenerated and compared as text after newline normalization. These include the direct observer and filled-square tables. The paired comparison also checks that the two suites use the same curves, reference solver, disk reader and observer placements.
 - The experiment scripts check additional rational inequalities, enclosures, numerical residuals, controls, archived witnesses and embedded page logic. JavaScript tests simulate a minimal document. They do not test browser layout.

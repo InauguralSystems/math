@@ -20,4 +20,6 @@ A nonpositive reading means $z=|M-O|\le r$. Some radius to a vertex makes an ang
 
 Equality occurs for a circle observed at its center. Even the center of a largest inscribed disk of a Jordan domain can miss every square circumdisk. The [tent family](../../experiments/square-peg/observer/family.md) and [exact polygon check](../../experiments/square-peg/observer/tent.py) test this failure. The [observer argument](../../experiments/square-peg/observer/parity.md) needs a separate coverage criterion.
 
+[L192](../analysis/L192-hub.md) gives a stronger obstruction to an unconditional size estimate. The largest side remains bounded while the clearance of an interior observer tends to infinity.
+
 [Square peg inventory and notation](../../conjectures/square-peg/Square_Peg_Lemmas.md)

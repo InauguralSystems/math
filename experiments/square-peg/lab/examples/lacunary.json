@@ -1,0 +1,10 @@
+{
+  "status": "Proof draft",
+  "M": 10,
+  "k": 1,
+  "blocks": [
+    {"scale": 1, "turns": 12},
+    {"scale": "1/64", "target_over_pi": 2},
+    {"scale": "1e-30", "target_over_pi": 3}
+  ]
+}

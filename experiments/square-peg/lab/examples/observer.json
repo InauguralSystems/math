@@ -1,0 +1,8 @@
+{
+  "status": "Proof draft",
+  "test": "A67",
+  "lemma": "L90",
+  "sign": 1,
+  "polygon": [[0,0], [8,0], [8,6], [5,3], [0,6]],
+  "observer": [3,2]
+}

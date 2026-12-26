@@ -1,0 +1,6 @@
+{
+  "status": "Proof draft",
+  "polygon": [[-2, 0], [2, 0], [0, 1]],
+  "p": [0, 0],
+  "target_over_pi": 1
+}
