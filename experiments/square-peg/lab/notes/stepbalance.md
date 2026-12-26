@@ -123,3 +123,5 @@ In particular the rectangle gaps chosen in L183 already have odd
 equal-step readings, so all the corresponding prescriptions of L203
 apply there. This is an equality of integers. It gives no coincidence
 of the two families of configurations at a fixed scale.
+
+[Signed reverse counts on polygons](../STEPBALANCE.md)
