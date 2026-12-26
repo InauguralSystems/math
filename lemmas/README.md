@@ -210,5 +210,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L202 | [A circular progression through each early graph point](topology/L202-tipstep.md) | Proof draft | [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md), [L187](topology/L187-cuspray.md), [L200](topology/L200-circlestep.md), [L201](topology/L201-stepgap.md) |
 | L203 | [The equal-step count on nested disk gaps](topology/L203-stepchain.md) | Proof draft | [L181](topology/L181-midarc.md), [L183](topology/L183-capchain.md), [L201](topology/L201-stepgap.md) |
 | L204 | [The rectangle and equal-step integers agree on every contact arc](topology/L204-stepbalance.md) | Proof draft | [L179](topology/L179-arcflux.md), [L183](topology/L183-capchain.md), [L201](topology/L201-stepgap.md), [L203](topology/L203-stepchain.md) |
+| L205 | [Positive circular steps at every small diameter and enclosing radius](topology/L205-stepdiam.md) | Proof draft | [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md), [L183](topology/L183-capchain.md), [L200](topology/L200-circlestep.md), [L201](topology/L201-stepgap.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
