@@ -121,3 +121,5 @@ so small that $kt$ stays small. No limit at $k=\infty$, continuous
 choice of hits, or passage through a square follows from the argument.
 
 [Exact polygonal test for (2)](../STRICTPAIR.md)
+
+[Four-corner checks at prescribed ratios](../ENDFAN.md)

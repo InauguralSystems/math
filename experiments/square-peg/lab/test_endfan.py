@@ -33,6 +33,24 @@ class EndFanTest(unittest.TestCase):
         for h in p:
             self.assertEqual(h["first"], -h["last"])
 
+    def test_outward_tilts(self):
+        rows = check(self.data, True, [F(1, 8), F(1), F(8)])["rows"]
+        self.assertEqual([r["square_degree"] for r in rows], [2, 0, 1, 1, 0, 0])
+        for row in rows:
+            self.assertEqual(len(row["probes"]), 3)
+            for p in row["probes"]:
+                self.assertEqual(p["first"]+p["last"], row["square_degree"])
+                for side in ("first", "last"):
+                    self.assertEqual(sum(h["sign"] for h in p[side+"_hits"]), p[side])
+        self.assertEqual([(p["first"], p["last"]) for p in rows[0]["probes"]],
+                         [(1, 1), (1, 1), (0, 2)])
+        self.assertEqual([p["hits"] for p in rows[4]["probes"]], [[2, 2], [0, 2], [2, 2]])
+
+    def test_invalid_tilt(self):
+        for k in [0, -1, 0.25]:
+            with self.assertRaisesRegex(ValueError, "positive rational"):
+                check(self.data, tilts=[k])
+
     def test_wrap(self):
         p = [tuple(map(F, z)) for z in self.data["polygon"]]
         first, last = _faces(p+p[:1], F(3, 10), F(1, 10))
