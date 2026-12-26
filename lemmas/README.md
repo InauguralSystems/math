@@ -180,5 +180,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L172 | [From exterior completions to inscribed rectangles](topology/L172-rectdegree.md) | Proof draft | [L158](topology/L158-lid.md), [L167](topology/L167-tiltcut.md), [L170](topology/L170-lidjump.md), [L171](topology/L171-raysweep.md) |
 | L173 | [Choosing an observer for an inscribed rectangle](topology/L173-axisread.md) | Proof draft | [L158](topology/L158-lid.md), [L170](topology/L170-lidjump.md), [L171](topology/L171-raysweep.md), [L172](topology/L172-rectdegree.md) |
 | L174 | [The good side count at fixed area](topology/L174-sidefan.md) | Proof draft | [L104](topology/L104-route.md), [L144](topology/L144-graphends.md), [L156](topology/L156-clocktrap.md), [L162](topology/L162-raypair.md), [L167](topology/L167-tiltcut.md) |
+| L175 | [Separating the four good corners](topology/L175-fourgood.md) | Proof draft | [L77](topology/L77-suffix.md), [L78](topology/L78-marked.md), [L104](topology/L104-route.md), [L174](topology/L174-sidefan.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.

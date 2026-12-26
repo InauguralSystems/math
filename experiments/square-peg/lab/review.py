@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150 or A151. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140, A141, A142, A143, A144, A145, A146, A147, A148, A149, A150, A151 or A152. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4699,8 +4699,61 @@ def sidefans_cover(c, starts):
     rule(c, 146)
     line(c, 66, 122, f"Page {starts[0]}    /    {SIDEFANS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
+FOURGOODS = (("fourgood", "Separating the four good corners"),)
+
+
+def fourgoods_cover(c, starts):
+    """A152. Signed gap steps from the all-good square orbits."""
+    import json
+    from fractions import Fraction as F
+    from fourgood import _corrections
+    from components import _polygon
+
+    data = json.loads((ROOT/"examples"/"fourgood.json").read_text())
+    raw, scale, _ = _polygon(data, None)
+    poly = [tuple(F(t, scale) for t in p) for p in raw]
+    orbits = _corrections(data, poly)
+    steps = sorted((a["gap"], a["sign"]) for o in orbits for a in o["labels"])
+    frame(c, "A152", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Separating the four good corners", 23.5, "Helvetica-Bold")
+    line(c, 66, 659, "Each square orbit gives four possible starting vertices.", 14.8, "Times-Italic", TEAL)
+    rule(c, 641)
+    line(c, 66, 606, "Signed sum of labelings below each gap", 14, "Helvetica-Bold", TEAL)
+    c.saveState()
+    for level in range(4):
+        yy = 415+level*46
+        c.setStrokeColor(INK)
+        c.setLineWidth(0.45 if level == 0 else 0.15)
+        c.line(91, yy, 528, yy)
+        line(c, 69, yy-4, str(level), 10.4, "Helvetica-Bold")
+    for g in range(7):
+        xx = 91+437*g/6
+        line(c, xx-3, 392, str(g), 10.3, "Helvetica")
+    c.setStrokeColor(TEAL)
+    c.setLineWidth(2.0)
+    last, height = 91, 415
+    for g, jump in steps:
+        xx = 91+437*float(g)/6
+        c.line(last, height, xx, height)
+        c.line(xx, height, xx, height+46*jump)
+        last, height = xx, height+46*jump
+    c.line(last, height, 528, height)
+    c.setFillColor(RUST)
+    c.circle(91+437*4.9/6, 461, 4.5, stroke=0, fill=1)
+    c.restoreState()
+    line(c, 218, 364, "Forward gap in edge units", 12.2, "Helvetica-Bold")
+    rule(c, 333)
+    line(c, 66, 297, "Rectangle count at a gap of 4.9 edges", 15, "Helvetica-Bold")
+    for x, title, value in [(66, "Good base", "12"), (226, "All four good", "9"), (385, "Other hits", "3")]:
+        line(c, x, 260, title, 12, "Helvetica-Bold", TEAL)
+        line(c, x, 234, value, 18, "Helvetica-Bold")
+    line(c, 66, 194, "The nine all-good hits give a signed reading of one, matching the graph.", 12.4, "Times-Roman")
+    line(c, 66, 172, "The example has seven all-good square orbits. Values at the jumps are excluded.", 12.4, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {FOURGOODS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False, legcrossings=False, pairareas=False, tiltcuts=False, armgaps=False, spanjoins=False, lidjumps=False, raysweeps=False, rectdegrees=False, axisreads=False, sidefans=False, fourgoods=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4753,6 +4806,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if fourgoods:
+        selection, first = FOURGOODS, 152
+        title_text, draw_cover = "The all-good summand", fourgoods_cover
     if sidefans:
         selection, first = SIDEFANS, 151
         title_text, draw_cover = "The opposite side at fixed area", sidefans_cover
@@ -4895,6 +4951,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--fourgoods", action="store_true", help="Typeset A152")
     volumes.add_argument("--sidefans", action="store_true", help="Typeset A151")
     volumes.add_argument("--axisreads", action="store_true", help="Typeset A150")
     volumes.add_argument("--rectdegrees", action="store_true", help="Typeset A149")
@@ -4923,4 +4980,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones, args.legcrossings, args.pairareas, args.tiltcuts, args.armgaps, args.spanjoins, args.lidjumps, args.raysweeps, args.rectdegrees, args.axisreads, args.sidefans, args.fourgoods)
