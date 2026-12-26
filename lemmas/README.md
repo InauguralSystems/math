@@ -224,5 +224,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L216 | [A phase test on both sides of one arc](analysis/L216-collarphase.md) | Proof draft | [L51](analysis/L51-depth.md), [L53](analysis/L53-crosscuts.md), [L209](analysis/L209-squarephase.md), [L212](analysis/L212-localdefect.md), [L213](analysis/L213-completiongate.md), [L214](analysis/L214-twogates.md) |
 | L217 | [Every small circle at one isolated tip](analysis/L217-tipcircle.md) | Proof draft | [L214](analysis/L214-twogates.md), [L216](analysis/L216-collarphase.md) |
 | L218 | [Crowded circles near every small scale](analysis/L218-tipvisits.md) | Proof draft | [L53](analysis/L53-crosscuts.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md) |
+| L219 | [Many visits can miss almost every test circle in an annulus](topology/L219-crowdedwedge.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md), [L218](analysis/L218-tipvisits.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
