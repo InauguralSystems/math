@@ -307,5 +307,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L299 | [A connected set of records with a topological or area obstruction](analysis/L299-chordcomponent.md) | Proof draft | [L287](analysis/L287-chordmedian.md), [L293](analysis/L293-chordmesh.md), [L295](analysis/L295-chordboxes.md), [L298](analysis/L298-chordtime.md) |
 | L300 | [The enclosed area bounds an integral of rectangle sides](analysis/L300-sideintegral.md) | Proof draft | [L296](analysis/L296-chordoverlap.md), [L298](analysis/L298-chordtime.md) |
 | L301 | [The derivative gives the other side on the original Jordan curve](analysis/L301-sideslope.md) | Proof draft | [L237](analysis/L237-angleinterval.md), [L238](analysis/L238-splitangle.md), [L298](analysis/L298-chordtime.md), [L300](analysis/L300-sideintegral.md) |
+| L302 | [Full chord support from exterior approximations](analysis/L302-exteriorchord.md) | Proof draft | [L298](analysis/L298-chordtime.md), [L299](analysis/L299-chordcomponent.md), [L301](analysis/L301-sideslope.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
