@@ -230,5 +230,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L222 | [Dense primitive phases in both gaps of every small circle](topology/L222-doublefold.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L207](topology/L207-spiraljump.md), [L208](topology/L208-spiralgraft.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md) |
 | L223 | [A lower bound for moving the product off its rotation](analysis/L223-localenergy.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md), [L213](analysis/L213-completiongate.md), [L214](analysis/L214-twogates.md), [L221](analysis/L221-balancedlevels.md) |
 | L224 | [A prescribed diagonal on every late approximation](analysis/L224-diamphase.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md), [L221](analysis/L221-balancedlevels.md) |
+| L225 | [Four nearby Jordan curves with equal opposite area sums](analysis/L225-fourcurves.md) | Proof draft | [L221](analysis/L221-balancedlevels.md), [L223](analysis/L223-localenergy.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
