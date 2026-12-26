@@ -310,5 +310,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L302 | [Full chord support from exterior approximations](analysis/L302-exteriorchord.md) | Proof draft | [L298](analysis/L298-chordtime.md), [L299](analysis/L299-chordcomponent.md), [L301](analysis/L301-sideslope.md) |
 | L303 | [The initial decrease of the chord lifetime](analysis/L303-sideinitial.md) | Proof draft | [L298](analysis/L298-chordtime.md), [L300](analysis/L300-sideintegral.md) |
 | L304 | [The initial derivative measures loops of separated pairs](analysis/L304-sidelimit.md) | Proof draft | [L287](analysis/L287-chordmedian.md), [L298](analysis/L298-chordtime.md), [L303](analysis/L303-sideinitial.md) |
+| L305 | [A square or two independent classes dying at a minimum](analysis/L305-sidemin.md) | Proof draft | [L235](analysis/L235-attain.md), [L281](analysis/L281-switchrank.md), [L298](analysis/L298-chordtime.md), [L300](analysis/L300-sideintegral.md), [L301](analysis/L301-sideslope.md), [L304](analysis/L304-sidelimit.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
