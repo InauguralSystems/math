@@ -6,7 +6,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Browse the 289 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Browse the 290 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 **Can we prescribe a rectangle side?** The [chord argument](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length on a Jordan curve, in proof draft. The other side may have a different length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 
