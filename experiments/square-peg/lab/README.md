@@ -12,6 +12,8 @@ Use these tools to find and inspect square vertices on polygonal paths, check su
 
 The [conformal study](../conformal/README.md) complements A168 with the independent symbolic checker, two spiral constructions, the L41 endpoint example and the triangle speed estimate.
 
+[Open plan for chord records](CHORDPLAN.md) lists the missing checks for replacing the box count of L295 by a zero-area hypothesis.
+
 ## Inspect squares
 
 Run from this directory. Open the resulting HTML file locally in a browser. All data and drawing code are embedded.
