@@ -9,9 +9,11 @@ from math import lcm
 from pathlib import Path
 
 from components import _polygon
+from endpoint import point as rational_point
 from itinerary import _at
 from search import _cube_vertices, _reduce, _term
 from squarephase import _gap, _prefix
+from variation import restrict, validate
 
 
 def _number(value):
@@ -29,6 +31,8 @@ def _segments(poly, arc):
     if not isinstance(arc, list) or len(arc) != 2:
         raise ValueError("give each arc by its two clocks")
     a, b = map(_number, arc)
+    if poly[0] != poly[-1]:
+        return [(s, t, p, q) for (s, p), (t, q) in pairwise(restrict(poly, [a, b]))]
     if not (b-a) % n:
         raise ValueError("arc endpoints must be distinct modulo one lap")
     a %= n
@@ -42,7 +46,10 @@ def _dot(a, b):
 
 
 def _gap_bounds(lo, hi, area):
-    """Extrema of dist(B, area*Z) on a closed interval, including interior turns."""
+    """Extrema of dist(B, area*Z), or |B| if the primitive is not reduced."""
+    if area is None:
+        minimum = 0 if lo <= 0 <= hi else min(abs(lo), abs(hi))
+        return minimum, max(abs(lo), abs(hi))
     ends = _gap(lo, area), _gap(hi, area)
     minimum = 0 if lo//area != hi//area else min(ends)
     half = area/2
@@ -65,13 +72,13 @@ class Cell:
     bounds: tuple
     inverse: tuple
     phase: tuple = ()
-    area: F = F(0)
-    min_gap: F = F(0)
+    area: F | None = None
+    threshold: F = F(0)
 
-    def set_phase(self, prefix, min_gap):
+    def set_phase(self, prefix, threshold, *, absolute=False):
         # In a singular cell B is affine in the four edge parameters. For
         # full rank substitute the inverse to make B affine in scaled defects.
-        self.area, self.min_gap = abs(prefix[-1]), min_gap
+        self.area, self.threshold = None if absolute else abs(prefix[-1]), threshold
         constant, coefficients = F(0), []
         for (start, stop), sign in zip(self.intervals, (-1, 1, -1, 1)):
             value = sign*_primitive(prefix, start)
@@ -95,8 +102,9 @@ class Cell:
     def covers(self, center, radius):
         if not self.inverse or self.clearance(center) < radius:
             return False
-        return not self.min_gap or _gap_bounds(*self.phase_interval(center, radius),
-                                               self.area)[0] >= self.min_gap
+        # Every point of the leaf must meet the threshold.
+        return not self.threshold or _gap_bounds(*self.phase_interval(center, radius),
+                                                 self.area)[0] >= self.threshold
 
     def intersects(self, center, radius):
         # Only a rejection test. Inconclusive boxes keep the cell.
@@ -123,8 +131,7 @@ class Cell:
         if not self.intersects(point, 0):
             return False
         if self.inverse:
-            return not self.min_gap or _gap(self.phase_interval(point, 0)[0],
-                                            self.area) >= self.min_gap
+            return self.covers(point, 0)
         # Never discard a singular image when checking a proposed witness.
         # Feasibility in the closed parameter cube is equivalent to existence
         # of a vertex of its bounded section by these affine equations.
@@ -133,13 +140,14 @@ class Cell:
         if reduced is None:
             return False
         vertices = _cube_vertices(reduced, len(pivots))
-        if not self.min_gap:
+        if not self.threshold:
             return next(vertices, None) is not None
         # The fiber is convex. Its values of B fill the interval, even if
         # no vertex itself meets the threshold.
         constant, slopes = self.phase
         values = [constant+_dot(slopes, u) for u in vertices]
-        return bool(values) and _gap_bounds(min(values), max(values), self.area)[1] >= self.min_gap
+        # A single feasible point of the fiber suffices, even if B crosses zero.
+        return bool(values) and _gap_bounds(min(values), max(values), self.area)[1] >= self.threshold
 
     def certificate(self, center, radius, scale):
         out = _box(center, radius, scale)
@@ -153,8 +161,11 @@ class Cell:
             constant, coefficients = self.phase
             slopes = [scale*x for x in coefficients]
             lo, hi = self.phase_interval(center, radius)
-            out["phase"] = dict(intercept=constant, slopes=slopes, interval=[lo, hi],
-                                gap_range=_gap_bounds(lo, hi, self.area))
+            out["phase"] = dict(intercept=constant, slopes=slopes, interval=[lo, hi])
+            if self.area is None:
+                out["phase"]["absolute_range"] = _gap_bounds(lo, hi, None)
+                return dict(out, arc=self.arc, clocks=clocks)
+            out["phase"]["gap_range"] = _gap_bounds(lo, hi, self.area)
             # Inside one period the distance is the minimum of these two
             # affine functions. The raw B formula works across periods too.
             base = (lo//self.area)*self.area
@@ -208,9 +219,26 @@ def _box(center, radius, scale):
 
 
 def check(data, details=False):
-    raw, scale, _ = _polygon(data, None)
-    poly = [tuple(F(x, scale) for x in p) for p in raw]
-    allowed = data.get("arcs")
+    if not isinstance(data, dict):
+        raise ValueError("expected a polygon or an open path")
+    if "min_gap" in data and "min_absolute" in data:
+        raise ValueError("min_gap and min_absolute are mutually exclusive")
+    key = "min_absolute" if "min_absolute" in data else "min_gap"
+    threshold = _number(data.get(key, 0))
+    if threshold < 0:
+        raise ValueError(f"{key} must be nonnegative")
+    if "path" in data:
+        if not isinstance(data["path"], list) or "polygon" in data or "xy" in data:
+            raise ValueError("use a single open path or a polygon")
+        if "min_gap" in data:
+            raise ValueError("min_gap needs a closed polygon")
+        poly = [rational_point(p) for p in data["path"]]
+        validate(poly)
+        allowed = data.get("arcs", [[0, len(poly)-1]])
+    else:
+        raw, scale, _ = _polygon(data, None)
+        poly = [tuple(F(x, scale) for x in p) for p in raw]
+        allowed = data.get("arcs")
     if not isinstance(allowed, list) or not allowed:
         raise ValueError("supply a nonempty list of allowed arcs")
     arcs = [_segments(poly, arc) for arc in allowed]
@@ -225,13 +253,10 @@ def check(data, details=False):
     scale = lcm(radius.denominator, *(x.denominator for arc in arcs for segment in arc
                                      for p in segment[2:] for x in p)) * 2**depth
     cells = list(_cells(arcs, scale))
-    if "min_gap" in data:
-        min_gap = _number(data["min_gap"])
-        if min_gap < 0:
-            raise ValueError("min_gap must be nonnegative")
+    if key in data:
         prefix = _prefix(poly)
         for cell in cells:
-            cell.set_phase(prefix, min_gap)
+            cell.set_phase(prefix, threshold, absolute=key == "min_absolute")
     scale *= 2
     r = int(radius*scale)
     zero = (0,)*4
@@ -271,8 +296,10 @@ def check(data, details=False):
     result = dict(status="Experimental", decision=decision, radius=radius, depth=depth,
                   cells=len(cells), singular=sum(not cell.inverse for cell in cells),
                   covered_boxes=len(covered), scope="Independent closed-arc clocks, coincidences allowed.")
-    if "min_gap" in data:
-        result.update(area=abs(prefix[-1]), min_gap=min_gap)
+    if key in data:
+        result[key] = threshold
+        if key == "min_gap":
+            result["area"] = abs(prefix[-1])
     if witness is not None:
         result["witness"] = witness
     elif unresolved:

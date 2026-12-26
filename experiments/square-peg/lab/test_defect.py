@@ -137,6 +137,52 @@ class DefectTest(unittest.TestCase):
                                  (5, 5, (5, 5)), (-10, 0, (0, 5)), (8, 10, (0, 2))]:
             self.assertEqual(_gap_bounds(F(lo), F(hi), F(10)), expected)
 
+    def test_absolute_phase_and_open_end(self):
+        p = self.data["polygon"]
+        for geometry, sign in [(dict(path=p[:4]), 1), (dict(path=p[:4][::-1]), -1),
+                               (dict(path=p[:4], arcs=[["1/8","23/8"]]), 1),
+                               (dict(polygon=p[1:]+p[:1], arcs=[[7,2]]), 1)]:
+            data = dict(geometry, min_absolute="69/8", radius="1/8", depth=0)
+            out = check(data, True)
+            self.assertEqual(out["decision"], "covered")
+            self.assertNotIn("area", out)
+            leaf, = out["certificate"]
+            self.assertNotIn("gap_planes", leaf)
+            self.assertEqual(leaf["phase"]["intercept"], sign*9)
+            self.assertEqual(leaf["phase"]["absolute_range"], (F(69, 8), F(75, 8)))
+        out = check(dict(path=p[:4], min_absolute=10, radius="1/8"))
+        self.assertEqual(out["decision"], "uncovered")
+
+    def test_zero_crossing_absolute_phase(self):
+        # Translating the raw coordinates changes the off-square phase.
+        p = [(F(x+100), F(y)) for x, y in self.data["polygon"][:4]]
+        cell = next(c for c in _cells([_segments(p, [0, 3])], 4)
+                    if [a for a, _ in c.intervals] == [0, 1, 1, 2])
+        cell.set_phase(_prefix(p), F(1), absolute=True)
+        zero = (0,)*4
+        self.assertGreaterEqual(cell.clearance(zero), 1)
+        lo, hi = cell.phase_interval(zero, 1)
+        self.assertTrue(lo < -1 < 1 < hi)
+        self.assertFalse(cell.covers(zero, 1))  # all values must pass
+        self.assertTrue(cell.contains(zero))
+
+        p = [tuple(map(F, z)) for z in [(-6,0), (-2,0), (-2,4), (-6,4)]]
+        singular = next(c for c in _cells([_segments(p, [0, 3])], 1)
+                        if [a for a, _ in c.intervals] == [0, 2, 0, 2])
+        # Same fiber as the periodic test translated by -6. B fills [-8,8].
+        singular.set_phase(_prefix(p), F(8), absolute=True)
+        self.assertTrue(singular.contains((0, 8, 0, 8)))  # one value suffices
+        singular.set_phase(_prefix(p), F(81, 10), absolute=True)
+        self.assertFalse(singular.contains((0, 8, 0, 8)))
+
+    def test_invalid_local_options(self):
+        p = self.data["polygon"][:4]
+        for options in [dict(arcs=[[2, 1]]), dict(arcs=[[0, 4]]), dict(min_gap=0),
+                        dict(min_absolute=-1), dict(min_absolute=0, min_gap=0),
+                        dict(polygon=self.data["polygon"]), dict(path=p+p[:1])]:
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                check(dict(dict(path=p, radius="1/8"), **options))
+
     def test_invalid_inputs(self):
         for kwargs in [dict(arcs=[]), dict(arcs=[[0, 8]]), dict(arcs=[[1]]),
                        dict(arcs=[[False, 1]]), dict(radius=0), dict(radius="1/0"),
