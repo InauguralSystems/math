@@ -225,5 +225,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L217 | [Every small circle at one isolated tip](analysis/L217-tipcircle.md) | Proof draft | [L214](analysis/L214-twogates.md), [L216](analysis/L216-collarphase.md) |
 | L218 | [Crowded circles near every small scale](analysis/L218-tipvisits.md) | Proof draft | [L53](analysis/L53-crosscuts.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md) |
 | L219 | [Many visits can miss almost every test circle in an annulus](topology/L219-crowdedwedge.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L216](analysis/L216-collarphase.md), [L217](analysis/L217-tipcircle.md), [L218](analysis/L218-tipvisits.md) |
+| L220 | [How much of an annulus must the crowded circles cover?](analysis/L220-visitwidth.md) | Proof draft | [L217](analysis/L217-tipcircle.md), [L218](analysis/L218-tipvisits.md), [L219](topology/L219-crowdedwedge.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
