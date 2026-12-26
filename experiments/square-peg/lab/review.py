@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139 or A140. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139, A140 or A141. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4092,8 +4092,61 @@ def gapreturns_cover(c, starts):
     line(c, 66, 122, f"Page {starts[0]}    /    {GAPRETURNS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
 
 
+CORNERCONES = (("cornercone", "Two concentric chords at a hull corner"),)
+
+
+def cornercones_cover(c, starts):
+    """A141. Two parallel chords, with a common perpendicular bisector."""
+    import math
+
+    frame(c, "A141", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Two circles at one corner", 25, "Helvetica-Bold")
+    line(c, 66, 659, "Equal chords force the same angular spread on both arms.", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+    ox, oy, h = 306, 353, 47
+    c.setLineWidth(.8)
+    c.setStrokeColor("#B5C3CD")
+    c.line(84, oy, 528, oy)
+    for dy in (61, 189):
+        radius = math.hypot(dy, h)
+        c.arc(ox-radius, oy-radius, ox+radius, oy+radius, 0, 180)
+    c.setDash(3, 3)
+    c.line(ox, oy, ox, oy+210)
+    c.setDash()
+    for dy, color, letters in [(189, TEAL, "VR"), (61, RUST, "SQ")]:
+        c.setStrokeColor(color)
+        c.setLineWidth(1.1)
+        for s, letter in zip((-1, 1), letters):
+            x, y = ox+s*h, oy+dy
+            c.line(ox, oy, x, y)
+            line(c, x+16*s-4, y+6, letter, 12, "Helvetica-Bold", color)
+        c.setLineWidth(2)
+        c.line(ox-h, oy+dy, ox+h, oy+dy)
+    c.setStrokeColor(INK)
+    c.setLineWidth(1.6)
+    for x in (ox-h, ox+h):
+        c.line(x, oy+61, x, oy+189)
+        for y in (oy+61, oy+189):
+            c.setFillColor(INK)
+            c.circle(x, y, 3.4, stroke=0, fill=1)
+    c.circle(ox, oy, 2.8, stroke=0, fill=1)
+    line(c, ox-5, oy-18, "O", 12, "Helvetica-Bold")
+    line(c, 419, 568, "Distance between", 12, "Helvetica")
+    line(c, 419, 551, "the chords", 12, "Helvetica")
+    line(c, 419, 528, "128", 17, "Helvetica-Bold")
+    line(c, 110, 568, "Chord length", 12, "Helvetica")
+    line(c, 110, 544, "94", 17, "Helvetica-Bold")
+    rule(c, 306)
+    line(c, 66, 267, "What the rectangle forces", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 235, "Both chords are centered on the same ray from O.", 14, "Times-Roman")
+    line(c, 66, 213, "The distance between chords exceeds their length. The cotangent of", 14, "Times-Roman")
+    line(c, 66, 191, "the half-angle therefore drops by more than two from VR to SQ.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {CORNERCONES[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False, cornercones=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4146,6 +4199,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if cornercones:
+        selection, first = CORNERCONES, 141
+        title_text, draw_cover = "Two circles at one corner", cornercones_cover
     if gapreturns:
         selection, first = GAPRETURNS, 140
         title_text, draw_cover = "Returns at a chord endpoint", gapreturns_cover
@@ -4255,6 +4311,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--cornercones", action="store_true", help="Typeset A141")
     volumes.add_argument("--gapreturns", action="store_true", help="Typeset A140")
     volumes.add_argument("--raypairs", action="store_true", help="Typeset A139")
     volumes.add_argument("--turnbarriers", action="store_true", help="Typeset A138")
@@ -4272,4 +4329,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns, args.cornercones)
