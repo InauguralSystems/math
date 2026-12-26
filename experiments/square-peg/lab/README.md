@@ -192,6 +192,7 @@ For your own data, use one or more input files in the same command. The renderer
 | Which tilted lines work at a graph tip across repeated scales? | `python3 tipstep.py examples/tipstep.json` | [Exact slope intervals](TIPSTEP.md) |
 | Do reverse rectangles account for the difference across a gap range? | `python3 stepbalance.py examples/stepbalance.json --balance` | [Signed reverse counts](STEPBALANCE.md) |
 | Can the two individual prescriptions miss a joint cut? | `python3 steppeaks.py` | [Oscillating graphs](STEPPEAKS.md) |
+| Can rotating projection cuts avoid aligned bases? | `python3 spiralcut.py` | [Two logarithmic spirals](notes/spiralcut.md) |
 | How do three ray counts compare with the degree at a fixed graph vertex? | `python3 cuspray.py examples/cuspray.json --details` | [Three-ray checker](CUSPRAY.md) |
 | How do the two cap areas and moments compare at a graph tip? | `python3 cuspmeasure.py examples/cuspmeasure.json --details` | [Area and moment checker](CUSPMEASURE.md) |
 | How does the signed action change on a path with horizontal reversals? | `python3 cuspaction.py examples/cuspaction.json --details` | [Action checker](CUSPACTION.md) |
