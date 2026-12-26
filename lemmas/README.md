@@ -234,5 +234,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L226 | [A thin annulus with repeated turns](analysis/L226-windingtests.md) | Proof draft | [L221](analysis/L221-balancedlevels.md), [L225](analysis/L225-fourcurves.md) |
 | L227 | [Almost every small diameter survives on the original curve](analysis/L227-tipdiameter.md) | Proof draft | [L53](analysis/L53-crosscuts.md), [L209](analysis/L209-squarephase.md), [L216](analysis/L216-collarphase.md), [L224](analysis/L224-diamphase.md) |
 | L228 | [Four essential tests in a thin annulus](analysis/L228-annular.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md), [L221](analysis/L221-balancedlevels.md), [L223](analysis/L223-localenergy.md), [L225](analysis/L225-fourcurves.md), [L226](analysis/L226-windingtests.md) |
+| L229 | [Connecting selected squares to prescribed diameters](analysis/L229-angledetour.md) | Proof draft | [L209](analysis/L209-squarephase.md), [L211](analysis/L211-defect.md), [L224](analysis/L224-diamphase.md), [L228](analysis/L228-annular.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
