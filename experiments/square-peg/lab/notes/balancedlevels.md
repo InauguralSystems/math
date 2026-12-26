@@ -94,6 +94,11 @@ $$
                   \ne\varnothing .                           \tag{3}
 $$
 
+AI (1.1) uses clockwise rotation. To get the convention (2),
+exchange the two inputs, including the ordered profiles. Equivalently
+conjugate $U_j$ by factor exchange, which preserves the base torus
+and the norm. This gives exactly the image in (3).
+
 Here are the source details of this step. Rescale each configuration
 by $(1+2b_j)^{-1/2}$ to area $\pi$. Rotation commutes with this
 dilation. The Hamiltonians on the rescaled space are multiplied by
@@ -147,30 +152,35 @@ hypothesis. We have not produced a square on $\Gamma$.
 
 ## 5. A bound on the first available height
 
-Take $0<a<\epsilon$ and fix a continuous profile $0<f<a$.
-Use $X,Z\in\Gamma$ and $W\in D_{-f}$. Suppose this inner curve
-misses the set $T$ of all missing fourth corners from triples
-on $\Gamma$. For each angle $t$ let $h_f(t)$ be the smallest
-$v\in[0,a]$ such that $Y=\phi(z(t,v))$ completes (2) for some
-such $X,Z,W$. Set $h_f(t)=a$ if there is no hit. Then
+Fix three profiles $f_X,f_Z,f_W$ as in §1. Suppose the prescribed
+mean height of the last curve is
 $$
-                       \int h_f\ \le\ \int f .                \tag{4}
+            \mu=\frac1{2\pi}\int(f_X+f_Z-f_W),\qquad
+                       0<\mu<a<\epsilon .
 $$
-The same statement holds with the interior and exterior exchanged.
+Suppose there is no completion (2) with these three test curves
+and $Y\in D_0$. For each angle $t$ let $h(t)$ be the smallest
+$v\in[0,a]$ such that $Y=\phi(z(t,v))$ completes (2) with the
+three prescribed curves. Set $h(t)=a$ if there is no hit. Then
+$$
+                         \int h\ \le\ 2\pi\mu .                \tag{4}
+$$
+One can reverse the sign of the heights to treat $\mu<0$.
 
 Indeed the relation of hits is compact. Appending the full top
 level $v=a$ makes the minimum lower semicontinuous. It has a
-strictly positive lower bound since a hit at zero would give
-$W\in T$. If $\int h_f>\int f$, take a continuous minorant $k$
-bounded below by that same positive constant and with integral
-greater than $\int f$. For example use the increasing Lipschitz
-infimal convolutions on the circle and monotone convergence.
-Multiply by a factor in $(0,1)$ to match $\int f$. This gives a
-continuous positive profile $g<h_f$. Its graph has no hits, in
-contradiction to §1. A hit at height zero was excluded explicitly
-because one cannot lower a positive test below a vanishing minimum.
+strictly positive lower bound since hits at zero are excluded.
+If $\int h>2\pi\mu$, take a continuous minorant $k$ bounded
+below by that same positive constant and with integral greater
+than $2\pi\mu$. For example use the increasing Lipschitz infimal
+convolutions on the circle and monotone convergence. Multiply
+by a factor in $(0,1)$ to match $2\pi\mu$. This gives a continuous
+positive profile $g<h$. Its graph has no hits, contradicting §1.
 
-In particular, when $f=d$ is constant and $0<d<h<a$, the angles
-at which there is **no** hit up to height $h$ have length at most
-$2\pi d/h$. This compares a missing three-corner test to the
-abundance of two-corner completions required in its place.
+In particular, for $\mu<d<a$ the angles at which there is **no**
+hit up to height $d$ have length at most $2\pi\mu/d$.
+Here the three prescribed curves may all be different. If two
+are $\Gamma$ and the third is an inner parallel loop, one must
+first account for the interior contacts already forced by
+[L83](orders.md). The zero-height exclusion cannot be assumed
+for those loops.
