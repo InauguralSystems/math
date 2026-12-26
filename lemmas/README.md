@@ -215,5 +215,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L207 | [A square-free spiral arc with odd total local count](topology/L207-spiraljump.md) | Proof draft | [L175](topology/L175-fourgood.md), [L179](topology/L179-arcflux.md), [L205](topology/L205-stepdiam.md) |
 | L208 | [Odd rectangle count and unbounded winding costs at the same tip](topology/L208-spiralgraft.md) | Proof draft | [L40](analysis/L40-fixed-center.md), [L72](geometry/L72-interleaved.md), [L175](topology/L175-fourgood.md), [L179](topology/L179-arcflux.md), [L207](topology/L207-spiraljump.md) |
 | L209 | [A nonzero area phase for squares on every approximation](analysis/L209-squarephase.md) | Proof draft | [L2](analysis/L02-physical-limit.md) |
+| L210 | [Near-squares with large signed areas on the original trace](analysis/L210-chordphase.md) | Proof draft | [L51](analysis/L51-depth.md), [L61](analysis/L61-gates.md), [L209](analysis/L209-squarephase.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
