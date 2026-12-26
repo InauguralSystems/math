@@ -173,5 +173,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L165 | [Two lines through the missing corner](topology/L165-legcross.md) | Proof draft | [L144](topology/L144-graphends.md), [L157](topology/L157-pocket.md), [L163](topology/L163-gapreturn.md) |
 | L166 | [Equal area for the two completed corners](topology/L166-pairarea.md) | Proof draft | [L162](topology/L162-raypair.md) |
 | L167 | [Prescribing a direction at a hull corner](topology/L167-tiltcut.md) | Proof draft | [L164](topology/L164-cornercone.md) |
+| L168 | [Exact centering from separation across scales](topology/L168-armgap.md) | Proof draft | [L167](topology/L167-tiltcut.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
