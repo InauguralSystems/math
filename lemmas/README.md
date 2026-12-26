@@ -213,5 +213,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L205 | [Positive circular steps at every small diameter and enclosing radius](topology/L205-stepdiam.md) | Proof draft | [L179](topology/L179-arcflux.md), [L180](topology/L180-rhombfan.md), [L183](topology/L183-capchain.md), [L200](topology/L200-circlestep.md), [L201](topology/L201-stepgap.md) |
 | L206 | [Splitting the signed count by a projection](topology/L206-stepwidth.md) | Proof draft | [L175](topology/L175-fourgood.md), [L179](topology/L179-arcflux.md), [L183](topology/L183-capchain.md), [L205](topology/L205-stepdiam.md) |
 | L207 | [A square-free spiral arc with odd total local count](topology/L207-spiraljump.md) | Proof draft | [L175](topology/L175-fourgood.md), [L179](topology/L179-arcflux.md), [L205](topology/L205-stepdiam.md) |
+| L208 | [Odd rectangle count and unbounded winding costs at the same tip](topology/L208-spiralgraft.md) | Proof draft | [L40](analysis/L40-fixed-center.md), [L72](geometry/L72-interleaved.md), [L175](topology/L175-fourgood.md), [L179](topology/L179-arcflux.md), [L207](topology/L207-spiraljump.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
