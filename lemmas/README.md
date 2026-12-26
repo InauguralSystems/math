@@ -204,5 +204,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L196 | [The quarter-power endpoint for both harmonic clocks in L41](analysis/L196-quartermodulus.md) | Proof draft | [L41](analysis/L41-harmonic-measure.md), [L58](analysis/L58-geodesics.md), [L195](analysis/L195-crowded.md) |
 | L197 | [Triangle speed and radial motion](analysis/L197-trianglespeed.md) | Proof draft | [L143](analysis/L143-thirdtime.md) |
 | L198 | [Two strictly obtuse base angles on a contact arc](topology/L198-strictpair.md) | Proof draft | [L175](topology/L175-fourgood.md), [L178](topology/L178-contactlift.md), [L180](topology/L180-rhombfan.md), [L183](topology/L183-capchain.md), [L185](topology/L185-basecut.md), [L186](topology/L186-endfan.md) |
+| L199 | [A turn bound at comparable distances from a tip](topology/L199-localturn.md) | Proof draft | [L183](topology/L183-capchain.md), [L187](topology/L187-cuspray.md), [L188](topology/L188-cuspmeasure.md), [L189](topology/L189-cuspaction.md), [L190](topology/L190-cuspfold.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
