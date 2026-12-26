@@ -11,6 +11,7 @@ from pathlib import Path
 from components import _polygon
 from itinerary import _at
 from search import _cube_vertices, _reduce, _term
+from squarephase import _gap, _prefix
 
 
 def _number(value):
@@ -40,6 +41,21 @@ def _dot(a, b):
     return sum(x*y for x, y in zip(a, b))
 
 
+def _gap_bounds(lo, hi, area):
+    """Extrema of dist(B, area*Z) on a closed interval, including interior turns."""
+    ends = _gap(lo, area), _gap(hi, area)
+    minimum = 0 if lo//area != hi//area else min(ends)
+    half = area/2
+    maximum = half if (lo+half)//area != (hi+half)//area else max(ends)
+    return minimum, maximum
+
+
+def _primitive(prefix, t):
+    """Continuous lift of the raw signed primitive, also across the clock seam."""
+    laps, index = divmod(int(t), len(prefix)-1)
+    return laps*prefix[-1]+prefix[index]+(t % 1)*(prefix[index+1]-prefix[index])
+
+
 @dataclass
 class Cell:
     arc: int
@@ -48,6 +64,39 @@ class Cell:
     matrix: tuple
     bounds: tuple
     inverse: tuple
+    phase: tuple = ()
+    area: F = F(0)
+    min_gap: F = F(0)
+
+    def set_phase(self, prefix, min_gap):
+        # In a singular cell B is affine in the four edge parameters. For
+        # full rank substitute the inverse to make B affine in scaled defects.
+        self.area, self.min_gap = abs(prefix[-1]), min_gap
+        constant, coefficients = F(0), []
+        for (start, stop), sign in zip(self.intervals, (-1, 1, -1, 1)):
+            value = sign*_primitive(prefix, start)
+            constant += value
+            coefficients.append(sign*_primitive(prefix, stop)-value)
+        if self.inverse:
+            slopes = [F(0)]*4
+            for c, (normal, lo, hi, _) in zip(coefficients, self.inverse):
+                factor = c/(hi-lo)
+                constant -= factor*lo
+                slopes = [a+factor*b for a, b in zip(slopes, normal)]
+            coefficients = slopes
+        self.phase = constant, coefficients
+
+    def phase_interval(self, center, radius):
+        constant, slopes = self.phase
+        value = constant+_dot(slopes, center)
+        margin = radius*sum(map(abs, slopes))
+        return value-margin, value+margin
+
+    def covers(self, center, radius):
+        if not self.inverse or self.clearance(center) < radius:
+            return False
+        return not self.min_gap or _gap_bounds(*self.phase_interval(center, radius),
+                                               self.area)[0] >= self.min_gap
 
     def intersects(self, center, radius):
         # Only a rejection test. Inconclusive boxes keep the cell.
@@ -74,14 +123,23 @@ class Cell:
         if not self.intersects(point, 0):
             return False
         if self.inverse:
-            return True
+            return not self.min_gap or _gap(self.phase_interval(point, 0)[0],
+                                            self.area) >= self.min_gap
         # Never discard a singular image when checking a proposed witness.
         # Feasibility in the closed parameter cube is equivalent to existence
         # of a vertex of its bounded section by these affine equations.
         rows = [list(row)+[y-o] for row, y, o in zip(self.matrix, point, self.origin)]
         reduced, pivots = _reduce(rows)
-        return (reduced is not None and
-                next(_cube_vertices(reduced, len(pivots)), None) is not None)
+        if reduced is None:
+            return False
+        vertices = _cube_vertices(reduced, len(pivots))
+        if not self.min_gap:
+            return next(vertices, None) is not None
+        # The fiber is convex. Its values of B fill the interval, even if
+        # no vertex itself meets the threshold.
+        constant, slopes = self.phase
+        values = [constant+_dot(slopes, u) for u in vertices]
+        return bool(values) and _gap_bounds(min(values), max(values), self.area)[1] >= self.min_gap
 
     def certificate(self, center, radius, scale):
         out = _box(center, radius, scale)
@@ -91,6 +149,19 @@ class Cell:
             factor = (stop-start)/(hi-lo)
             clocks.append(dict(interval=[start, stop], intercept=start-factor*lo,
                                slopes=[factor*scale*x for x in normal]))
+        if self.phase:
+            constant, coefficients = self.phase
+            slopes = [scale*x for x in coefficients]
+            lo, hi = self.phase_interval(center, radius)
+            out["phase"] = dict(intercept=constant, slopes=slopes, interval=[lo, hi],
+                                gap_range=_gap_bounds(lo, hi, self.area))
+            # Inside one period the distance is the minimum of these two
+            # affine functions. The raw B formula works across periods too.
+            base = (lo//self.area)*self.area
+            if hi <= base+self.area:
+                out["gap_planes"] = [
+                    dict(intercept=constant-base, slopes=slopes),
+                    dict(intercept=base+self.area-constant, slopes=[-x for x in slopes])]
         return dict(out, arc=self.arc, clocks=clocks)
 
 
@@ -154,6 +225,13 @@ def check(data, details=False):
     scale = lcm(radius.denominator, *(x.denominator for arc in arcs for segment in arc
                                      for p in segment[2:] for x in p)) * 2**depth
     cells = list(_cells(arcs, scale))
+    if "min_gap" in data:
+        min_gap = _number(data["min_gap"])
+        if min_gap < 0:
+            raise ValueError("min_gap must be nonnegative")
+        prefix = _prefix(poly)
+        for cell in cells:
+            cell.set_phase(prefix, min_gap)
     scale *= 2
     r = int(radius*scale)
     zero = (0,)*4
@@ -164,7 +242,7 @@ def check(data, details=False):
     while todo:
         center, rad, remaining, candidates = todo.pop()
         possible = [c for c in candidates if c.intersects(center, rad)]
-        winner = next((c for c in possible if c.inverse and c.clearance(center) >= rad), None)
+        winner = next((c for c in possible if c.covers(center, rad)), None)
         if winner is not None:
             covered.append((winner, center, rad))
             continue
@@ -193,6 +271,8 @@ def check(data, details=False):
     result = dict(status="Experimental", decision=decision, radius=radius, depth=depth,
                   cells=len(cells), singular=sum(not cell.inverse for cell in cells),
                   covered_boxes=len(covered), scope="Independent closed-arc clocks, coincidences allowed.")
+    if "min_gap" in data:
+        result.update(area=abs(prefix[-1]), min_gap=min_gap)
     if witness is not None:
         result["witness"] = witness
     elif unresolved:

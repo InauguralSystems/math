@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 import unittest
 
-from defect import _cells, _segments, check
+from defect import _cells, _gap_bounds, _segments, check
 from itinerary import _at
+from squarephase import _prefix
 
 
 def defect(p, q, r, s):
@@ -85,9 +86,61 @@ class DefectTest(unittest.TestCase):
         out = check(dict(self.data, arcs=[[0, 1], [1, 2], [2, 3]], radius="1/8"))
         self.assertEqual((out["decision"], out["cells"]), ("uncovered", 3))
 
+    def test_phase_endpoint_and_zero_witness(self):
+        data = dict(self.data, radius="1/8", depth=0)
+        out = check(dict(data, min_gap="69/8"), True)
+        self.assertEqual((out["decision"], out["area"]), ("covered", 23))
+        leaf, = out["certificate"]
+        self.assertEqual(leaf["phase"]["gap_range"], (F(69, 8), F(75, 8)))
+        self.assertEqual(leaf["phase"]["slopes"], [0, F(-3, 4), F(-3, 2), F(3, 4)])
+        self.assertEqual(check(dict(data, min_gap=0))["decision"], check(data)["decision"])
+        out = check(dict(data, min_gap="90001/10000"))
+        self.assertEqual((out["decision"], out["witness"]), ("uncovered", [0]*4))
+
+    def test_signed_phase_on_wrapping_arc(self):
+        # Reverse orientation and move the seam inside the chosen arc.
+        p = self.data["polygon"]
+        path = p[1::-1]+p[:1:-1]
+        out = check(dict(polygon=path, arcs=[[6, 1]], radius="1/8", min_gap=8), True)
+        leaf, = out["certificate"]
+        vertices = [tuple(map(F, v)) for v in path+path[:1]]
+        prefix = _prefix(vertices)
+        self.assertEqual(prefix[-1], -23)
+        for e in product((-F(1, 8), F(1, 8)), repeat=4):
+            def evaluate(form):
+                return form["intercept"]+sum(x*y for x, y in zip(e, form["slopes"]))
+            value = 0
+            for sign, form in zip((-1, 1, -1, 1), leaf["clocks"]):
+                t = evaluate(form)
+                # Direct shoelace on the lifted path to this point.
+                partial = (vertices[:-1]*2)[:int(t)+1]+[_at(vertices, t)]
+                value += sign*_prefix(partial)[-1]
+            self.assertEqual(value, evaluate(leaf["phase"]))
+            gap = min(value % 23, (-value) % 23)
+            self.assertEqual(gap, min(map(evaluate, leaf["gap_planes"])))
+            self.assertGreaterEqual(gap, 8)
+
+    def test_singular_phase_interior(self):
+        path = [tuple(map(F, p)) for p in [[0,0], [4,0], [4,4], [0,4], [0,0]]]
+        cell = next(c for c in _cells([_segments(path, [0,3])], 1)
+                    if [a for a, _ in c.intervals] == [0, 2, 0, 2])
+        self.assertFalse(cell.inverse)
+        # For e=((0,4),(0,4)), P=R=(x,0), Q=S=(x,4), 0<=x<=4.
+        # B=32-4x, so the endpoint gaps are zero but the interior reaches 8.
+        cell.set_phase(_prefix(path), F(8))
+        self.assertTrue(cell.contains((0, 8, 0, 8)))
+        cell.set_phase(_prefix(path), F(801, 100))
+        self.assertFalse(cell.contains((0, 8, 0, 8)))
+
+    def test_gap_interval_turns(self):
+        for lo, hi, expected in [(-1, 1, (0, 1)), (4, 6, (4, 5)), (-15, -14, (4, 5)),
+                                 (5, 5, (5, 5)), (-10, 0, (0, 5)), (8, 10, (0, 2))]:
+            self.assertEqual(_gap_bounds(F(lo), F(hi), F(10)), expected)
+
     def test_invalid_inputs(self):
         for kwargs in [dict(arcs=[]), dict(arcs=[[0, 8]]), dict(arcs=[[1]]),
                        dict(arcs=[[False, 1]]), dict(radius=0), dict(radius="1/0"),
+                       dict(min_gap=-1), dict(min_gap=False), dict(min_gap="1/0"),
                        dict(depth=-1), dict(depth=True)]:
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
                 check(dict(self.data, **kwargs))
