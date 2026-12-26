@@ -122,9 +122,9 @@ between successive charts inside their overlaps.
 
 Shorten each piece meeting $S$ at both ends within the adjacent
 reserved graph strips. This leaves disjoint closed intervals
-covering $S$ in their interiors and gaps covered by graph charts. Use the side selected for that piece and
-a sufficiently narrow collar rectangle there, contained in its
-chosen neighborhood. All these rectangles can be made disjoint
+covering $S$ in their interiors and gaps covered by graph charts.
+For each interval take a narrow collar rectangle on its selected
+side, contained in the chosen neighborhood. All these rectangles can be made disjoint
 since their base arcs are disjoint compact sets. The two ends
 of each rectangle use straight transverse segments from the
 respective graph charts as in L213 §8. A common narrow annular
@@ -142,9 +142,12 @@ depth. This would give a connected subset **off** the trace
 approaching it. For detail, take levels $r_n$ decreasing to zero
 with $r_1$ below the fixed upper level. Within each crossing down
 to $r_n$ choose nested subcontinua crossing down to $r_k$ for
-$k=n-1,\ldots,1$. Such a restriction exists since a compact
-separation of the higher band between its two levels would
-disconnect the whole continuum by attaching the portion below.
+$k=n-1,\ldots,1$. Indeed if no component of the continuum within the higher band
+met both levels, the two closed level sets would admit a clopen
+separation there. This follows from equality of components and
+quasi-components for compact Hausdorff spaces and finite subcovers.
+Attaching the lower portion to the part containing the lower level
+would then disconnect the original continuum.
 Pass to diagonal Hausdorff limits at every fixed $k$. The limits
 are nested, remain in $T$ by positive distance from $\Gamma$,
 and cross the corresponding bands. Their increasing union is
@@ -194,8 +197,12 @@ trace. The preliminary arcs and connectors may be made transverse
 to each other here by small generic perturbations before trimming,
 staying on the open side and changing their primitive increments
 by arbitrarily little. For instance use translations on smaller
-join windows with a smooth cutoff in the fixed clear portion of
-each approximating arc. There are finitely many joins, and they
+join windows with a smooth cutoff inside the shrinking clear
+portion of each approximating arc. Take amplitudes small enough
+at each stage to preserve simplicity, with total variation of the
+added displacement tending to zero. This is possible by using
+cutoffs with bounded variation and making the translations
+arbitrarily small before trimming. There are finitely many joins, and they
 remain separated from the switch points. Graph strips at the
 rectangle ends keep these modifications clear of the crosscuts.
 
@@ -247,7 +254,10 @@ injectivity, hence eventually in one monotone chart.
 Complete this choice by polygonal approximations on the remaining
 intervals, joining and smoothing a little beyond the needed
 charts as in L213 §4. Adjust the area by a graph bump on a spare
-interval away from switches, joins and chart transitions. The
+interval away from switches, joins and chart transitions, using
+only the one required graph chart there. Choose the chart margins
+small enough beforehand to leave this interval outside every
+other prescribed chart. The
 change in primitive on any portion of the bump tends uniformly
 to zero by the graph formula. At each fixed switch there is just
 one transverse crossing with the straight vertical part of $D_j$

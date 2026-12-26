@@ -30,6 +30,12 @@ The first case to attack is an isolated marked point. Try to replace a shrinking
 
 The [exact error checker](../../experiments/square-peg/lab/DEFECT.md) covers boxes by affine clock formulas or returns a missing point on a polygon. Use `min_gap` for the global period in L211 and `min_absolute` for the real alternating sum on an open patch in L212. A single polygon does not settle a limit statement.
 
+### A test with three corners on the original curve
+
+For an isolated rough point, an alternative is to look for a way past the missing fourth corners. Let $T$ consist of all positions that complete three points of the original curve to a positive square. The [L213](../../lemmas/analysis/L213-completiongate.md) and [L214](../../lemmas/analysis/L214-twogates.md) drafts predict that if the curve is smooth except at finitely many points and has no square, **one exceptional point must be approached by connected subsets of $T$ on both sides**. It would suffice in that case to find arbitrarily narrow passages missing $T$ on at least one side at each exceptional point. The side may vary from point to point.
+
+The [segment checker](../../experiments/square-peg/lab/COMPLETIONGATE.md) computes all hits on a polygonal probe. Near a general curve there may be no open graph patch for L214, and even for smooth arms there is no proof that a passage exists. We do not know whether the local count, the area test and the missing corners select the same point.
+
 ## What a proof still needs
 
 | Route | What would suffice | What remains to show |
