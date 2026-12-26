@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138 or A139. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124, A125–A127, A128, A129, A130, A131, A132, A133, A134, A135, A136, A137, A138, A139 or A140. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -4039,8 +4039,61 @@ def raypairs_cover(c, starts):
 
 
 
+GAPRETURNS = (("gapreturn", "Three returns to the same open gap"),)
+
+
+def gapreturns_cover(c, starts):
+    """A140. All three pairs on the example, drawn from the exact samples."""
+    import json
+    from gapreturn import check
+    from pocket import _corners
+
+    data = json.loads((ROOT/"examples"/"gapreturn.json").read_text())
+    poly = data["polygon"]
+    gap, = check(data, True)["gaps"]
+    a, b = gap["gap"]
+    frame(c, "A140", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 691, "Returns at a chord endpoint", 24, "Helvetica-Bold")
+    line(c, 66, 659, "Which pairs of vertices reach the open arc together?", 16, "Times-Italic", TEAL)
+    rule(c, 641)
+    for x, row, caption in zip((129, 301, 473), gap["original"]["samples"],
+                               ("Q inside", "S inside", "R outside"), strict=True):
+        line(c, x-52, 594, row["reading"], 15, "Helvetica-Bold", TEAL)
+
+        def xy(p):
+            return x+13*float(p[0]), 462+13*float(p[1])
+
+        def path(points, color, width):
+            c.setLineWidth(width)
+            c.setStrokeColor(color)
+            for u, v in zip(points, points[1:]):
+                c.line(*xy(u), *xy(v))
+
+        pts = [poly[a], *_corners(poly[a], row["w"])]
+        path(poly[b:]+[poly[a]], "#879CAA", 1.1)
+        c.setDash(2, 2)
+        path([poly[a], poly[b]], "#879CAA", .9)
+        c.setDash()
+        path(poly[a:b+1], INK, 2)
+        path(pts+[pts[0]], TEAL, 1.15)
+        for key, point in zip("VSQR", pts):
+            c.setFillColor(TEAL if key == "V" or key in row["reading"] else RUST)
+            c.circle(*xy(point), 3.1, stroke=0, fill=1)
+        line(c, x-52, 426, caption, 13, "Times-Roman", RUST)
+    rule(c, 393)
+    line(c, 66, 356, "How to read the three squares", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 326, "The dark arc is the gap. The dashed line joins its endpoints.", 14, "Times-Roman")
+    line(c, 66, 304, "The red point is the only corner off the curve.", 14, "Times-Roman")
+    rule(c, 266)
+    line(c, 66, 227, "Why this example fails the test", 14, "Helvetica-Bold", TEAL)
+    line(c, 66, 198, "The three squares have the same pole labels at the left endpoint.", 14, "Times-Roman")
+    line(c, 66, 176, "Those labels require returns at the right endpoint, where none occur.", 14, "Times-Roman")
+    rule(c, 146)
+    line(c, 66, 122, f"Page {starts[0]}    /    {GAPRETURNS[0][1]}", 11.6, "Helvetica-Bold", TEAL)
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False, circuits=False, chords=False, clocks=False, mixedpaths=False, reflections=False, clocktraps=False, pockets=False, lids=False, archulls=False, slabglues=False, turnbarriers=False, raypairs=False, gapreturns=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -4093,6 +4146,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if gapreturns:
+        selection, first = GAPRETURNS, 140
+        title_text, draw_cover = "Returns at a chord endpoint", gapreturns_cover
     if raypairs:
         selection, first = RAYPAIRS, 139
         title_text, draw_cover = "A family on two rays", raypairs_cover
@@ -4199,6 +4255,7 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--gapreturns", action="store_true", help="Typeset A140")
     volumes.add_argument("--raypairs", action="store_true", help="Typeset A139")
     volumes.add_argument("--turnbarriers", action="store_true", help="Typeset A138")
     volumes.add_argument("--slabglues", action="store_true", help="Typeset A137")
@@ -4215,4 +4272,4 @@ if __name__ == "__main__":
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact, args.circuits, args.chords, args.clocks, args.mixedpaths, args.reflections, args.clocktraps, args.pockets, args.lids, args.archulls, args.slabglues, args.turnbarriers, args.raypairs, args.gapreturns)
