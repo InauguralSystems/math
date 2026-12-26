@@ -24,7 +24,7 @@ def records():
         links = [int(d) for d in re.findall(r"L(\d+)", dep)]
         items[num] = (p.relative_to(OUTPUT.parent).as_posix(), title, status, links)
     graph = {n: row[3] for n, row in items.items()}
-    missing = (set(range(1, 148)) | {x for deps in graph.values() for x in deps}) - items.keys()
+    missing = (set(range(1, 149)) | {x for deps in graph.values() for x in deps}) - items.keys()
     if missing:
         raise ValueError(f"Missing records {sorted(missing)}")
     list(TopologicalSorter(graph).static_order())

@@ -1,4 +1,4 @@
-"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120 or A121–A124. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
+"""Build a review PDF of A9–A11, A12–A18, A19–A25, A26–A33, A34–A41, A42–A44, A45–A50, A51–A53, A54–A59, A60–A67, A68–A75, A76–A80, A81–A88, A89–A96, A97–A105, A106–A107, A108–A111, A112–A116, A117–A120, A121–A124 or A125. Proof draft. Requires pandoc, pdflatex, reportlab and pypdf."""
 import argparse
 from io import BytesIO
 from math import atan2, cos, sin, tau
@@ -3069,8 +3069,75 @@ def graphends_cover(c, starts):
         line(c, 66, 116-18*j, f"Page {starts[j]}    /    {description}", 11.3, "Helvetica-Bold", TEAL)
 
 
+EXACT = (("exactleg", "Prescribing the base and the longer leg"),)
+
+
+def exact_cover(c, starts):
+    """A125. Two realizations of the same length construction."""
+    from json import loads
+    import exactleg
+
+    examples = loads((ROOT/"examples"/"exactleg.json").read_text())
+    frame(c, "A125", "InauguralSystems / math     ·     For mathematical review", 1)
+    line(c, 66, 693, "Three points at exact lengths", 26, "Helvetica-Bold")
+    line(c, 66, 659, "Where does the short arc meet the extended diagonal?", 17, "Times-Italic", TEAL)
+    rule(c, 640)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for i, key in enumerate(("pole", "sweep")):
+        ex = examples[key]
+        answer = exactleg.extract(ex)
+        x = 66+250*i
+        line(c, x, 609, ("01    /    Through C", "02    /    Around C")[i], 14, "Helvetica-Bold")
+        line(c, x, 587, ("The arc passes through the pole.", "The arc meets the ray beyond C.")[i],
+             12.3, "Times-Roman")
+        scale = (1.57, 1.13)[i]
+
+        def xy(p):
+            return x+18+scale*float(p[0]), 368+scale*float(p[1])
+
+        def chain(vertices, color, width, dash=False):
+            c.setLineWidth(width)
+            c.setStrokeColor(color)
+            c.setDash([3, 3] if dash else [])
+            for p, q in zip(vertices, vertices[1:]):
+                c.line(*xy(p), *xy(q))
+            c.setDash([])
+
+        a, b, pole, d = answer["corners"]
+        u, p = answer["U"], answer["P"]
+        chain([a, b, pole, d, a], INK, .9, True)
+        chain([a, p], RUST, 1.5, True)
+        chain(ex["polygon"][:(7 if i else 4)], TEAL, 2.9)
+        chain([d, u], RUST, 2.1)
+        labels = [("A", a, -9, -17), ("B", b, -3, -17), ("U", u, -16, -4),
+                  ("D", d, -16, 1), ("C" if i else "C = P", pole, 6 if i else -18, -4 if i else 10)]
+        if i:
+            labels.append(("P", p, -5, 9))
+        for txt, v, dx, dy in labels:
+            xx, yy = xy(v)
+            c.setFillColor(RUST if v in (d, u, p) else INK)
+            c.circle(xx, yy, 3.15, fill=1, stroke=0)
+            line(c, xx+dx, yy+dy, txt, 11.2, "Helvetica-Bold")
+        for j, txt in enumerate([("U = (0, 80)", "U = (0, 60)")[i],
+                                 ("P = (100, 100)", "P = (155, 155)")[i]]):
+            line(c, x, 319-j*18, txt, 11.8, "Helvetica-Bold", TEAL)
+    rule(c, 280)
+    line(c, 66, 252, "Moving two points along the arc", 15, "Helvetica-Bold")
+    for j, txt in enumerate((
+            "The green arc joins A to U. The segment from D first hits the curve at U.",
+            "In both examples the square has side 100 and the exterior defect at C is -1.",
+            "Move U toward P until the distance from A equals the prescribed base.",
+            "Then move the middle point toward P until the longer leg reaches its target.")):
+        line(c, 66, 227-18*j, txt, 13.3, "Times-Roman")
+    rule(c, 146)
+    for j, (_, title) in enumerate(EXACT):
+        line(c, 66, 122-18*j, f"Page {starts[j]}    /    {title}", 11.4, "Helvetica-Bold", TEAL)
+
+
+
 def build(path, continuation=False, passages=False, sections=False, limits=False, levels=False, spirals=False, sectors=False, contacts=False, orders=False, diagonals=False,
-          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False):
+          angles=False, marks=False, exchange=False, collapse=False, tips=False, outside=False, area=False, phase=False, graphends=False, exact=False):
     selection = CONTINUATION if continuation else CHAPTERS
     first = 12 if continuation else 9
     title_text = "Winding and inscribed squares" if continuation else "When does winding force a square?"
@@ -3123,6 +3190,9 @@ def build(path, continuation=False, passages=False, sections=False, limits=False
     if area:
         selection, first = AREA, 112
         title_text, draw_cover = "Area and the square angle", area_cover
+    if exact:
+        selection, first = EXACT, 125
+        title_text, draw_cover = "Three points at exact lengths", exact_cover
     if graphends:
         selection, first = GRAPHENDS, 121
         title_text, draw_cover = "Local graphs and nested curves", graphends_cover
@@ -3190,7 +3260,8 @@ if __name__ == "__main__":
     volumes.add_argument("--tips", action="store_true", help="Typeset A106–A107")
     volumes.add_argument("--outside", action="store_true", help="Typeset A108–A111")
     volumes.add_argument("--area", action="store_true", help="Typeset A112–A116")
+    volumes.add_argument("--exact", action="store_true", help="Typeset A125")
     volumes.add_argument("--graphends", action="store_true", help="Typeset A121–A124")
     volumes.add_argument("--phase", action="store_true", help="Typeset A117–A120")
     args = parser.parse_args()
-    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends)
+    build(args.output, args.continuation, args.passages, args.sections, args.limits, args.levels, args.spirals, args.sectors, args.contacts, args.orders, args.diagonals, args.angles, args.marks, args.exchange, args.collapse, args.tips, args.outside, args.area, args.phase, args.graphends, args.exact)
