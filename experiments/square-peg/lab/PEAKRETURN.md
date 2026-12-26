@@ -31,7 +31,10 @@ of angles in $(0,T)$ realized by such rectangles tends to one as $T$ tends to
 zero. Here angles are acute angles between diagonals. One can take a sequence of
 rectangles whose diagonal lengths converge to the corresponding extreme
 distance on the curve, within $2\epsilon$ of the polygon's extreme distance.
-The test gives neither a prescribed diagonal length nor a square.
+For a certified minimum, [L261](notes/peakbands.md) also gives a positive
+measure of diameters arbitrarily near the minimum for every positive angle
+tolerance. For a maximum that stronger conclusion needs a separate condition
+on the curve. The test gives neither a prescribed diagonal length nor a square.
 
 ## Why the arithmetic suffices
 
