@@ -8,17 +8,23 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 [Prescribed side (PDF)](conjectures/square-peg/Prescribed_Side.pdf) · [Radial arms (PDF)](conjectures/square-peg/Radial_Arms.pdf)
 
+[**Math 1.3.0 release notes**](releases/1.3.0.md)
+
 ## [L292 · Inscribed rectangles with a prescribed side](conjectures/square-peg/Prescribed_Side.md)
 
-On **any simple closed plane curve of finite length**, every length strictly between zero and the diameter is a side of an inscribed rectangle. Lean 4 checks [the full theorem](lean/L292/PartTwoStatement.lean), including [the local domain lemma](lean/README.md#the-local-domain-lemma). Every rectangle shape was already known to occur. L292 prescribes the actual side length.
+On **any simple closed plane curve of finite length**, every length strictly between zero and the diameter is a side of a rectangle with four distinct vertices on the curve. The side length can be chosen in advance. The other side is free, so the theorem gives no prescribed aspect ratio.
 
-The [Lean proofs](lean/README.md) also include independent arguments for regular $C^2$ curves, including critical lengths, and for [almost every length on finite-length curves](lean/README.md#finite-length-and-almost-every-side-length). The written paper remains an unreviewed draft.
+[**L292 is Formalized.**](lemmas/analysis/L292-chordaction.md) Lean 4 checks [the whole theorem](lean/L292.lean), including [the local domain lemma](lean/README.md#the-local-domain-lemma). Sections 4–7 of the [paper](conjectures/square-peg/Prescribed_Side.pdf) follow the proof through grid squares, continuous logarithms and a count of chords at the chosen length.
+
+The [Lean proofs](lean/README.md) also include independent arguments for regular $C^2$ curves, including critical lengths, and for [almost every length on finite-length curves](lean/README.md#finite-length-and-almost-every-side-length).
+
+Jonathon McReynolds steered the work. OpenAI Codex, an AI agent, wrote the papers. No mathematician has reviewed the papers.
 
 For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 
 ## Square peg problem
 
-**Does every simple closed plane curve contain the four vertices of a square of positive side length?** This repository does not resolve the question.
+**Does every simple closed plane curve contain the four vertices of a square of positive side length?** The general square peg problem remains open.
 
 [Read the problem map](conjectures/square-peg/README.md) · [Standard terminology](definitions/README.md#standard-terminology) · [Browse the 333 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
