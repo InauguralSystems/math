@@ -18,7 +18,7 @@ On **any simple closed plane curve of finite length**, every length strictly bet
 
 The [Lean proofs](lean/README.md) also include independent arguments for regular $C^2$ curves, including critical lengths, and for [almost every length on finite-length curves](lean/README.md#finite-length-and-almost-every-side-length).
 
-Jonathon McReynolds steered the work. OpenAI Codex, an AI agent, wrote the papers. No mathematician has reviewed the papers.
+Jonathon McReynolds steered the work. OpenAI Codex, an AI agent, wrote the papers and the Lean proofs. No mathematician has reviewed the papers.
 
 For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 

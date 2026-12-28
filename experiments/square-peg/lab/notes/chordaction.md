@@ -1,8 +1,8 @@
 # Every side below the diameter on a rectifiable Jordan curve
 
-Status: Formalized
+Status: Proof draft
 
-[Lean 4 checks L292](../../../../lean/L292.lean) for every prescribed length in the open interval. This note preserves the original argument and its section numbers. The [paper](../../../../conjectures/square-peg/Prescribed_Side.md) follows the formal proof using grid squares and continuous logarithms.
+**This original argument hasn't been checked in Lean.** [L292](../../../../lemmas/analysis/L292-chordaction.md) is Formalized by the [Lean proof](../../../../lean/L292.lean), which covers every prescribed length in the open interval. That proof keeps the outline below but proves the key steps a different way, using grid squares, continuous logarithms and a count of chords. The [paper](../../../../conjectures/square-peg/Prescribed_Side.md) follows the Lean proof. This note keeps its original section numbers.
 
 ## 1. The interval and the record
 

@@ -6,7 +6,7 @@ Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the pape
 
 [Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
 
-**No mathematician has reviewed this paper.**
+Codex also wrote the Lean proofs. **No mathematician has reviewed this paper.**
 
 [**Lean 4 checks the whole theorem.**](../../lean/README.md) The general square peg problem remains open.
 
