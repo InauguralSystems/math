@@ -139,7 +139,7 @@ The [planar record](L292/Record.lean) uses the unnormalized chord vector $u$ and
 
 OpenAI’s [CircleDomains component argument](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/Analysis/CircleDomains/Topology/ComponentTopology.lean#L20-L27) (Apache-2.0) was a reference for disjointness of distinct complementary components. [ThreeDomains](L292/ThreeDomains.lean) uses mathlib’s `connectedComponentIn_eq` directly. The separator and cylinder lift proofs need no additional library.
 
-- [JordanPick](https://github.com/rkirov/jordan_pick/blob/b3c9b7cf7358bf81a077d78ad67e6e8247869ddd/JordanPick/JordanCurve.lean) proves the Jordan curve theorem and the component properties used here.
+- [JordanPick](https://github.com/rkirov/jordan_pick/blob/b3c9b7cf7358bf81a077d78ad67e6e8247869ddd/JordanPick/JordanCurve.lean) by Rado Kirov proves the Jordan curve theorem and the component properties used here.
 - [MovingSofa](https://github.com/kim-em/isoperimetric/tree/43d68c73dcf24ff3ef06d7ff6c8ff443fc37946c/vendor/moving-sofa) by Dean Cureton uses those results for Jordan separation and proves the signed-area formula.
 - [Isoperimetric](https://github.com/kim-em/isoperimetric/tree/43d68c73dcf24ff3ef06d7ff6c8ff443fc37946c/Isoperimetric) by Kim Morrison supplies the orientation and area results for rectifiable Jordan loops.
 
