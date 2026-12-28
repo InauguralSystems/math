@@ -117,7 +117,8 @@ lemma torusPlot_comp (H : ℝ) (γ : ℝ → ℂ) (p : ℝ → 𝕋 × 𝕋) :
 /-- A simple locally Lipschitz loop in the positive chord level has a simple
 record enclosing zero, with fixed area and unit winding up to sign.
 The record path is the endpoint plot by `torusPlot_comp`. -/
-theorem torus_loop_area (hγ : ContDiff ℝ 2 γ) (hp : Periodic γ 1) (hi : InjOn γ (Ico 0 1))
+theorem torus_loop_area (hγ : LocallyLipschitz γ) (hact : ZeroChordAction γ)
+    (hp : Periodic γ 1) (hi : InjOn γ (Ico 0 1))
     (hs : 0 < s) (hH : ∀ V ∈ range γ, ∀ R ∈ range γ, 0 < H + inner ℝ ((V + R) / 2) (R - V))
     (h : ¬ Rectangle γ s) {p : ℝ → 𝕋 × 𝕋} (hl : LocallyLipschitz p)
     (hc : p 0 = p 1) (hinj : InjOn p (Ico 0 1)) (hn : ∀ t, ‖torusChord γ (p t)‖ = s) :
@@ -142,7 +143,6 @@ theorem torus_loop_area (hγ : ContDiff ℝ 2 γ) (hp : Periodic γ 1) (hi : Inj
   have hclose : (γ (a 1), γ (b 1)) = (γ (a 0), γ (b 0)) := by rw [hE, hE, hc]
   obtain ⟨n, ha1, hb1⟩ :=
     equal_turns hp hi (ha.continuous.prodMk hb.continuous) hne (T := 1) hclose
-  have hγ₁ : ContDiff ℝ 1 γ := hγ.of_le (by decide)
   have hplot : plot H (γ ∘ a) (γ ∘ b) = torusPlot H γ ∘ p := by
     funext t
     rw [Function.comp_apply, torusPlot, ← hE]
@@ -152,9 +152,9 @@ theorem torus_loop_area (hγ : ContDiff ℝ 2 γ) (hp : Periodic γ 1) (hi : Inj
   have hpi : InjOn (plot H (γ ∘ a) (γ ∘ b)) (Ico 0 1) := by
     rw [hplot]
     exact (torus_plot_injective hi hs hH h).comp hinj (fun t _ => hn t)
-  have result := loop_area_lip (hγ₁.locallyLipschitz.comp ha) (hγ₁.locallyLipschitz.comp hb) hs
+  have result := loop_area_lip (hγ.comp ha) (hγ.comp hb) hs
     (fun t => hH _ (mem_range_self _) _ (mem_range_self _)) hn'
-    (chord_action_lip hγ₁ hp ha hb ha1 hb1) hpc hpi
+    (hact ha hb ha1 hb1) hpc hpi
   rw [hplot] at result
   exact result
 

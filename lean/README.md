@@ -1,8 +1,10 @@
 # L292 in Lean 4
 
-[**`L292.smooth_prescribed_side`**](L292/Smooth.lean) proves the [original statement](L292/Statement.lean) of part 1 of [Inscribed rectangles with a prescribed side](../conjectures/square-peg/Prescribed_Side.md). Every length strictly between zero and the diameter occurs as a side of an inscribed rectangle on a regular $C^2$ Jordan curve. This includes the critical lengths. The finite-length extension in part 2 remains open in Lean.
+[**`L292.smooth_prescribed_side`**](L292/Smooth.lean) proves the [original statement](L292/Statement.lean) of part 1 of [Inscribed rectangles with a prescribed side](../conjectures/square-peg/Prescribed_Side.md). Every length strictly between zero and the diameter occurs as a side of an inscribed rectangle on a regular $C^2$ Jordan curve. This includes the critical lengths.
 
-## Statement
+[**`L292.rectifiable_ae_prescribed_side`**](L292.lean) proves that on every simple closed plane curve of finite length, **almost every** side length in the same interval occurs. Part 2 of the paper claims **every** length for these curves and remains a proof draft.
+
+## Smooth curves
 
 Let $\gamma:\mathbb R\to\mathbb C$ be a $C^2$ map of period one, injective on $[0,1)$. Write $D=\operatorname{diam}(\gamma(\mathbb R))$ and fix $0<s<D$. Two different regularity conditions appear in the proofs.
 
@@ -10,6 +12,16 @@ Let $\gamma:\mathbb R\to\mathbb C$ be a $C^2$ map of period one, injective on $[
 - A **regular length** is a value $s$ at which the differential of $\rho(a,b)=|\gamma(b)-\gamma(a)|$ is nonzero at every pair with $\rho(a,b)=s$. Either partial derivative can vanish by itself. [`L292.prescribed_side_of_regular_length`](L292.lean) assumes this [condition](L292/Regular.lean) and allows the traversal to stop. [`L292.smooth_regular`](L292.lean) retains both hypotheses.
 
 In either case there are four points $A,A+u,A+u+v,A+v$ on the curve with $|u|=s$, $v\ne0$ and $u\cdot v=0$. [`vertices_distinct`](L292.lean) checks that these points are pairwise distinct. Their order along the curve is unrestricted.
+
+## Finite length and almost every side length
+
+The [fixed statement](L292/AEStatement.lean) uses only continuity and bounded variation on $[0,1]$, closure $\gamma(0)=\gamma(1)$ and injectivity on $[0,1)$. For each such curve the exceptional lengths form a Lebesgue null set in $(0,D)$, where $D$ is the diameter of $\gamma([0,1])$. The theorem gives four distinct vertices. The almost-everywhere conclusion alone cannot guarantee a rectangle at an individually prescribed length.
+
+The [plan](AE_PLAN.md) and statement preceded the proof. Three steps let us reuse the loop, winding and area arguments from the smooth case.
+
+1. [Parametrize by arclength](L292/ArcLength.lean) using Isoperimetric. Extend the new traversal periodically, keeping the same trace and a Lipschitz bound $K$.
+2. [Count grid cells](L292/GridPacking.lean). In each of the $N^2$ cells, chord lengths differ from the center value by at most $K/N$. Count the resulting intervals containing $s$ and divide by $N$. The integral of this quantity over $s$ is $2K$. Fatou's lemma gives a bounded subsequence for almost every $s$. Points more than $1/N$ apart occupy distinct cells. The [shortest-loop argument](L292/ChainLimit.lean) needs this bound only at arbitrarily small scales.
+3. [Average the curve over short intervals](L292/PeriodicAverage.lean) to obtain periodic $C^1$ approximations with the same Lipschitz bound. The smooth chord action vanishes for these approximations even if they cross themselves. [Integration by parts](L292/ContinuousAction.lean) moves the derivative off the approximation error, so uniform convergence suffices.
 
 ## Simple polygons
 
@@ -41,9 +53,9 @@ cd lean
 lake --log-level=error build
 ```
 
-The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to 4.37.1. The build checks the transitive axiom lists of all three theorems with `#guard_msgs` and `#print axioms`. The expected list contains only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. A proof hole or an additional axiom would fail that check.
+The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to 4.37.1. The build checks the transitive axiom lists of all four theorems with `#guard_msgs` and `#print axioms`. The expected list contains only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. A proof hole or an additional axiom would fail that check.
 
-The [ellipse test](tests/CriticalEllipse.lean) checks an example where the distinction matters. Lean proves both that the minor axis of an ellipse with semiaxes 1 and 2 has critical length 2 and that the new theorem gives a rectangle with that side. To run the test and replay the project modules in Lean’s kernel, stay in `lean/` and run
+The [ellipse test](tests/CriticalEllipse.lean) checks an example where the distinction matters. Lean proves both that the minor axis of an ellipse with semiaxes 1 and 2 has critical length 2 and that the smooth theorem gives a rectangle with that side. To run the test and replay the project modules in Lean’s kernel, stay in `lean/` and run
 
 ```sh
 lake env lean -DautoImplicit=false tests/CriticalEllipse.lean
@@ -52,13 +64,14 @@ LEAN_NUM_THREADS=1 lake env leanchecker -v L292
 
 ## Second check
 
-[check-nanoda.sh](check-nanoda.sh) selects both programs from the pinned toolchain. It runs `leanexport` on `L292.smooth_prescribed_side` and all declarations that theorem depends on, then passes the export to `nanoda_bin`. It checks the smooth theorem, including the borrowed results it uses. [nanoda.json](nanoda.json) requires the named theorem to be present and rejects every axiom except `propext`, `Classical.choice` and `Quot.sound`. A nonzero exit status from either program fails the check. The underlying commands, run inside `lean/`, are
+After building, run [`./check-nanoda.sh`](check-nanoda.sh) from `lean/`. The script runs `leanexport` on both main theorems and their dependencies, then sends the result to `nanoda_bin`. Both programs come from the pinned toolchain. [nanoda.json](nanoda.json) requires both theorems to be present and rejects every axiom except `propext`, `Classical.choice` and `Quot.sound`. A nonzero exit status from either program fails the check.
 
 ```bash
 set -euo pipefail
 bin="$(lean --print-prefix)/bin"
 export LEAN_ABORT_ON_PANIC=1
-lake env "$bin/leanexport" L292.Smooth -- L292.smooth_prescribed_side | \
+lake env "$bin/leanexport" L292 -- \
+  L292.smooth_prescribed_side L292.rectifiable_ae_prescribed_side | \
   "$bin/nanoda_bin" nanoda.json
 ```
 
@@ -76,7 +89,7 @@ At a critical chord both endpoint velocities are perpendicular to the chord. The
 4. **Rule out meeting the swapped loop.** Assume there is no rectangle. The [area calculation for Lipschitz motions](L292/TorusArea.lean) forces every simple loop's record to have winding $+1$ or $-1$. If an arc joins a chord to its reversal, reverse time on just that arc and swap its endpoints. The [modified loop](L292/LevelLoop.lean) is still minimizing and simple. The chord directions at the ends of the arc are opposite, so reversing its angular increment changes the winding by an [odd integer](L292/WindingParity.lean). The difference between two unit windings is even.
 5. **Compare areas.** The loop and its swap have disjoint records. Both enclose the origin and have the same area, contradicting [strict nesting](L292/Nesting.lean).
 
-The [loop theorem](L292/LevelLoop.lean) works for any continuous function on the parameter torus that is symmetric under endpoint exchange, vanishes on the diagonal, exceeds $s>0$ somewhere and has the packing bound at level $s$. Section 7 applies it to a function whose level is the boundary of $O\cup S(O)$. That application remains on paper. The [original plan](CRITICAL_PLAN.md) records the starting point.
+The [loop theorem](L292/LevelLoop.lean) works for any continuous function on the parameter torus that is symmetric under endpoint exchange, vanishes on the diagonal, exceeds $s>0$ somewhere and has a uniform packing bound at arbitrarily small scales on its level $s$. Section 7 applies it to a function whose level is the boundary of $O\cup S(O)$. That application remains on paper. The [original plan](CRITICAL_PLAN.md) records the starting point.
 
 ## The regular-length proof by a flow
 

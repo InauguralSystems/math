@@ -136,17 +136,18 @@ private theorem normalize {D B ε : ℝ} (hD : D ∈ Icc 0 B)
 
 private theorem limiting_loop [CompactSpace E] (hF : Continuous F)
     {B : ℝ} (hb : 0 ≤ B)
-    (hc : ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
-      ∃ (n : ℕ) (w : ℕ → Cover F), Circuit F ε n w ∧ n * ε ≤ B) :
+    (hc : ∀ η : ℝ, 0 < η → η ≤ 1 →
+      ∃ ε : ℝ, 0 < ε ∧ ε ≤ η ∧ ∃ (n : ℕ) (w : ℕ → Cover F), Circuit F ε n w ∧ n * ε ≤ B) :
     (candidates F B 0).Nonempty := by
   let J := Ioc (0 : ℝ) 1
   let _ : Nonempty J := ⟨⟨1, zero_lt_one, le_rfl⟩⟩
   let K (e : J) := candidates F B e.val
   have hne (e : J) : (K e).Nonempty := by
-    obtain ⟨n, w, hw, hB⟩ := hc e e.property.1 e.property.2
-    obtain ⟨u, hu, hbu⟩ := approximate hw e.property.1 hb hB
+    obtain ⟨ε, hε, he, n, w, hw, hB⟩ := hc e e.property.1 e.property.2
+    obtain ⟨u, hu, hbu⟩ := approximate hw hε hb hB
     obtain ⟨v, hv⟩ := normalize (show B ∈ Icc 0 B from ⟨hb, le_rfl⟩) hu hbu
-    exact ⟨(B, v), hv⟩
+    exact ⟨(B, v), hv.1, hv.2.1, hv.2.2.1,
+      fun x y => (hv.2.2.2 x y).trans (add_le_add_right he _)⟩
   have mono {e d : J} (hed : e ≤ d) : K e ⊆ K d := by
     rintro p ⟨h1, h2, h3, h4⟩
     exact ⟨h1, h2, h3, fun x y => (h4 x y).trans (add_le_add_right (show e.val ≤ d.val from hed) _)⟩
@@ -166,7 +167,7 @@ private theorem limiting_loop [CompactSpace E] (hF : Continuous F)
 /-- The two uses of compactness in §3. A circle map with no real lift
 detects a rectifiable loop, and among such loops a minimum speed bound
 is attained. Both coordinates of the lifted path use the same bound. -/
-theorem shortest_loop [CompactSpace E] (hp : LinearPacking E)
+theorem shortest_loop [CompactSpace E] (hp : FinePacking E)
     {L : ℝ} (hF : ∀ x y, dist (F x) (F y) ≤ L * dist x y)
     (hn : ¬ ∃ f : E → ℝ, Continuous f ∧ ∀ x, (f x : UnitAddCircle) = F x) :
     ∃ (D : ℝ) (w : ℝ → Cover F), 0 < D ∧ point (w 0) = point (w 1) ∧

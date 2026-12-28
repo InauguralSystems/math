@@ -19,6 +19,20 @@ def LinearPacking (E : Type*) [MetricSpace E] : Prop :=
   ∃ B : ℝ, 0 ≤ B ∧ ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ∀ (n : ℕ) (x : ℕ → E),
     (∀ i j : ℕ, i < j → j < n → δ < dist (x i) (x j)) → n * δ ≤ B
 
+/-- One uniform packing constant, at arbitrarily small positive scales.
+The good scales can depend on the level. -/
+def FinePacking (E : Type*) [MetricSpace E] : Prop :=
+  ∃ B : ℝ, 0 ≤ B ∧ ∀ ε : ℝ, 0 < ε →
+    ∃ δ : ℝ, 0 < δ ∧ δ ≤ ε ∧ ∀ (n : ℕ) (x : ℕ → E),
+      (∀ i j : ℕ, i < j → j < n → δ < dist (x i) (x j)) → n * δ ≤ B
+
+theorem LinearPacking.fine {E : Type*} [MetricSpace E] (h : LinearPacking E) :
+    FinePacking E := by
+  obtain ⟨B, hB, h⟩ := h
+  refine ⟨B, hB, fun ε hε => ?_⟩
+  have hδ := lt_min hε zero_lt_one
+  exact ⟨min ε 1, hδ, min_le_left _ _, h _ hδ (min_le_right _ _)⟩
+
 namespace Separator
 
 variable {E : Type*} [MetricSpace E]

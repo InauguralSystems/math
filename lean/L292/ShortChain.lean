@@ -72,11 +72,13 @@ private theorem apart (hw : Circuit F ε n w)
   · obtain ⟨m, hmn, hv⟩ := close_segment hw (by omega) hj q hq h hne
     exact hm m hmn hv
 
-theorem short_circuits (hp : LinearPacking E) {L : ℝ} (hL : 1 ≤ L)
+/-- Given a tolerance, choose a good packing scale δ below the tolerance
+divided by the Lipschitz bound L. The circuit uses step size δL. -/
+theorem short_circuits (hp : FinePacking E) {L : ℝ} (hL : 1 ≤ L)
     (hF : ∀ x y, dist (F x) (F y) ≤ L * dist x y)
     (hn : ¬ ∃ f : E → ℝ, Continuous f ∧ ∀ x, (f x : UnitAddCircle) = F x) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
-      ∃ (n : ℕ) (w : ℕ → Cover F), Circuit F ε n w ∧ n * ε ≤ B := by
+    ∃ B : ℝ, 0 ≤ B ∧ ∀ η : ℝ, 0 < η → η ≤ 1 →
+      ∃ ε : ℝ, 0 < ε ∧ ε ≤ η ∧ ∃ (n : ℕ) (w : ℕ → Cover F), Circuit F ε n w ∧ n * ε ≤ B := by
   classical
   obtain ⟨B, hB, hpack⟩ := hp
   have hL' : 0 < L := by linarith
@@ -85,7 +87,13 @@ theorem short_circuits (hp : LinearPacking E) {L : ℝ} (hL : 1 ≤ L)
       ⟨r / L, div_pos hr hL', fun x y hxy => (hF x y).trans_lt ?_⟩
     rw [mul_comm]
     exact (lt_div_iff₀ hL').mp hxy
-  refine ⟨2 * B * L + 1, by positivity, fun ε hε hε' => ?_⟩
+  refine ⟨2 * B * L + 1, by positivity, fun η hη hη' => ?_⟩
+  obtain ⟨δ, hδ, hd, hsep⟩ := hpack (η / L) (div_pos hη hL')
+  let ε := δ * L
+  have hε : 0 < ε := mul_pos hδ hL'
+  have he : ε ≤ η := (le_div_iff₀ hL').mp hd
+  have hε' := he.trans hη'
+  refine ⟨ε, hε, he, ?_⟩
   have hex := exists_circuit hu hn hε
   let n := Nat.find hex
   obtain ⟨w, hw⟩ := Nat.find_spec hex
@@ -93,7 +101,9 @@ theorem short_circuits (hp : LinearPacking E) {L : ℝ} (hL : 1 ≤ L)
   refine ⟨n, w, hw, ?_⟩
   have hδε : ε / L ≤ ε := div_le_self hε.le hL
   have ha : (↑(n / 2) : ℝ) * (ε / L) ≤ B := by
-    apply hpack _ (div_pos hε hL') (hδε.trans hε') _ (fun i => point (w (2*i)))
+    have hratio : ε / L = δ := mul_div_cancel_right₀ _ hL'.ne'
+    rw [← hratio] at hsep
+    apply hsep _ (fun i => point (w (2*i)))
     intro i j hij hj
     rw [dist_comm]
     by_contra! h

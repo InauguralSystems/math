@@ -12,7 +12,9 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 Every rectangle shape was already known to occur on every Jordan curve of finite length. The L292 proof draft gives **every side length** strictly between zero and the diameter. It starts with smooth curves, connects the argument to Holditch’s theorem and then treats curves of finite length.
 
-The [Lean 4 proof](lean/README.md) covers **every length in this interval for a regular $C^2$ traversal**, including critical lengths. If the traversal can stop, Lean proves the result at regular lengths. The extension to all curves of finite length remains a proof draft.
+The [Lean 4 proof](lean/README.md) covers **every length in this interval for a regular $C^2$ traversal**, including critical lengths. If the $C^2$ traversal can stop, Lean proves the result at regular lengths.
+
+For **any simple closed plane curve of finite length**, Lean 4 checks that [almost every length in the interval occurs](lean/README.md#finite-length-and-almost-every-side-length). Part 2 of the paper claims every length for these curves and remains a proof draft.
 
 For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 
@@ -61,7 +63,7 @@ The [conformal clock study](experiments/square-peg/conformal/README.md) tests wh
 | Verified | An independent mathematical review is recorded against a specific revision. |
 | Formalized | A proof checks in a named proof assistant with a recorded toolchain, assumptions and command. |
 
-The [full smooth case of L292](lean/L292/Smooth.lean) is formalized, including critical lengths. No entry currently carries the Verified label. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
+Lean 4 formalizes the [full smooth case of L292](lean/L292/Smooth.lean), including critical lengths, and the [almost-every-length result for curves of finite length](lean/L292.lean). No entry currently carries the Verified label. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
 
 ## Working in this repository
 
