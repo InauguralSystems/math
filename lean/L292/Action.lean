@@ -15,7 +15,7 @@ namespace L292
 /-- Oriented area of the parallelogram spanned by two plane vectors. -/
 def det (x y : ℂ) : ℝ := x.re * y.im - x.im * y.re
 
-private theorem continuous_det {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g) :
+theorem continuous_det {f g : ℝ → ℂ} (hf : Continuous f) (hg : Continuous g) :
     Continuous (fun x => det (f x) (g x)) :=
   ((Complex.continuous_re.comp hf).mul (Complex.continuous_im.comp hg)).sub
     ((Complex.continuous_im.comp hf).mul (Complex.continuous_re.comp hg))
