@@ -62,6 +62,10 @@ lake env "$bin/leanexport" L292.Smooth -- L292.smooth_prescribed_side | \
   "$bin/nanoda_bin" nanoda.json
 ```
 
+## Adding a main theorem
+
+Append the theorem’s fully qualified name after `--` in `check-nanoda.sh` and to `pp_declars` in `nanoda.json`. Keep the existing names. If the new theorem’s module is not already imported, list it before `--`. Update the command above and run `./check-nanoda.sh` from `lean/` after rebuilding.
+
 ## How the proof covers critical lengths
 
 At a critical chord both endpoint velocities are perpendicular to the chord. The flow used in the regular-length proof can stop there. [The full proof](L292/Smooth.lean) works on the entire level $X_s$ of ordered chords of length $s$. Section 3 of the paper follows this proof.
