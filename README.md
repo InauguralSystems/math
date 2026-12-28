@@ -26,7 +26,7 @@ For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing
 
 **Does every simple closed plane curve contain the four vertices of a square of positive side length?** The general square peg problem remains open.
 
-[Read the problem map](conjectures/square-peg/README.md) · [Standard terminology](definitions/README.md#standard-terminology) · [Browse the 346 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
+[Read the problem map](conjectures/square-peg/README.md) · [Standard terminology](definitions/README.md#standard-terminology) · [Browse the 347 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
 **When does a chord length force a square?** The [L290 proof draft](conjectures/square-peg/README.md#testing-the-invariant-chord-length) gives a square when the invariant length is at least the diameter divided by $\sqrt2$. The [winding walk](experiments/square-peg/lab/HULLWALK.md) tests whole neighborhoods of parametrized curves using the positions of the two added corners.
 

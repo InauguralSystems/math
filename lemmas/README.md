@@ -352,5 +352,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L344 | [Cutting across a decorated cusp](analysis/L344-cuspcuts.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L189](topology/L189-cuspaction.md), [L334](analysis/L334-turncalm.md), [L339](analysis/L339-steercoils.md), [L340](analysis/L340-slidingcuts.md) |
 | L345 | [The first logarithmic spiral families](analysis/L345-criticalspiral.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L330](topology/L330-twincoils.md), [L334](analysis/L334-turncalm.md), [L338](topology/L338-twopivots.md), [L340](analysis/L340-slidingcuts.md), [L341](topology/L341-limitdegree.md) |
 | L346 | [An inward detour at the first opposite-arm rate](analysis/L346-spiraldetour.md) | Proof draft | [L327](analysis/L327-calmtails.md), [L340](analysis/L340-slidingcuts.md), [L341](topology/L341-limitdegree.md), [L343](analysis/L343-weakdetour.md), [L345](analysis/L345-criticalspiral.md) |
+| L347 | [Conflicting normal directions at one shared coil](geometry/L347-sharedslot.md) | Proof draft | [L342](geometry/L342-straighttest.md), [L343](analysis/L343-weakdetour.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
