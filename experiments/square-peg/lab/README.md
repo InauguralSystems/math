@@ -570,6 +570,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L338](../../../lemmas/topology/L338-twopivots.md) · Proof draft | [A309 · Unequal lap areas](notes/twopivots.md) | Every deep closest bridge can carry strict L247 candidates on a square-free tip. | The model through zero gives square-free replacements. |
 | [L339](../../../lemmas/analysis/L339-steercoils.md) · Proof draft | [A310 · Steering around pairs of coils](notes/steercoils.md) | A large passing sum requires opposing depths with unequal lap areas under a model turn bound. | Completion disks give sufficient routing tests. They can overlap. |
 | [L340](../../../lemmas/analysis/L340-slidingcuts.md) · Proof draft | [A311 · Moving cuts past dense slots](notes/slidingcuts.md) | On models with simple square-free rescaled limits, independent cuts can keep two deep coils out of every new square. | The argument uses tangent control off zero and small relative coil sizes. |
+| [L341](../../../lemmas/topology/L341-limitdegree.md) · Proof draft | [A312 · Local degree under rescaling](notes/limitdegree.md) | An isolated positive square of nonzero local degree survives every sufficiently small coil insertion. | A labeled box avoids cancellation from cyclic shifts. |
+| [L342](../../../lemmas/geometry/L342-straighttest.md) · Proof draft | [A313 · Four coils lock a near-square](notes/straighttest.md) | Restoring one straight slot creates strict L247 candidates with divergent sums on a square-free tip. | Both semicircles work. There are also good cuts elsewhere. |
+| [L343](../../../lemmas/analysis/L343-weakdetour.md) · Proof draft | [A314 · Detouring an isolated contact](notes/weakdetour.md) | The scalar obstruction gives a side for each moving free corner of an isolated rank-three square. | Use clearance against all four errors. Several contacts can ask for incompatible sides. |
+| [L344](../../../lemmas/analysis/L344-cuspcuts.md) · Proof draft | [A315 · Crossbars at a cusp](notes/cuspcuts.md) | One decorated bank allows arbitrary density. Two decorated banks admit tests by coil scales and the gap. | The case of dense large coils on both banks is open here. |
+| [L345](../../../lemmas/analysis/L345-criticalspiral.md) · Proof draft | [A316 · First spiral rates](notes/criticalspiral.md) | The opposite arms first carry a square at a rate between 4.90775668 and 4.90775669. A single arm first does so between 9.97260961 and 9.97260962. | These are limiting families. The phase tests impose additional hypotheses on the approximating patches. |
+| [L346](../../../lemmas/analysis/L346-spiraldetour.md) · Proof draft | [A317 · A detour on the first opposite spirals](notes/spiraldetour.md) | A displacement weighted toward the innermost corner dominates the conflicting roles. One decorated arm allows arbitrary density. | With two decorated arms, the projected intervals at the cuts may cover all choices. |
+| [L347](../../../lemmas/geometry/L347-sharedslot.md) · Proof draft | [A318 · Two families at one shared slot](notes/sharedslot.md) | Opposite demands on the same corner do not preclude a semicircular detour. | This is a local test with six retained coils. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
@@ -581,11 +588,14 @@ Run these from the lab directory.
 python3 -B closestbridge/check_spiral_bounds.py
 python3 -B twincoils/check.py
 python3 -B -m unittest test_turncalm -v
+python3 -B -m unittest test_coildetours test_criticalspiral test_sharedslot -v
 ~~~
 
 The first checks six groups of bounds and identities for the [L70 return](notes/closestbridge.md). The second checks rational enclosures at the [opposite-arm fold](notes/twincoils.md) and inequalities for short bridges. Both use the standard library. Neither proves the infinite construction. [A302](notes/coilchain.md) gives the two-branch argument for arbitrary crosscuts, and [A303](notes/skipreturns.md) records the failure of the one-sided estimate as a necessary test.
 
 [The turn checks](test_turncalm.py) cover the one-depth inequality, reflected completion, bridge margins, signed lap arithmetic and cut spacing. They use the determinant and lifted angles from the [polygon test](graded.py). These finite checks do not establish existence on infinitely many laps.
+
+[The four-coil checks](test_coildetours.py) bound the support deficit, sample the target equations and signs at 27 radius triples and check the leading lap arithmetic. [The critical spiral checks](test_criticalspiral.py) enclose the first rates by rational intervals. [The shared-slot checks](test_sharedslot.py) classify the two limiting polygonal paths exactly. The infinite constructions and passage to limits are proof drafts.
 
 ## Build the review PDF
 
