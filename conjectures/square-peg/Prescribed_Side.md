@@ -199,7 +199,7 @@ Write $T=\mathbb T^2$ for the parameter torus, with $\mathbb T=\mathbb R/\mathbb
 
 **Let $\gamma$ be a simple Lipschitz traversal of period one, $0<s<D$, and $K\subseteq X_s$ compact. If $T\setminus K$ has exactly one nonpolar component, two distinct chords in $K$ have the same record.**
 
-The [formal lemma](../../lean/L292/LocalDomain.lean) uses only the record on $K$. A repeated record elsewhere on $X_s$ would give a rectangle but would not prove this lemma.
+The [Lean statement](../../lean/L292/LocalDomainStatement.lean) assumes injectivity only on $K$ and [rules out](../../lean/L292/LocalDomain.lean) a unique nonpolar component. A repeated record elsewhere on $X_s$ would give a rectangle but would not prove this lemma.
 
 Suppose the record is injective on $K$. Let $U$ be the unique nonpolar component. It is open, $\partial U\subseteq K$, and $\overline U$ misses $\Delta$. We compute a signed area without assuming a rectifiable boundary for $U$.
 
@@ -220,7 +220,7 @@ $$
 $$
 Thus $I_n$ counts twice the signed area. For large $n$ each selected closed square avoids $\Delta$, so the total change of the chord angle $\theta$ around it is zero.
 
-On an edge write $J=\det(V,R)$ and $\alpha=(\det(R,dR)-\det(V,dV))/2$. Almost everywhere along the edge we have
+Along an edge of $Q$ the length $\rho$ can vary. Write $d\theta=\operatorname{Im}(du/u)$, $J=\det(V,R)$ and $\alpha=(\det(R,dR)-\det(V,dV))/2$. Almost everywhere along the edge we have
 $$
 \begin{aligned}
  &\det(G,dG)+d\!\left(\tfrac12(\rho^2-2s^2)J\right)
@@ -228,7 +228,7 @@ $$
  &\hspace{18mm}=(\rho^2-s^2)\big(H\,d\theta+\alpha+dJ\big).
 \end{aligned}
 $$
-Indeed $\det(G,dG)=(H+m\cdot u)\det(u,du)$. Expand using (2) and
+Indeed $\det(G,dG)=(H+m\cdot u)\det(u,du)$. Use the first line of (2), $\det(m,du)=\alpha+\tfrac12 dJ$, which holds for variable $\rho$, and the identity
 $(m\cdot u)\det(u,du)=\rho^2\det(m,du)-(u\cdot du)J$.
 The exact differential integrates to zero around $Q$. The integrals of $\alpha$ cancel on opposite edges because each endpoint depends on just one coordinate. Thus $I_Q$ equals the integral of the right side.
 
@@ -263,11 +263,11 @@ For fixed $z\notin G(K)$ away from the grid images, sufficiently fine parents me
 $$
                 \int_{\mathbb C} \omega\,dA=\lim_{n\to\infty}\pi I_n=0.      \tag{4}
 $$
-The $L^1$ estimate rules out concentration of winding near $G(K)$. In §5 we use injectivity on $K$ to contradict (4).
+The $L^1$ estimate rules out concentration of winding near $G(K)$.
 
 ## 5. Logarithms and the nonzero winding
 
-We now use injectivity of $G$ on $K$. We will show that, up to a null set, the limiting angle sum $\omega$ is a nonzero constant on one open region and vanishes elsewhere. This contradicts (4).
+Injectivity on $K$ forces $\omega$ to be a nonzero constant on one open region and zero elsewhere, up to a null set. We prove this using continuous logarithms.
 
 ### Directions from complementary components
 
@@ -279,12 +279,12 @@ For $E$ in the plane, choose one point $p$ in each bounded component of $\mathbb
 
 Sweep finitely many such strips from left to right. At each cut keep a product $q$ of integer powers of directions so that $f/q$ has a logarithm on the part already swept and $q$ has one on the remaining part. Start with $q=1$. On the next strip $f/q$ also has a logarithm. The new and old logarithms differ on the common vertical cut through $E$ by $2\pi i$ times a continuous integer-valued function.
 
-On this compact subset of a line, sufficiently close points have the same integer. Thus only finitely many gaps can separate successive different values. At a point $p$ in such a gap, the branches
+By compactness, sufficiently close points of the cut have the same integer. Only finitely many gaps can separate successive different values. For $p$ in such a gap, take the branches of $\log(z-p)$ to be
 $$
     \log(p-z)-i\pi\quad\text{on the left},\qquad
-    \log(z-p)\quad\text{on the right}
+    \log(z-p)\quad\text{on the right}.
 $$
-of the logarithm of $z-p$ differ, right minus left, by $2\pi i$ above $p$ and zero below. Integer powers correct each change, with a point below the whole cut for the initial value. Multiply $q$ by these factors and subtract their respective logarithms. The corrected branches agree on the cut and the product still has a logarithm on the remaining side. This completes the sweep.
+On the cut the difference, right minus left, is $2\pi i$ above $p$ and zero below. Integer powers correct each change, with a point below the whole cut for the initial value. Multiply $q$ by these factors and subtract their respective logarithms. The corrected branches agree on the cut and the product still has a logarithm on the remaining side. This completes the sweep.
 
 **Independence.** In a relation choose a pole $p$ in a bounded component $V$, and write the product as $(z-p)^j h(z)$. The other factors make $h$ continuous and nonzero on $\overline V$. Extend the logarithm of the product from $E$ to a continuous function $L$ on the plane. Glue $h$ on $\overline V$ to $e^L/(z-p)^j$ outside $V$. The formulas agree on $\partial V\subseteq E$. This nonvanishing function has a logarithm on the simply connected plane. Subtracting it from $L$ gives a logarithm of $(z-p)^j$ on a large circle about $p$, so $j=0$.
 
@@ -298,7 +298,7 @@ on $C$. The compact set $A(K)$ lies in a closed annulus inside that disk. Poles 
 
 On $K$ we have $[G]=k[A]$ for some nonzero integer $k$. Indeed, within $C$ deform $d$ linearly to $1/2$ at fixed $a$. On this central circle increasing $a$ by half a turn reverses the chord. A lifted argument of $G$ changes by an odd multiple of $\pi$ over each half turn, constant by continuity. Its total change is $2\pi k$ with $k$ odd. Dividing by $e^{2\pi i k a}$ leaves a periodic logarithm, and the positive radial factor in $A$ has a real logarithm.
 
-Since $G$ embeds $K$, the [classes](../../lean/L292/TorusDuality.lean) on $G(K)$ pull back isomorphically to those on $K$. There is room for at most one bounded complementary component of $G(K)$ away from zero. Indeed, after quotienting by $[G]$ the source has rank at most one, since $k[A]$ becomes zero. Each bounded target component missing zero contributes an independent generator even in this quotient, by independence of the pole directions.
+Since $G$ embeds $K$, the [classes](../../lean/L292/TorusDuality.lean) on $G(K)$ pull back isomorphically to those on $K$. The quotient by $[G]$ has rank at most one since $k[A]$ becomes zero. On $G(K)$ the corresponding class is the direction from zero. It vanishes if zero lies in the unbounded component and is one free generator otherwise. Each bounded component missing zero still contributes an independent generator in the quotient. Thus there is at most one.
 
 ### A test that makes one turn
 
@@ -309,7 +309,7 @@ $$
  j(y)=\mathbf 1_{y<b}-\mathbf 1_{y<a},\qquad
  f(x,y)=\exp(2\pi i\,j(y)r(x)).
 $$
-This descends to the torus and is continuous near $K$. Its possible jumps lie on the two cross sections. On sufficiently fine grids vertical exposed edges avoid both jumps and contribute zero. A horizontal increment is $2\pi j(y)$ times the change of $r$. The shared horizontal edges cancel in pairs. Summing bottom minus top in each selected cell leaves contributions only where $j$ changes and $r$ varies. On fine grids those at height $a$ are excluded and those at $b$ are included. The latter telescope across the strip to give $J_n(f)=2\pi$.
+This descends to the torus and is continuous near $K$. Its possible jumps lie on the two cross sections. On sufficiently fine grids vertical exposed edges avoid both jumps and contribute zero. A horizontal increment is $2\pi j(y)$ times the change of $r$. The shared horizontal edges cancel in pairs. Summing bottom minus top in each selected cell leaves contributions only where $j$ changes and $r$ varies. If a jump falls on a grid line, the strict inequalities in $j$ assign it to the row just below that line. On fine grids the cells contributing at height $a$ are excluded and those at $b$ are included. The latter telescope across the strip to give $J_n(f)=2\pi$.
 
 Since $J_n(G)=\omega_n(0)=0$ eventually, the class of $G$ alone cannot generate $[f]$. There must be a bounded component $V$ of $\mathbb C\setminus G(K)$ missing zero. Choose $z_0\in V$. By the preceding count and generation,
 $$
@@ -320,19 +320,19 @@ for integers $m,q$ and all sufficiently large $n$. Hence $q\ne0$. For each $z\in
 
 ## 6. A minimal separator and its extra domain
 
-Fix $0<s<D$ on the rectifiable curve. Suppose no inscribed rectangle has side $s$. Then $F$ is injective on $X_s$, so by the local domain lemma no compact subset of this level can have exactly one nonpolar complementary component. We will find a small enough subset for the loop criterion of §3. The key is to count intersections of a single connected boundary with grid lines.
+Fix $0<s<D$ and suppose no inscribed rectangle has side $s$. Then $F$ is injective on $X_s$. We use the local domain lemma to find a connected boundary in $X_s$ whose intersections with grid lines will give the packing bound of §3.
 
 ### Three domains with a common boundary set
 
-Choose an ordered chord $c$ longer than $s$ and a point $d$ of the diagonal $\Delta$. They lie in different components of $T\setminus X_s$ by continuity of $\rho$. Choose a compact $K\subseteq X_s$ minimal among the sets separating $c$ from $d$. To apply Zorn's lemma, intersect a decreasing chain of compact separators. If the intersection failed to separate, the open complement would contain a path from $c$ to $d$, since the torus is locally path connected. Its compact image meets every member of the chain and hence their intersection, a contradiction.
+Choose an ordered chord $c$ longer than $s$ and a point $d$ of the diagonal $\Delta$. They lie in different components of $T\setminus X_s$ by continuity of $\rho$. Among compact subsets of $X_s$ separating $c$ from $d$, choose $K$ minimal under inclusion. To apply Zorn's lemma, intersect a decreasing chain of compact separators. If the intersection failed to separate, the open complement would contain a path from $c$ to $d$, since the torus is locally path connected. Its compact image meets every member of the chain and hence their intersection, a contradiction.
 
 Write $U,V$ for the components of $T\setminus K$ containing $c,d$ respectively. The whole connected diagonal lies in $V$. The boundary of each component lies in $K$. Both $\partial U$ and $\partial V$ already separate $c$ from $d$, since any path between them must leave $U$ and enter $V$. Minimality gives
 $$
                           K=\partial U=\partial V .
 $$
-Here $V$ joins the two polar domains of the sphere in §2 if those domains were distinct. Its boundary is the union of their boundaries.
+On the sphere of §2, let $A,B$ be the components of the complement of $K$ containing the two poles. They may coincide. Restoring the diagonal joins their ends in $V$, so $\partial V=\partial A\cup\partial B$.
 
-The component $U$ is nonpolar. If it were the only one, the local domain lemma would give a repeated record in $K$. Thus there is a second nonpolar component $O$. Its boundary $P=\partial O$ is nonempty, since $O$ is a nonempty proper open set in a connected torus. Every point of $P$ belongs to all three boundaries. Both $\overline U$ and $\overline O$ miss $\Delta$, because their boundaries lie in $K$.
+Since $U$ is nonpolar and $F$ is injective on $K$, the local domain lemma forces a second nonpolar component $O$. Its boundary $P=\partial O$ is nonempty by connectedness of $T$. Since $P\subseteq K=\partial U=\partial V$, each point of $P$ lies on all three boundaries. Both $\overline U$ and $\overline O$ miss $\Delta$, since their boundaries lie in $K$.
 
 ### Why the boundary is connected
 
