@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this as below. For one paper, use its own title."
 title: Math
-abstract: "Square peg problem and inscribed rectangles: arguments, experiments and counterexamples. Proof drafts, not reviewed by a mathematician. Steered by Jonathon McReynolds, papers written by an AI agent."
+abstract: "Main result (proof draft): on any simple closed plane curve of finite length, every length strictly between zero and the diameter is a side of an inscribed rectangle. Lean 4 checks this for C² traversals at regular lengths. Square peg problem and inscribed rectangles: arguments, experiments and counterexamples. Proof drafts, not reviewed by a mathematician. Steered by Jonathon McReynolds, papers written by an AI agent."
 authors:
   - given-names: Jonathon
     family-names: McReynolds
@@ -9,8 +9,8 @@ authors:
     email: contact@inauguralsystems.com
 url: "https://github.com/InauguralSystems/math"
 doi: "10.5281/zenodo.25703219"
-version: 1.0.0
-date-released: 2026-12-27
+version: 1.1.0
+date-released: 2026-12-28
 preferred-citation:
   type: report
   title: Math
