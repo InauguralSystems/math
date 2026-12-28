@@ -6,7 +6,7 @@ Depends on: L51, L208, L209, L211
 
 ## Statement
 
-Mark the clocks near which arbitrarily short subarcs carry a fixed positive amount of absolute signed area after chord closure. If a Jordan curve has no square, one connected component of these clocks forces all small independent corner errors on every sufficiently late admissible local polygonal approximation. The realizing tuples have a large alternating primitive sum. When the marked set has empty interior the component is a single point.
+Mark the parameters $t$ on the parameter circle for which every neighborhood of $t$ contains a subinterval whose image, closed by its chord, has signed area of magnitude at least a fixed positive threshold. If a Jordan curve has no square, one connected component of the marked set forces all small independent corner errors on every sufficiently late admissible local polygonal approximation. The realizing tuples have a large alternating primitive sum. When the marked set has empty interior the component is a single point.
 
 ## Argument
 

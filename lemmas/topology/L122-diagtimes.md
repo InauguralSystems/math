@@ -6,9 +6,9 @@ Depends on: L83, L90, L94, L95, L101, L102, L104, L121
 
 ## Statement
 
-If a Jordan curve has no inscribed square, there are two boundary times, possibly equal, such that every charged component for all six square multipliers approaches the clock diagonal at one of them. The two clocks must converge to the same time on the same sequence. Each observer cycle splits into two consecutive blocks assigned to the two times.
+If a Jordan curve has no inscribed square, there are two boundary parameters $u,v$, possibly equal, common to all six square multipliers. For each multiplier and each charged component in the torus of ordered parameter pairs, some sequence $(s_n,t_n)$ in that component converges to $(u,u)$ or $(v,v)$. Both coordinates must converge along the same sequence. For each multiplier the cyclic list of charged components splits into two consecutive blocks assigned to $u$ and $v$ respectively, allowing empty blocks.
 
-The conclusion applies in both parity cases of L104. In addition, the observer degrees balance separately at each pair of angular defects, without the square-free hypothesis.
+The conclusion applies in both parity cases of L104. In addition, the signed degrees of the component maps to the interior sum to zero separately at each pair of angular defects, without the square-free hypothesis.
 
 ## Argument
 

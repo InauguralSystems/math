@@ -6,7 +6,7 @@ Depends on: L104, L131
 
 ## Statement
 
-Assume a Jordan curve has no inscribed square in any order. Fix any interior point $O$. Count squares $U,P,Q,R$ in geometric counterclockwise order with $U,P,Q$ on the curve, $R$ strictly outside and $O$ on the open side $UR$. Use mod-two degree with three free boundary clocks and one segment fraction.
+Assume a Jordan curve has no inscribed square in any order. Fix any interior point $O$. Count squares $U,P,Q,R$ in geometric counterclockwise order with $U,P,Q$ on the curve, $R$ strictly outside and $O$ on the open side $UR$. Use mod-two degree with three free boundary parameters for $U,P,Q$ and one fraction along $UR$.
 
 At $R$ test whether the lifted directions to $U,P,Q$ fit in an interval of length less than $\pi$. At $U$ test the directions to $P,Q,O$ in the same way. Take both argument lifts on the closed interior with the base removed.
 

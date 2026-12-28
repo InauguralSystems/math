@@ -8,7 +8,7 @@ Three boundary contacts and one interior test are proposed to predict the parity
 
 ## Hypotheses and proposed identity
 
-Translate an observer off a Jordan curve to zero. Let $f$ be signed distance, negative inside, $b=\mathbf1_{f(0)<0}$, $J$ the positive quarter turn and $e_\theta=(\cos\theta,\sin\theta)$. If zero lies on a square circumcircle, [L9](../geometry/L09-circumdisk-clearance.md) already supplies the size bound. Otherwise let $P_{\rm disk}$ be the mod-2 degree of geometric squares with zero in their open circumdisks, counting each cyclic orbit once.
+Choose a base point off the Jordan curve and take it as the origin. Let $f$ be signed distance, negative inside, $b=\mathbf1_{f(0)<0}$, $J$ the positive quarter turn and $e_\theta=(\cos\theta,\sin\theta)$. If zero lies on a square circumcircle, [L9](../geometry/L09-circumdisk-clearance.md) already supplies the size bound. Otherwise let $P_{\rm disk}$ be the mod-2 degree of geometric squares with zero in their open circumdisks, counting each cyclic orbit once.
 
 For $a,u>0$ take
 

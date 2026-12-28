@@ -6,9 +6,9 @@ Depends on: L134, L138
 
 ## Statement
 
-Fix an interior observer off the sides of inscribed squares of a Jordan curve. For a square $X,Y,H,R$ in counterclockwise order with the observer on the open side $XR$, require $X,R$ strictly outside and $Y,H$ strictly inside. Divide the four distances from these vertices to the same curve by their sum. The resulting map into the open three-dimensional simplex is proper. Its degree equals six times the integral of its signed Jacobian.
+Fix a point $O$ inside a Jordan curve such that $O$ lies on no side of any inscribed square. For a square $X,Y,H,R$ in counterclockwise order with $O$ on the open side $XR$, require $X,R$ strictly outside and $Y,H$ strictly inside. Divide the four distances from these vertices to the same curve by their sum. The resulting map into the open three-dimensional simplex is proper. Its degree equals six times the integral of its signed Jacobian.
 
-For any class of nonzero degree, every positive ratio prescription is realized, even one varying continuously with the square on the closed sign region. A limiting test puts $Y,H$ on the curve and $X,R$ in the closed exterior within the symmetric convex hull about the observer. A separate continuation of the total degree gives four strictly exterior vertices at equal distance whenever that total is nonzero.
+For any class of nonzero degree, every positive ratio prescription is realized, even one varying continuously with the square on the closed sign region. A limiting test puts $Y,H$ on the curve and $X,R$ in the closed exterior within the symmetric convex hull about $O$. A separate continuation of the total degree gives four strictly exterior vertices at equal distance whenever that total is nonzero.
 
 ## Argument
 

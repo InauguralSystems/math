@@ -1,6 +1,19 @@
 # Square peg definitions
 
-A **Jordan curve** $\Gamma$ is the image of a continuous injective map $\gamma:\mathbb R/\mathbb Z\to\mathbb R^2$. Use a counterclockwise traversal unless a note says otherwise. Its bounded complementary region is $\Omega$. A clock specifies how a point on the parameter circle corresponds to a point on the image.
+A **Jordan curve** $\Gamma$ is the image of a continuous injective map $\gamma:\mathbb R/\mathbb Z\to\mathbb R^2$. Use a counterclockwise traversal unless a note says otherwise. Its bounded complementary region is $\Omega$.
+
+## Standard terminology
+
+| Term in the notes | Standard term | Meaning in context |
+|---|---|---|
+| Observer | Interior point | $O\in\Omega$ when the hypothesis places $O$ inside the curve. |
+| Observer | Base point | The point $O$ relative to which a direction, winding number or distance is measured. If the hypothesis only requires $O\notin\Gamma$, it may also lie outside. |
+| Clock (one value) | Parameter | In $P=\gamma(t)$ the parameter is $t\in\mathbb R/\mathbb Z$. A pair of endpoint parameters $(s,t)$ specifies the chord from $\gamma(s)$ to $\gamma(t)$. |
+| Clock (the whole map) | Parametrization | The map $\gamma$ assigns a boundary point to each parameter. Changing the parametrization can change the parameter gap between two fixed points. |
+| Conformal clock | Conformal boundary parametrization | For an interior base point $O$, choose a Riemann map $f:\mathbb D\to\Omega$ with $f(0)=O$. Its boundary extension gives $\gamma(t)=f(e^{2\pi i t})$. |
+| Exterior conformal clock | Exterior conformal boundary parametrization | Use the same boundary formula with a conformal map from the exterior of the unit disk onto the exterior of $\Gamma$ fixing $\infty$. |
+
+For a fixed base point the conformal parametrization is unique up to a shift of the parameter. The gap from $s$ to $t$ in the forward direction is $(t-s)\bmod 1$ in turns. This differs in general from both the shorter circular distance and the arclength along $\Gamma$.
 
 ## What counts as a square
 

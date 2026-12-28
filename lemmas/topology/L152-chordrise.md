@@ -6,9 +6,9 @@ Depends on: L142, L150
 
 ## Statement
 
-Suppose a Jordan curve has no inscribed square. In either conformal clock, for each span $0<h\le1/2$, there are $0<a<b<h$ such that translating the four times $0,a,b,h$ together realizes disjoint first and last chords of equal length with lifted angular rise strictly greater than $\pi$, and also a pair with rise strictly less than $\pi$. At rise exactly $\pi$ both strict length comparisons occur. For these same offsets both adjacent chord pairs pass the analogous tests at $\pi/2$.
+Suppose a Jordan curve has no inscribed square. Use the conformal boundary parametrization $\gamma(t)=f(e^{2\pi i t})$ induced either by an interior Riemann map with arbitrary center $f(0)$ or by the exterior conformal map fixing infinity. For each span $0<h\le1/2$, there are $0<a<b<h$ such that varying $t$ in the four parameters $t,t+a,t+b,t+h$ realizes disjoint first and last chords of equal length with lifted angular rise strictly greater than $\pi$, and also a pair with rise strictly less than $\pi$. At rise exactly $\pi$ both strict length comparisons occur. For these same offsets both adjacent chord pairs pass the analogous tests at $\pi/2$.
 
-At the selected offsets the normalized pair of physical square errors has mean turn at least two for the interior clock and at most zero for the exterior clock.
+At the selected offsets the normalized pair of physical square errors has mean turn at least two for the interior parametrization and at most zero for the exterior parametrization.
 
 ## Argument
 

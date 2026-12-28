@@ -6,9 +6,9 @@ Depends on: L142
 
 ## Statement
 
-Fix a conformal boundary clock, a forward side gap $q$ different from a quarter and a third time interval $(0,q)$ or $(q,1)$. Count signed entries of one completed corner while the other is strictly inside, assuming no square at that gap. A positive count forces an inside contact strictly earlier in third time than an outside contact in the exterior clock. In the interior clock it forces the reverse order. Negative counts reverse the conclusions.
+Fix an interior or exterior conformal boundary parametrization $\gamma(t)=f(e^{2\pi i t})$. The interior Riemann map may have any interior point as $f(0)$, and the exterior map fixes infinity. Fix a forward side gap $0<q<1$ with $q\ne1/4$. For side endpoints at parameters $t,t+q$, let the third vertex have parameter $t+s$ with $s$ in one chosen interval $(0,q)$ or $(q,1)$. Count signed entries of one completed corner while the other is strictly inside, assuming no square at that gap.
 
-The two contacts can be joined by a continuous family of exact triangles with strictly increasing third time. The family meets a square on a finite intermediate contour. A separate signed identity counts such squares between two time cuts using positive multiplicities of holomorphic roots.
+For the exterior parametrization a positive count forces an inside contact at a strictly smaller $s$ than an outside contact. For the interior parametrization it forces the reverse order. Negative counts reverse the conclusions. The two contacts can be joined by a continuous family of exact triangles with strictly increasing $s$. The family meets a square on a finite intermediate contour. A separate signed identity counts such squares between two cuts in $s$ using positive multiplicities of holomorphic roots.
 
 ## Argument
 

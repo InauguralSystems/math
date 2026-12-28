@@ -6,7 +6,7 @@ Depends on: L91, L94, L101, L102, L104
 
 ## Statement
 
-Assume the square-free hypothesis of L104. On a class with two specified bad vertices and a nonzero count there must be a single charged observer component with both projections contained in the corresponding open nonsupport arcs. Those arcs are equal or adjacent. At least one has diameter strictly greater than $(\sqrt2-1)$ times the curve diameter.
+Assume the square-free hypothesis of L104. Consider a class with two specified bad vertices and a nonzero count. Write $B,X$ for the bad vertices and $B+\lambda(X-B)$ for the third vertex. Among ordered boundary pairs $(B,T)$ for which $B+\lambda(T-B)$ is an interior point, there is a connected component on which the map $(B,T)\mapsto B+\lambda(T-B)$ has nonzero degree. Both coordinate projections of this same component lie in the respective open nonsupport arcs of the bad vertices. Those arcs are equal or adjacent. At least one has diameter strictly greater than $(\sqrt2-1)$ times the curve diameter.
 
 ## Argument
 

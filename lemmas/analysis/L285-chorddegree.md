@@ -6,7 +6,9 @@ Depends on: L282
 
 ## Statement
 
-Every regular $C^1$ Jordan curve admits two geometrically distinct rectangles for each sufficiently small prescribed side. Both have opposite clock signs on the prescribed edges and their companion sides stay bounded below. On an arbitrary Jordan curve, uniqueness of a marked opposite-sign rectangle at a sufficiently small side requires an irregular vertex or a prescribed chord perpendicular to both endpoint tangents.
+Fix a period-one parametrization. Orient the two prescribed edges of a rectangle in the same spatial direction. They have opposite signs if the parameter increment from start to end modulo one has a representative in $(0,1/2)$ for one edge and in $(-1/2,0)$ for the other.
+
+Every regular $C^1$ Jordan curve admits two geometrically distinct rectangles satisfying this sign condition for each sufficiently small prescribed side. Their companion sides stay bounded away from zero. On an arbitrary Jordan curve, uniqueness of a rectangle with a marked pair of opposite-sign edges at a sufficiently small prescribed length requires an irregular vertex or a prescribed chord perpendicular to both endpoint tangents.
 
 ## Argument
 

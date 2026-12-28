@@ -8,7 +8,7 @@ Depends on: L51, L209, L234, L236, L247, L251, L255, L260
 
 Let $\Gamma$ be a null Jordan curve of enclosed area $\pi$ with Asano–Ike quarter-turn action $\pi/2$. A point $P$ is a vertex of a positive square if either of the following holds.
 
-* For some smooth regular positive area-$\pi$ approximations converging as traversals, the real symmetric primitive oscillations on one fixed clock neighborhood of $P$ have limsup below $\pi/4$. This includes every point of the controlled open set of L260.
+* Write $P=\gamma(t_0)$ in a positive parametrization of $\Gamma$ and lift $t_0$ to the real line. For some smooth regular positive area-$\pi$ approximations converging uniformly to $\gamma$ as parametrizations, the oscillations of their real symmetric primitives on one fixed parameter interval about $t_0$ have limsup below $\pi/4$. This includes every point of the controlled open set of L260.
 * The two arms at $P$ have opposite limiting unit secants based at $P$.
 
 ## Argument

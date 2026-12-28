@@ -6,11 +6,11 @@ Depends on: L41, L58, L195
 
 ## Statement
 
-For the map $f$ of L195 and the harmonic clock from $f(0)$, let $\omega(h)$ measure maximum displacement across at most $h$ turns. Then
+For the map $f$ of L195, use the conformal boundary parametrization $\gamma(t)=f(e^{2\pi i t})$ based at $f(0)$. Let $\omega(h)$ be the maximum of $|\gamma(s)-\gamma(t)|$ for shorter circular parameter distance at most $h$ turns. Then
 $$
  \lim_{h\downarrow0}(\log(1/h))^{1/4}\omega(h)=2.
 $$
-The curve fails Liouville regularity. Consequently the exponent $a>1/4$ in L41's sufficient logarithmic power bound for this regularity cannot be relaxed to $a=1/4$ for either the interior clock or the average of the interior and exterior harmonic measures.
+The curve fails Liouville regularity. Consequently the exponent $a>1/4$ in L41's sufficient logarithmic power bound for this regularity cannot be relaxed to $a=1/4$ for either this parametrization or the parametrization by the average of interior harmonic measure at $f(0)$ and exterior harmonic measure at infinity.
 
 ## Argument
 

@@ -6,7 +6,9 @@ Depends on: L87, L90, L94, L97, L99
 
 ## Statement
 
-Given a boundary arc, a path carrying one interior observer and one observer off the boundary related by a fixed nonreal similarity about the boundary point can cross the arc exactly when no component of nonzero observer degree projects wholly into the open arc.
+Let $\Gamma$ have interior $\Omega$ and fix $\lambda\in\mathbb C\setminus\mathbb R$. For boundary points $B,T$ put $F(B,T)=B+\lambda(T-B)$. Call a connected component of $F^{-1}(\Omega)$ charged if the restriction of $F$ to it has nonzero degree over $\Omega$.
+
+Fix a closed boundary arc. There is a continuous path along which $B$ crosses the arc from one end to the other, $L$ stays in $\Omega$ and the base point $T=B+(L-B)/\lambda$ stays off $\Gamma$ if and only if no charged component projects wholly into the open arc in its first coordinate. The point $T$ on the path may be interior or exterior.
 
 On a square-free Jordan curve, a refined triangle class with a vertex confined to that arc and nonzero opposite and incident counts requires such a component. If every charged side component reaches some support in its first coordinate, the zero-defect side count is odd.
 

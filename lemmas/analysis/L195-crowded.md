@@ -14,7 +14,7 @@ Its closed-disk extension is injective. Write $d=e^{4-S^2}/S$ and $r=1-d$. For e
 $$
  s\sim\frac{\pi\sqrt{64k^2+(8l-1)^2}}{4S^{3/2}}.
 $$
-The smallest source gap $m$ in turns tends to zero, yet $H=2r\sin(\pi m)/(1-r^2)$ tends to infinity. The observer and the family both stay fixed.
+The smallest source gap $m$ in turns tends to zero, yet $H=2r\sin(\pi m)/(1-r^2)$ tends to infinity. The interior base point $f(0)$ and the choice of family $(k,l)$ stay fixed as $S$ increases.
 
 ## Argument
 

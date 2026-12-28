@@ -6,7 +6,7 @@ Depends on: L77
 
 ## Statement
 
-On a positively oriented Jordan curve complete each forward chord as a square to its right. Suppose there is a loop of chords of odd clock winding on which at least one added corner always lies outside the **open interior** of the convex hull of the corresponding forward arc. Then the curve inscribes a square in positive cyclic order.
+On a positively oriented Jordan curve complete each forward chord as a square to its right. Suppose there is a loop of chords along which the parameter of the first endpoint winds an odd number of times around the parameter circle. If for each chord on the loop at least one added corner lies outside the **open interior** of the convex hull of its forward arc, then the curve inscribes a square in positive cyclic order.
 
 With three or more cyclic marks, test the loop taking each pair of consecutive marks to the next pair by advancing the second endpoint and then the first. If the test holds, some positive cyclic square has its four vertices in no single open arc between marks two places apart.
 

@@ -20,7 +20,7 @@ $$
 d=\frac{y-z}{w_y-w_z},\qquad P=z-dw_z,\qquad Q=P+d .
 $$
 
-It is continuous. The inverse Jordan parametrization gives the unique forward gap continuously at distinct endpoints. Since each observer has positive clearance and the boundary is compact, $W\to\ast$ exactly when $|d|\to0$, equivalently $\min(u,1-u)\to0$.
+It is continuous. The inverse Jordan parametrization gives the unique forward gap continuously at distinct endpoints. Since the fixed interior points $z,y$ both have positive distance from the compact boundary, $W\to\ast$ exactly when $|d|\to0$, equivalently $\min(u,1-u)\to0$.
 
 ## Exact path criterion
 

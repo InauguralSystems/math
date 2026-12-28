@@ -11,7 +11,7 @@ $$
            M=\max(|U-V|,|V-W|)\in[s,\lambda s],
            \qquad M>\sqrt2\,|U-W|.
 $$
-The ratio $M/|U-W|$ can be taken arbitrarily close to $\sqrt2$ from above in that band. The clock width tends uniformly to zero with $s$.
+The ratio $M/|U-W|$ can be taken arbitrarily close to $\sqrt2$ from above in that band. In a fixed positive period-one parametrization, the length of the parameter interval from $U$ through $V$ to $W$ tends uniformly to zero with $s$.
 
 ## Argument
 
