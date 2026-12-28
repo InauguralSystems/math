@@ -1,8 +1,8 @@
 # Inscribed squares and repeated visits to circles
 
-**Proof draft.** We prove a sufficient condition for a Jordan curve to contain the four vertices of a square of positive side. The general square peg problem remains open.
+**Proof draft.** An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
 
-A simple arc leaving a point can wind many times around it. Its distance from that point can also reverse. We separate two questions. How much can the angle change as the arc first reaches larger circles? How much signed area can accumulate when it returns to circles already visited?
+We found L37 independently on [December 25, 2026](https://github.com/InauguralSystems/math/commit/42a693f5819d88ab5adfd0b8c5c7f2d7493da86c20d979da3c3c052a93c2bd0a). The radial count criterion of OpenAI Codex and Cinna Davis [3] covers the visit bound in hypothesis 2 at the initial endpoint. Hypothesis 1 allows arms outside that criterion, as the example below shows.
 
 ### Main theorem (L37)
 
@@ -12,12 +12,32 @@ $$
 $$
 If the arc contains no nondegenerate square, it is Liouville regular under either hypothesis below.
 
-1. For some $0\le a<1$, $B(u)=O(u^{-a})$ and $r^{1-a}$ has bounded variation.
-2. For every $0<v\le1$, the visit count satisfies $\#r^{-1}(v)\le M(v)$ for a nonincreasing $M$ with $\int_0^1 M(v)^2\,dv<\infty$.
+1. **Angular spread and variation.** For some $0\le a<1$, $B(u)=O(u^{-a})$ and $r^{1-a}$ has bounded variation.
+2. **Visit counts.** For every $0<v\le1$, the visit count satisfies $\#r^{-1}(v)\le M(v)$ for a nonincreasing $M$ with $\int_0^1 M(v)^2\,dv<\infty$.
 
 **Consequently a Jordan curve formed by finite cyclic concatenation of such arcs and Liouville regular arcs inscribes a square.** Each arm may use its own initial end, center and scale. There is no restriction on the order in which the curve visits the four vertices.
 
 For an arc, Liouville regularity means that the arc admits uniform approximation by $C^1$ embeddings whose signed primitives $\int y\,dx$ converge uniformly, after normalization. We specify the external results used for this step in §9.
+
+## Angular spread and radial counts
+
+For a square-free arm, [3] studies visits near the initial point. In our squared-radius variable its count condition is that for some $v_0>0$,
+$$
+ n_j=\mathop{\mathrm{ess\,sup}}_{v_0 2^{-j-1}\le v\le v_0 2^{-j}}
+       \#r^{-1}(v),\qquad
+ \sum_{j\ge0}(1+j)2^{-j}n_j<\infty .
+$$
+Their closed-curve theorem allows either local Liouville regularity or this count bound at each point, counting the whole curve there. Here we compare the count bounds on a single arm. Hypothesis 2 gives $vM(v)^2\le\int_0^v M(w)^2\,dw$, so $n_j=O(2^{j/2})$ and the series converges.
+
+### Short reversals under hypothesis 1
+
+Start with squared radius increasing from zero to one. At each $v_k=2^{-k}$, $k\ge1$, insert $2^k$ trips up to $v_k+2^{-3k}$ and back before continuing outward. Parametrize by total variation rescaled to $[0,1]$. This is possible because
+$$
+ \operatorname{Var} r=1+2\sum_{k\ge1}2^k 2^{-3k}<\infty.
+$$
+Set $\phi(t)=1/r(t)+t/4$ for $t>0$. The arc tends to zero at its initial end. At equal positive radii distinct times have angular difference strictly between zero and a quarter turn in absolute value. This proves simplicity and gives $B(u)\le1/4$. Hypothesis 1 holds with $a=0$.
+
+Every level strictly inside the $k$th excursion interval has at least $2^{k+1}$ visits. For any fixed $v_0$ some band with $j=k+O(1)$ overlaps this interval in positive length. Thus even the terms $2^{-j}n_j$ fail to tend to zero. This separates the radial hypotheses. The example also illustrates the force of square exclusion. Since $r(t)\phi(t)\to1$, the conclusion of §7 forces a square on every initial subarc, after rescaling.
 
 ### The single-visit case (L33)
 
@@ -283,5 +303,7 @@ For instance, [an arm with many short reversals](../../experiments/square-peg/la
 [1] Tomohiro Asano and Yuichi Ike. [Liouville Regular Jordan Curves](https://arxiv.org/pdf/2609.11598v3). Definition 1.5, Lemmas 2.1 and 2.3, Propositions 2.6, 2.7 and 3.7, Corollary 2.8.
 
 [2] Tomohiro Asano and Yuichi Ike. [The Rectifiable Rectangular Peg Problem](https://arxiv.org/pdf/2412.21057v5). Theorem 1.3. See also [1], Remark 1.3.
+
+[3] OpenAI Codex and Cinna Davis. [Inscribed squares on arms and spirals](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms). In 1337isnot1337/solved-conjectures, results/square-peg-arms. See [Inscribed squares from near-quadratic radial counts](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/square-peg-arms/return.md), theorem, equation (1) and §1.
 
 For background on single-visit arms see [Jandhyala, Proposition 1.12](https://hexagonmath.org/pdf/2612.02851v1). The [radial checks](../../experiments/square-peg/lab/RADIAL.md) cover finite examples.
