@@ -6,7 +6,7 @@ Depends on: L40, L72, L175, L179, L207
 
 ## Statement
 
-A square-free open arc of a Jordan curve can have odd total local rectangle count at every small clock gap and shrinking subarcs of unbounded signed area. The weighted winding sum fails uniformly near the same tip, even with each fixed-center sum finite.
+A square-free open arc of a parametrized Jordan curve can have odd total local rectangle count at every sufficiently small positive forward parameter gap and shrinking subarcs of unbounded signed area. The weighted winding sum fails uniformly near the same tip, even with each fixed-center sum finite.
 
 ## Argument
 

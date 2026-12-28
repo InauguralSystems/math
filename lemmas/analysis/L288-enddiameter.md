@@ -6,7 +6,7 @@ Depends on: none
 
 ## Statement
 
-Suppose a Jordan curve has an isolated ordered diameter pair. At one end assume either a regular $C^2$ arc with nondegenerate squared distance maximum to the other end, or two distinct limiting arm rays pointing strictly into the supporting half-plane. Every sufficiently small side occurs in a rectangle near that diameter pair. The largest companion tends to the diameter. Connected families of four clocks span compact subintervals of small positive lengths.
+Suppose a Jordan curve has an isolated ordered diameter pair. At one end assume either a regular $C^2$ arc with nondegenerate squared distance maximum to the other end, or two distinct limiting arm rays pointing strictly into the supporting half-plane. Every sufficiently small side occurs in a rectangle near that diameter pair. The largest companion tends to the diameter. For each compact subinterval of these small positive lengths, there is a compact connected set of quadruples of boundary parameters for the rectangle vertices whose prescribed side lengths fill that interval.
 
 ## Argument
 

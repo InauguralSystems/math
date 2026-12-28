@@ -6,7 +6,7 @@ Depends on: L174, L175, L176, L177, L178, L294
 
 ## Statement
 
-Take a loop of interior observers with a unit direction of nonzero winding and minimum clearance $r>0$. At each position of clearance $v$ look into the open cone of half-angle $\pi/8$ in the chosen direction, beyond radius $(1+\sqrt2)v$. If the points of the open domain there have transverse span at most $(1+1/\sqrt2)v$ at every position, there is a positive cyclic all-good square of side at least $\sqrt2 r$. The same test works on the boundary alone.
+Let $\Omega$ be the interior of a Jordan curve $\Gamma$. Take a continuous loop $z\mapsto(O_z,d_z)$ of interior points and unit directions such that $d_z$ has nonzero winding. Set $r_z=\operatorname{dist}(O_z,\Gamma)$ and $r=\min_z r_z>0$. For each $z$ take the open cone with vertex $O_z$, axis $d_z$ and half-angle $\pi/8$, restricted to distances greater than $(1+\sqrt2)r_z$ from $O_z$. If the points of $\Omega$ in this cone have transverse span at most $(1+1/\sqrt2)r_z$ for every $z$, there is a positive cyclic all-good square of side at least $\sqrt2 r$. The same test works on the boundary alone.
 
 ## Argument
 

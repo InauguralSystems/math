@@ -6,9 +6,13 @@ Depends on: L143
 
 ## Statement
 
-Fix an interior conformal clock, four distinct offsets and an open annulus compactly contained in the punctured disk. Write $A,B,C,D$ for the images at these offsets, $\Delta=B-A$, $P=D-A-i\Delta$ and $Q=C-A-(1+i)\Delta$. Suppose $P$ has no zeros on either cut.
+Fix a Riemann map $f$ from the unit disk onto a bounded Jordan domain, with interior base point $f(0)$. It induces the boundary parametrization $t\mapsto f(e^{2\pi i t})$. Fix four angular offsets $0,a,b,c$ distinct modulo $2\pi$ and an annulus $0<r_-<|z|<r_+<1$. Put
+$$
+ A=f(z),\qquad B=f(e^{ia}z),\qquad C=f(e^{ib}z),\qquad D=f(e^{ic}z).
+$$
+Write $\Delta=B-A$, $P=D-A-i\Delta$ and $Q=C-A-(1+i)\Delta$. Suppose $P$ has no zeros on either boundary circle of the annulus.
 
-Contour integrals on the two cuts determine the monic polynomial whose roots are the side vectors $\Delta$ at simultaneous zeros of $P,Q$ in the annulus, counted with the multiplicity of $P$. For any $L>0$ they determine the nonnegative sum
+Contour integrals on the two circles determine the monic polynomial whose roots are the side vectors $\Delta$ at simultaneous zeros of $P,Q$ in the annulus, counted with the multiplicity of $P$. For any $L>0$ they determine the nonnegative sum
 $$
              \sum_{\rm joint}\log^+(|\Delta|/L).
 $$

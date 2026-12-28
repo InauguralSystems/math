@@ -6,7 +6,7 @@ Depends on: L209, L212, L213
 
 ## Statement
 
-Suppose a square-free Jordan curve has at least one open arc that is a continuous graph in some frame. Remove all open graph patches from the clock circle. One remaining component has the following property in every neighborhood of its image. On each side there is a connected set of genuine missing fourth corners of squares with the other three points on the curve, with distance zero from the trace. For a curve smooth except at finitely many points both sides can be forced to accumulate at the same exceptional point.
+Suppose a square-free Jordan curve has at least one open arc that is a continuous graph in some frame. Remove from the parameter circle every open interval whose image is such a graph. One remaining component has the following property in every neighborhood of its image. On each side there is a connected set of genuine missing fourth corners of squares with the other three points on the curve, with distance zero from the trace. For a curve smooth except at finitely many points both sides can be forced to accumulate at the same exceptional point.
 
 ## Argument
 
