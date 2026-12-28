@@ -7,15 +7,15 @@ import L292.ArcLength
 import L292.GridPacking
 import L292.ContinuousAction
 import L292.Domain
-import L292.LocalDomainStatement
+import L292.LocalDomain
+import L292.PartTwoStatement
 
 /-! # Inscribed rectangles with a prescribed side, L292
 
-`smooth_prescribed_side` proves the first assertion of the paper at all
-lengths strictly between zero and the diameter. For rectifiable curves,
-`rectifiable_ae_prescribed_side` proves the conclusion for almost every
-length. Given the domain lemma of §4, `rectifiable_side_of_domain_lemma`
-gives every such length. The regular-length theorems use the separate flow argument.
+`smooth_prescribed_side` and `rectifiable_prescribed_side` prove parts
+1 and 2 at every length strictly between zero and the diameter. The
+finite-length theorem uses the local domain lemma. Separate proofs
+cover almost every length by grid counting and regular lengths by a flow.
 -/
 
 namespace L292
@@ -98,6 +98,11 @@ theorem rectifiable_side_of_domain_lemma : RectifiableSideOfDomainLemma := by
     rectangle_of_domain_lemma hd hg hp hgi hv hs hD
   exact ⟨A, u, v, hA, hB, hC, hD', vertices_distinct hs hu hv' huv, hu, hv', huv⟩
 
+/-- Part 2 of L292. Every positive length below the diameter of a
+rectifiable Jordan curve is a side of an inscribed rectangle. -/
+theorem rectifiable_prescribed_side : RectifiablePrescribedSide :=
+  rectifiable_side_of_domain_lemma local_domain_lemma.domainLemma
+
 end L292
 
 /-- info: 'L292.smooth_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -115,3 +120,7 @@ end L292
 /-- info: 'L292.rectifiable_side_of_domain_lemma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms L292.rectifiable_side_of_domain_lemma
+
+/-- info: 'L292.rectifiable_prescribed_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms L292.rectifiable_prescribed_side
