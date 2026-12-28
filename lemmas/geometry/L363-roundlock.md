@@ -17,8 +17,9 @@ radius.
 
 One can have families of limit squares or isolated limit squares
 of local degree zero. The profiles can be arbitrarily close to
-the L72 profiles, with a terminal angle differing from a whole
-number of turns by a vanishing amount.
+the L72 profiles. The terminal angle can be exactly $2\pi N$
+if the graph roundings may extend over part of the terminal
+segment as in A334 §7.
 
 ## Argument
 
@@ -29,7 +30,9 @@ regularity to exclude collapse and L72 to exclude a positive square.
 Move the fourth copy by less than this margin, strictly to one side
 along the entire line. This removes the constant triples too. A
 small deformation of the two legs and their radial join realizes
-the move. The path of A313 connects all four slots.
+the move. For the exact angle, keep different interior pieces
+of the terminal segment straight on the two rounded lines.
+The path of A313 connects all four slots.
 
 ## Scope
 

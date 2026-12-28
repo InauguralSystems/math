@@ -15,10 +15,11 @@ up. The step from alignment to an old square in
 
 The construction combines the displacement in
 [A308](lockedpair.md) with the connected model of
-[A313](straighttest.md). We use a free terminal angle on one coil,
-within $o(1)$ of $2\pi N$. We can choose the perturbations after
-specifying **any** finite number of turns. We need no uniform
-positive lower bound on their sizes.
+[A313](straighttest.md). The direct construction allows a free
+terminal angle on one coil, within $o(1)$ of $2\pi N$. Section 7
+gives exact $2\pi N$ with the graph roundings of A331. We can
+choose the perturbations after specifying **any** finite number
+of turns. We need no uniform positive lower bound on their sizes.
 
 ## 2. A gap for a fixed number of turns
 
@@ -147,8 +148,8 @@ The change of terminal angle matters in this construction. At
 the mouths the displaced line travels above the original straight
 exits. On the terminal connector it travels below the original
 connector. The two segments could not have these displacements
-under a single vertical translation. We make no claim here with
-the terminal angle prescribed to be exactly $2\pi N$.
+under a single vertical translation. Section 7 changes the terminal
+roundings to handle the exact angle.
 
 ## 4. Connecting the four copies
 
@@ -322,3 +323,80 @@ Neither version supplies a failure of turn-calm tails. The
 counterexample is to excluding aligned matched groups under
 independent profiles. In these limits the coils need only one
 corner role apiece.
+
+## 7. Exact terminal angle with small graph roundings
+
+Here the terminal angle on **both** unrounded lines is $T=2\pi N$.
+Use the freedom in A331 to choose small graph roundings at the
+two ends of $J$. A chart may extend along part of $J$ provided
+the charts remain disjoint on each line and their diameters in
+slot units go to zero. We use no prescribed convolution rule or
+fixed fraction of $J$ that must remain intact.
+
+Fix $N$ as in §§2–3 and choose the first roundings sufficiently
+small to leave a nontrivial interior interval of $J$ straight.
+Choose two disjoint closed subintervals $I_1,I_2$ of positive
+length strictly inside that interval. Let $\chi$ be a smooth
+cutoff supported in a thin neighborhood of $I_2$, equal to
+one near $I_2$, missing $I_1$ and all other parts of the line
+except the straight interval. For the actual rounded lines
+of §3 apply the **same** map to both,
+$$
+       G_\epsilon(x,y)=(x,y+2\epsilon x\chi(x,y)).
+$$
+It is a diffeomorphism for sufficiently small $\epsilon$ at
+fixed $N$. Thus $\widetilde M=G_\epsilon M$ and
+$\widetilde M'=G_\epsilon M'$ remain disjoint. The first line
+still has $I_1$ at height zero. The second line near $I_2$
+was at height $\epsilon-2\epsilon x$ by §3, using its new
+abscissa $x$. It now has a straight interval at height
+$\epsilon$. This holds on a fixed interior subinterval for
+all small $\epsilon$ since the horizontal displacement is
+$O_N(\epsilon)$.
+
+For the first underlying unrounded line use the original L72
+line. For the second take the unrounded deformation of §3
+followed by the map
+$$
+             (x,y)\longmapsto (x,y+2\epsilon x\chi_*(x,y)),
+$$
+where $\chi_*$ equals one on a neighborhood of the **entire**
+connector and is supported in a small neighborhood meeting
+the two legs only near their terminal ends. Thus its displaced
+connector lies on $y=\epsilon$, $x>0$, radial about $i\epsilon$.
+Its lifted terminal angle is exactly $2\pi N$ by continuity.
+The same $C^1$ argument at fixed $N$ as in §3 preserves strict
+decrease, positive heights, interleaving and the stated profile
+error bounds on the full domains.
+
+To see that the actual lines are graph roundings of these
+unrounded ones, retain a smaller open straight interval inside
+$I_1$ for the first line and inside $I_2$ for the second. On
+each line the two charts now extend from short end portions
+of the legs along the connector up to the retained interval.
+All differences just introduced occur inside those charts.
+Take the supports thin enough that they miss the intervening
+turns. Each extended chart is still a graph. On the old chart
+and straight extension the oriented tangent has strictly
+positive projection on the bisector of the two incident
+directions by the tangent control in §3. The new perturbations
+tend to zero in $C^1$ at fixed $N$, preserving this margin.
+Choose the leg portions short enough for the same estimate.
+The two charts on each line are separate, and their diameters
+are $O(1/N+|J|)=o(1)$, since $|J|=f(T)-f(T+2)$. Allowing the
+charts to extend along the connector is important here. The
+two retained straight intervals occupy different abscissas.
+
+Finally, the common map preserves disjointness but need not
+preserve squares. Both new rounded lines tend in $C^1$ to the
+original $M$ at fixed $N$. They remain individually square-free
+by the compactness and secant argument of §3. The same argument
+excludes a right triple of distinct points of $\widetilde M$
+in the disk of radius 50 completing on $\widetilde M'$ for all
+sufficiently small $\epsilon$. Otherwise take a sequence
+$\epsilon\downarrow0$. The right angle prevents collapse by
+the uniform local secant cones, and a noncollapsed limit
+gives a square on $M$. Constant triples are excluded by
+disjointness. This restores exactly the exclusion used in §4.
+Choosing $\epsilon_N$ sufficiently small for each $N$ gives
+both constructions of §§5–6 with the exact terminal angle.
