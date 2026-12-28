@@ -27,7 +27,8 @@ $$
 $$
 They also exist if $\mu_i=o(g(p_i)^2/p_i)$, without (1).
 In both tests a sufficiently small constant in place of zero
-suffices, as explained below. Use the actual enclosed areas on
+suffices, as explained below. **If only one bank has coils near
+the tip, neither additional test is needed** (§7). Use the actual enclosed areas on
 a loop, or any periods bounded away from zero on a patch.
 By [L334](turncalm.md) this gives a square on a loop locally
 rectifiable elsewhere with such a tip.
@@ -262,7 +263,8 @@ $$
  |p_i-u(q)|\le C\mu_i,\qquad C=K(1+1/\eta).                    \tag{6}
 $$
 The restriction $q/2\le p_i\le 2q$ in (3) avoids fixed remote
-slots for large $K$ and is sufficient in §§3–4. For a slot or strip meeting a cut interval, the center
+slots for large $K$ and is sufficient in §§3–4. For a slot or strip
+meeting a cut interval, the center
 is within $O(\mu_i+\tau\delta)$ of a site $\sim q$, and the slot
 is late. For any participating slot in §4 its center tends to
 zero by localization, and is within $O(D+m)$ of a cut. For the
@@ -326,6 +328,152 @@ scales then sum to order $t^3$, larger than $g(t)^2$ for a
 quadratic cusp. No square-free placement with this obstruction
 is claimed. The estimates do not use the full square exclusion
 of the decorated arms to rule out such crowding. Nor does a bad
-site in (6) force a square on its bar. In particular the argument
-leaves open dense coils large compared with the missing-corner
-excess at every scale.
+site in (6) force a square on its bar. In particular this argument
+leaves open dense coils on both banks large compared with the
+missing-corner excess at every scale.
+
+## 7. One decorated arm needs no extra size hypothesis
+
+There is a second way through the cusp when all sufficiently
+late slots are on **one** arm. We prove turn-calmness in this
+case with no bound (1) or comparison to $g^2/x$. Orient the
+coordinates so the decorated bank is upper. Here we use square
+exclusion on the decorated patch essentially.
+
+**A return map over the clean bank.** Extend $f$ from a short
+closed interval to the line with small Lipschitz constant
+$\epsilon<1/10$, using linear extensions at the endpoints.
+For $u\in\mathbb R$ and $h>0$ set $v=u+h$,
+$\Delta=f(v)-f(u)$. The square erected above the lower chord
+has upper vertices
+$$
+        P=(u-\Delta,f(u)+h),\qquad
+        Q=(v-\Delta,f(v)+h).
+$$
+The map $S:P\mapsto Q$ is a fixed-point-free orientation-preserving
+homeomorphism of the open plane $H=\{y>f(x)\}$. Indeed given
+$P=(x,y)$ solve
+$$
+           u=x+f(u+y-f(u))-f(u),\qquad h=y-f(u).
+$$
+For $Q=(x,y)$ instead solve
+$$
+           v=x+f(v)-f(v-y+f(v)),\qquad h=y-f(v).
+$$
+Both scalar maps are contractions with factor at most
+$2\epsilon+\epsilon^2$. Solutions vary continuously and in both
+cases $y-f(x)=h+O(\epsilon^2|h|)$ with implied constant one.
+This also works for signed $h$ on the full plane. Scaling $f$
+continuously to zero gives an isotopy of the plane maps to
+$(x,y)\mapsto(x+y,y)$, and the positive horizontal increment $h$
+rules out fixed points in $H$.
+
+A sufficiently short punctured decorated upper end $\Gamma$
+lies in $H$ by simplicity. It is disjoint from $S\Gamma$:
+both lower points of any alleged match lie on the original
+clean arm, since on this end $y=o(x)$ and $h=o(x)$ uniformly
+by $\mu_i=o(p_i)$ and the graph slopes. Thus such a match
+would give a square. In fact
+$$
+                         S^n\Gamma\cap\Gamma=\varnothing
+                         \qquad(n=1,2,\ldots).                 \tag{7}
+$$
+Use the free disk lemma for Brouwer homeomorphisms, the one-disk
+case of the periodic disk chain theorem of John Franks,
+*Generalizations of the Poincaré–Birkhoff theorem* (1988).
+An open topological disk in a plane disjoint from its first
+image under a fixed-point-free orientation-preserving plane
+homeomorphism misses every nonzero iterate. Here $H$ is a plane
+by subtracting the graph and taking a logarithm of the height.
+Any alleged two orbit points on $\Gamma$ lie on one compact
+regular subarc. It has an open disk neighborhood disjoint from
+its image by compact separation and a thin strip about the arc.
+This proves (7), without a uniform thickness at the tip.
+
+**The scales are small compared with the gap.** We show
+$\mu_i=o(g(p_i))$. At once $\mu_i\le 2g(p_i)$ eventually:
+an intact spiral point displaced almost vertically downward by
+$\mu_i$ must stay above the clean bank. Here and below we use
+the preserved whole return turn and small graph roundings of
+A307 §2. Suppose instead $\mu_i\ge a g(p_i)$ along a sequence,
+$a>0$. Put $p=p_i$, $G=g(p)$, and measure coordinates about
+$(p,f(p))$ in units of $G$. On every fixed bounded window the
+clean bank tends to height zero and the undecorated upper bank
+to height one in $C^1$, since $G=o(p)$. On compact subsets of
+positive height the maps $S$ in these coordinates converge in
+$C^1$ to $(X,Y)\mapsto(X+Y,Y)$. This follows by the two
+contraction equations, or implicit differentiation. For each
+**fixed** $n$ the iterates converge there to $(X+nY,Y)$.
+
+In these coordinates the coil contains a short arc on the left
+of its center, a graph $X=X_i(Y)$ for $1-c\le Y\le1+c$ with
+$0<c<\min(a/10,1/10)$ fixed, $|X_i|\le3$ and $|X_i'|\le2$.
+Use the return spiral about angle $3\pi$ with angular
+half-width $\pi/6$, wholly within the preserved turn. The frame
+rotation tends to zero and the radial derivative in module units
+has magnitude less than $.001$ there.
+
+Choose a fixed integer $n$ with $nc>200$. The $S^n$ image of
+the arc is a graph over the horizontal coordinate. Its horizontal
+derivative with respect to $Y$ is at least $n-3$. Its domain
+contains $[n-100,n+100]$, and on the left interval
+$[n-90,n-20]$ its height is strictly below one by at least
+$10/n$. On $[n+20,n+90]$ it is above one by at least $10/n$.
+Indeed the image coordinates are
+$(X_i(Y)+nY+o(1),Y+o(1))$ for this fixed $n$.
+
+The decorated upper arm must cross this graph. At model abscissas
+$n-50$ and $n+50$ choose actual unchanged points, moving to a slot
+endpoint if necessary. All slots meeting this window have scales
+at most $3$ in these units for late stages: their centers have
+$p_j\sim p$ by $\mu_j=o(p_j)$, and
+$\mu_j\le2g(p_j)\le2G+o(1)(G+\mu_j)$ by the slope bound.
+Thus moving to an endpoint costs at most $12$ in abscissa.
+Both endpoint heights tend to one. The entire upper subarc
+between them stays in $[n-100,n+100]$ in abscissa by the same
+bounds on slot lengths and active displacements. Its endpoints
+are on opposite sides of the image graph, contradicting (7).
+This proves the asserted scale bound.
+
+**A tilted bar.** Use the cuts of A311 §2 on the upper arm.
+Write an upper cut as $(a,b(a))$. Choose $L$ with
+$g(a)\ll L\ll a$ in the sense of successive ratios tending
+to zero and $\epsilon_a L=o(g(a))$, where $\epsilon_a$ bounds
+the model slopes on $[0,2a]$. For instance take the smaller
+of $\sqrt{ag(a)}$ and $g(a)/\sqrt{\epsilon_a}$, ignoring the
+second choice if the slope bound vanishes.
+Cut the clean lower bank at $a-L$ and join straight. The slope
+of this bar tends to zero but exceeds $\epsilon_a$. Thus it
+misses the retained lower bank except at its end. The retained
+upper arm projects strictly beyond $a$ locally by the slot
+bound in §3. This gives a simple cap with ordinary joins.
+
+We need only test squares using two or more active slots. In
+that case there are at least two old upper vertices. If there
+is also an old lower vertex, there is exactly one new point.
+Write $w$ for the common width. Since an upper point is at
+abscissa at least $a$ and the new point at most $a$, every
+old abscissa is within $w$ of $a$. An active center is within
+$w+R\mu_i$ of $a$, hence $\mu_i=o(g(a)+w)$ by the scale bound
+and the vanishing slopes. Measured from $f(a)$ all upper
+heights are $g(a)+o(g(a)+w)$ and the lower height is
+$o(g(a)+w)$. The bar point is within $w$ horizontally of its
+upper end, so its height too is $g(a)+o(g(a)+w)$. Consequently
+$w\sim g(a)$, and after division by $w$ three square vertices
+would be collinear. This is impossible.
+
+If all old vertices are upper, the bar and the upper model
+together form a graph of slope $o(1)$ on the involved interval.
+As in A311 §4 project each active point to its center to obtain
+$w\le(2R+o(1))m$. A largest active slot with the $3.1\mu_i$
+clearance cannot reach a bar square, and if it is the exceptional
+first slot no second active one can reach it. This proves that
+every new square has at most one active slot. The last estimate
+in §4 applies on the whole cap since the two model tangent lifts
+have bounded oscillation and the two joins use short turns.
+This finishes the one-bank case.
+
+The same shear argument does not apply with coils on both
+banks. A match of two upper points under $S$ may then require
+a **deleted** lower model point. Disjointness from the first
+image, needed for (7), would no longer follow.
