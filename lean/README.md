@@ -50,6 +50,18 @@ lake env lean -DautoImplicit=false tests/CriticalEllipse.lean
 LEAN_NUM_THREADS=1 lake env leanchecker -v L292
 ```
 
+## Second check
+
+[check-nanoda.sh](check-nanoda.sh) selects both programs from the pinned toolchain. It runs `leanexport` on `L292.smooth_prescribed_side` and all declarations that theorem depends on, then passes the export to `nanoda_bin`. It checks the smooth theorem, including the borrowed results it uses. [nanoda.json](nanoda.json) requires the named theorem to be present and rejects every axiom except `propext`, `Classical.choice` and `Quot.sound`. A nonzero exit status from either program fails the check. The underlying commands, run inside `lean/`, are
+
+```bash
+set -euo pipefail
+bin="$(lean --print-prefix)/bin"
+export LEAN_ABORT_ON_PANIC=1
+lake env "$bin/leanexport" L292.Smooth -- L292.smooth_prescribed_side | \
+  "$bin/nanoda_bin" nanoda.json
+```
+
 ## How the proof covers critical lengths
 
 At a critical chord both endpoint velocities are perpendicular to the chord. The flow used in the regular-length proof can stop there. [The full proof](L292/Smooth.lean) works on the entire level $X_s$ of ordered chords of length $s$. Section 3 of the paper follows this proof.
