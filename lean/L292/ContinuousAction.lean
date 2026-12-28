@@ -1,4 +1,5 @@
 import L292.LipAction
+import L292.PeriodicAverage
 
 /-!
 # Passing the chord action through a uniform Lipschitz approximation
@@ -86,17 +87,11 @@ private theorem pairing_bound {f g u : ℝ → ℂ} {M : ℝ≥0}
   rw [norm_mul, Complex.norm_conj]
   exact mul_le_mul (he t) hder (norm_nonneg _) hδ
 
-/-- Uniform Lipschitz approximation of the periodic traversal suffices
-for the smooth chord-action identity. The approximate chords need not
-have fixed length and the approximating curves need not be simple. -/
-theorem chord_action_of_approx {γ : ℝ → ℂ} {K : ℝ≥0} (hγ : LipschitzWith K γ)
-    (hp : Function.Periodic γ 1)
-    (happrox : ∀ ε : ℝ, 0 < ε → ∃ g : ℝ → ℂ, ContDiff ℝ 1 g ∧ Function.Periodic g 1 ∧
-      LipschitzWith K g ∧ ∀ x, ‖g x - γ x‖ ≤ ε)
-    {a b : ℝ → ℝ} (ha : LocallyLipschitz a) (hb : LocallyLipschitz b) {n : ℤ}
-    (ha1 : a 1 = a 0 + n) (hb1 : b 1 = b 0 + n) :
-    (∫ t in (0 : ℝ)..1, det ((γ (a t) + γ (b t)) / 2)
-      (deriv (fun t => γ (b t) - γ (a t)) t)) = 0 := by
+/-- The chord-action identity for a periodic Lipschitz traversal.
+The C¹ approximants need not be simple or have fixed chord length. -/
+theorem chord_action_lipschitz {γ : ℝ → ℂ} {K : ℝ≥0} (hγ : LipschitzWith K γ)
+    (hp : Function.Periodic γ 1) : ZeroChordAction γ := by
+  intro a b ha hb n ha1 hb1
   let m (f : ℝ → ℂ) (t : ℝ) := (f (a t) + f (b t)) / 2
   let u (f : ℝ → ℂ) (t : ℝ) := f (b t) - f (a t)
   have hp' : Function.Periodic γ (n : ℝ) := by simpa using hp.int_mul n
@@ -121,7 +116,7 @@ theorem chord_action_of_approx {γ : ℝ → ℂ} {K : ℝ≥0} (hγ : Lipschitz
   intro r hr
   let ε := r / (2 * (C : ℝ) + M + 1)
   have hε : 0 < ε := by unfold ε; positivity
-  obtain ⟨g, hgd, hgp, hg, he⟩ := happrox ε hε
+  obtain ⟨g, hgd, hgp, hg, he⟩ := periodic_approx hγ hp ε hε
   have hgp' : Function.Periodic g (n : ℝ) := by simpa using hgp.int_mul n
   have hug : LocallyLipschitz (u g) :=
     (hg.locallyLipschitz.comp hb).sub (hg.locallyLipschitz.comp ha)

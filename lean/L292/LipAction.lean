@@ -87,4 +87,12 @@ theorem chord_action_lip {γ : ℝ → ℂ} (hγ : ContDiff ℝ 1 γ) (hp : Func
       simp only [L, ha1, hb1, hp' _, primitive_shift hγ hp']
       ring
 
+/-- The part of the chord-action argument used by the torus proof.
+The endpoint parameters need only return with the same integer increment. -/
+def ZeroChordAction (γ : ℝ → ℂ) : Prop :=
+  ∀ {a b : ℝ → ℝ}, LocallyLipschitz a → LocallyLipschitz b →
+    ∀ {n : ℤ}, a 1 = a 0 + n → b 1 = b 0 + n →
+      (∫ t in (0 : ℝ)..1, det ((γ (a t) + γ (b t)) / 2)
+        (deriv (fun t => γ (b t) - γ (a t)) t)) = 0
+
 end L292
