@@ -6,7 +6,7 @@ Depends on: L157, L158, L170
 
 ## Statement
 
-Assume square exclusion and odd diagonal count. After a possible reflection, some hull gap admits a compact connected family of positive geometric squares $P,S,Q,R$ with $R$ in the gap, $S,Q$ on the curve and $P$ outside the closed disk filled across the gap. A continuous real argument of $P-R$ measured from the gap chord covers strictly more than the interval $[0,3\pi/2]$. The three boundary clocks retain their cyclic order and the angle tests at $P$ both pass.
+Assume square exclusion and odd diagonal count. After a possible reflection, some hull gap admits a compact connected family of positive geometric squares $P,S,Q,R$ with $R$ in the gap, $S,Q$ on the curve and $P$ outside the closed disk filled across the gap. A continuous real argument of $P-R$ measured from the gap chord covers strictly more than the interval $[0,3\pi/2]$. The boundary parameters of $S,Q,R$ retain their cyclic order and the angle tests at $P$ both pass.
 
 ## Argument
 

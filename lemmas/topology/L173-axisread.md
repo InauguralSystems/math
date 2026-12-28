@@ -6,7 +6,7 @@ Depends on: L158, L170, L171, L172
 
 ## Statement
 
-Under square exclusion and odd diagonal count, fix the gap of L172 after possible reflection. Any point below the supporting line or on it strictly before the final endpoint can be prescribed as the common center of two circles carrying equal parallel chords of an inscribed nonsquare rectangle. One connected family realizes any compact connected set of such observers and every common fraction of the short sides on a ray from the observer.
+Under square exclusion and odd diagonal count, fix the gap of L172 after possible reflection. Any base point $Z$ below the supporting line or on it strictly before the final endpoint can be prescribed as the common center of two circles carrying equal parallel chords of an inscribed nonsquare rectangle. For any compact connected set of such base points, one connected family realizes every pair $(Z,b)$ with $Z$ in that set and $0\le b\le1$. The points at fraction $b$ along the two short sides, oriented in the same direction, lie on a common ray from $Z$.
 
 ## Argument
 

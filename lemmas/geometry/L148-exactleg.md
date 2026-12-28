@@ -10,7 +10,7 @@ Suppose a Jordan curve has no inscribed square in any order. For every sufficien
 $$
                    s-d_s\le b<M\le\sqrt2 s
 $$
-there are three points $X,Y,Z$ in order on a short arc with $|XZ|=b$ and $\max(|XY|,|YZ|)=M$. The clock widths tend uniformly to zero with $s$.
+there are three points $X,Y,Z$ in order on a short arc with $|XZ|=b$ and $\max(|XY|,|YZ|)=M$. In a fixed positive period-one parametrization, the intervals from the parameter of $X$ through that of $Y$ to that of $Z$ have lengths tending to zero uniformly over the allowed pairs $(b,M)$ as $s\to0$.
 
 ## Argument
 

@@ -6,7 +6,7 @@ Depends on: L180, L183, L185
 
 ## Statement
 
-Under exclusion of all-good inscribed squares, each contact arc of nonzero value contains a compact connected family from an acute to an obtuse rhombus through the L180 trapezoids. All four clocks lie on that arc, with the first or the last fixed at the corresponding endpoint. If the endpoint chord itself never occurs as base in this family, one endpoint works throughout.
+Under exclusion of all-good inscribed squares, each contact arc of nonzero value contains a compact connected family from an acute to an obtuse rhombus through the L180 trapezoids. Write the arc as $\gamma([a,b])$. The four vertex parameters lie in $[a,b]$ in the order $V,S,Q,R$, with $V=\gamma(a)$ or $R=\gamma(b)$ for each member. If the endpoint chord itself never occurs as base in this family, one endpoint works throughout.
 
 ## Argument
 

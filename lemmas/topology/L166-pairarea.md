@@ -6,7 +6,7 @@ Depends on: L162
 
 ## Statement
 
-For continuous simple arcs or Jordan traversals $S(s),Q(q)$, the square completions $P=S+i(Q-S)$ and $R=Q+i(Q-S)$ sweep equal plane area counted with multiplicity over every open set of clock pairs. If both traces have zero area the equality holds separately for stable positive and negative hits. For completions from a diagonal the two signs exchange.
+For continuous simple arcs or Jordan traversals $S(s),Q(q)$, the square completions $P=S+i(Q-S)$ and $R=Q+i(Q-S)$ sweep equal plane area counted with multiplicity over every open set of parameter pairs $(s,q)$. If both traces have zero area the equality holds separately for stable positive and negative hits. For completions from a diagonal the two signs exchange.
 
 ## Argument
 
