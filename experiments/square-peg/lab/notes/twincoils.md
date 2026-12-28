@@ -147,3 +147,138 @@ a multiple of $\pi/4$ by inscribed angles. Then each $x_j$ is an
 integer power of $\exp(\pi/(2\omega))$, and equality of the opposite
 sums gives a nonzero Laurent polynomial by distinctness. This again
 excludes only countably many rates. Fix a remaining rate satisfying (2).
+
+## 4. Smooth finite coils
+
+Use the module of [L72 §§1–5](interleaved.md) with $N\ge4$ turns.
+Its trace with the two exterior real rays is a simple piecewise
+smooth line without squares. Its returning spiral runs in decreasing
+$t$ and has the formula
+$$
+ V(t)=(1+\exp(-100e^{t+2}))e^{it},\qquad 0\le t\le 2\pi N.
+$$
+We need the turns with $2\pi\le t\le2\pi(N-1)$ intact.
+We can smooth all four joins, retaining these turns, the original
+line outside radius $1.5$ and square exclusion. The smoothing size
+may depend on $N$.
+
+Here is a justification. Each corner has nonopposite one-sided
+tangents and is a Lipschitz graph in a suitable frame. In that frame
+write the graph near the corner as a broken line plus a function
+whose derivative tends to zero at the corner. Convolve the graph
+with a smooth nonnegative even kernel of radius $\delta^2$ on
+$|x|\le\delta/2$, using a smooth cutoff back to the original graph
+on $\delta/2<|x|<\delta$ with derivative $O(1/\delta)$. Use
+disjoint charts and let $\delta\downarrow0$. Simplicity holds by
+the graph representation and compact separation. On any shrinking
+interval about the corner the new graph differs from the convolved
+broken line by a function of Lipschitz constant $o(1)$. Indeed the
+derivative error from the remainder tends to zero, the broken line
+is unchanged outside the kernel width, and the cutoff cost is
+$O(\delta)$ by Lipschitz continuity.
+
+If squares persisted along a sequence, at least two corners of each
+would be in the bounded modified module since the rays are collinear.
+The squares are bounded and must collapse by original square exclusion.
+At a smooth point the local tangent cone excludes perpendicular sides.
+At a corner scale the squares to unit side. Uniform Lipschitz bounds
+keep the four abscissas separated, and the graph estimate puts the
+limiting four points in convex or concave graph order, since the
+convolved broken line is convex or concave. This is impossible.
+The extreme abscissas of the square occur at opposite vertices, with
+the other two strictly on opposite sides of their diagonal.
+
+Use this rounded line between $-1.5$ and $1.5$ in the tangent
+coordinate. It lies within radius two there. Only finitely many
+corners need smoothing for each module.
+
+## 5. Keeping both other vertices between coils
+
+For a small $\kappa>0$ take logarithmic spacing $h=M\kappa$.
+Choose $\kappa$ arbitrarily small subject to
+$$
+ \operatorname{dist}(L_X(1),h\mathbb Z)>.2h,\qquad
+ \operatorname{dist}(L_Z(1),h\mathbb Z)>.2h.                    \tag{3}
+$$
+Indeed, as $1/h$ ranges over $[0,T]$, each excluded condition
+occupies $.4T+O(1)$ by periodicity, since both logarithms are
+nonzero. Their union leaves arbitrarily large admissible values.
+
+Use $P$ on $0<s\le2$ and make insertions at
+$$
+  s_j=e^{-jh},\quad C_j=P(s_j),\quad \mu_j=\kappa s_j,\quad
+  v_j=P'(s_j)/|P'(s_j)|,\quad
+  N_j=\lceil j/\mu_j^2\rceil+4,\qquad j\ge1.
+$$
+Use the exact negatives of all positions on the other arm. As in
+[L222 §4](doublefold.md), straighten the window
+$|s/s_j-1|<20\kappa$ to the tangent line on its middle half. Add
+$C_j+P'(s_j)(s-s_j)-P(s)$ times a fixed smooth cutoff equal to one
+for $|s/s_j-1|\le10\kappa$, rescaled to the window. The changes
+in position and derivative are $O(\kappa^2s_j)$ and $O(\kappa)$,
+since $|P''(s)|=O(1/s)$. The flattened path has radial derivative
+$1+O(\kappa)$. Substitute the rounded module of §4 in coordinates
+$C_j+\mu_j v_j z$ between $z=-1.5,1.5$. Parametrize the replacement
+on the deleted parameter interval. A smooth regular parametrization
+matching the straight ends may be used by a smooth change of speed
+on the interior of the interval.
+
+The windows are disjoint since $M>1000$. The ball of radius
+$9\kappa s_j$ about $C_j$ sees only that module and its straight
+exits. Indeed the two ends of the straight core differ radially
+from $s_j$ by more than $9\kappa s_j$. Other modules stay out by
+spacing, and the opposite arm stays out by the fixed phase difference.
+Every point of parameter $s$ differs from its original position by
+$O(\kappa s)$, giving $O(\kappa)$ error in $F$. These facts give
+a simple arc smooth off zero and continuous there, including
+both arms and the tip. All bounds on positions and protection are
+uniform in the number of turns and in the choice of any subset
+of insertions.
+
+For later use take a pivot on a preserved turn, normalized by $P(s_j)$.
+With $v=(1+i\omega)/|1+i\omega|$ it becomes
+$$
+             y(t)=1+\kappa v V(t).
+$$
+As $|V|<1.01$, (2) and Taylor's theorem give
+$$
+ |L_X(y)-L_X(1)|,\ |L_Z(y)-L_Z(1)|<.12h,\qquad
+ |H(y)-H(1)|<.002h.                                           \tag{4}
+$$
+The other old vertices $P(s_j)X(y),P(s_j)Z(y)$ are on the opposite
+unmodified spiral. Their log radii stay at distance $>.08h$ from
+$h\mathbb Z$ by (3). The entire straightening windows have log
+half-width less than $21\kappa<.08h$. Thus the two vertices are
+on unchanged portions for the whole family of turns. Each moves
+within a single gap. This is why inserting coils on **both** arms
+works here.
+
+## 6. No squares on the modified tip
+
+We spell out the uniformity of [L222 §5](doublefold.md). Suppose
+there were positive squares along $\kappa\downarrow0$, allowing
+arbitrary subsets of insertions. For greatest vertex radius $r$,
+divide by $P(r)$. The normalized parameters $s/r$ are bounded, and
+$P(s)/P(r)=P(s/r)$. Thus a subsequential limit lies on the full
+original arms with zero. By §3 it collapses at a point of modulus
+one. All vertices eventually belong to the same arm, with normalized
+parameters tending to one.
+
+If no vertex is in a module, secants on the normalized flattened
+path over this shrinking parameter range lie in a double cone of
+half-angle less than $\pi/4$ by the derivative estimate. Otherwise
+use a module containing a vertex, negate if necessary and divide
+instead by $P(s_j)$ at its center. Here $s_j/r\to1$. Move each
+module vertex temporarily to its own center, a displacement at
+most $(2+o(1))\kappa$ in this normalization. The resulting four
+points lie on the flattened path, which in the tangent frame at
+parameter one has slope $o(1)$ over their parameter span.
+
+A square has equal widths $w$ in the two coordinate directions.
+After the moves the horizontal width is at most $w+(4+o(1))\kappa$
+and the vertical width at least $w-(4+o(1))\kappa$. The slope
+bound gives $w\le(4+o(1))\kappa$. Thus every vertex was within
+$2\kappa+\sqrt2 w<9\kappa$ of the chosen center. The protected
+ball and §4 exclude such a square. This proves square exclusion
+for every sufficiently small admissible $\kappa$, uniformly even
+if we omit any collection of modules.
