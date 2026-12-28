@@ -17,14 +17,37 @@ def corrected_turn(vectors):
 
 
 class TurnCalmTest(unittest.TestCase):
-    def test_single_depth(self):
-        # L247's necessary bound in full turns. Area period π, cap scale 1/j.
-        # Allow bounded lift/area errors, also for the reverse labeling.
+    def test_return_and_single_pivot(self):
+        # A299 gives actual angles in units of π. Use the angular depth
+        # unchanged on U and let the geometric signs perform subtraction.
         for j in (20, 100, 1000):
             for n in (j*j, j**3):
-                min_turn = n - 10
-                max_area_fraction = F(n + 10, j*j)
-                self.assertGreater(min_turn, max_area_fraction + F(7, 4))
+                p, q = 2*n+F(1, 4), 6*n+F(3, 4)
+                r, s = 10*n+F(5, 4), 8*n+F(7, 4)
+                return_depth = (q-p+s-r)/2
+                self.assertEqual(return_depth, n+F(1, 2))
+                # C43 and a C44/C45 pivot n laps deep. Check A305 (2)
+                # in full turns on the leading terms at scale 1/j, period π.
+                # The error allowances here are examples, not uniform bounds
+                # for arbitrary models. Either labeling has the same modulus.
+                for depth in (return_depth, n):
+                    min_turn = depth - 10
+                    max_area_fraction = (depth + 10)*F(1, j*j)
+                    self.assertGreater(min_turn, max_area_fraction + F(7, 4))
+
+    def test_both_fold_branches(self):
+        # A307 (4) permits all three old points to move. The first
+        # inequality of (5) leaves .25 h of clearance on both grids.
+        lo, hi = F(".54368"), F(".54370")
+        polynomial = lambda u: u**3 + u**2 + u - 1
+        self.assertLess(polynomial(lo), 0)
+        self.assertGreater(polynomial(hi), 0)
+        for denominator in (2*(1-hi), 2*lo):
+            error = F("2.02")*(2*hi-1)/denominator
+            for spacing in (1, F("1.45")):
+                self.assertLess(error/spacing, F(".20"))
+        self.assertLess(F("1.45")/2, F(".9"))
+        self.assertGreater(1-F(".9")**2, F(".43")**2)
 
     def test_lock(self):
         # Height of the flattened lane determines every intersection in A308.
