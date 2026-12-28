@@ -1,6 +1,6 @@
 # L292 · Inscribed rectangles with a prescribed side
 
-**Proof draft · Inaugural Systems**
+**Proof draft · Inaugural Systems** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper.
 

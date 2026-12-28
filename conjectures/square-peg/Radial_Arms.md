@@ -1,8 +1,12 @@
 # Inscribed squares and repeated visits to circles
 
-**Proof draft · Inaugural Systems**
+**Proof draft · Inaugural Systems** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper.
 
 [Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
+
+**No mathematician has reviewed this draft.**
 
 An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of a power of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
 
