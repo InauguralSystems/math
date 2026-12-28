@@ -36,10 +36,10 @@ private theorem samples (hp : Periodic γ 1) (hf : Continuous f)
     (Eventually.of_forall fun i => hr (φ i))
   refine ⟨p, hpf, ?_⟩
   intro U hU
-  obtain ⟨n,hn⟩ := eventually_atTop.1 (ht.eventually hU)
-  exact ⟨φ n, φ (n+1), hφ (Nat.lt_succ_self n),
+  obtain ⟨n, hn⟩ := eventually_atTop.1 (ht.eventually hU)
+  exact ⟨φ n, φ (n + 1), hφ (Nat.lt_succ_self n),
     ⟨_, hn n le_rfl, (hr _).trans hpf.symm, he _⟩,
-    ⟨_, hn (n+1) (Nat.le_succ n), (hr _).trans hpf.symm, he _⟩⟩
+    ⟨_, hn (n + 1) (Nat.le_succ n), (hr _).trans hpf.symm, he _⟩⟩
 
 /-- Every orbit on a regular periodic level returns to its ordered chord. -/
 theorem positive_return (hp : Periodic γ 1) (hi : InjOn γ (Ico 0 1))
@@ -49,16 +49,16 @@ theorem positive_return (hp : Periodic γ 1) (hi : InjOn γ (Ico 0 1))
     (hz : ∀ t, HasDerivAt z (tangent f (z t)) t)
     (hreg : ∀ p, f p = f (z 0) → fderiv ℝ f p ≠ 0) :
     ∃ t : ℝ, 0 < t ∧ ends γ (z t) = ends γ (z 0) := by
-  obtain ⟨hX,hXp,_,hne,hconst⟩ := tangent_spec hf hper hsym
-  obtain ⟨p,hpf,hs⟩ := samples hp hf.continuous hper (hconst z hz)
-  obtain ⟨w,hw0,hw,hw'⟩ := exists_flow _ hX hXp p
+  obtain ⟨hX, hXp, _, hne, hconst⟩ := tangent_spec hf hper hsym
+  obtain ⟨p, hpf, hs⟩ := samples hp hf.continuous hper (hconst z hz)
+  obtain ⟨w, hw0, hw, hw'⟩ := exists_flow _ hX hXp p
   have hd := hreg (w 0) (hw0 ▸ hpf)
   have hdw : deriv w 0 ≠ 0 := (hw' 0).deriv ▸ hne _ hd
   have hlocal := local_arc (hf.of_le (by norm_num)) hw hd hdw (hconst w hw')
   rw [hw0] at hlocal
-  obtain ⟨i,j,hij,⟨q,hq,hqf,hqe⟩,⟨r,hr,hrf,hre⟩⟩ := hs _ hlocal
-  obtain ⟨a,ha,ea⟩ := hq hqf
-  obtain ⟨b,hb,eb⟩ := hr hrf
+  obtain ⟨i, j, hij, ⟨q, hq, hqf, hqe⟩, ⟨r, hr, hrf, hre⟩⟩ := hs _ hlocal
+  obtain ⟨a, ha, ea⟩ := hq hqf
+  obtain ⟨b, hb, eb⟩ := hr hrf
   subst q r
   have hab := align hp hi hX hXp hz hw' hre.symm (a - b - i)
   have hai := align hp hi hX hXp hw' hz hqe (-(i : ℝ))

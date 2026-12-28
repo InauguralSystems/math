@@ -1,6 +1,8 @@
 name = "l292"
 version = "0.1.0"
 defaultTargets = ["L292"]
+# MovingSofa and Isoperimetric use pre-module Lean imports alongside mathlib.
+allowNonModules = true
 
 [leanOptions]
 autoImplicit = false

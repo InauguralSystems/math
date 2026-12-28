@@ -9,6 +9,20 @@ import L292.Pair
 
 namespace L292
 
+/-- The vector formulation forces the four displayed vertices to be distinct. -/
+theorem vertices_distinct {s : ℝ} {A u v : ℂ} (hs : 0 < s) (hu : ‖u‖ = s)
+    (hv : v ≠ 0) (hp : inner ℝ u v = 0) :
+    [A, A + u, A + u + v, A + v].Nodup := by
+  have hne : u ≠ 0 := norm_pos_iff.mp (hu.symm ▸ hs)
+  have hdiff : u ≠ v := by
+    rintro rfl
+    exact hne (inner_self_eq_zero.mp hp)
+  have hsum : u + v ≠ 0 := by
+    intro h
+    rw [eq_neg_of_add_eq_zero_left h, inner_neg_left, neg_eq_zero] at hp
+    exact hv (inner_self_eq_zero.mp hp)
+  simp [List.nodup_cons, add_assoc, hne, hv, hdiff, hsum]
+
 /-- L292 for smooth curves at regular lengths. The proof only needs the
 nonvanishing differential of the length map on this level. The traversal's
 nonvanishing velocity is included to match the smooth statement. -/
