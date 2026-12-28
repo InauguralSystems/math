@@ -8,7 +8,7 @@ Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the pape
 
 **No mathematician has reviewed this draft.**
 
-[Lean 4 checks the smooth case at regular lengths](../../lean/README.md) via the endpoint swap in §3.
+[Lean 4 checks all of part 1](../../lean/README.md), including critical lengths. Part 2 is still on paper.
 
 **Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their results fix the aspect ratio. We show that **every side length strictly between zero and the diameter occurs**, with the other side unspecified.
 
