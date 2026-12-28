@@ -85,8 +85,8 @@ class StrandCapsTest(unittest.TestCase):
         margin = Q(".9")**2*(1+c*c) - Q("1.1")**2*(b*b+d*d)
         self.assertGreater(margin.lo, Q(".06"))
 
-        # The unequal-radius exit test in A325 §7 needs the two patterns
-        # to separate in direction for every possible choice of runner.
+        # Retain the earlier unequal-radius exit control as a regression
+        # for the two directions at every possible runner.
         self.assertLess(C[0].hi, Q("-.27"))
         vertices = [(I(1), I(0)), B, C, D]
         for j, (x, y) in enumerate(vertices):

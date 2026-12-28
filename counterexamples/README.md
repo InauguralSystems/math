@@ -59,6 +59,8 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C51 · Proof draft | A hit on each radial cap forces one connected set of fourth positions to follow the entire turn. | [L349](../lemmas/topology/L349-capbarrier.md) gives disconnected local completions with overlapping angular projections. Bent caps test more. |
 | C52 · Proof draft | In four separate matched slots, two deep partners hitting both cap gaps force an old square by following the third coil through its exits. | [L350](../lemmas/geometry/L350-matchedcaps.md) gives equal-count slots where the lifted path runs out of turns. Extending the straight exits can spoil square exclusion. |
 | C53 · Proof draft | Sufficiently many sampled angles blocked by passing squares rule out a gap in a mirror chart. | [L352](../lemmas/geometry/L352-mirrorcaps.md) puts tiny coils against any finite list on a short interval. A different cap still works. |
+| C54 · Proof draft | A gap above two radians at neighboring corners of four separate matched slots always forces an old square if the amplitude difference is nonzero. | [L355](../lemmas/geometry/L355-exitclash.md) gives a near-singular group with gap above 2.53 satisfying the height bound. The angular branch ends before the required exit. [L357](../lemmas/geometry/L357-connectedexits.md) excludes its connected continuation. |
+| C55 · Proof draft | The two-radian gap test alone covers every balanced size pattern at the first opposite-spiral rate. | [L356](../lemmas/geometry/L356-spiralclocks.md) gives squared radii proportional to $(29,5,5,29)$ with all gaps below two. The connected argument still applies. |
 
 ## Inconclusive or conditional results
 
