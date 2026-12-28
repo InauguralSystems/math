@@ -228,6 +228,18 @@ parameter patterns by A316. The absolute difference in the
 $2p$ identity has a positive minimum over them. A sufficiently
 small relative error cannot close that gap.
 
+For instance $p=2$ allows the entire range
+$.9a s_i^2\le\mu_i\le1.1a s_i^2$ on both arms. Use
+$A,B,C,D$ of A316, with $|A|=1$. Its enclosures give
+$.658<|B|<.659$, $.300<|C|<.301$ and $.810<|D|<.811$.
+The normalized difference in (1), using the diagonal of
+$A,C$ first, has lower limit at least
+$$
+       .9^2(1+.300^4)-1.1^2(.659^4+.811^4)>.06 .
+$$
+The [finite checks](../test_strandcaps.py) also bound this
+margin directly using the A316 interval computation.
+
 The comparability in §1 excludes arbitrarily different scales
 on one band. The balance test can also fail for comparable
 radii, for example if all four are asymptotically equal.

@@ -13,7 +13,7 @@ This also works for offsets from any reference square, since
 the two square equations are linear.
 
 Then the following description works except at finitely many
-positions of $W$. Parametrize its circle as $W=c_W+r_W z$,
+positions of $W$. There can be two families. Parametrize its circle as $W=c_W+r_W z$,
 $|z|=1$. At every **moving** circle site the point has the form
 $$
                      p_j=c_j+q_j z,\qquad |q_j|=r_j.            \tag{1}
@@ -58,24 +58,29 @@ circle. Thus except for the case treated next, the determinant
 has only finitely many zeros. Cramer's rule gives a rational
 $u(z)$ at every other solution.
 
-**Identically collinear centers.** With three circles, suppose
-the two differences of centers from the first are $a+bz,A+Bz$
-and are collinear for every $z$. The three coefficients
-$-r_W/v_j$ are noncollinear, hence $\Im(\bar b B)\ne0$.
-The coefficient of $z$ in the vanishing imaginary part gives
-$\bar a B=b\bar A$, so $a=\lambda\bar b$, $A=\lambda\bar B$.
-The constant coefficient then gives $|\lambda|=1$. Each pair
-of centers thus coincides for one unit $z$, different for
-the three pairs by noncollinearity of the coefficients.
+**Identically collinear centers.** This case is essential.
+The first attempt assumed the three coefficients $-r_W/v_j$
+were noncollinear. In fact, after division by $r_W$, they are
+$-1,(-1+i)/2,i$. The middle one is exactly the midpoint.
+In particular $A_Y-(A_X+A_Z)/2$ is constant. If the three
+centers are collinear at all angles, this constant is parallel
+to $A_X-A_Z$ whenever the latter is nonzero. Since that
+difference ranges over a genuine circle, the constant is zero.
 
-The two subtracted equations have to be consistent for
-infinitely many $z$. All minors of their two-row augmented
-matrix then vanish identically. At a coincidence of two
-centers the third is different, so consistency forces equality
-of the first two corresponding radii $\rho_j$. Applying this
-to every pair makes all three equal. But at three distinct
-collinear centers no point has equal distances to all three.
-This rules out the exceptional determinant case.
+The parallelogram identity in (2) now gives
+$$
+    \rho_X^2+\rho_Z^2-2\rho_Y^2=\tfrac12|A_X-A_Z|^2 .
+$$
+For this to hold at infinitely many angles, the circle
+described by $A_X-A_Z$ must be centered at zero. Thus all
+$A_j$ have the same constant term $a$. Substituting
+$u=a+bz$ reduces (2) to three fixed circles for $b$ with
+distinct centers $-r_W/v_j$. There are at most two choices.
+Each gives (1) since $c_j=c_W+v_j a$. Both choices really
+occur for equal unit radii and all centers zero. Take $a=0$,
+$W=z$ and either $b=0$ or $b=i-1$, giving respectively
+translation and rotation. One can add a fixed large square to
+make the actual squares positive throughout on both branches.
 
 ## 3. The rational solution rotates
 
