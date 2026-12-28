@@ -1,14 +1,14 @@
 # L292 · Inscribed rectangles with a prescribed side
 
-**Proof draft · Inaugural Systems** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+**Formalized · Inaugural Systems** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper.
 
 [Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
 
-**No mathematician has reviewed this draft.**
+**No mathematician has reviewed this paper.**
 
-[Lean 4 checks all of part 1](../../lean/README.md), including critical lengths. Part 2 is still on paper.
+[**Lean 4 checks the whole theorem.**](../../lean/README.md) The general square peg problem remains open.
 
 **Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their results fix the aspect ratio. We show that **every side length strictly between zero and the diameter occurs**, with the other side unspecified.
 
@@ -33,7 +33,7 @@ $$
 $$
 The line $x\cdot e=h$ is the perpendicular bisector. Two distinct length-$s$ chords with the same record have the same direction and their midpoints lie on this line. They are exactly the pair we seek.
 
-We use Holditch’s chord integral in §§1–3 and integrate over endpoint pairs in §§4–7.
+Sections 1–3 use Holditch’s chord integral. Sections 4–7 handle finite length using grid squares and continuous logarithms.
 
 ## 1. Holditch's theorem and the chord integral
 
@@ -189,132 +189,233 @@ This is odd, whereas the difference between any two numbers in $\{-1,1\}$ is eve
 
 Thus $x$ and $Sx$ are disjoint. Under injectivity their record curves are disjoint as well. Both enclose zero and each has area $2\pi H$ by §2. One must lie strictly inside the other, contradicting equal areas. This proves the criterion and part 1.
 
-## 4. Finite length and signed area on a domain
+## 4. The local domain lemma and signed area on a grid
 
-Now let $\gamma$ be a period-one arclength parametrization rescaled to constant speed. It is Lipschitz. Passing to a limit of rectangles on smooth approximations at fixed $s$ could leave only one chord, since the other side could tend to zero. Instead we work on the original $X_s$. We still have §2 for rectifiable loops, but we have no length bound for the whole level.
+For part 2, [parametrize the curve by arclength](../../lean/L292/ArcLength.lean), rescaled to period one. This gives a Lipschitz traversal of the same trace, injective on $[0,1)$, with constant positive speed almost everywhere. Approximating it by smooth curves poses a difficulty at fixed $s$. The other side of a rectangle may tend to zero, leaving only a chord. We work directly on $X_s$.
 
-On the sphere call a complementary domain of a compact $K\subset C$ **polar** if it contains either pole of the sphere. All other domains have compact closure in $C$.
+Write $T=\mathbb T^2$ for the parameter torus, with $\mathbb T=\mathbb R/\mathbb Z$, and $\Delta$ for its diagonal. Then $C=T\setminus\Delta$. For a compact $K\subset C$, call a component of $T\setminus K$ **nonpolar** if it misses $\Delta$. Both ends of the cylinder meet the same component on the torus. The nonpolar components are unchanged from the sphere of §2.
 
-**Domain lemma.** If $F$ is injective on $X_s$, no compact $K\subset X_s$ has exactly one nonpolar complementary domain.
+### Local domain lemma
 
-Suppose such a $K$ exists and write $U$ for that domain. In this section we show that the signed area of $F$ on $U$ is zero. In §5 we show that it is nonzero.
+**Let $\gamma$ be a simple Lipschitz traversal of period one, $0<s<D$, and $K\subseteq X_s$ compact. If $T\setminus K$ has exactly one nonpolar component, two distinct chords in $K$ have the same record.**
 
-### Integrating without a boundary traversal
+The [formal lemma](../../lean/L292/LocalDomain.lean) uses only the record on $K$. A repeated record elsewhere on $X_s$ would give a rectangle but would not prove this lemma.
 
-Use the notation of §1, now allowing $\rho$ to vary on a neighborhood of $\overline U$. The functions $m,u,\rho,h,z$ and local lifts of $\theta$ are Lipschitz there. Since $u=\rho e$, the first line of (2) gives
+Suppose the record is injective on $K$. Let $U$ be the unique nonpolar component. It is open, $\partial U\subseteq K$, and $\overline U$ misses $\Delta$. We compute a signed area without assuming a rectifiable boundary for $U$.
+
+Put $u=R-V$ and $m=(V+R)/2$ as before. Choose $H>\max_T|m\cdot u|$. Use the planar record
 $$
- \begin{aligned}
- \lambda&=\rho h\,d\theta-z\,d\rho\\
- &=\tfrac12\big(\det(R,dR)-\det(V,dV)+d\det(V,R)\big).
- \end{aligned}
+                  G=\sqrt{H+m\cdot u}\,u .
 $$
-Each endpoint depends on only one parameter, so $d\lambda=0$. Define
+This normalization gives a Lipschitz map on all of $T$ that vanishes exactly on $\Delta$. On $X_s$ its direction gives $e$ and its squared radius is $s^2(H+sh)$. Thus $G$ and $F$ have precisely the same collisions there.
+
+### The area tends to zero
+
+The set $X_s$ has area zero. Two different first parameters have at most two common partners, since the corresponding circles of radius $s$ meet in at most two points. The vertical sections are therefore pairwise disjoint up to null sets. Only countably many can have positive length in a circle of measure one. Fubini's theorem gives the claim. In particular $K$ is null, and so is $G(K)$ by Lipschitz continuity.
+
+Divide $T$ into $n^2$ squares of side $\delta=1/n$. Select a square $Q$ if its lower left corner belongs to $U$. Orient its boundary counterclockwise and write
 $$
- \begin{aligned}
- \beta&=\lambda+d\big((\rho-s)z\big)-s h\,d\theta\\
-      &=(\rho-s)(h\,d\theta+dz),\qquad
- d\beta=-s\,dh\wedge d\theta .
- \end{aligned}
+                I_Q=\oint_{\partial Q}\det(G,dG),\qquad
+                I_n=\sum_{Q\ \mathrm{selected}} I_Q .
 $$
-All derivatives of forms are weak. The product rules follow by local smoothing, with first derivatives converging in $L^2$ and their products in $L^1$.
+Thus $I_n$ counts twice the signed area. For large $n$ each selected closed square avoids $\Delta$, so the total change of the chord angle $\theta$ around it is zero.
 
-Because $\partial U\subset K$, the factor $\rho-s$ vanishes there. Thus $|\beta|$ is bounded almost everywhere by a constant times the distance to $\partial U$. Take a Lipschitz cutoff $\chi_\epsilon$ in $U$, zero within distance $\epsilon$ of the boundary, one beyond $2\epsilon$, with gradient bounded by $2/\epsilon$. Integration by parts gives
+On an edge write $J=\det(V,R)$ and $\alpha=(\det(R,dR)-\det(V,dV))/2$. Almost everywhere along the edge we have
 $$
- s\int_U\chi_\epsilon\,dh\wedge d\theta
-                   =\int_U d\chi_\epsilon\wedge\beta .
+\begin{aligned}
+ &\det(G,dG)+d\!\left(\tfrac12(\rho^2-2s^2)J\right)
+                 -Hs^2\,d\theta-s^2\alpha \\
+ &\hspace{18mm}=(\rho^2-s^2)\big(H\,d\theta+\alpha+dJ\big).
+\end{aligned}
 $$
-The last integrand is uniformly bounded on a shrinking inner collar whose area tends to zero. By dominated convergence,
+Indeed $\det(G,dG)=(H+m\cdot u)\det(u,du)$. Expand using (2) and
+$(m\cdot u)\det(u,du)=\rho^2\det(m,du)-(u\cdot du)J$.
+The exact differential integrates to zero around $Q$. The integrals of $\alpha$ cancel on opposite edges because each endpoint depends on just one coordinate. Thus $I_Q$ equals the integral of the right side.
+
+On summing, shared edges cancel, including across the periodic seams. Each remaining **exposed edge** separates a selected square from an unselected one. The segment joining their lower left corners meets $\partial U$, so the edge lies within $2\delta$ of $K$ in the maximum metric. Along it $|\rho-s|=O(\delta)$ and $\rho\ge s/2$ for large $n$. The derivatives in parentheses are uniformly bounded along the edge, so its contribution is $O(\delta^2)$.
+
+Let $c_n$ be the total area of squares whose lower left corners are within $\delta$ of $K$. They lie in the $2\delta$ neighborhood of the compact null set $K$, so $c_n\to0$. Each exposed edge starts, in the positive coordinate direction, at a grid point within $\delta$ of $K$. At most two such edges start at any grid point. Hence $|I_n|=O(c_n)\to0$.
+
+### Angular increments and the limit
+
+Let $\omega_n(z)$ be the sum of changes of argument of $G-z$ on the exposed edges, oriented by the selected squares. It is defined whenever $z$ misses the images of those edges. In particular $\omega_n(0)=0$ for large $n$. Outside the null set of images of all grid lines, $\omega_n$ is the sum over selected squares of
 $$
-                       \int_U dh\wedge d\theta=0.                \tag{4}
+             w_Q(z)=\operatorname{Im}\oint_{\partial Q}\frac{dG}{G-z}.
 $$
+This is the angular change in radians. It vanishes off $G(Q)$ because $G-z$ then has a continuous argument on $Q$.
 
-## 5. Why the signed areas cannot cancel
-
-Identify the source and target cylinders with punctured planes, taking their poles to zero and infinity. In the target use $\exp(h)(\cos\theta,\sin\theta)$, so positive orientation is $dh\wedge d\theta$. Fix a source orientation as well.
-
-### Counting the complementary domains
-
-For a compact planar set $T$, Alexander duality gives a basis of $\check H^1(T;\mathbb Q)$ indexed by the bounded complementary domains. The generator for the domain of $y$ is the class of $x\mapsto(x-y)/|x-y|$. Indeed it corresponds by naturality to the difference of the components of $y$ and infinity in reduced $H_0$ of the spherical complement. Thus the angular class is nonzero exactly when the poles are separated. Quotienting by its span leaves a basis indexed by the nonpolar domains.
-
-On the whole cylinder the chord direction has odd degree on a generator. Take $b=a+1/2$ and increase $a$ by half a period. The chord reverses, so a continuous lift of its direction changes by an odd multiple of $\pi$, the same on each half. Hence $F|_K$ pulls the target angular class back to a nonzero multiple of the source angular class, with both classes possibly zero on the compact sets.
-
-By injectivity $F|_K$ is a homeomorphism onto $F(K)$. It induces an isomorphism also on the quotients. Thus $F(K)$ has exactly one nonpolar domain $U'$. For $y\in U'$ the direction class from $y$ pulls back to a nonzero class modulo the source angle.
-
-### Degree is the coefficient of that class
-
-In the plane coordinates extend $F-y$ from a closed band containing $K\cup\overline U$ in its interior to a vector field on the plane, constant and nonzero near infinity and near zero. One can simply interpolate outside the band, allowing zeros. Approximate smoothly with zero a regular value, preserving the direction class on $K$ and the degree in $U$ by uniform closeness there.
-
-The resulting field has finitely many zeros. Its direction class on $K$ is the sum of the direction classes from those zeros weighted by their local indices. This follows first on the plane minus the zeros by testing small circles around them, then by restriction. Zeros in polar domains give either the angular class or zero before weighting. The remaining coefficient is the sum of indices in $U$, namely $\deg(F,U,y)$. Thus this degree is nonzero.
-
-### Integrating the degree
-
-The set $X_s$ is null in endpoint coordinates. Two distinct first parameters have at most two common partners, by intersection of two circles. The sections are therefore pairwise disjoint up to null sets, so only countably many have positive measure. Apply Fubini. Consequently $F(K)$ is null by Lipschitz continuity.
-
-The signed area formula identifies (4) with the integral of $\deg(F,U,\cdot)$ against $dh\,d\theta$. Indeed almost every target off $F(K)$ has finitely many preimages in $U$, all differentiability points with invertible derivative, by the area formula and the Lipschitz null-set property. Their signs sum to the degree. It vanishes on each polar domain by compactness of $F(\overline U)$, and is constant and nonzero on the open set $U'$. This contradicts (4) and proves the domain lemma.
-
-## 6. A minimal separator
-
-Continue to assume $F$ injective on $X_s$. Choose a compact $K\subset X_s$ minimal for separating a diameter chord $c$ from both poles. This is possible by Zorn's lemma. If a path from $c$ to a pole missed the intersection of a chain of compact separators, compactness of the path would make it miss one member of the chain.
-
-Let $U$ contain $c$ and let $A,B$ contain the two poles, respectively, among the complementary domains of $K$. We allow $A=B$. Both $\partial U$ and $\partial A\cup\partial B$ suffice to separate $c$ from both poles. Minimality gives
+Let $B>0$ be a Lipschitz bound for $G$ in the maximum metric. The [cell estimates](../../lean/L292/CellDisk.lean) are
 $$
-                       K=\partial U=\partial A\cup\partial B.
+ \int_{\mathbb C}w_Q(z)\,dA(z)=\pi I_Q,\qquad
+ \int_{\mathbb C}|w_Q(z)|\,dA(z)\le24\pi B^2\delta^2 .
 $$
-The domain lemma forces another domain $O$. Put $P=\partial O$. At each point of $P$ at least three distinct domains meet in their boundaries, namely $O,U$ and at least one of $A,B$.
-
-The set $P$ is connected. Indeed the complement of $O$ in the sphere is the union of $\overline U$ and the other domains apart from $O$, each with boundary in $K\subset\overline U$. It is therefore connected. It and $\overline O$ are compact connected sets covering the sphere. Their intersection $P$ is connected by unicoherence of the sphere, equivalently by the reduced Čech Mayer–Vietoris sequence since $H^1(S^2)=0$.
-
-### Why isolated visits rarely occur on this boundary
-
-We claim that for all but countably many $a$, every $(a,b)\in P$ is an accumulation point of $K$ on its vertical line. Work in local endpoint coordinates away from the diagonal. If $(a,b)$ is isolated on that line, choose a rational interval $J$ around $b$ with $\{a\}\times\overline J$ meeting $K$ only there.
-
-The two halves of the punctured segment lie in at most two domains. Some $G$ among $O,U,A,B$ has $(a,b)$ on its boundary and misses the whole segment. The segment ends lie outside $\overline G$. Take a rational interval $I$ around $a$ so that $I\times\partial J$ misses $\overline G$. Use boxes small enough that $G$ has points outside the closed box.
-
-The projection of $G\cap(I\times J)$ onto $I$ consists of at most two intervals. From any point in the intersection a path in $G$ to the exterior must first exit through a vertical side. Its projection fills the interval up to that side. But $a$ is missing from the projection and lies in its closure, so it is one of finitely many endpoints determined by the box and $G$. Countably many boxes in a countable atlas and at most four domains suffice. This proves the claim, and the same reasoning works horizontally.
-
-## 7. How many partners can accumulate?
-
-For almost every $a$, the set $E_a=\{b:|\gamma(b)-\gamma(a)|=s\}$ has at most two accumulation points. We show that each such point satisfies
+Indeed, on any disk of radius $r$, the integral of $|p-z|^{-1}$ is at most $3\pi r$. The part within distance $r$ of $p$ contributes at most $2\pi r$ and the rest at most $\pi r$. This justifies Fubini on each edge. A disk of radius $2B\delta$ about the image of a corner contains $G(Q)$, and the four image edges have total length at most $4B\delta$, giving the absolute bound. For the signed identity integrate over a disk centered at zero containing $G(Q)$ in its interior. For $|p|<r$,
 $$
-                 (\gamma(b)-\gamma(a))\cdot\gamma'(a)=0.       \tag{5}
+               \int_{|z|<r}\frac{dA(z)}{p-z}=\pi\overline p .
 $$
-The velocity exists and is nonzero almost everywhere in arclength. The normal line meets the circle of radius $s$ about $\gamma(a)$ in only two points, and $\gamma$ is injective.
+Expanding in a geometric series, the circular average is $1/p$ at positive radii below $|p|$ and zero above it. At $p=0$ every positive radius gives zero by symmetry. Taking the imaginary part after multiplication by $dG$ gives the identity.
 
-### Transverse intersections
-
-For positive integers $k,l$, take the pairs $(a,b)\in X_s$ satisfying
+Refine each square into $k^2$ smaller squares. Internal edges cancel, giving the original angular change for almost every $z$. A small square contributes to $\omega_{nk}-\omega_n$ only if exactly one of it and its parent is selected. Every such parent meets $K$, so the absolute bound gives
 $$
-         |\rho(a',b)-s|\ge |a'-a|/k \quad (|a'-a|<1/l)
+             \|\omega_{nk}-\omega_n\|_1\le24\pi B^2 c_n .
 $$
-in local coordinates. Cover them by countably many open boxes of width less than $1/l$ in the first coordinate. In each box $a$ is a Lipschitz function of $b$, since for two such pairs $(a,b),(a',b')$,
+For fixed $z\notin G(K)$ away from the grid images, sufficiently fine parents meeting $K$ have images missing $z$. The difference then vanishes for every $k$. Comparing two grids through their common product refinement shows that $\omega_n(z)$ is eventually constant almost everywhere. Call the limit $\omega$. Fatou's lemma with $n$ fixed and $k\to\infty$ gives the same bound for $\|\omega-\omega_n\|_1$. Thus
 $$
-       |a'-a|\le k|\rho(a',b)-\rho(a',b')|
-                        \le k\operatorname{Lip}(\gamma)|b-b'|.
+                \int_{\mathbb C} \omega\,dA=\lim_{n\to\infty}\pi I_n=0.      \tag{4}
 $$
-Extend this function to the second interval. The one-dimensional area formula gives finite fibers for almost every $a$. Discard the exceptional null sets for all pieces.
+The $L^1$ estimate rules out concentration of winding near $G(K)$. In §5 we use injectivity on $K$ to contradict (4).
 
-At any remaining differentiability point $a$, failure of (5) at an accumulation point $b$ gives $\partial_a\rho(a,b)\ne0$. The expansion in $a$ is uniform for nearby second parameters, since $\gamma$ is differentiable at this fixed $a$ and the norm is smooth away from zero. Thus for some fixed $k,l$ all sufficiently close partners satisfy the lower bound. Infinitely many lie in one box about $(a,b)$, a contradiction.
+## 5. Logarithms and the nonzero winding
 
-### Applying the loop criterion
+We now use injectivity of $G$ on $K$. We will show that, up to a null set, the limiting angle sum $\omega$ is a nonzero constant on one open region and vanishes elsewhere. This contradicts (4).
 
-By §6 and (5), almost every vertical or horizontal line meets $P$ at most twice. Take $N=\lceil1/\delta\rceil$ for $0<\delta\le1$. Translate a square grid of mesh $1/N$ on the torus so all its lines have this property. Almost every translation works. At most $4N$ points of $P$ lie on grid lines, each in at most four closed cells.
+### Directions from complementary components
 
-If one cell contains $P$, use that cell alone. Otherwise connectedness forces every cell meeting $P$ to meet it on its perimeter. Thus at most $16N$ cells cover $P$. Each has diameter at most $1/N\le\delta$ in the maximum metric, so at most $16N\le32/\delta$ points of $P$ can be pairwise more than $\delta$ apart.
+On a compact set $E$, write $[f]=[g]$ for continuous nonvanishing complex functions when $f/g$ has a continuous logarithm on $E$. Write the classes additively, so $[fg]=[f]+[g]$. A homotopy through nonvanishing maps preserves the class. Indeed, subdivide time so each successive ratio is uniformly close to one and add its principal logarithm.
 
-Put $W=O\cup S(O)$. Since $O$ is nonpolar, $\overline W$ misses the diagonal. Write $d_1(p)$ and $d_2(p)$ for the distances from $p$ to the diagonal and to $\partial W$, respectively. Set
+For $E$ in the plane, choose one point $p$ in each bounded component of $\mathbb C\setminus E$. We claim that the directions $z\mapsto z-p$ freely generate the group of classes. We give the [strip argument](../../lean/L292/LogInduction.lean) because $E$ need not be a union of curves. Moving $p$ in its component preserves the class. A point in the unbounded component can be moved outside a disk containing $E$, where the class is zero.
+
+**Generation.** Extend $f$ continuously to the plane by Tietze's theorem, coordinate by coordinate. The extension stays nonzero in a fixed neighborhood of $E$. On the part of $E$ in any sufficiently narrow vertical strip, $f$ has a logarithm. Project horizontally to one edge of the strip, staying in that neighborhood. On the line choose a logarithm separately on each open interval where the extension is nonzero, then use the homotopy back to the strip.
+
+Sweep finitely many such strips from left to right. At each cut keep a product $q$ of integer powers of directions so that $f/q$ has a logarithm on the part already swept and $q$ has one on the remaining part. Start with $q=1$. On the next strip $f/q$ also has a logarithm. The new and old logarithms differ on the common vertical cut through $E$ by $2\pi i$ times a continuous integer-valued function.
+
+On this compact subset of a line, sufficiently close points have the same integer. Thus only finitely many gaps can separate successive different values. At a point $p$ in such a gap, the branches
+$$
+    \log(p-z)-i\pi\quad\text{on the left},\qquad
+    \log(z-p)\quad\text{on the right}
+$$
+of the logarithm of $z-p$ differ, right minus left, by $2\pi i$ above $p$ and zero below. Integer powers correct each change, with a point below the whole cut for the initial value. Multiply $q$ by these factors and subtract their respective logarithms. The corrected branches agree on the cut and the product still has a logarithm on the remaining side. This completes the sweep.
+
+**Independence.** In a relation choose a pole $p$ in a bounded component $V$, and write the product as $(z-p)^j h(z)$. The other factors make $h$ continuous and nonzero on $\overline V$. Extend the logarithm of the product from $E$ to a continuous function $L$ on the plane. Glue $h$ on $\overline V$ to $e^L/(z-p)^j$ outside $V$. The formulas agree on $\partial V\subseteq E$. This nonvanishing function has a logarithm on the simply connected plane. Subtracting it from $L$ gives a logarithm of $(z-p)^j$ on a large circle about $p$, so $j=0$.
+
+### How many regions can contribute?
+
+Use the punctured disk coordinate
+$$
+            A(a,b)=d\,e^{2\pi i a},\qquad d=b-a\bmod 1\in(0,1)
+$$
+on $C$. The compact set $A(K)$ lies in a closed annulus inside that disk. Poles in the inner collar give the class $[A]$ on $K$, and those in the outer collar give zero. Every other complementary component stays inside the annulus. Its inverse image is still a component after restoring the diagonal, since its frontier lies in $K$ and its closure misses the diagonal. By uniqueness of $U$ there is at most one such component. Thus $[A]$ and $[A-A(p)]$ for $p\in U$ generate the classes on $K$.
+
+On $K$ we have $[G]=k[A]$ for some nonzero integer $k$. Indeed, within $C$ deform $d$ linearly to $1/2$ at fixed $a$. On this central circle increasing $a$ by half a turn reverses the chord. A lifted argument of $G$ changes by an odd multiple of $\pi$ over each half turn, constant by continuity. Its total change is $2\pi k$ with $k$ odd. Dividing by $e^{2\pi i k a}$ leaves a periodic logarithm, and the positive radial factor in $A$ has a real logarithm.
+
+Since $G$ embeds $K$, the [classes](../../lean/L292/TorusDuality.lean) on $G(K)$ pull back isomorphically to those on $K$. There is room for at most one bounded complementary component of $G(K)$ away from zero. Indeed, after quotienting by $[G]$ the source has rank at most one, since $k[A]$ becomes zero. Each bounded target component missing zero contributes an independent generator even in this quotient, by independence of the pole directions.
+
+### A test that makes one turn
+
+For a function $f$ continuous and nonvanishing near $K$, let $J_n(f)$ sum its argument increments along the oriented exposed edges of §4. Thus $J_n(G-z)=\omega_n(z)$ for each $z\notin G(K)$ once the grid is sufficiently fine. Products add increments. If $f$ has a logarithm on $K$, extend it to a continuous $L$ on $T$. Near $K$ the ratio $f/e^L$ is close to one. Adding its principal logarithm to $L$ gives a logarithm there. All exposed edges eventually lie there, so endpoint differences telescope to zero. Consequently equal classes give equal sums on sufficiently fine grids.
+
+For the [test map](../../lean/L292/GridTest.lean), choose $(a,b)\in U$ with $0<a,b<1$. The point $(a,a)$ lies outside $\overline U\cup K$. Choose a narrow vertical strip centered at $a$ whose closed cross sections at heights $b$ and $a$ lie respectively inside $U$ and outside $\overline U\cup K$. Take the strip inside $0<x<1$. Let $r(x)$ rise linearly from zero to one across it and be constant on either side. In unit square coordinates put
+$$
+ j(y)=\mathbf 1_{y<b}-\mathbf 1_{y<a},\qquad
+ f(x,y)=\exp(2\pi i\,j(y)r(x)).
+$$
+This descends to the torus and is continuous near $K$. Its possible jumps lie on the two cross sections. On sufficiently fine grids vertical exposed edges avoid both jumps and contribute zero. A horizontal increment is $2\pi j(y)$ times the change of $r$. The shared horizontal edges cancel in pairs. Summing bottom minus top in each selected cell leaves contributions only where $j$ changes and $r$ varies. On fine grids those at height $a$ are excluded and those at $b$ are included. The latter telescope across the strip to give $J_n(f)=2\pi$.
+
+Since $J_n(G)=\omega_n(0)=0$ eventually, the class of $G$ alone cannot generate $[f]$. There must be a bounded component $V$ of $\mathbb C\setminus G(K)$ missing zero. Choose $z_0\in V$. By the preceding count and generation,
+$$
+       [f]=m[G]+q[G-z_0],\qquad
+       2\pi=q \omega_n(z_0)
+$$
+for integers $m,q$ and all sufficiently large $n$. Hence $q\ne0$. For each $z\in V$ the sums $\omega_n(z)$ eventually agree with $\omega_n(z_0)$. In every other component the class is zero or $[G]$, so the sums eventually vanish there. As $G(K)$ has area zero, $\omega$ equals $2\pi/q$ on $V$ and zero elsewhere up to a null set. Its integral is nonzero because $V$ is open and nonempty. This contradiction proves the local domain lemma.
+
+## 6. A minimal separator and its extra domain
+
+Fix $0<s<D$ on the rectifiable curve. Suppose no inscribed rectangle has side $s$. Then $F$ is injective on $X_s$, so by the local domain lemma no compact subset of this level can have exactly one nonpolar complementary component. We will find a small enough subset for the loop criterion of §3. The key is to count intersections of a single connected boundary with grid lines.
+
+### Three domains with a common boundary set
+
+Choose an ordered chord $c$ longer than $s$ and a point $d$ of the diagonal $\Delta$. They lie in different components of $T\setminus X_s$ by continuity of $\rho$. Choose a compact $K\subseteq X_s$ minimal among the sets separating $c$ from $d$. To apply Zorn's lemma, intersect a decreasing chain of compact separators. If the intersection failed to separate, the open complement would contain a path from $c$ to $d$, since the torus is locally path connected. Its compact image meets every member of the chain and hence their intersection, a contradiction.
+
+Write $U,V$ for the components of $T\setminus K$ containing $c,d$ respectively. The whole connected diagonal lies in $V$. The boundary of each component lies in $K$. Both $\partial U$ and $\partial V$ already separate $c$ from $d$, since any path between them must leave $U$ and enter $V$. Minimality gives
+$$
+                          K=\partial U=\partial V .
+$$
+Here $V$ joins the two polar domains of the sphere in §2 if those domains were distinct. Its boundary is the union of their boundaries.
+
+The component $U$ is nonpolar. If it were the only one, the local domain lemma would give a repeated record in $K$. Thus there is a second nonpolar component $O$. Its boundary $P=\partial O$ is nonempty, since $O$ is a nonempty proper open set in a connected torus. Every point of $P$ belongs to all three boundaries. Both $\overline U$ and $\overline O$ miss $\Delta$, because their boundaries lie in $K$.
+
+### Why the boundary is connected
+
+We use a [lifting property](../../lean/L292/CylinderBoundary.lean) of $C=T\setminus\Delta$. If $g:T\to\mathbb T$ is continuous and zero on $\Delta$, then $g$ has a continuous real lift on $C$. Indeed, lift $(x,t)\mapsto g(x,x+t)$ from the real plane to a real function taking value zero at $(0,0)$. The lift vanishes along $t=0$. Its values at $(x+1,t)$ and $(x,t)$ differ by a continuous integer that vanishes on this line. The lift therefore descends to the cylinder $x\bmod 1$, $0<t<1$.
+
+If $P$ split into two nonempty disjoint closed pieces, take a continuous $f:T\to[0,1]$ equal to zero on the first and one on the second. Define $g$ to be $f\bmod 1$ on $O$ and zero elsewhere. The formulas agree on the boundary, and $g$ vanishes on $\Delta$. Take a lift on $C$, normalized to vanish at a point of the first piece. On $\overline U$ the lift is identically zero, by connectedness. On $\overline O$ it equals $f$, since their difference is a continuous integer vanishing at the same point. The values on the second piece would be both zero and one. This proves that $P$ is connected.
+
+### Isolated visits to the separator
+
+Except for countably many $a$, each $(a,b)\in P$ is an accumulation point of $K$ on its vertical line. To see this, lift the endpoint coordinates to $\mathbb R^2$ and work in boxes of width and height less than one. Suppose a short vertical segment meets $K$ only at $(a,b)$. Its punctured halves meet at most two complementary components. Some domain $E$ among $U,V,O$ therefore misses the segment, although $(a,b)\in\partial E$.
+
+Choose rational endpoints $l<b<r$ on that segment. Both endpoints miss $\overline E$, since $\partial E\subseteq K$. Choose a small box with rational sides around $(a,b)$, with horizontal edges at $l,r$ missing $E$ and with some point of $E$ outside the box.
+
+For this box and this domain there are at most two such abscissas. If there were three, the outer two vertical segments and the horizontal edges would bound an open rectangle whose boundary misses $E$. The contact on the middle segment puts points of $E$ inside the rectangle. This contradicts connectedness, since $E$ also has a point outside. The boxes and the three choices of domain give only countably many exceptions. Interchanging coordinates gives the horizontal assertion.
+
+## 7. Counting partners at a fixed length
+
+Keep the same $s$. For each first parameter $a$ the possible second parameters form
+$$
+                      E_a=\{b\in\mathbb T:\rho(a,b)=s\}.
+$$
+We will bound the number of **accumulation points** of $E_a$ for almost every $a$. This leaves room for many isolated partners. Section 6 explains why those isolated partners do not affect the count on $P$.
+
+### Finite fibers on transverse pieces
+
+Work with real lifts of both parameters and let $L$ be a Lipschitz constant of $\gamma$. For a rational open interval $I$ and a positive integer $k$, take the pairs $(a,b)$ with $a\in I$, $\rho(a,b)=s$ and
+$$
+                 |x-a|\le k\,|s-\rho(x,b)|\qquad(x\in I).
+$$
+For two such pairs $(a,b),(a',b')$, substitute $x=a'$ to obtain
+$$
+          |a'-a|\le k\,|\rho(a',b')-\rho(a',b)|\le kL|b'-b|.
+$$
+On this piece $a$ is a Lipschitz function of $b$. Extend it to the real line with the same bound $M=kL$.
+
+On a half-open unit interval of $b$'s with rational left endpoint, divide the interval into $N$ equal cells. Around the value of the extended function at each cell center put a band of radius $M/N$. It contains the cell image. Let $C_N(a)$ count bands containing $a$. Then
+$$
+                 \int_{\mathbb R} C_N(a)\,da=2M .
+$$
+By Fatou's lemma $\liminf_N C_N(a)$ is finite for almost every $a$. Any finite selection of distinct points in a fiber eventually occupies that many distinct cells. The fiber is therefore finite on the interval for almost every $a$. Take the union of the exceptional null sets over all the countably many choices of piece and interval.
+
+### Accumulating partners are normal chords
+
+The arclength traversal has a nonzero derivative almost everywhere. Fix $a$ with this property outside the exceptional set above, and let $b$ be an accumulation point of $E_a$. Continuity gives $\rho(a,b)=s$. We claim
+$$
+                  \gamma'(a)\cdot(\gamma(b)-\gamma(a))=0.       \tag{5}
+$$
+For a nearby partner $z\in E_a$ and $x\ne a$, subtract squared distances to get
+$$
+ \frac{s-\rho(x,z)}{x-a}
+ =\frac{\gamma(x)-\gamma(a)}{x-a}\cdot
+   \frac{2\gamma(z)-\gamma(a)-\gamma(x)}{s+\rho(x,z)} .
+$$
+As $(x,z)\to(a,b)$ the right side tends to the left side of (5) divided by $s$. If this were nonzero, the absolute value would be at least $1/k$ for some fixed $k$, for every sufficiently close $x$ and every sufficiently close partner $z$. Choosing a rational interval around $a$ inside that neighborhood puts all those partners on one transverse piece. A unit interval with $b$ in its interior would then contain infinitely many points in one fiber, a contradiction.
+
+The normal line at $\gamma(a)$ meets the circle of radius $s$ about $\gamma(a)$ in just two points. Injectivity in one period gives at most two accumulating partners modulo one. By §6 almost every vertical line therefore meets $P$ at most twice. Applying the same argument after swapping coordinates gives the horizontal bound.
+
+### A translated grid and the loop criterion
+
+For each $N\ge 2$, [choose](../../lean/L292/MeshPacking.lean) a shift $\tau\in(0,1/N)$ so that all vertical and horizontal lines at $\tau+j/N$ for $0\le j<N$ satisfy these bounds. Only finitely many translates of null sets must be avoided. The $2N$ grid lines meet $P$ in at most $4N$ points altogether. Each point lies in at most four closed cells. If one cell contains $P$, use that cell. Otherwise every cell meeting $P$ meets it on its perimeter, since $P$ is connected. Thus at most $16N$ cells of diameter $1/N$ in the maximum metric cover $P$.
+
+Return to the notation $W$ of §3 for an open set. Put $W=O\cup S(O)$. Its closure misses $\Delta$, and
+$$
+                    \partial W\subseteq P\cup S(P)\subseteq X_s.
+$$
+Because $S$ is an isometry, at most $32N$ points of $\partial W$ can be pairwise farther apart than $1/N$. This gives the fine-scale packing used in Lean. It also gives the bound in §3 with $B=64$ by choosing $N=\lceil1/\delta\rceil$ for $0<\delta<1$. For $\delta=1$ the torus has diameter less than one.
+
+Let $d_1,d_2$ be the distances to $\Delta,\partial W$ respectively. These nonempty closed sets are disjoint. Define
 $$
  r(p)=\begin{cases}
-     s+d_2(p) & p\in W,\\
-     s\,d_1(p)/(d_1(p)+d_2(p)) & p\notin W.
+ s+d_2(p) & p\in W,\\
+ s\,d_1(p)/(d_1(p)+d_2(p)) & p\notin W .
  \end{cases}
 $$
-The two closed sets are disjoint, so $d_1+d_2>0$. The formulas agree on $\partial W$, giving continuity. The isometry $S$ preserves $W$ and both distances. Thus $r$ is symmetric, vanishes on the diagonal and exceeds $s$ exactly in $W$. It equals $s$ exactly where $d_2=0$. Hence $Y=\partial W\subseteq P\cup S(P)\subseteq X_s$, with packing constant $64$. The criterion of §3 contradicts injectivity and proves part 2.
+The denominator is positive and the formulas agree on $\partial W$. Thus $r$ is continuous, invariant under $S$, zero on the diagonal and greater than $s$ on the nonempty set $W$. Its level $r=s$ is exactly $\partial W$. The loop criterion of §3 now gives a rectangle of side $s$, contradicting our assumption.
+
+The exceptional sets restrict the grid lines we may choose. The length $s$ was arbitrary in $(0,D)$. This proves [part 2](../../lean/L292.lean).
 
 ## Scope and references
 
 The conclusion prescribes one side exactly. The vertices need not occur in a specified order along the curve. The proof supplies no continuous choice of the other side as $s$ varies. In particular, comparing the two sides for different rectangles does not give an intermediate value argument for a square.
 
-For smooth curves the proof uses the mixed derivative of the squared distance to control the whole level. For finite length, only the boundary of a possible extra domain needs this control. Arclength enters twice, in the Lipschitz area calculation in §§4–5 and in the bound on accumulating partners in §7. The argument leaves open the full interval of side lengths for an arbitrary Jordan curve.
+For smooth curves the proof uses the mixed derivative of the squared distance to control the whole level. For finite length, it suffices to control the boundary of an extra domain. Arclength enters twice, in the Lipschitz area calculation in §§4–5 and in the bound on accumulating partners in §7. The full interval of side lengths for an arbitrary Jordan curve and the general square peg problem remain open.
 
 ### References
 
@@ -326,10 +427,10 @@ For smooth curves the proof uses the mixed derivative of the squared distance to
 
 [4] Arne Broman. [Holditch's theorem](https://doi.org/10.1080/0025570X.1981.11976908). *Mathematics Magazine* **54** (1981), 99–108.
 
-For the area formula used in §§5 and 7, see Herbert Federer, *Geometric Measure Theory* (1969), §3.2. For Alexander duality on compact sets and the cohomology of closed covers in §§5–6, see Edwin H. Spanier, *Algebraic Topology* (1966), Chapter 6.
+For background on the area formula see Herbert Federer, *Geometric Measure Theory* (1969), §3.2. For the relation between complementary components and cohomology see Edwin H. Spanier, *Algebraic Topology* (1966), Chapter 6. Sections 4–5 derive the needed area and logarithm statements directly.
 
 ### Relation to the working notes
 
-This paper develops the [L292 proof draft](../../lemmas/analysis/L292-chordaction.md). The original [finite-length argument](../../experiments/square-peg/lab/notes/chordaction.md) uses the determinant calculation of [L174](../../experiments/square-peg/lab/notes/sidefan.md) and the chord records of [L282](../../experiments/square-peg/lab/notes/chordcylinder.md). The latter gives a separate result for arbitrary Jordan curves at sufficiently small lengths.
+This paper develops the [L292 record](../../lemmas/analysis/L292-chordaction.md). The original [finite-length argument](../../experiments/square-peg/lab/notes/chordaction.md) uses the determinant calculation of [L174](../../experiments/square-peg/lab/notes/sidefan.md) and the chord records of [L282](../../experiments/square-peg/lab/notes/chordcylinder.md). The latter gives a separate result for arbitrary Jordan curves at sufficiently small lengths.
 
-**Cite as** McReynolds, J. (2026). *L292 · Inscribed rectangles with a prescribed side*. Proof draft, Inaugural Systems. [PDF](Prescribed_Side.pdf)
+**Cite as** McReynolds, J. (2026). *L292 · Inscribed rectangles with a prescribed side*. Formalized, Inaugural Systems. [PDF](Prescribed_Side.pdf)

@@ -35,4 +35,6 @@ For independent review record the claim ID, exact source revision, assumptions c
 
 ### L292 in Lean 4
 
-The [formal proof and build instructions](../lean/README.md) cover smooth Jordan curves at regular values of the chord length. The Lean build runs separately from the Python replay suites. Its axiom check includes the imported Jordan curve and area proofs.
+[L292](../lemmas/analysis/L292-chordaction.md) is **Formalized**. Lean 4 checks both parts, including every prescribed length strictly between zero and the diameter for any rectifiable Jordan curve. The [coordinate test](../lean/tests/PartTwoCoordinates.lean) checks that the conclusion matches the earlier conditional theorem and recovers four distinct points on the original curve.
+
+Follow the [build and replay instructions](../lean/README.md#check-the-proof) separately from the Python suites. The [independent Nanoda check](../lean/README.md#second-check) includes the local domain lemma, the unconditional theorem and their dependencies. It permits only `propext`, `Classical.choice` and `Quot.sound`.

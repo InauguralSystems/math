@@ -1,6 +1,6 @@
 # L292 · Every side below the diameter on a rectifiable Jordan curve
 
-Status: Proof draft
+Status: Formalized
 
 Depends on: L174, L282
 
@@ -10,10 +10,16 @@ For every rectifiable Jordan curve of diameter $D$ and every $0<s<D$, some genui
 
 ## Argument
 
-Record each oriented chord by its direction and bisector. If no such rectangle exists, the record map is injective on the length level. A determinant identity forces its signed area integral to vanish over each relatively compact complementary domain. Alexander duality and degree contradict this for a compact subset of the level cutting off just one such domain. To obtain a subset, separate a diameter chord minimally from the two ends. Any extra complementary domain has locally connected boundary by the arclength bound on accumulation points in almost every section. One or two Jordan curves in that boundary then suffice.
+Fix the length $s$. Two distinct oriented chords of that length with the same direction and perpendicular bisector bound a rectangle. The [local domain lemma](../../lean/L292/LocalDomain.lean) forces such a pair in any compact subset of the chord level with exactly one nonpolar complementary region. Otherwise cancellation on grid squares would give zero signed area, while the winding calculation using continuous logarithms would give nonzero signed area.
+
+Choose a minimal separator between a longer chord and the diagonal in the parameter torus. If no rectangle exists, the local lemma forces an extra complementary region. Its connected boundary meets almost every horizontal and vertical line at most twice. A translated grid then gives the packing bound for the [loop argument](../../lean/L292/Domain.lean), which forces a rectangle after all.
+
+## Formal proof
+
+Lean 4 checks [the full statement](../../lean/L292/PartTwoStatement.lean) as [`L292.rectifiable_prescribed_side`](../../lean/L292.lean). The proof has no domain hypothesis or exceptional lengths. The [build instructions](../../lean/README.md#check-the-proof) specify the pinned toolchain and the three standard axioms.
 
 ## Scope
 
-The two-sided area and section arguments require rectifiability. There is no lower bound on the companion side here and no continuous selection in the prescribed length.
+The proof uses rectifiability in the area and partner estimates. It gives no quantitative lower bound on the other side and no continuous choice of rectangle as the prescribed length varies.
 
-[Standalone paper](../../conjectures/square-peg/Prescribed_Side.md) · [Original proof, A263](../../experiments/square-peg/lab/notes/chordaction.md)
+[Standalone paper](../../conjectures/square-peg/Prescribed_Side.md) · [Original argument, A263](../../experiments/square-peg/lab/notes/chordaction.md)

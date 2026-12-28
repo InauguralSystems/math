@@ -4,7 +4,7 @@
 
 [**`L292.rectifiable_prescribed_side`**](L292.lean) proves [part 2](L292/PartTwoStatement.lean). On **any simple closed plane curve of finite length**, every length strictly between zero and the diameter is a side of an inscribed rectangle. The traversal need only be continuous and of bounded variation on $[0,1]$, with equal endpoints and injectivity on $[0,1)$. The theorem has no domain hypothesis.
 
-The proof combines [the local domain lemma](#the-local-domain-lemma) with [the implication in §§6–7](#every-length-assuming-the-domain-lemma). Lean checks the theorem using the arguments below. The paper remains a separate, unreviewed draft.
+The proof combines [the local domain lemma](#the-local-domain-lemma) with [the implication in §§6–7](#every-length-assuming-the-domain-lemma). [L292](../lemmas/analysis/L292-chordaction.md) has status **Formalized**. No mathematician has reviewed the paper. The frozen plans below record the scope and status at the start of each stage.
 
 ## Smooth curves
 
@@ -45,7 +45,7 @@ The [plan](LOCAL_DOMAIN_PLAN.md) and the [unconditional statement](L292/PartTwoS
 
 **The local version.** The argument in §§4–5 uses injectivity only on $K$. [`LocalDomainLemma`](L292/LocalDomainStatement.lean) says that for each compact $K\subseteq X_s$, if the record is injective on $K$, its complement cannot have exactly one nonpolar component. A collision elsewhere on $X_s$ alone would tell us nothing about injectivity on $K$. Lean checks [`LocalDomainLemma.domainLemma`](L292/LocalDomainStatement.lean) by restricting whole-level injectivity to $K$.
 
-**The parameter space.** Cutting the torus along its diagonal gives the open cylinder of distinct ordered parameters. Compact $K$ misses a neighborhood of the diagonal. The paper caps the two ends separately. Gluing them along the diagonal instead joins the polar domains $A,B$ into one component $V$ if they were distinct. Its frontier is $\partial A\cup\partial B$. The nonpolar components are unchanged. In Lean these are the components disjoint from the diagonal.
+**The parameter space.** Cutting the torus along its diagonal gives the open cylinder of distinct ordered parameters. Compact $K$ misses a neighborhood of the diagonal. Capping the two ends separately gives a sphere with polar domains $A,B$ that may coincide. On the torus the diagonal joins them into one component $V$. Its frontier is $\partial A\cup\partial B$. The nonpolar components are unchanged. In Lean these are the components disjoint from the diagonal.
 
 **The implication.** Fix $s$ and suppose there is no rectangle. Then the record is injective.
 

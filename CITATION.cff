@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this as below. For one paper, use its own title."
 title: Math
-abstract: "On a simple closed plane curve with a regular C² parametrization, every length strictly between zero and the diameter occurs as a side of an inscribed rectangle. Lean 4 checks this result, including critical lengths. The extension to all simple closed plane curves of finite length remains a proof draft. This collection also covers the square peg problem, experiments and counterexamples. Jonathon McReynolds steered the work. An AI agent wrote the papers. No mathematician has reviewed the drafts. The source code is licensed under MIT. The papers and original figures are licensed under CC BY 4.0."
+abstract: "On any simple closed plane curve of finite length, every length strictly between zero and the diameter occurs as a side of a rectangle with four distinct vertices on the curve. Lean 4 checks the whole theorem, including the local domain lemma. The other side is unspecified. The general square peg problem remains open. This collection also includes experiments and counterexamples. Jonathon McReynolds steered the work. An AI agent wrote the papers. No mathematician has reviewed the papers. The source code is licensed under MIT. The papers and original figures are licensed under CC BY 4.0."
 keywords:
   - inscribed rectangle
   - Jordan curve
@@ -15,7 +15,7 @@ authors:
     email: contact@inauguralsystems.com
 url: "https://github.com/InauguralSystems/math"
 doi: "10.5281/zenodo.25703219"
-version: 1.2.0
+version: 1.3.0
 date-released: 2026-12-28
 preferred-citation:
   type: report
