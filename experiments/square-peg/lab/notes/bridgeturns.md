@@ -332,7 +332,8 @@ only one active point, but a long passage could itself carry large
 turn. We explain how to choose the first hits in that proof so
 their large sums fail the turn test as well. Assume the test path is
 a regular smooth arc or a finite piecewise regular arc with ordinary
-short turns. Bare rectifiability does not supply a continuous
+short turns, including nonopposite one-sided directions at both
+joins with the retained arms. Bare rectifiability does not supply a continuous
 tangent lift. If a triple is discarded by trimming, the hit is
 only a test of an old triple with a passage prefix, and there is
 no square on the replacement to which L247 would apply.

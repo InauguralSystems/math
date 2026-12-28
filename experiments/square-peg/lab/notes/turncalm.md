@@ -40,7 +40,7 @@ Take imaginary parts entrywise. This is [L247 §§1, 6](graded.md)
 with $q=c/\pi$. Use the full open action range. The actions along
 a sequence can approach $1/2$ from above. When $B/P_j$ is nonintegral,
 $k=\lceil B/P_j\rceil$. It cannot be chosen again to fit the turn.
-Adding a lap at one vertex changes the primitive by $P_j$ and the
+On smooth loops and polygons, adding a lap at one vertex changes the primitive by $P_j$ and the
 angle by $2\pi$ together. The test is unchanged. For measuring the
 **size** $|B|$ we nevertheless use a single lift across the local
 patch, as in A298.
@@ -116,8 +116,8 @@ continuous real argument of
 $$
                        \eta(t)-\eta(s).
 $$
-It exists by simple connectivity and injectivity. At a regular
-$C^1$ point its diagonal limit is the lifted direction of travel.
+It exists by simple connectivity and injectivity. At a point with an oriented regular
+$C^1$ parametrization on a neighborhood its diagonal limit is the lifted direction of travel.
 At a join of two regular pieces with nonopposite one-sided
 tangents use the closed interval between the two one-sided limits.
 The limits use the **same** lift. Indeed nearby secants are sums of

@@ -134,7 +134,8 @@ arm in the increasing direction at $r$. Over the parameter range in
 question, including all involved centers, the flattened path is a
 graph of slope $o(1)$ and its horizontal speed is $D+o(1)$. This
 follows from the derivative bound in §3. Call points on the inserted
-parts other than the straight exits active. Without an active point
+parts other than the straight exits active. The exits themselves lie on the flattened
+graph, regardless of the parametrization of the slot. Without an active point
 the graph rules out both a double point and perpendicular sides.
 Otherwise let $m$ be the largest scale of an active module involved.
 Then $m\le(1/.64+o(1))\kappa r$. Two distinct involved centers have
@@ -258,8 +259,8 @@ the two angles and $a$ at the chosen root. The bound on $a$ keeps
 $Y$ inside the untouched window of §3. Local angular coordinates
 may be lifted to bounded intervals of real spiral times, accounting
 for the fixed frame rotations and the reflection at $Z$. The
-implicit function theorem and a finite subcover of the compact
-line data in (1) allow these choices, with a positive lower bound
+implicit function theorem and finitely many smaller compact
+charts still covering the line data in (1) allow these choices, with a positive lower bound
 on transversality, for one fixed $\lambda<1$ sufficiently close
 to one and all sufficiently small admissible $\kappa$. Fix such
 a $\kappa$.

@@ -44,7 +44,9 @@ The largest radial clock of a marked point is less than
 $10\pi M+2\pi$, and $5M\le N-3$. Thus the new lower support
 boundary is below every marked radius and above $r(2\pi N-2\pi)$.
 There is still room to take $\chi=1$ on their span. We make this
-choice also when $M$ is much smaller than $N$.
+choice also when $M$ is much smaller than $N$. Keep the angular
+bumps within $\pi/8$ of their marked rays. They then miss the
+real axis, in particular both straight exits.
 
 Every square on the deformed patch is confined to the last inserted
 pair and its adjoining straight rays. Indeed on the stage before its
