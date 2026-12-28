@@ -8,6 +8,8 @@ Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the pape
 
 **No mathematician has reviewed this draft.**
 
+[Lean 4 checks the smooth case at regular lengths](../../lean/README.md) via the endpoint swap in §3.
+
 **Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their results fix the aspect ratio. We show that **every side length strictly between zero and the diameter occurs**, with the other side unspecified.
 
 ### Theorem
@@ -31,7 +33,7 @@ $$
 $$
 The line $x\cdot e=h$ is the perpendicular bisector. Two distinct length-$s$ chords with the same record have the same direction and their midpoints lie on this line. They are exactly the pair we seek.
 
-For smooth curves we use a chord integral from Holditch’s theorem (§§1–3). For curves of finite length we integrate over a region of endpoint pairs (§§4–7).
+We use Holditch’s chord integral in §§1–3 and integrate over endpoint pairs in §§4–7.
 
 ## 1. Holditch's theorem and the chord integral
 
@@ -94,7 +96,9 @@ If instead the loops meet at most once, their images meet at most once. Both enc
 
 ## 3. Smooth curves at every length
 
-At a regular value of $\rho$, the compact level $X_s$ is a finite union of smooth circles. For each pole one of these circles separates it from $c$. A single circle cannot do both jobs under the injectivity assumption of §2, since it separates the poles. This already proves the result at regular values. We now justify the same argument at every critical value.
+At a regular value of $\rho$, the compact level $X_s$ is a finite union of smooth circles. For each pole one of these circles separates it from $c$. A single circle cannot do both jobs under the injectivity assumption of §2, since it separates the poles. This proves the regular case.
+
+**Remark (the Lean argument).** Traverse one such circle by solving $z'=(g_b,-g_a)$ for $g=\rho^2$. Since $g$ is symmetric, swapping endpoints by $S(a,b)=(b,a)$ reverses time. If $z(t)=Sz(u)$, uniqueness gives $z(t+r)=Sz(u-r)$. At $r=(u-t)/2$ the chord equals its reversal, impossible for $s>0$. Thus the two circles are disjoint. Under injectivity their images would both enclose zero and have equal areas, contrary to §2.
 
 ### The smooth level has finite length
 
