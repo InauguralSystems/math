@@ -231,3 +231,72 @@ $$
 Thus as $\lambda\to0$ every passing square has $\tau=O(1)$ and
 $|B|=O(\lambda^2)$. In particular large sums from deep laps fail
 before testing the determinant. A shallow lap need not be rejected.
+
+## 7. A single tip and actual shrinking tails
+
+Use the vertical segment from $(0,-1)$ to $(0,1)$, with tip at
+zero. Fix one sufficiently small $\delta$ as above. For $j\ge1$
+write
+$$
+     r_j=2^{-j},\qquad \lambda_j=r_j/100,\qquad
+     N_j=4+\left\lceil j/(\lambda_j^2\mu^2)\right\rceil .
+$$
+Scale the locked arc by $\lambda_j$ with $(1+\delta,1/2)$ sent
+to $(0,-r_j)$. Install it between the heights corresponding to
+$-1$ and $2$ in its own frame, removing the intervening part of
+the vertical line. These joins are straight. The altered parts
+lie within $3\lambda_j$ of the center and the horizontal
+displacements are below $2\lambda_j$. This gives a simple arc,
+smooth and regular off zero, by disjointness and shrinking of
+the slots. Use smooth regular parameters matching the line
+near the ends of each slot.
+
+Even allowing any slots to be omitted or unlocked, a square on the
+patch cannot use two different slots. For the largest scale used,
+say $\lambda_j$, their vertical separation exceeds
+$r_j/2-6\lambda_j$, whereas the horizontal span is at most
+$4\lambda_j$. Thus every square is accounted for by §5 on a
+single slot with its straight exits. In particular there is no
+square on the original patch.
+
+If a closed example is desired, use a straight subsegment of
+the base of the triangle in [L73 §5](nowhere.md), disjoint from
+its unique square. Round the three triangle corners away from
+the square, retaining exactly that square by the same compactness
+and convex graph argument as in §5. Choose a point of the open
+subsegment. The compact set of completions of triples on this
+loop with at least one point off the open subsegment misses the
+chosen point. A positive square there is excluded, and a collapsed
+triple there could not use the required outside point. Put the
+entire construction in a sufficiently small ball about the chosen
+point by one fixed direct similarity, taking the vertical line
+to the base in the direction of travel. A square with just one
+changed vertex and involving the rest of the loop is excluded
+by the compact set. One with two changed vertices has diameter
+at most $2\sqrt2$ times the ball radius and cannot reach the
+rest of the loop. These statements hold for all the truncations
+as well. The area of the resulting loops is uniformly bounded
+below, by the unchanged winding on a fixed interior disk.
+
+At stage $j$ cut the incoming arm immediately before the $W$
+window of slot $j$, where the shifted module is still straight.
+Cut the other arm at height $r_j$ on the unchanged vertical
+line. Replace the middle by the remainder of slot $j$ with $W$
+straightened, then by the undisturbed line, omitting every
+slot closer to zero. The whole replacement lies within $2r_j$
+of zero in the segment frame. It is simple, smooth and finite in
+length. Its new squares are exactly those of the unlocked slot,
+with $X,Y$ retained and $W,Z$ on the tail. Those on the last
+lap have
+$$
+                     |B|\ge\pi j-O(\lambda_j^2)
+$$
+in that frame by (2), up to the fixed squared scale factor on
+placing the patch in a loop. Thus this sequence fails the
+[unfiltered test](calmtails.md). By §6 the same sequence is
+turn-calm. Independently, trimming in gaps between slots and
+restoring the straight line gives no new squares.
+
+The lock shows how deleting only one detour can fail. It does
+not produce an obstruction to choosing the two detours together,
+or a pair of deep turns surviving the joint test.
