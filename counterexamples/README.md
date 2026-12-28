@@ -56,6 +56,9 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C48 · Proof draft | Every square-free tip with turn-calm tails has a turn-calm sequence of shortest bridges. | [L338](../lemmas/topology/L338-twopivots.md) puts passing squares on every deep shortest bridge, even on both sides at equal trims. Restoring the model still works. |
 | C49 · Proof draft | Straight restoration at the L340 strip cuts always works when just the unscaled model and decorated patch are square-free. | [L342](../lemmas/geometry/L342-straighttest.md) locks four coils. Restoring the fourth slot gives strict candidates with unbounded sums. Either semicircular detour works at those cuts. |
 | C50 · Proof draft | A detour at a shared corner requires compatible signs for all limiting families. | [L347](../lemmas/geometry/L347-sharedslot.md) puts opposite demands on one slot. Both semicircles work. Equal sizes introduced an extra diamond in the first attempt. |
+| C51 · Proof draft | A hit on each radial cap forces one connected set of fourth positions to follow the entire turn. | [L349](../lemmas/topology/L349-capbarrier.md) gives disconnected local completions with overlapping angular projections. Bent caps test more. |
+| C52 · Proof draft | In four separate matched slots, two deep partners hitting both cap gaps force an old square by following the third coil through its exits. | [L350](../lemmas/geometry/L350-matchedcaps.md) gives equal-count slots where the lifted path runs out of turns. Extending the straight exits can spoil square exclusion. |
+| C53 · Proof draft | Sufficiently many sampled angles blocked by passing squares rule out a gap in a mirror chart. | [L352](../lemmas/geometry/L352-mirrorcaps.md) puts tiny coils against any finite list on a short interval. A different cap still works. |
 
 ## Inconclusive or conditional results
 
