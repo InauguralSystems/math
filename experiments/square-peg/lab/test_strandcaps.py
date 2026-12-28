@@ -80,9 +80,20 @@ class StrandCapsTest(unittest.TestCase):
         lo, hi = "1.03114178", "1.031142"
         self.assertGreater(phase_b(I(lo), rate).lo, 1)
         self.assertLess(phase_b(I(hi), rate).hi, 1)
-        b, c, d = [norm2(z) for z in coords(I(lo, hi), rate)]
+        B, C, D = coords(I(lo, hi), rate)
+        b, c, d = map(norm2, (B, C, D))
         margin = Q(".9")**2*(1+c*c) - Q("1.1")**2*(b*b+d*d)
         self.assertGreater(margin.lo, Q(".06"))
+
+        # The unequal-radius exit test in A325 §7 needs the two patterns
+        # to separate in direction for every possible choice of runner.
+        self.assertLess(C[0].hi, Q("-.27"))
+        vertices = [(I(1), I(0)), B, C, D]
+        for j, (x, y) in enumerate(vertices):
+            u, v = vertices[j-1]
+            re, im = x*u+y*v, y*u-x*v
+            cos2 = (re*re-im*im)/(re*re+im*im)
+            self.assertTrue(cos2.lo > Q(".1") or cos2.hi < Q("-.1"))
 
 
 if __name__ == "__main__":
