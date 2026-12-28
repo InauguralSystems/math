@@ -1,22 +1,19 @@
 # L292 in Lean 4
 
-**Formalized at regular lengths, even when the traversal stops.** [`L292.prescribed_side_of_regular_length`](L292.lean) allows zero velocity. [`L292.smooth_regular`](L292.lean) retains the nowhere-zero velocity hypothesis from [Inscribed rectangles with a prescribed side, §§1–3](../conjectures/square-peg/Prescribed_Side.md) and follows from the stronger theorem. The [full smooth statement](L292/Statement.lean) is a proposition named `SmoothPrescribedSide`. Critical lengths and the finite-length case remain open in this formalization.
+[**`L292.smooth_prescribed_side`**](L292/Smooth.lean) proves the [original statement](L292/Statement.lean) of part 1 of [Inscribed rectangles with a prescribed side](../conjectures/square-peg/Prescribed_Side.md). Every length strictly between zero and the diameter occurs as a side of an inscribed rectangle on a regular $C^2$ Jordan curve. This includes the critical lengths. The finite-length extension in part 2 remains open in Lean.
 
 ## Statement
 
-Let $\gamma:\mathbb R\to\mathbb C$ be a $C^2$ map of period one, injective on $[0,1)$. Its velocity may vanish, so the curve can have a corner if the traversal slows to a stop there. Write $D=\operatorname{diam}(\gamma(\mathbb R))$ and fix $0<s<D$. The [regular-value condition](L292/Regular.lean) requires the differential of
+Let $\gamma:\mathbb R\to\mathbb C$ be a $C^2$ map of period one, injective on $[0,1)$. Write $D=\operatorname{diam}(\gamma(\mathbb R))$ and fix $0<s<D$. Two different regularity conditions appear in the proofs.
 
-$$
-\rho(a,b)=|\gamma(b)-\gamma(a)|
-$$
+- A **regular traversal** has $\gamma'(t)\ne0$ for all $t$. The [all-length proof](L292/Smooth.lean) assumes this.
+- A **regular length** is a value $s$ at which the differential of $\rho(a,b)=|\gamma(b)-\gamma(a)|$ is nonzero at every pair with $\rho(a,b)=s$. Either partial derivative can vanish by itself. [`L292.prescribed_side_of_regular_length`](L292.lean) assumes this [condition](L292/Regular.lean) and allows the traversal to stop. [`L292.smooth_regular`](L292.lean) retains both hypotheses.
 
-to be nonzero at **every** pair with $\rho(a,b)=s$. The two parameters are real lifts of points on $\mathbb R/\mathbb Z$. The condition allows either partial derivative to vanish by itself.
-
-There are four points $A,A+u,A+u+v,A+v$ on the curve with $|u|=s$, $v\ne0$ and $u\cdot v=0$. [`vertices_distinct`](L292.lean) checks that these points are pairwise distinct. Their order along the curve is unrestricted.
+In either case there are four points $A,A+u,A+u+v,A+v$ on the curve with $|u|=s$, $v\ne0$ and $u\cdot v=0$. [`vertices_distinct`](L292.lean) checks that these points are pairwise distinct. Their order along the curve is unrestricted.
 
 ## Simple polygons
 
-**Argument on paper.** Lean checks the theorem above. The construction of the polygonal traversal and the following description of its critical lengths have not been formalized.
+**Argument on paper.** A $C^2$ traversal can stop at a corner and change direction. This allows the regular-length theorem to apply to polygons. The construction of the traversal and the following description of its critical lengths have not been formalized.
 
 Merge collinear subdivisions, then give each edge an equal share of one period. On an edge from $P$ to $Q$, let local time $t$ run from 0 to 1 and use
 
@@ -44,9 +41,28 @@ cd lean
 lake --log-level=error build
 ```
 
-The log setting keeps repeated dependency warnings out of successful build output. The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to 4.37.1. The build checks the transitive axiom lists of both theorems with `#guard_msgs` and `#print axioms`. The expected list contains only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. A proof hole or an additional axiom would fail that check.
+The [toolchain](lean-toolchain) and [manifest](lake-manifest.json) pin Lean and mathlib to 4.37.1. The build checks the transitive axiom lists of all three theorems with `#guard_msgs` and `#print axioms`. The expected list contains only Lean's standard `propext`, `Classical.choice` and `Quot.sound`. A proof hole or an additional axiom would fail that check.
 
-## Why two loops suffice
+The [ellipse test](tests/CriticalEllipse.lean) checks an example where the distinction matters. Lean proves both that the minor axis of an ellipse with semiaxes 1 and 2 has critical length 2 and that the new theorem gives a rectangle with that side. To run the test and replay the project modules in Lean’s kernel, stay in `lean/` and run
+
+```sh
+lake env lean -DautoImplicit=false tests/CriticalEllipse.lean
+LEAN_NUM_THREADS=1 lake env leanchecker -v L292
+```
+
+## How the proof covers critical lengths
+
+At a critical chord both endpoint velocities are perpendicular to the chord. The flow used in the regular-length proof can stop there. [The full proof](L292/Smooth.lean) works on the entire level $X_s$ of ordered chords of length $s$. It uses the finite-length and shortest-loop ideas of §3 with a different construction of the loop.
+
+1. **Bound how many points fit on the level.** The velocities at a critical chord are nonzero and parallel. The [mixed second derivative](L292/CriticalChord.lean) of $\rho^2$ is therefore nonzero. A directional derivative argument covers the level locally by [four Lipschitz graphs](L292/GraphPatches.lean). Compactness gives a [uniform bound](L292/LevelPacking.lean) of $B/\delta$ on the number of points separated by more than $\delta$, for $0<\delta\le1$. Lean also checks the paper's [two-intersection bound](L292/LineBound.lean) separately.
+2. **Detect a loop.** Cut the parameter torus along the diagonal to get a cylinder. A chord longer than $s$ allows a [circle-valued map](L292/Obstruction.lean) on the sublevel $\rho\le s$ with opposite degrees on the two boundary circles. Swapping endpoints negates the map. A continuous real lift on $X_s$ would extend across the superlevel and give a [homotopy between the two boundary maps](L292/ObstructionLift.lean), which is impossible.
+3. **Minimize.** The obstruction gives [closed chains](L292/LiftChain.lean) of arbitrarily short steps whose lifted angles change by a nonzero integer. In a [shortest chain](L292/ShortChain.lean), alternate points form a packing, so the total length stays bounded. [Compactness](L292/ChainLimit.lean) gives a Lipschitz loop and then one with the least speed bound in the lifted space. A repeated point would allow a [shorter loop](L292/SimpleLoop.lean) with nonzero angle change.
+4. **Rule out meeting the swapped loop.** Assume there is no rectangle. The [area calculation for Lipschitz motions](L292/TorusArea.lean) forces every simple loop's record to have winding $+1$ or $-1$. If an arc joins a chord to its reversal, reverse time on just that arc and swap its endpoints. The [modified loop](L292/LevelLoop.lean) is still minimizing and simple. The chord directions at the ends of the arc are opposite, so reversing its angular increment changes the winding by an [odd integer](L292/WindingParity.lean). The difference between two unit windings is even.
+5. **Compare areas.** The loop and its swap have disjoint records. Both enclose the origin and have the same area, contradicting [strict nesting](L292/Nesting.lean).
+
+This proves the smooth conclusion without formalizing the paper's general separation lemma for arbitrary compact sets on a sphere. The [original plan](CRITICAL_PLAN.md) records the starting point.
+
+## The regular-length proof by a flow
 
 1. [Find a chord and move it](L292/Regular.lean). Rotate the gradient of $\rho^2$ by a quarter turn to get a [tangent field](L292/Tangent.lean). Squaring gives a smooth function even on the diagonal. At a positive regular length this field never vanishes on the level.
 2. [Close the orbit](L292/Return.lean). Reduce integer-time samples modulo one. Near an accumulation point, two samples lie on the same [short integral arc](L292/Flow.lean). Uniqueness gives an exact return. The [least positive return](L292/Period.lean) gives a simple loop, and the endpoint lifts make the same number of turns.
@@ -61,4 +77,4 @@ The [planar record](L292/Record.lean) uses the unnormalized chord vector $u$ and
 - [MovingSofa](https://github.com/kim-em/isoperimetric/tree/43d68c73dcf24ff3ef06d7ff6c8ff443fc37946c/vendor/moving-sofa) by Dean Cureton uses those results for Jordan separation and proves the signed-area formula.
 - [Isoperimetric](https://github.com/kim-em/isoperimetric/tree/43d68c73dcf24ff3ef06d7ff6c8ff443fc37946c/Isoperimetric) by Kim Morrison supplies the orientation and area results for rectifiable Jordan loops.
 
-All three are Apache-2.0 licensed. [Setup](setup.sh) fetches the pinned Isoperimetric repository, including its copy of MovingSofa. [Lake](lakefile.toml) builds the imported modules without the separate isoperimetric benchmark. The upstream licenses stay with their sources. This repository's Lean code uses the [MIT license](../LICENSES/MIT.txt).
+All three are Apache-2.0 licensed. [Setup](setup.sh) fetches and checks the pinned revisions of JordanPick and Isoperimetric, including the latter’s copy of MovingSofa. [Lake](lakefile.toml) builds the imported modules without the separate isoperimetric benchmark. The upstream licenses stay with their sources. This repository's Lean code uses the [MIT license](../LICENSES/MIT.txt).

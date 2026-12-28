@@ -1,16 +1,11 @@
 name = "l292"
 version = "0.1.0"
 defaultTargets = ["L292"]
-# MovingSofa and Isoperimetric use pre-module Lean imports alongside mathlib.
+# These three upstream libraries use pre-module Lean imports alongside mathlib.
 allowNonModules = true
 
 [leanOptions]
 autoImplicit = false
-
-[[require]]
-name = "jordan_pick"
-git = "https://github.com/rkirov/jordan_pick.git"
-rev = "b3c9b7cf7358bf81a077d78ad67e6e8247869ddd"
 
 [[require]]
 name = "mathlib"
@@ -20,7 +15,14 @@ rev = "v4.37.1"
 [[lean_lib]]
 name = "L292"
 
-# Only the two upstream libraries needed by L292. See setup.sh.
+# Build just the imported modules from the source checkouts in setup.sh.
+# The local library setting avoids Lake repeatedly copying a module-system
+# warning for every path through the Jordan and area imports.
+[[lean_lib]]
+name = "JordanPick"
+srcDir = ".lake/packages/jordan_pick"
+leanOptions = { autoImplicit = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, pp.unicode.fun = true }
+
 [[lean_lib]]
 name = "Isoperimetric"
 srcDir = ".lake/packages/isoperimetric"
