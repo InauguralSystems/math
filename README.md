@@ -12,7 +12,7 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 Every rectangle shape was already known to occur on every Jordan curve of finite length. The L292 proof draft gives **every side length** strictly between zero and the diameter. It starts with smooth curves, connects the argument to Holditch’s theorem and then treats curves of finite length.
 
-The [Lean 4 proof](lean/README.md) covers **smooth curves at regular lengths**. At such a length, every chord admits a first-order change in length when one of its endpoints moves along the curve. Critical lengths and the finite-length extension remain proof drafts.
+The [Lean 4 proof](lean/README.md) covers **every length in this interval for a regular $C^2$ traversal**, including critical lengths. If the traversal can stop, Lean proves the result at regular lengths. The extension to all curves of finite length remains a proof draft.
 
 For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 
