@@ -23,10 +23,9 @@ theorem vertices_distinct {s : ℝ} {A u v : ℂ} (hs : 0 < s) (hu : ‖u‖ = s
     exact hv (inner_self_eq_zero.mp hp)
   simp [List.nodup_cons, add_assoc, hne, hv, hdiff, hsum]
 
-/-- L292 for smooth curves at regular lengths. The proof only needs the
-nonvanishing differential of the length map on this level. The traversal's
-nonvanishing velocity is included to match the smooth statement. -/
-theorem smooth_regular (γ : ℝ → ℂ) (hγ : ContDiff ℝ 2 γ) (_velocity : ∀ t, deriv γ t ≠ 0)
+/-- The traversal may stop. Only the differential of the chord length
+must be nonzero at each pair of endpoints on the prescribed level. -/
+theorem prescribed_side_of_regular_length (γ : ℝ → ℂ) (hγ : ContDiff ℝ 2 γ)
     (hp : Function.Periodic γ 1) (hi : Set.InjOn γ (Set.Ico 0 1))
     (s : ℝ) (hs : 0 < s) (hD : s < Metric.diam (Set.range γ))
     (hr : RegularLength γ s) :
@@ -37,8 +36,22 @@ theorem smooth_regular (γ : ℝ → ℂ) (hγ : ContDiff ℝ 2 γ) (_velocity :
     regular_motion hγ hp hi hs hD hr
   exact rectangle_of_motion (hγ.of_le (by norm_num)) hp hs ha hb ha1 hb1 hn hinj hdis
 
+/-- The paper's regular-value case, with its regular C² traversal. -/
+theorem smooth_regular (γ : ℝ → ℂ) (hγ : ContDiff ℝ 2 γ) (_velocity : ∀ t, deriv γ t ≠ 0)
+    (hp : Function.Periodic γ 1) (hi : Set.InjOn γ (Set.Ico 0 1))
+    (s : ℝ) (hs : 0 < s) (hD : s < Metric.diam (Set.range γ))
+    (hr : RegularLength γ s) :
+    ∃ A u v : ℂ, A ∈ Set.range γ ∧ A + u ∈ Set.range γ ∧
+      A + u + v ∈ Set.range γ ∧ A + v ∈ Set.range γ ∧
+      ‖u‖ = s ∧ v ≠ 0 ∧ inner ℝ u v = 0 :=
+  prescribed_side_of_regular_length γ hγ hp hi s hs hD hr
+
 end L292
 
 /-- info: 'L292.smooth_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms L292.smooth_regular
+
+/-- info: 'L292.prescribed_side_of_regular_length' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms L292.prescribed_side_of_regular_length
