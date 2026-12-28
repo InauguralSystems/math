@@ -8,7 +8,7 @@ The draft predicts a square whose closed convex hull covers a missed interior ob
 
 ## Claim and setup
 
-Translate the observer off the Jordan curve to zero. Let $f$ be signed distance, negative inside, $b=\mathbf1_{f(0)<0}$. A square with zero on its side already gives coverage. Otherwise let $P_{\rm hull}$ be the mod-2 degree for squares containing zero in their open interiors, taking orientation modulo a quarter turn.
+Choose a base point off the Jordan curve and take it as the origin. Let $f$ be signed distance, negative inside, $b=\mathbf1_{f(0)<0}$. A square with zero on its side already gives coverage. Otherwise let $P_{\rm hull}$ be the mod-2 degree for squares containing zero in their open interiors, taking orientation modulo a quarter turn.
 
 For a unit vector $e$, $a,u>0$ and positive quarter turn $J$, set
 

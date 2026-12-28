@@ -10,7 +10,7 @@ For a compact Jordan arc, choose a frame and two visits to $x=s$. Between them, 
 
 Suppose almost every level $s$ has a common bound $G(s)$ for the absolute values of the **signed integrals in height** of these counts, for all pairs of visits and either side whenever the count is absolutely integrable in height. Require $G$ integrable in $s$.
 
-If each point of a Jordan curve has a subarc neighborhood satisfying this test in some frame, the curve inscribes rectangles of every similarity class. For a null trace it is Liouville regular. Locally integrable oscillation of the argument about observers off each arc suffices for the test.
+If each point of a Jordan curve has a subarc neighborhood satisfying this test in some frame, the curve inscribes rectangles of every similarity class. For a null trace it is Liouville regular. For each arc $P$, let $W(z)$ be the oscillation of a continuous argument of $P(t)-z$ along the arc for a base point $z$ off the arc, and set $W=0$ on the arc. Local integrability of $W$ on the plane suffices for the test.
 
 ## Argument
 
