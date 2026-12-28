@@ -14,7 +14,7 @@ Every rectangle shape was already known to occur on every Jordan curve of finite
 
 The [Lean 4 proof](lean/README.md) covers **every length in this interval for a regular $C^2$ traversal**, including critical lengths. If the $C^2$ traversal can stop, Lean proves the result at regular lengths.
 
-For **any simple closed plane curve of finite length**, Lean 4 checks that [almost every length in the interval occurs](lean/README.md#finite-length-and-almost-every-side-length). Part 2 of the paper claims every length for these curves and remains a proof draft.
+For **any simple closed plane curve of finite length**, Lean 4 checks that [almost every length in the interval occurs](lean/README.md#finite-length-and-almost-every-side-length). Lean also checks that [the domain lemma of §4 implies the result for every length](lean/README.md#every-length-assuming-the-domain-lemma). The domain lemma remains unproved in Lean, so part 2 stays a proof draft.
 
 For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 

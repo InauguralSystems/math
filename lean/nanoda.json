@@ -7,7 +7,11 @@
   "string_extension": true,
   "num_threads": 4,
   "stack_size_bytes": 33554432,
-  "pp_declars": ["L292.smooth_prescribed_side", "L292.rectifiable_ae_prescribed_side"],
+  "pp_declars": [
+    "L292.smooth_prescribed_side",
+    "L292.rectifiable_ae_prescribed_side",
+    "L292.rectifiable_side_of_domain_lemma"
+  ],
   "pp_to_stdout": true,
   "print_success_message": true
 }

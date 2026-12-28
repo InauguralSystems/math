@@ -6,13 +6,16 @@ import L292.AEStatement
 import L292.ArcLength
 import L292.GridPacking
 import L292.ContinuousAction
+import L292.Domain
+import L292.LocalDomainStatement
 
 /-! # Inscribed rectangles with a prescribed side, L292
 
 `smooth_prescribed_side` proves the first assertion of the paper at all
 lengths strictly between zero and the diameter. For rectifiable curves,
 `rectifiable_ae_prescribed_side` proves the conclusion for almost every
-length. The regular-length theorems use the separate flow argument.
+length. Given the domain lemma of §4, `rectifiable_side_of_domain_lemma`
+gives every such length. The regular-length theorems use the separate flow argument.
 -/
 
 namespace L292
@@ -80,9 +83,20 @@ theorem rectifiable_ae_prescribed_side : RectifiableAEPrescribedSide := by
   rw [← he, ae_restrict_iff' measurableSet_Ioo]
   filter_upwards [ae_chord_packing hg hp] with s hpack hs
   obtain ⟨A, u, v, hA, hB, hC, hD, hu, hv, huv⟩ :=
-    rectangle_of_packing hg.locallyLipschitz (chord_action_lipschitz hg hp)
+    rectangle_of_chord_packing hg.locallyLipschitz (chord_action_lipschitz hg hp)
       hp hgi hs.1 hs.2 hpack
   exact ⟨A, u, v, hA, hB, hC, hD, vertices_distinct hs.1 hu hv huv, hu, hv, huv⟩
+
+/-- §§6–7 of L292, conditional on the domain lemma from §4. The original
+finite-length traversal need not be Lipschitz or have nonzero speed. -/
+theorem rectifiable_side_of_domain_lemma : RectifiableSideOfDomainLemma := by
+  intro hd γ hc h01 hi hb
+  obtain ⟨g, L, hg, hp, hgi, he, hv⟩ := periodic_arclength_with_speed hc h01 hi hb
+  rw [← he]
+  intro s hs hD
+  obtain ⟨A, u, v, hA, hB, hC, hD', hu, hv', huv⟩ :=
+    rectangle_of_domain_lemma hd hg hp hgi hv hs hD
+  exact ⟨A, u, v, hA, hB, hC, hD', vertices_distinct hs hu hv' huv, hu, hv', huv⟩
 
 end L292
 
@@ -97,3 +111,7 @@ end L292
 /-- info: 'L292.rectifiable_ae_prescribed_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms L292.rectifiable_ae_prescribed_side
+
+/-- info: 'L292.rectifiable_side_of_domain_lemma' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms L292.rectifiable_side_of_domain_lemma

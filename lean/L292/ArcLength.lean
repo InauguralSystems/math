@@ -1,4 +1,4 @@
-import Isoperimetric.Parametrization
+import Isoperimetric.Energy
 import Mathlib.Tactic.Linarith
 
 /-! # Periodic Lipschitz traversal of a rectifiable Jordan curve
@@ -9,8 +9,8 @@ normalized curve. Its values outside the original interval play no role.
 
 namespace L292
 
-open Set Isoperimetric
-open scoped NNReal
+open Set Isoperimetric MeasureTheory Filter
+open scoped NNReal Topology
 
 /-- Repetition preserves the Lipschitz bound. Across an integer, go
 from the first point to the right endpoint, then from the left endpoint
@@ -56,11 +56,14 @@ private theorem range_fract {X : Type*} {f : ℝ → X} (h01 : f 0 = f 1) :
     · exact ⟨x, congrArg f (Int.fract_eq_self.mpr ⟨hx, hlt⟩)⟩
 
 /-- A rectifiable Jordan curve on the unit interval admits a periodic
-Lipschitz parametrization of the same trace, injective on one turn. -/
-theorem periodic_arclength {γ : ℝ → ℂ} (hc : ContinuousOn γ (Icc 0 1)) (h01 : γ 0 = γ 1)
+Lipschitz parametrization of the same trace, injective on one turn and
+with nonzero velocity almost everywhere on the open interval. -/
+theorem periodic_arclength_with_speed {γ : ℝ → ℂ} (hc : ContinuousOn γ (Icc 0 1))
+    (h01 : γ 0 = γ 1)
     (hi : InjOn γ (Ico 0 1)) (hb : BoundedVariationOn γ (Icc 0 1)) :
     ∃ (g : ℝ → ℂ) (K : ℝ≥0), LipschitzWith K g ∧ Function.Periodic g 1 ∧
-      InjOn g (Ico 0 1) ∧ range g = γ '' Icc 0 1 := by
+      InjOn g (Ico 0 1) ∧ range g = γ '' Icc 0 1 ∧
+      ∀ᵐ a : ℝ ∂volume.restrict (Ioo 0 1), deriv g a ≠ 0 := by
   let e := Complex.orthonormalBasisOneI.repr
   have h : RectifiableJordan (e ∘ γ) :=
     ⟨e.continuous.comp_continuousOn hc, congrArg e h01,
@@ -70,7 +73,7 @@ theorem periodic_arclength {γ : ℝ → ℂ} (hc : ContinuousOn γ (Icc 0 1)) (
   have hf := h.arclengthParam_isRectifiableJordan
   have hcl : f 0 = f 1 := congrArg e.symm hf.closed
   have hLip := e.symm.isometry.lipschitzWith.comp_lipschitzOnWith h.lipschitzOnWith_arclengthParam
-  refine ⟨fun t => f (Int.fract t), _, lipschitz_fract hLip hcl, ?_, ?_, ?_⟩
+  refine ⟨fun t => f (Int.fract t), _, lipschitz_fract hLip hcl, ?_, ?_, ?_, ?_⟩
   · exact fun t => congrArg f (Int.fract_add_one t)
   · intro x hx y hy he
     change f (Int.fract x) = f (Int.fract y) at he
@@ -80,5 +83,27 @@ theorem periodic_arclength {γ : ℝ → ℂ} (hc : ContinuousOn γ (Icc 0 1)) (
     change e.symm '' trace (arclengthParam (e ∘ γ)) = _
     rw [h.trace_arclengthParam, trace, ← image_comp]
     simp only [Function.comp_def, LinearIsometryEquiv.symm_apply_apply]
+  · filter_upwards [ae_restrict_mem measurableSet_Ioo,
+      ae_restrict_of_ae_restrict_of_subset Ioo_subset_Icc_self h.norm_deriv_arclengthParam_ae]
+      with a ha hspeed
+    have he : (fun t => f (Int.fract t)) =ᶠ[𝓝 a] f := by
+      filter_upwards [Ioo_mem_nhds ha.1 ha.2] with t ht
+      exact congrArg f (Int.fract_eq_self.mpr ⟨ht.1.le, ht.2⟩)
+    have hv : deriv (arclengthParam (e ∘ γ)) a ≠ 0 :=
+      norm_pos_iff.mp (h.length_pos.trans_eq hspeed.symm)
+    have hd := (differentiableAt_of_deriv_ne_zero hv).hasDerivAt
+    have hf' : deriv f a = e.symm (deriv (arclengthParam (e ∘ γ)) a) :=
+      (e.symm.hasFDerivAt.comp_hasDerivAt a hd).deriv
+    rw [he.deriv_eq, hf']
+    exact (map_ne_zero_iff e.symm e.symm.injective).mpr hv
+
+/-- A rectifiable Jordan curve on the unit interval admits a periodic
+Lipschitz parametrization of the same trace, injective on one turn. -/
+theorem periodic_arclength {γ : ℝ → ℂ} (hc : ContinuousOn γ (Icc 0 1)) (h01 : γ 0 = γ 1)
+    (hi : InjOn γ (Ico 0 1)) (hb : BoundedVariationOn γ (Icc 0 1)) :
+    ∃ (g : ℝ → ℂ) (K : ℝ≥0), LipschitzWith K g ∧ Function.Periodic g 1 ∧
+      InjOn g (Ico 0 1) ∧ range g = γ '' Icc 0 1 := by
+  obtain ⟨g, K, hl, hp, hinj, hr, _⟩ := periodic_arclength_with_speed hc h01 hi hb
+  exact ⟨g, K, hl, hp, hinj, hr⟩
 
 end L292
