@@ -107,7 +107,7 @@ private lemma steps {ε : ℝ} {p q : Cover F} (h : (cluster ε).r p q) :
       exact hab
     all_goals omega
 
-
+/-- Without a continuous lift, chains detect a change of sheet at every scale. -/
 theorem exists_circuit (hF : UniformContinuous F)
     (hn : ¬ ∃ f : E → ℝ, Continuous f ∧ ∀ x, (f x : UnitAddCircle) = F x)
     {ε : ℝ} (hε : 0 < ε) : ∃ n w, Circuit F ε n w := by
@@ -150,4 +150,3 @@ theorem exists_circuit (hF : UniformContinuous F)
 
 end Separator
 end L292
-
