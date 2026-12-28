@@ -16,6 +16,8 @@ The inward strips that would put a cut too near a retained slot have total lengt
 
 ## Scope
 
-The slots can touch and the lap counts are unrestricted. Mere square exclusion on the unscaled model gives no such localization in this argument.
+The slots can touch and the lap counts are unrestricted. [L342](../geometry/L342-straighttest.md) shows why restoring the model at the selected cuts can fail if limiting squares are allowed. Its semicircular detours work, and its other cuts can avoid the lock entirely.
+
+[Local degree](../topology/L341-limitdegree.md) excludes stable contacts. [L343](L343-weakdetour.md) replaces square exclusion on the limits by isolated contacts with compatible directions under its stated hypotheses. [L344](L344-cuspcuts.md) treats cusps. [L345](L345-criticalspiral.md) and [L346](L346-spiraldetour.md) treat moving spiral families. [L347](../geometry/L347-sharedslot.md) shows the limits of the sign criterion. The unrestricted removal of the scaling hypothesis remains open.
 
 [Cut selection and estimates, A311](../../experiments/square-peg/lab/notes/slidingcuts.md)

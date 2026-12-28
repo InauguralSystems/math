@@ -54,6 +54,8 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C46 · Proof draft | Calm tails require the kept-arm primitive bound in A303 (4). | [L332](../experiments/square-peg/lab/notes/skipreturns.md#6-a-control-for-the-one-sided-estimate) places divergent turns in every fixed relative band on both sides, with straight square-free truncations. |
 | C47 · Proof draft | Straightening just one coil of a square-free patch preserves the unrestricted calm-tail estimate. | [L337](../lemmas/geometry/L337-lockedpair.md) unlocks a square on every lap with divergent maximum sum. Only bounded laps pass the turn bound. |
 | C48 · Proof draft | Every square-free tip with turn-calm tails has a turn-calm sequence of shortest bridges. | [L338](../lemmas/topology/L338-twopivots.md) puts passing squares on every deep shortest bridge, even on both sides at equal trims. Restoring the model still works. |
+| C49 · Proof draft | Straight restoration at the L340 strip cuts always works when just the unscaled model and decorated patch are square-free. | [L342](../lemmas/geometry/L342-straighttest.md) locks four coils. Restoring the fourth slot gives strict candidates with unbounded sums. Either semicircular detour works at those cuts. |
+| C50 · Proof draft | A detour at a shared corner requires compatible signs for all limiting families. | [L347](../lemmas/geometry/L347-sharedslot.md) puts opposite demands on one slot. Both semicircles work. Equal sizes introduced an extra diamond in the first attempt. |
 
 ## Inconclusive or conditional results
 
