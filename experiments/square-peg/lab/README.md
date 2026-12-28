@@ -562,6 +562,7 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L330](../../../lemmas/topology/L330-twincoils.md) · Proof draft | [A301 · Coils on both arms](notes/twincoils.md) | A square-free patch defeats every sufficiently deep shortest bridge on either side. | Restoring the underlying arms gives calm tails. |
 | [L331](../../../lemmas/topology/L331-coilchain.md) · Proof draft | [A302 · Joining the two branches](notes/coilchain.md) | Every small opposite-arm crosscut can meet every phase test on a square-free patch. | The retained-triple proof for replacements uses a minimum radius at least one fifth of the maximum. |
 | [L332](../../../lemmas/analysis/L332-skipreturns.md) · Proof draft | [A303 · Skipping returns on both arms](notes/skipreturns.md) | Disjoint circular shortcuts give calm tails for square-free spiral or ray models with independent one-sided primitive control. | That sufficient condition can fail on both arms of a patch with calm tails. |
+| [L333](../../../lemmas/analysis/L333-tailroutes.md) · Proof draft | [A304 · Testing every route](notes/tailroutes.md) | Grid shortcuts make internal sums small even with uncontrolled winding about the tip. | New vertices in the retained test need only lie close to the chosen route. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 

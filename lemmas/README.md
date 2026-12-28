@@ -338,5 +338,6 @@ Each record states its assumptions, the argument and where it can fail. Dependen
 | L330 | [Coils on opposite arms defeat every shortest bridge](topology/L330-twincoils.md) | Proof draft | [L72](geometry/L72-interleaved.md), [L212](analysis/L212-localdefect.md), [L222](topology/L222-doublefold.md), [L327](analysis/L327-calmtails.md), [L328](analysis/L328-closestbridge.md) |
 | L331 | [Both branches of the fold block every shallow replacement](topology/L331-coilchain.md) | Proof draft | [L217](analysis/L217-tipcircle.md), [L327](analysis/L327-calmtails.md), [L330](topology/L330-twincoils.md) |
 | L332 | [Simultaneous circular shortcuts and independent cuts](analysis/L332-skipreturns.md) | Proof draft | [L219](topology/L219-crowdedwedge.md), [L327](analysis/L327-calmtails.md), [L330](topology/L330-twincoils.md), [L331](topology/L331-coilchain.md) |
+| L333 | [Every route near the tip must approach a large retained contribution](analysis/L333-tailroutes.md) | Proof draft | [L327](analysis/L327-calmtails.md), [L332](analysis/L332-skipreturns.md) |
 
 Regenerate with `python3 verification/catalog.py --write` from the repository root. The checker tests references and cycles. The mathematical implications still need review.
