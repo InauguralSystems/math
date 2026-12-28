@@ -589,6 +589,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L357](../../../lemmas/geometry/L357-connectedexits.md) · Proof draft | [A328 · Connected exits](notes/connectedexits.md) | Two actual continuations against two deep strands exclude all matched groups on the first opposite spirals. | This uses the tangent and size assumptions of L354. No 25% bound is needed. |
 | [L358](../../../lemmas/geometry/L358-alignedexits.md) · Proof draft | [A329 · Four simultaneous bends](notes/alignedexits.md) | The signs from the two bare ends cannot persist on the old strands when the four exit directions align. | The proof uses degree at the bends and analytic germs on intact turns. |
 | [L359](../../../lemmas/geometry/L359-nomatchedgroups.md) · Proof draft | [A330 · No matched group on a connected tip](notes/nomatchedgroups.md) | Starting the two continuations on either strand forces alignment. This gives turn-calm tails for the full class of L354. | Both arms may be densely decorated. The unrestricted L340 question remains open. |
+| [L360](../../../lemmas/analysis/L360-roundtails.md) · Proof draft | [A331 · Independent round profiles](notes/roundtails.md) | Finite tails and the two deep partners survive independent tightening rates. | Compare averages of squared radii for opposite signed depths. Equal nominal radii can have different averages. |
+| [L361](../../../lemmas/geometry/L361-roundtracks.md) · Proof draft | [A332 · Three deep circles](notes/roundtracks.md) | A fourth corner can move on an algebraic arc of a shallow turn. A fixed corner can be excluded on the first opposite spirals. | A displaced circle supplies the local arc. Connected square exclusion for the moving arc remains open. |
+| [L362](../../../lemmas/geometry/L362-roundexits.md) · Proof draft | [A333 · One point against both neighbors](notes/roundexits.md) | The first opposite spirals exclude every four-slot match. Vanishing mouth heights force alignment on general limits. | On the first spirals, diverging lap counts and uniformly vanishing slot heights suffice for turn-calm tails. |
+| [L363](../../../lemmas/geometry/L363-roundlock.md) · Proof draft | [A334 · A connected aligned group](notes/roundlock.md) | Three copies and a slight displacement of the fourth give a connected square-free tip with matched groups. | These groups admit turn-calm cuts between them. |
+| [L364](../../../lemmas/geometry/L364-tiltedlock.md) · Proof draft | [A335 · Tilting the straight exits](notes/tiltedlock.md) | Equal deep radii can coexist with unequal speeds of the limiting square motion. | The construction varies the ray of the last connector in the slot frame. |
+| [L365](../../../lemmas/geometry/L365-roundangles.md) · Proof draft | [A336 · Four inverse profiles](notes/roundangles.md) | Adding four lifted differences bounds their size by the radial excess for aligned parallel exits. | The pair tests allow a logarithmic factor beyond the square of the height gap. |
+| [L366](../../../lemmas/geometry/L366-spiralroles.md) · Proof draft | [A337 · Four roles on spirals](notes/spiralroles.md) | An infinite collection of slots cannot supply matches in every role for all its small members on the specified spiral families. | Vanishing relative errors alone allow the size-to-distance ratio to drift on one chain. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
@@ -603,6 +610,7 @@ python3 -B -m unittest test_turncalm -v
 python3 -B -m unittest test_coildetours test_criticalspiral test_sharedslot -v
 python3 -B -m unittest test_matchedcaps test_strandcaps -v
 python3 -B -m unittest test_exitclash test_spiralclocks test_connectedexits test_exitangles -v
+python3 -B -m unittest test_roundexits test_roundangles -v
 ~~~
 
 The first checks six groups of bounds and identities for the [L70 return](notes/closestbridge.md). The second checks rational enclosures at the [opposite-arm fold](notes/twincoils.md) and inequalities for short bridges. Both use the standard library. Neither proves the infinite construction. [A302](notes/coilchain.md) gives the two-branch argument for arbitrary crosscuts, and [A303](notes/skipreturns.md) records the failure of the one-sided estimate as a necessary test.
@@ -614,6 +622,8 @@ The first checks six groups of bounds and identities for the [L70 return](notes/
 [The matched-slot checks](test_matchedcaps.py) test the angular estimates, retention margins and joint signs for A321. [The cap checks](test_strandcaps.py) test visit order, cell crossings through size three, the fixed-point identities, the two circular families and the squared-radius margin for A325. They cover finite calculations in the proof drafts.
 
 [The exit checks](test_exitclash.py) test the near-singular example. [The spiral clock checks](test_spiralclocks.py) enclose the 25% region and the proportional hit. [The connected-exit checks](test_connectedexits.py) cover the tangent angles, completion equations and crossing margins. [The angle checks](test_exitangles.py) cover the bend identities, reversal arithmetic and coefficient bounds. The degree, limiting and analytic arguments remain proof drafts.
+
+[The independent-profile exit checks](test_roundexits.py) exclude 2,125 closed boxes of normalized squared radii by rational bounds, testing both neighbors from the same point. [The equal-height checks](test_roundangles.py) compare two inverse profiles at 1,800-digit precision. The connected constructions and passage to limiting profiles remain proof drafts.
 
 ## Build the review PDF
 

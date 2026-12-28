@@ -112,7 +112,7 @@ digits. They evaluate all four same-leg differences, the allowance
 in (1) and the implicit height equation on the near-zero branch.
 The following values are rounded.
 
-| $L$ | $-\log_{10}H$ | $|d_j|/H$ on either leg | $(y-H)/H^2$ |
+| $L$ | $-\log_{10}H$ | $\lvert d_j\rvert/H$ on either leg | $(y-H)/H^2$ |
 |---:|---:|---:|---:|
 | 2500 | 1085.74 | .125 | 312.5 |
 | 3000 | 1302.88 | .125 | 375 |

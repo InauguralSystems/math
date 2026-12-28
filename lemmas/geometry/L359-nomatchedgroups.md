@@ -16,4 +16,6 @@ Start two neighboring corners on old turns at the same excess of squared radius.
 
 This uses all the extra hypotheses in L354. In particular there are no positive limiting squares through the tip, fixing any one corner kills every first-order motion at a positive limiting square, the radii are comparable on comparable bands and the roundings shrink in slot units. This leaves the unrestricted L340 question open.
 
+[L363](L363-roundlock.md) gives aligned matched groups for independent profiles. The general turn-calm question for that class remains open.
+
 [Proof and remaining assumptions, A330](../../experiments/square-peg/lab/notes/nomatchedgroups.md)

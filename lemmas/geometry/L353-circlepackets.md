@@ -18,4 +18,6 @@ Use the position on the first circle as a complex variable. Subtract two of the 
 
 The classification applies to fixed limiting circles and lines. It requires no continuous choice of triples. It gives a necessary test with countably many such charts. L354 obtains finite neighborhoods under additional size and tangent assumptions. A bounded-depth spiral strand itself is not a circle.
 
+[L361](L361-roundtracks.md) isolates the additional moving algebraic arc possible for independent profiles.
+
 [Proof and application to cap positions, A324](../../experiments/square-peg/lab/notes/circlepackets.md)
