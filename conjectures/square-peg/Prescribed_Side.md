@@ -2,7 +2,7 @@
 
 **Proof draft · L292 · Inaugural Systems**
 
-**Abstract.** Which lengths occur as sides of rectangles inscribed in a plane curve? For a smooth Jordan curve we show that every positive length below the diameter occurs, including critical values of the chord length. The proof compares the areas traced by the two ends of a moving chord, as in Holditch's theorem. We then prove the same result for every Jordan curve of finite length. The second proof integrates over a region of pairs of endpoints whose boundary may admit no rectifiable traversal.
+**Abstract.** Which lengths occur as sides of rectangles inscribed in a plane curve? For a smooth Jordan curve we show that every positive length below the diameter occurs, including critical values of the chord length. The proof compares the areas traced by the two ends of a moving chord, as in Holditch's theorem. We then prove the same result for every Jordan curve of finite length. The second proof integrates over a region of endpoint pairs without assuming any regularity of its boundary.
 
 ### Theorem
 
@@ -21,7 +21,7 @@ $$
 $$
 The perpendicular bisector is the line $x\cdot e=h$. Two different chords with the same record have identical displacement vectors and distinct midpoints on this line. The translation from one to the other is perpendicular to both. Their four endpoints give precisely the rectangle we seek.
 
-For example, on a circle centered at zero both parallel chords of length $s$ oriented along $e$ have $h=0$. As $e$ turns, two different families draw the same circle in the cylinder of records. The proof for smooth curves shows why separating the two families is impossible even when the curve has no symmetry.
+For example, on a circle centered at zero both parallel chords of length $s$ oriented along $e$ have $h=0$. As $e$ turns, two different families draw the same circle in the cylinder of records. For a general smooth curve the families may be more complicated, but a repeated record is still inevitable.
 
 We first derive the area identity (§1) and use it for smooth curves (§§2–3). For finite length, §§4–5 replace a line integral by degree on an open set. Sections 6–7 explain how to find the region on which to use it.
 
@@ -35,7 +35,7 @@ for signed area, counted with winding number. Consider any closed rectifiable mo
 
 ### The area traced by a point on the chord
 
-For $0\le t\le1$ set $P_t=V+tu$. The functional $A$ is quadratic, so the polynomial $A(P_t)$ has leading coefficient $A(u)=\pi n s^2$ and prescribed values at $0,1$. Thus
+For $0\le t\le1$ set $P_t=V+tu$. The functional $A$ is quadratic, so the polynomial $A(P_t)$ has quadratic coefficient $A(u)=\pi n s^2$ and prescribed values at $0,1$. Thus
 $$
           A(P_t)=(1-t)A(V)+tA(R)-\pi n s^2t(1-t).            \tag{1}
 $$
@@ -94,23 +94,23 @@ Use local coordinates $a,b$ and set $f=\tfrac12|R-V|^2$. At a critical point bot
 $$
                 f_{ab}=-\gamma'(a)\cdot\gamma'(b)\ne0 .
 $$
-The Hessian is nonzero. Choose two perpendicular unit directions in which the second directional derivatives are nonzero. In a small box with these axes each derivative keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
+The Hessian is nonzero, so its quadratic form vanishes on at most two lines through the origin. Choose perpendicular unit directions avoiding these lines. In a small box with these axes each derivative keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
 
 The regular part is covered by countably many $C^1$ graphs. The critical part in the box lies on the $C^1$ graph $f_a=0$, after shrinking by the implicit function theorem. In box coordinates the length of this countably rectifiable level is bounded by the sum of the two integrated projection multiplicities. Indeed the absolute coordinate components of a unit tangent sum to at least one, so this follows by the one-dimensional area formula. Both integrals are finite by the two-point bound. Regular points have finite-length graph neighborhoods as well. Compactness gives $\mathcal H^1(X_s)<\infty$.
 
 ### A separation lemma
 
-If a compact set of finite $\mathcal H^1$ on a sphere separates two points, it contains a rectifiable Jordan curve separating them. Put the points at zero and infinity in plane coordinates. Cover the compact set by finitely many open disks centered on the set with arbitrarily small radii with uniformly bounded sum of radii, using the definition of $\mathcal H^1$. Enlarge slightly to avoid tangencies and triple intersections. The component outside the closed disks containing zero is bounded. Its oriented boundary circles made of circular arcs have total winding one about zero and uniformly bounded total length.
+If a compact set of finite $\mathcal H^1$ on a sphere separates two points, it contains a rectifiable Jordan curve separating them. Put the points at zero and infinity in smooth plane coordinates. By the definition of $\mathcal H^1$ and compactness we can cover the set by finitely many open disks centered on it, with arbitrarily small maximum radius and uniformly bounded sum of radii. Enlarge slightly to avoid tangencies and triple intersections. In the complement of the closed disks the component containing zero is bounded. Its oriented boundary loops consist of circular arcs, have total winding one about zero and have uniformly bounded total length.
 
-Take a nonzero-winding loop from each such cover as the maximum radius tends to zero. Parametrizing at constant speed and taking a uniform limit gives a rectifiable loop in the set. Winding persists since the set stays away from zero. The same compactness argument minimizes length among loops of nonzero winding in the set. A self-intersection would split a constant-speed minimizer into two shorter loops, one of nonzero winding. Thus the minimizer is simple.
+Take a nonzero-winding loop from each such cover as the maximum radius tends to zero. Constant-speed parametrizations have a common Lipschitz bound, so a subsequence converges uniformly to a rectifiable loop in the set. Winding persists since the set stays away from zero. The same compactness argument and lower semicontinuity of length give a minimizer among loops of nonzero winding in the set. A self-intersection would split a constant-speed minimizer into two shorter loops, one of nonzero winding. Thus the minimizer is simple.
 
 Apply the lemma to $X_s$ for $c$ and each pole separately. As at a regular value, this contradicts §2 and proves part 1.
 
 ## 4. Finite length and signed area on a domain
 
-Now let $\gamma$ be a period-one arclength parametrization rescaled to constant speed. It is Lipschitz. Passing to a limit of smooth rectangles with the given side could leave only one chord, since the other side could tend to zero. Instead we work on the original $X_s$. We still have §2 for rectifiable loops, but we have no length bound for the whole level.
+Now let $\gamma$ be a period-one arclength parametrization rescaled to constant speed. It is Lipschitz. Passing to a limit of rectangles on smooth approximations at fixed $s$ could leave only one chord, since the other side could tend to zero. Instead we work on the original $X_s$. We still have §2 for rectifiable loops, but we have no length bound for the whole level.
 
-Call a complementary domain of a compact $K\subset C$ **polar** if it contains either pole of the sphere. All other domains have compact closure in $C$.
+On the sphere call a complementary domain of a compact $K\subset C$ **polar** if it contains either pole of the sphere. All other domains have compact closure in $C$.
 
 **Domain lemma.** If $F$ is injective on $X_s$, no compact $K\subset X_s$ has exactly one nonpolar complementary domain.
 
@@ -147,7 +147,7 @@ $$
 
 ## 5. Why the signed areas cannot cancel
 
-Identify the source and target cylinders with punctured planes, taking their poles to zero and infinity. In the target use $e^h e$ in plane coordinates, so positive orientation is $dh\wedge d\theta$. Fix a source orientation as well.
+Identify the source and target cylinders with punctured planes, taking their poles to zero and infinity. In the target use $\exp(h)(\cos\theta,\sin\theta)$, so positive orientation is $dh\wedge d\theta$. Fix a source orientation as well.
 
 ### Counting the complementary domains
 
@@ -161,7 +161,7 @@ By injectivity $F|_K$ is a homeomorphism onto $F(K)$. It induces an isomorphism 
 
 In the plane coordinates extend $F-y$ from a closed band containing $K\cup\overline U$ in its interior to a vector field on the plane, constant and nonzero near infinity and near zero. One can simply interpolate outside the band, allowing zeros. Approximate smoothly with zero a regular value, preserving the direction class on $K$ and the degree in $U$ by uniform closeness there.
 
-The resulting field has finitely many zeros. Its direction class on $K$ is the sum of the direction classes from those zeros weighted by their local indices. This follows first on the plane minus the zeros by testing small circles around them, then by restriction. Zeros in polar domains contribute nothing modulo the angle. The remaining coefficient is the sum of indices in $U$, namely $\deg(F,U,y)$. Thus this degree is nonzero.
+The resulting field has finitely many zeros. Its direction class on $K$ is the sum of the direction classes from those zeros weighted by their local indices. This follows first on the plane minus the zeros by testing small circles around them, then by restriction. Zeros in polar domains give either the angular class or zero before weighting. The remaining coefficient is the sum of indices in $U$, namely $\deg(F,U,y)$. Thus this degree is nonzero.
 
 ### Integrating the degree
 
@@ -218,7 +218,7 @@ Fix a remaining differentiability point $a$. If (5) fails at an accumulation poi
 
 ### Finishing the proof
 
-By §6 almost every vertical line meets $P$ in at most two points. The same holds horizontally. On the parameter torus take a translated mesh of side $1/N$ with all grid lines good. At most $4N$ points of $P$ lie on its lines. For large $N$ each closed cell meeting $P$ meets it on its perimeter, by connectedness and the positive diameter of $P$. Hence at most $16N$ cells cover $P$, giving $\mathcal H^1(P)<\infty$.
+Combining §6 with (5), almost every vertical line meets $P$ in at most two points. The same holds horizontally. On the parameter torus translate a square mesh of side $1/N$ so every grid line meets $P$ at most twice. Almost every translation works. At most $4N$ points of $P$ lie on its lines. Since $P$ separates $O$ from the poles, it cannot be a singleton. For large $N$ no cell contains all of $P$. By connectedness each closed cell meeting $P$ then meets it on its perimeter. Each point of $P$ on a grid line belongs to at most four cells. Thus $16N$ cells of diameter $\sqrt2/N$ suffice to cover $P$, giving $\mathcal H^1(P)<\infty$.
 
 The boundary $P$ separates any point of $O$ from each pole. The separation lemma of §3 supplies a rectifiable Jordan loop in $P$ for each separation. By §2 each loop separates the poles, so they must be distinct, yet §2 permits at most one. This contradiction proves part 2.
 
@@ -233,6 +233,8 @@ For smooth curves the proof uses the mixed derivative of the squared distance to
 [1] Hamnet Holditch. [Geometrical theorem](https://archive.org/details/quarterlyjourna45unkngoog/page/n53). *The Quarterly Journal of Pure and Applied Mathematics* **2** (1858), 38. See in particular equation (2).
 
 [2] Arne Broman. [Holditch's theorem](https://doi.org/10.1080/0025570X.1981.11976908). *Mathematics Magazine* **54** (1981), 99–108.
+
+For the area formula used in §§3, 5 and 7, see Herbert Federer, *Geometric Measure Theory* (1969), §3.2. For Alexander duality on compact sets and the cohomology of closed covers in §§5–6, see Edwin H. Spanier, *Algebraic Topology* (1966), Chapter 6.
 
 ### Relation to the working notes
 

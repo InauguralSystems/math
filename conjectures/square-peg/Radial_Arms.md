@@ -1,8 +1,8 @@
 # Inscribed squares and repeated visits to circles
 
-**Proof draft.** An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
+**Proof draft.** An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of a power of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
 
-We found L37 independently on [December 25, 2026](https://github.com/InauguralSystems/math/commit/42a693f5819d88ab5adfd0b8c5c7f2d7493da86c20d979da3c3c052a93c2bd0a). The radial count criterion of OpenAI Codex and Cinna Davis [3] covers the visit bound in hypothesis 2 at the initial endpoint. Hypothesis 1 allows arms outside that criterion, as the example below shows.
+We found L37 independently on [December 25, 2026](https://github.com/InauguralSystems/math/commit/42a693f5819d88ab5adfd0b8c5c7f2d7493da86c20d979da3c3c052a93c2bd0a). Hypothesis 1 allows arms outside the radial count criterion of OpenAI Codex and Cinna Davis [3], as the example below shows. Their criterion covers the visit bound in hypothesis 2 at the initial endpoint.
 
 ### Main theorem (L37)
 
@@ -37,7 +37,7 @@ $$
 $$
 Set $\phi(t)=1/r(t)+t/4$ for $t>0$. The arc tends to zero at its initial end. At equal positive radii distinct times have angular difference strictly between zero and a quarter turn in absolute value. This proves simplicity and gives $B(u)\le1/4$. Hypothesis 1 holds with $a=0$.
 
-Every level strictly inside the $k$th excursion interval has at least $2^{k+1}$ visits. For any fixed $v_0$ some band with $j=k+O(1)$ overlaps this interval in positive length. Thus even the terms $2^{-j}n_j$ fail to tend to zero. This separates the radial hypotheses. The example also illustrates the force of square exclusion. Since $r(t)\phi(t)\to1$, the conclusion of §7 forces a square on every initial subarc, after rescaling.
+Every level strictly inside the $k$th excursion interval has at least $2^{k+1}$ visits. For any fixed $v_0$ and all large $k$, some band with $j=k+O(1)$ overlaps this interval in positive length. Thus even the terms $2^{-j}n_j$ fail to tend to zero. This separates the radial hypotheses. The example also illustrates the force of square exclusion. Since $r(t)\phi(t)\to1$, the conclusion of §7 forces a square on every initial subarc, after rescaling.
 
 ### The single-visit case (L33)
 
@@ -304,6 +304,6 @@ For instance, [an arm with many short reversals](../../experiments/square-peg/la
 
 [2] Tomohiro Asano and Yuichi Ike. [The Rectifiable Rectangular Peg Problem](https://arxiv.org/pdf/2412.21057v5). Theorem 1.3. See also [1], Remark 1.3.
 
-[3] OpenAI Codex and Cinna Davis. [Inscribed squares on arms and spirals](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms). In 1337isnot1337/solved-conjectures, results/square-peg-arms. See [Inscribed squares from near-quadratic radial counts](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/square-peg-arms/return.md), theorem, equation (1) and §1.
+[3] OpenAI Codex and Cinna Davis. [Inscribed squares on arms and spirals](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms). GitHub repository 1337isnot1337/solved-conjectures, directory results/square-peg-arms. See [Inscribed squares from near-quadratic radial counts](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/square-peg-arms/return.md), theorem, equation (1) and §1.
 
 For background on single-visit arms see [Jandhyala, Proposition 1.12](https://hexagonmath.org/pdf/2612.02851v1). The [radial checks](../../experiments/square-peg/lab/RADIAL.md) cover finite examples.

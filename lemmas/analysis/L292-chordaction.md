@@ -16,4 +16,4 @@ Record each oriented chord by its direction and bisector. If no such rectangle e
 
 The two-sided area and section arguments require rectifiability. There is no lower bound on the companion side here and no continuous selection in the prescribed length.
 
-[Proof, A263](../../experiments/square-peg/lab/notes/chordaction.md)
+[Standalone paper](../../conjectures/square-peg/Prescribed_Side.md) · [Original proof, A263](../../experiments/square-peg/lab/notes/chordaction.md)
