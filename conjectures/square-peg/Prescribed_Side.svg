@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 268" width="800" height="268"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A stick and its twin on a Jordan curve</title>
+  <desc id="desc">A horizontal stick VR of length s moves straight down to V′R′. All four endpoints are on the loop. The two sticks and the paths of their endpoints bound the shaded rectangle.</desc>
+  <rect width="800" height="268" fill="white"/>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <!-- The four Bézier joins at the ends of the sticks lie exactly on the loop. -->
+    <path stroke="#132f42" stroke-width="4"
+          d="M252 74 C320 21 377 7 448 17 C494 23 514 59 548 74
+             C623 107 668 170 548 194 C468 210 472 262 376 252
+             C307 245 290 214 252 194 C195 164 130 199 123 141
+             C116 83 199 115 252 74 Z"/>
+    <path d="M56 92 H111 L137 112" stroke="#56717e" stroke-width="1.8"/>
+    <rect x="252" y="74" width="296" height="120" stroke="#006c6c" stroke-width="3.5" fill="#def3f0"/>
+    <path d="M252 93 h19 V74 M529 194 v-19 h19" stroke="#006c6c" stroke-width="2.3"/>
+    <path d="M400 84 V179" stroke="#006c6c" stroke-width="2.8" stroke-dasharray="6 6"/>
+    <path d="M392 173 L400 185 L408 173" stroke="#006c6c" stroke-width="3"/>
+    <path d="M252 74 H548 M252 194 H548" stroke="#ac4228" stroke-width="7"/>
+    <path d="M480 134 H649" stroke="#006c6c" stroke-width="1.8"/>
+  </g>
+  <g fill="#132f42" stroke="white" stroke-width="2.4">
+    <circle cx="252" cy="74" r="7.4"/><circle cx="548" cy="74" r="7.4"/>
+    <circle cx="252" cy="194" r="7.4"/><circle cx="548" cy="194" r="7.4"/>
+  </g>
+  <circle cx="480" cy="134" r="4.2" fill="#006c6c"/>
+  <g fill="#132f42" font-family="Liberation Serif, Georgia, serif" font-size="24" font-style="italic" text-anchor="middle">
+    <text x="227" y="71">V</text><text x="571" y="71">R</text>
+    <text x="226" y="218">V′</text><text x="572" y="218">R′</text>
+  </g>
+  <g font-family="Liberation Sans, Arial, sans-serif" font-size="19" font-weight="bold">
+    <text x="55" y="82" fill="#132f42">Loop Γ</text>
+    <text x="661" y="140" fill="#006c6c">Rectangle</text>
+    <g text-anchor="middle" fill="#ac4228">
+      <text x="400" y="59">Stick of length <tspan font-style="italic" font-family="Liberation Serif, Georgia, serif" font-size="22">s</tspan></text>
+      <text x="389" y="222">Twin of length <tspan font-style="italic" font-family="Liberation Serif, Georgia, serif" font-size="22">s</tspan></text>
+    </g>
+  </g>
+</svg>

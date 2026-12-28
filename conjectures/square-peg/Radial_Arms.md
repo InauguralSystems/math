@@ -1,6 +1,14 @@
 # Inscribed squares and repeated visits to circles
 
-**Proof draft.** An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of a power of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
+**Proof draft · Inaugural Systems** · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper.
+
+[Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
+
+**No mathematician has reviewed this draft.**
+
+An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of a power of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
 
 We found L37 independently on [December 25, 2026](https://github.com/InauguralSystems/math/commit/42a693f5819d88ab5adfd0b8c5c7f2d7493da86c20d979da3c3c052a93c2bd0a). Hypothesis 1 allows arms outside the radial count criterion of OpenAI Codex and Cinna Davis [3], as the example below shows. Their criterion covers the visit bound in hypothesis 2 at the initial endpoint.
 
@@ -307,3 +315,5 @@ For instance, [an arm with many short reversals](../../experiments/square-peg/la
 [3] OpenAI Codex and Cinna Davis. [Inscribed squares on arms and spirals](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms). GitHub repository 1337isnot1337/solved-conjectures, directory results/square-peg-arms. See [Inscribed squares from near-quadratic radial counts](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/square-peg-arms/return.md), theorem, equation (1) and §1.
 
 For background on single-visit arms see [Jandhyala, Proposition 1.12](https://hexagonmath.org/pdf/2612.02851v1). The [radial checks](../../experiments/square-peg/lab/RADIAL.md) cover finite examples.
+
+**Cite as** McReynolds, J. (2026). *Inscribed squares and repeated visits to circles*. Proof draft, Inaugural Systems. [PDF](Radial_Arms.pdf)

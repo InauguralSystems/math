@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this as below. For one paper, use its own title."
+title: Math
+abstract: "Square peg problem and inscribed rectangles: arguments, experiments and counterexamples. Proof drafts, not reviewed by a mathematician. Steered by Jonathon McReynolds, papers written by an AI agent."
+authors:
+  - given-names: Jonathon
+    family-names: McReynolds
+    affiliation: Inaugural Systems
+    email: contact@inauguralsystems.com
+url: "https://github.com/InauguralSystems/math"
+version: 1.0.0
+date-released: 2026-12-27
+preferred-citation:
+  type: report
+  title: Math
+  authors:
+    - given-names: Jonathon
+      family-names: McReynolds
+  institution:
+    name: Inaugural Systems
+  year: 2026
+  month: 12
+  url: "https://github.com/InauguralSystems/math"
