@@ -105,3 +105,66 @@ If a compact set of finite $\mathcal H^1$ on a sphere separates two points, it c
 Take a nonzero-winding loop from each such cover as the maximum radius tends to zero. Parametrizing at constant speed and taking a uniform limit gives a rectifiable loop in the set. Winding persists since the set stays away from zero. The same compactness argument minimizes length among loops of nonzero winding in the set. A self-intersection would split a constant-speed minimizer into two shorter loops, one of nonzero winding. Thus the minimizer is simple.
 
 Apply the lemma to $X_s$ for $c$ and each pole separately. As at a regular value, this contradicts §2 and proves part 1.
+
+## 4. Finite length and signed area on a domain
+
+Now let $\gamma$ be a period-one arclength parametrization rescaled to constant speed. It is Lipschitz. Passing to a limit of smooth rectangles with the given side could leave only one chord, since the other side could tend to zero. Instead we work on the original $X_s$. We still have §2 for rectifiable loops, but we have no length bound for the whole level.
+
+Call a complementary domain of a compact $K\subset C$ **polar** if it contains either pole of the sphere. All other domains have compact closure in $C$.
+
+**Domain lemma.** If $F$ is injective on $X_s$, no compact $K\subset X_s$ has exactly one nonpolar complementary domain.
+
+Suppose such a $K$ exists and write $U$ for that domain. In this section we show that the signed area of $F$ on $U$ is zero. In §5 we show that it is nonzero.
+
+### Integrating without a boundary traversal
+
+Use the notation of §1, now allowing $\rho$ to vary on a neighborhood of $\overline U$. The functions $m,u,\rho,h,z$ and local lifts of $\theta$ are Lipschitz there. Since $u=\rho e$, the first line of (2) gives
+$$
+ \begin{aligned}
+ \lambda&=\rho h\,d\theta-z\,d\rho\\
+ &=\tfrac12\big(\det(R,dR)-\det(V,dV)+d\det(V,R)\big).
+ \end{aligned}
+$$
+Each endpoint depends on only one parameter, so $d\lambda=0$. Define
+$$
+ \begin{aligned}
+ \beta&=\lambda+d\big((\rho-s)z\big)-s h\,d\theta\\
+      &=(\rho-s)(h\,d\theta+dz),\qquad
+ d\beta=-s\,dh\wedge d\theta .
+ \end{aligned}
+$$
+All derivatives of forms are weak. The product rules follow by local smoothing, with first derivatives converging in $L^2$ and their products in $L^1$.
+
+Because $\partial U\subset K$, the factor $\rho-s$ vanishes there. Thus $|\beta|$ is bounded almost everywhere by a constant times the distance to $\partial U$. Take a Lipschitz cutoff $\chi_\epsilon$ in $U$, zero within distance $\epsilon$ of the boundary, one beyond $2\epsilon$, with gradient bounded by $2/\epsilon$. Integration by parts gives
+$$
+ s\int_U\chi_\epsilon\,dh\wedge d\theta
+                   =\int_U d\chi_\epsilon\wedge\beta .
+$$
+The last integrand is uniformly bounded on a shrinking inner collar whose area tends to zero. By dominated convergence,
+$$
+                       \int_U dh\wedge d\theta=0.                \tag{4}
+$$
+
+## 5. Why the signed areas cannot cancel
+
+Identify the source and target cylinders with punctured planes, taking their poles to zero and infinity. In the target use $e^h e$ in plane coordinates, so positive orientation is $dh\wedge d\theta$. Fix a source orientation as well.
+
+### Counting the complementary domains
+
+For a compact planar set $T$, Alexander duality gives a basis of $\check H^1(T;\mathbb Q)$ indexed by the bounded complementary domains. The generator for the domain of $y$ is the class of $x\mapsto(x-y)/|x-y|$. Indeed it corresponds by naturality to the difference of the components of $y$ and infinity in reduced $H_0$ of the spherical complement. Thus the angular class is nonzero exactly when the poles are separated. Quotienting by its span leaves a basis indexed by the nonpolar domains.
+
+On the whole cylinder the chord direction has odd degree on a generator. Take $b=a+1/2$ and increase $a$ by half a period. The chord reverses, so a continuous lift of its direction changes by an odd multiple of $\pi$, the same on each half. Hence $F|_K$ pulls the target angular class back to a nonzero multiple of the source angular class, with both classes possibly zero on the compact sets.
+
+By injectivity $F|_K$ is a homeomorphism onto $F(K)$. It induces an isomorphism also on the quotients. Thus $F(K)$ has exactly one nonpolar domain $U'$. For $y\in U'$ the direction class from $y$ pulls back to a nonzero class modulo the source angle.
+
+### Degree is the coefficient of that class
+
+In the plane coordinates extend $F-y$ from a closed band containing $K\cup\overline U$ in its interior to a vector field on the plane, constant and nonzero near infinity and near zero. One can simply interpolate outside the band, allowing zeros. Approximate smoothly with zero a regular value, preserving the direction class on $K$ and the degree in $U$ by uniform closeness there.
+
+The resulting field has finitely many zeros. Its direction class on $K$ is the sum of the direction classes from those zeros weighted by their local indices. This follows first on the plane minus the zeros by testing small circles around them, then by restriction. Zeros in polar domains contribute nothing modulo the angle. The remaining coefficient is the sum of indices in $U$, namely $\deg(F,U,y)$. Thus this degree is nonzero.
+
+### Integrating the degree
+
+The set $X_s$ is null in endpoint coordinates. Two distinct first parameters have at most two common partners, by intersection of two circles. The sections are therefore pairwise disjoint up to null sets, so only countably many have positive measure. Apply Fubini. Consequently $F(K)$ is null by Lipschitz continuity.
+
+The signed area formula identifies (4) with the integral of $\deg(F,U,\cdot)$ against $dh\,d\theta$. Indeed almost every target off $F(K)$ has finitely many preimages in $U$, all differentiability points with invertible derivative, by the area formula and the Lipschitz null-set property. Their signs sum to the degree. It vanishes on each polar domain by compactness of $F(\overline U)$, and is constant and nonzero on the open set $U'$. This contradicts (4) and proves the domain lemma.
