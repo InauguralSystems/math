@@ -129,8 +129,111 @@ theorem exists_secant_cone (hf : ContDiff ℝ 2 f)
     rw [Prod.dist_eq, Prod.dist_eq (x := (y, t)), Real.dist_eq]
     exact max_lt hx (max_lt hy ht)
 
+/-- The directional derivative is affine in the slope. Moving to one side
+of the center preserves its weak sign, even if it is zero at the center. -/
+private theorem choose_half_cone (L : ℝ × ℝ →L[ℝ] ℝ) (a d : ℝ) :
+    ∃ m ∈ ({a - d, a + d} : Finset ℝ), ∃ s ∈ ({1, -1} : Finset ℝ),
+      ∀ t : ℝ, |t - m| < d → 0 ≤ s * L (1, t) := by
+  obtain ⟨s, hs, ha⟩ : ∃ s ∈ ({1, -1} : Finset ℝ), 0 ≤ s * L (1, a) := by
+    rcases le_total 0 (L (1, a)) with h | h
+    · exact ⟨1, by simp, by simpa using h⟩
+    · exact ⟨-1, by simp, by simpa using h⟩
+  have hlinear (t : ℝ) : s * L (1, t) = s * L (1, a) + (t - a) * (s * L (0, 1)) := by
+    have he : ((1, t) : ℝ × ℝ) = (1, a) + (t - a) • ((0, 1) : ℝ × ℝ) := by
+      ext <;> simp
+    rw [he, map_add, map_smul, smul_eq_mul]
+    ring
+  rcases le_total 0 (s * L (0, 1)) with h | h
+  · refine ⟨a + d, by simp, s, hs, fun t ht => ?_⟩
+    rw [hlinear]
+    exact add_nonneg ha (mul_nonneg (by linarith [(abs_lt.mp ht).1]) h)
+  · refine ⟨a - d, by simp, s, hs, fun t ht => ?_⟩
+    rw [hlinear]
+    exact add_nonneg ha (mul_nonneg_of_nonpos_of_nonpos (by linarith [(abs_lt.mp ht).2]) h)
+
+/-- A set with no secants of slopes in `(m-d,m+d)` has a Lipschitz inverse
+to projection along `(1,m)`. The product metric is the maximum of the two distances. -/
+private theorem projection_bound {m d : ℝ} (hd : 0 < d)
+    (hexcl : ∀ t : ℝ, |t - m| < d → ∀ u : ℝ, u ≠ 0 → q - p ≠ u • ((1, t) : ℝ × ℝ)) :
+    dist p q ≤ max (1 / d) (1 + |m| / d) * dist (p.2 - m * p.1) (q.2 - m * q.1) := by
+  let x := q.1 - p.1
+  let y := q.2 - p.2
+  have hx : |x| ≤ (1 / d) * |y - m * x| := by
+    rw [div_mul_eq_mul_div, one_mul, le_div_iff₀ hd, mul_comm]
+    by_cases hu : x = 0
+    · simp [hu]
+    have h : d ≤ |y / x - m| := by
+      apply le_of_not_gt
+      intro ht
+      apply hexcl _ ht x hu
+      exact Prod.ext (by simp [x]) (mul_div_cancel₀ y hu).symm
+    rw [← mul_div_cancel_right₀ m hu, ← sub_div, abs_div, le_div_iff₀ (abs_pos.mpr hu)] at h
+    exact h
+  have hy : |y| ≤ (1 + |m| / d) * |y - m * x| := by
+    calc
+      |y| ≤ |y - m * x| + |m * x| := by simpa using abs_sub_le y (m * x) 0
+      _ ≤ |y - m * x| + |m| * ((1 / d) * |y - m * x|) := by
+        rw [abs_mul]
+        exact add_le_add le_rfl (mul_le_mul_of_nonneg_left hx (abs_nonneg _))
+      _ = _ := by ring
+  have he : (q.2 - m * q.1) - (p.2 - m * p.1) = y - m * x := by dsimp [x, y]; ring
+  rw [dist_comm p, Prod.dist_eq, Real.dist_eq, Real.dist_eq,
+    dist_comm (p.2 - m * p.1), Real.dist_eq, he]
+  exact max_le (hx.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (abs_nonneg _)))
+    (hy.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (abs_nonneg _)))
+
+/-- Near a point with nonzero gradient or nonzero mixed partial, finitely many
+sets cover the level. On each set a continuous real projection has Lipschitz
+inverse. This yields local finite length without using the area formula. -/
+theorem local_graph_patches (hf : ContDiff ℝ 2 f)
+    (hz : fderiv ℝ f z ≠ 0 ∨ fderiv ℝ (fderiv ℝ f) z (0, 1) (1, 0) ≠ 0) :
+    ∃ U ∈ 𝓝 z, ∃ (D : Finset (Set (ℝ × ℝ))) (C : ℝ),
+      (U ∩ {p | f p = f z}) ⊆ ⋃₀ (D : Set (Set (ℝ × ℝ))) ∧
+      ∀ s ∈ D, ∃ g : ℝ × ℝ → ℝ, Continuous g ∧
+        ∀ x ∈ s, ∀ y ∈ s, dist x y ≤ C * dist (g x) (g y) := by
+  classical
+  obtain ⟨a, r, hr, hcone⟩ := exists_secant_cone hf hz
+  let d := r / 2
+  have hd : 0 < d := half_pos hr
+  let M : Finset ℝ := {a - d, a + d}
+  let S : Finset ℝ := {1, -1}
+  let patch (w : ℝ × ℝ) := {p | p ∈ ball z r ∧ f p = f z ∧
+    ∀ t : ℝ, |t - w.1| < d → 0 ≤ w.2 * fderiv ℝ f p (1, t)}
+  let K (m : ℝ) := max (1 / d) (1 + |m| / d)
+  let C := max (K (a - d)) (K (a + d))
+  refine ⟨ball z r, ball_mem_nhds _ hr, (M ×ˢ S).image patch, C, ?_, ?_⟩
+  · rintro p ⟨hp, he⟩
+    obtain ⟨m, hm, s, hs, h⟩ := choose_half_cone (fderiv ℝ f p) a d
+    exact mem_sUnion.mpr ⟨patch (m, s), Finset.mem_image.mpr
+      ⟨(m, s), Finset.mem_product.mpr ⟨hm, hs⟩, rfl⟩, hp, he, h⟩
+  intro T hT
+  obtain ⟨⟨m, s⟩, hms, rfl⟩ := Finset.mem_image.mp hT
+  obtain ⟨hm, hs⟩ := Finset.mem_product.mp hms
+  simp only [M, S, Finset.mem_insert, Finset.mem_singleton] at hm hs
+  have hC : K m ≤ C := by
+    rcases hm with rfl | rfl
+    · exact le_max_left _ _
+    · exact le_max_right _ _
+  have hma : |m - a| ≤ d := by
+    rcases hm with rfl | rfl <;> rw [abs_le] <;> constructor <;> linarith
+  have hs' : s * s = 1 := by rcases hs with rfl | rfl <;> norm_num
+  refine ⟨fun p => p.2 - m * p.1, continuous_snd.sub (continuous_const.mul continuous_fst), ?_⟩
+  rintro p ⟨hp, he, hp'⟩ q ⟨hq, he', hq'⟩
+  refine le_trans (projection_bound (m := m) hd ?_) (mul_le_mul_of_nonneg_right hC dist_nonneg)
+  intro t ht u hu hu'
+  have hta : |t - a| < r :=
+    (abs_sub_le t m a).trans_lt ((add_lt_add_of_lt_of_le ht hma).trans_eq (add_halves r))
+  have hneg := hcone t hta p hp q hq (he.trans he'.symm) u hu hu'
+  have hpos := mul_nonneg (hp' t ht) (hq' t ht)
+  rw [mul_mul_mul_comm, hs', one_mul] at hpos
+  exact hneg.not_ge hpos
+
 end L292
 
 /-- info: 'L292.exists_secant_cone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms L292.exists_secant_cone
+
+/-- info: 'L292.local_graph_patches' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms L292.local_graph_patches
