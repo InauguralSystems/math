@@ -4,6 +4,8 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 [Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
 
+[Prescribed side (PDF)](conjectures/square-peg/Prescribed_Side.pdf) · [Radial arms (PDF)](conjectures/square-peg/Radial_Arms.pdf)
+
 ## [L292 · Inscribed rectangles with a prescribed side](conjectures/square-peg/Prescribed_Side.md)
 
 Every rectangle shape was already known to occur on every Jordan curve of finite length. The L292 proof draft gives **every side length** strictly between zero and the diameter. It starts with smooth curves, connects the argument to Holditch’s theorem and then treats curves of finite length.
@@ -66,3 +68,7 @@ No entry currently carries the last two labels. Running a program checks the par
 - Use `python3 verification/check.py --index-only` for a short consistency check. Use `python3 verification/check.py` for all fourteen replay suites.
 
 The organization draws on [OpenAI's public math collection](https://github.com/openai/math), especially its distinction between manuscript records and formal proof artifacts. The records here belong to this project. Source links in each note identify the applicable mathematical literature.
+
+## Licenses
+
+The code is available under the [MIT License](LICENSES/MIT.txt). The papers and their original figures are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [license details and third-party notices](LICENSE.md).

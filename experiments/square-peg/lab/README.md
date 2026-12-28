@@ -561,11 +561,11 @@ In the records on nested bodies, a cyclic concatenation is always assumed to for
 
 ## Build the review PDF
 
-From the lab directory, use the first command for the [radial manuscript](../../../conjectures/square-peg/Radial_Arms.md) or the second for [Inscribed rectangles with a prescribed side](../../../conjectures/square-peg/Prescribed_Side.md).
+To rebuild the PDFs beside their sources, run these commands from the lab directory. The first builds the [radial manuscript](../../../conjectures/square-peg/Radial_Arms.md) and the second builds [Inscribed rectangles with a prescribed side](../../../conjectures/square-peg/Prescribed_Side.md).
 
 ~~~sh
-python3 -B radialpaper.py Radial_Arms.pdf
-python3 -B radialpaper.py Prescribed_Side.pdf --source ../../../conjectures/square-peg/Prescribed_Side.md
+python3 -B radialpaper.py ../../../conjectures/square-peg/Radial_Arms.pdf
+python3 -B radialpaper.py ../../../conjectures/square-peg/Prescribed_Side.pdf --source ../../../conjectures/square-peg/Prescribed_Side.md
 ~~~
 
 The builder uses Pandoc, pdfLaTeX, ReportLab and pypdf. It runs LaTeX twice for pagination and converts repository links to GitHub links. For the radial manuscript it draws the five-crossing example. For L292 it uses Inkscape 1.0 or later to typeset the [stick diagram](../../../conjectures/square-peg/Prescribed_Side.svg) as a vector graphic. It needs the packages listed in [the template](radialpaper.py), including adjustbox, fancyhdr, lastpage and xurl.
