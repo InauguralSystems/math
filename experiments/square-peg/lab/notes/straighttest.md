@@ -8,7 +8,7 @@ Both the simple finite-length model and the arc with **all four**
 coils installed can be square-free. Restoring the model at just
 the fourth coil can then create squares with three deep corners.
 The turns cancel to order one while the areas grow linearly in
-the common depth for almost all relative radii. With a smaller
+the common depth for almost all relative radii in the box of §2. With a smaller
 adjustment of the lap counts we get **strict** [L247](graded.md)
 candidates of unbounded real sum at any prescribed limiting
 action in $(0,1)$. Under the required common integer the residual
@@ -26,6 +26,13 @@ give square-free replacements. There are good straight cuts too.
 Thus the failed rule is that one may simply put back the model
 at such a cut. This is no counterexample to the existence of
 turn-calm tails.
+
+The motivating numerical test reported 14,442 straight-passage
+squares and zero detour squares in 112 setups. Those counts
+were supplied with the question and have not been independently
+reproduced. The construction below is independent of them.
+[The local checks](../test_coildetours.py) use a separate set of
+27 radius triples and check the support bounds and lap formulas.
 
 ## 2. Put the three retained corners near a support plane
 

@@ -213,3 +213,15 @@ rescaled shape hypothesis. If a normalized square can persist
 across both arms, the projection estimate in §4 no longer puts
 the two deep corners within reach of a single cut. This is the
 gap for general models.
+
+## 6. What survives if a limit has squares?
+
+[Degree](limitdegree.md) still excludes stable contacts.
+[A313](straighttest.md) exhibits the failure of straight restoration
+at some strip cuts, while [A314](weakdetour.md) handles isolated
+degree-zero squares with full null motion and compatible shifts.
+See [the cusp](cuspcuts.md), [the first spiral rates](criticalspiral.md)
+and [the inward shift](spiraldetour.md) for family results.
+[Two families sharing one coil](sharedslot.md) show that opposite
+signs need not obstruct an actual detour. No general replacement
+for the limit hypothesis is established here.

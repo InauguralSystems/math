@@ -38,7 +38,8 @@ heights $-4$ and $5$. Truncate at heights $\pm10$. For each
 assignment of the four labels to the seven segments put the four
 affine parameters in $[0,1]^4$ and impose A312's two complex
 equations. Test the vertices of this rational polytope by
-elimination and setting enough free coordinates at endpoints.
+elimination and fixing enough coordinates at endpoints to obtain
+full rank.
 The [checker](../test_sharedslot.py) uses the existing
 [component solver](../components.py) for this enumeration,
 including repeated segments. It closes the path far away to use
