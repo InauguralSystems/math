@@ -44,7 +44,7 @@ at $Y,Z$ to tune area and turn with the same integer.
 The second construction tests the four slots alone. Extending
 their straight exits as in A321 §6 already gives a square.
 A cut based on turn count can also avoid splitting this group.
-The example leaves open the choice of caps for a connected
-square-free tip.
+For connected tips satisfying L354, [L359](L359-nomatchedgroups.md)
+excludes this kind of match using the surrounding arms.
 
 [Matched slots, radial gaps and the crossing argument, A321](../../experiments/square-peg/lab/notes/matchedcaps.md)

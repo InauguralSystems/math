@@ -48,6 +48,8 @@ The test involves slot data on the original model. It does
 not require a bound on sums of slot shadows or a rate of
 convergence of the model to its limits. Section 5 applies
 it to the first opposite spirals of [L345](criticalspiral.md).
+Section 7 gives the subsequent exclusion of all these matches
+on connected arms and links the proof for the full class above.
 
 ## 2. Look at one obstructed slot
 
@@ -240,13 +242,9 @@ $$
 The [finite checks](../test_strandcaps.py) also bound this
 margin directly using the A316 interval computation.
 
-Sections 6 and 7 below handle a further case where the limiting
-balance alone gives no contradiction. The comparability in §1 excludes arbitrarily different scales
-on one band. The balance test can also fail for comparable
-radii, for example if all four are asymptotically equal.
-The argument makes no assertion that such data are realized
-by a square-free connected decoration. The unrestricted
-question in L340 remains open.
+The limiting balance alone can hold, for example if all four
+radii are asymptotically equal. Section 6 quantifies the accuracy
+required of such a match. Section 7 uses the old exits instead.
 
 ## 6. How accurate must the match be?
 
@@ -354,124 +352,45 @@ The assumption $|M|\ne |v|$ is needed for this argument.
 At equality the two choices used in (4) coalesce and the
 three-angle inverse can fail.
 
-## 7. Radii close to a linear law
+## 7. The exit tests and the connected tip
 
-Here is a case where the limiting balance holds exactly,
-so §5 alone gives no contradiction. At the same first
-opposite-spiral rate, write $d_i=|c_i|$ for the distance of
-the slot center from the tip and suppose, for common
-$a,\beta>0$,
-$$
-       \mu_i=\frac{a d_i}{L_i^\beta}\big(1+o(1/L_i)\big),
-       \qquad L_i=\log(1/d_i).
-$$
-Keep the shrinking roundings. These slots also give turn-calm
-tails at arbitrary density on both arms.
+**At the first opposite-spiral rate there are turn-calm tails
+under the assumptions of §1, with arbitrary density on both
+arms.** The power law of §5 is one example. So is the earlier
+profile $a d/\log(1/d)^\beta$ with $a,\beta>0$ and $d$ the
+center distance to zero. No such prescription of the radii
+is necessary.
 
-First modify the test of §§2–4 to leave every slot with
-$N_i\le s_i^{-1/2}$ intact at every stage. The lengths so
-retained are summable. The cost on $h\le s_i\le 2h$ is
-$O(h^{1/2})$ by disjoint model slots. Each tail still has finite
-length, and the changed slots are a subset of those considered
-before. At each fixed menu, any sequence of witnesses for a
-positive lower bound on $|B|$ still has comparable parameters
-by §2. On that band the additionally retained slots cost at
-most $O(s^{-1/2})$ in the **partial** turn terms and
-$O(s^{3/2})$ in the corresponding depth terms for the
-primitive, since their scales are $O(s)$. Whole turns between
-slot ends still cancel. Multiplying the turn error by the
-largest squared radius gives $o(1)$. Thus the matching proof
-of A319 still needs two deep partners among the other retained
-slots, of radius greater than the threshold. Choose thresholds
-for successive finite meshes after taking these estimates into
-account.
+Here are three steps of increasing scope.
 
-**A shorter fourth coil.** Three of the four moving sites
-in §4 now have at least $R^{-1/2}$ turns. The fourth need
-not have that many by construction. We show that it has at
-least $R^{-1/2}/4$ eventually. This step uses the exit test
-of [A321 §7](matchedcaps.md) with the unequal spiral radii.
+1. **A local test.** Suppose that along a match the largest
+   ratio of slot radius to center distance is at most $5/4$
+   times the smallest in the limit. [A327](spiralclocks.md)
+   gives a smaller-to-larger coefficient ratio below $.77$,
+   so (3) applies. For equal hands one of the two offset
+   patterns gives a gap above $2.21$ between the readings
+   at $B,C$. [A326](exitclash.md) forces an old square in
+   the slots. If hands differ, use its opposite-motion test.
+   This already gives the conclusion if all putative groups
+   satisfy the ratio condition. The gap alone can fail to
+   force a square in four separate slots close to singularity.
+2. **All sizes on the first opposite spirals.** For every
+   limiting pattern of radii allowed by §1, [A328](connectedexits.md)
+   uses two old continuations against deep turns at the other
+   two sites. The adjusted angle at $B,C$ exceeds a right
+   angle. Taking the acute angle there loses a definite amount
+   from the sum over the four edges. This forces a crossing
+   regardless of neighboring slots and includes singular
+   offset patterns.
+3. **All models in §1.** [A330](nomatchedgroups.md) starts
+   the two continuations on old strands at prescribed heights.
+   If every crossing fails, comparison with the straight
+   exits forces the positive rays into alignment with a
+   rotating pattern. [A329](alignedexits.md) rules this out
+   using the signs on the two sides of the four bare slots.
 
-In units of the largest slot radius the limiting radii are
-$1,|B|,|C|,|D'|$, where $1,B,C,D'$ are the normalized
-opposite-spiral square of A316. Use $D'$ to distinguish the
-last point from the error in (3). Call this tuple $q$. It
-satisfies
-$$
- \min |q_j|>.300,\qquad
- ||M|^2-|v|^2|=|\Re C|>.27,\qquad
- |\cos(2\arg(q_j/q_{j-1}))|>.1
-$$
-for each adjacent pair. For example substitute
-$D'=e^{-\theta/\omega-i\theta}$, $B=1+i-iD'$,
-$C=B+D'-1$ from A316 with its opposite-arm intervals.
-The [interval check](../test_strandcaps.py) uses
-$\Re((q_j\bar q_{j-1})^2)$ for the last test.
-
-Suppose the shorter count is below $R^{-1/2}/4$ on a
-subsequence. Cycle labels so this runner is $X$. Use $W$
-as the missing corner and $Y,Z$ as helpers. Subtract the
-nearby center square of §1, so center errors are $o(1)$ in
-the chosen units. Rotate each of the two offset patterns of
-§6 to have its $X$ direction along the current runner radius.
-They are $q_j$ and $i^j\bar q_j$ up to common rotations.
-Their $W$ directions differ by an angle whose sine has
-absolute value above $.1$, by the adjacent-pair test. Thus
-at the straight exits of $X$, one pattern has absolute normal
-component above $.049$ in unit direction against the $W$
-exit line. The same pattern works at both antipodal exits.
-
-Follow the old $X$ arc from straight radius $1+\delta$ on
-one exit to the same radius on the other in its **own** units,
-with $\delta=10^{-8}$. Its radius throughout differs from one
-by at most $\delta$ for late slots, by the shrinking roundings
-and $f(2)<10^{-100}$. Solve $X-(1-i)Y-iZ=0$ on true helper
-turns near the chosen pattern. For clarity, in the frame
-rotating with the runner the ideal two-angle derivative has
-columns $-i(1-i)q_Y,q_Z$ up to the common rotation, using
-the chosen tuple. The absolute determinant is
-$||M|^2-|v|^2|>.27$ by expansion. Its inverse has maximum
-row sum below $12$. The true derivative on an angle box of
-radius $10^{-5}$ differs by less than $4\cdot10^{-5}$ in
-maximum row sum, by convergence of the helper turns to circles.
-The residual at the center is less than $2\delta$ in maximum
-norm eventually. Thus subtracting the residual times the
-inverse gives a contraction into this box. There is room for
-single lifts on both helpers, since each has at least four
-times the runner's count and that count tends to infinity.
-Use a middle half of its turns and the argument range of
-A321 §7. These choices work for both handednesses and give
-a continuous solution throughout.
-
-The completed $W$ stays within $10^{-4}$ of its rotating
-target in common units by $W=X+Z-Y$. In its own units it
-therefore stays inside radius $1.01$, with the two endpoint
-directions on opposite sides of the exit line. Both endpoints
-are outside radius $1+.02\delta$ in those units. Indeed in
-common units the increase of the squared radius at each end
-over the limiting $W$ squared radius is
-$(2\delta+\delta^2)|q_X|^2+o(1)$ by the square identity.
-Center and size errors tend to zero. Beyond radius
-$1+.01\delta$ the old $W$ arc has only straight exits.
-The crossing in A321 §7 therefore produces an old square,
-a contradiction.
-
-**Apply the height bound.** We have $N\ge R^{-1/2}/4$ and
-the nonsingularity in §6, independent of the common change
-of normalization. Thus (3) gives $D=o(1/L)$ with
-$H=\max d_j$ and $L=\log(1/H)$, since $H$ is comparable
-to $R$. Put $x_j=d_j/H$. They limit to the distinct normalized
-spiral radii. The center estimate gives
-$\sum\epsilon_j x_j^2=o(1/L)$ by comparison to the nearby
-exact square. The radius estimate gives
-$$
- o(1/L)=\sum_j\epsilon_j
- \frac{\mu_j^2}{a^2H^2 L^{-2\beta}}
- =\sum_j\epsilon_j x_j^2+
- \frac{2\beta}{L}\sum_j\epsilon_j x_j^2\log x_j+o(1/L).
-$$
-The second alternating sum has nonzero limit by strict
-convexity of $u\log u$ on the two distinct pairs of equal
-sum, now with $u=x_j^2$. This contradiction establishes
-the claim. A relative error merely tending to zero in this
-last radius law need not preserve the term of order $1/L$.
+In each case failure of turn-calm tails would have supplied
+the forbidden match by §§2–4. These are proof drafts. The
+unrestricted L340 question still includes limiting squares
+through the tip, stationary first-order motions, unbounded
+slot size ratios on comparable bands and other roundings.
