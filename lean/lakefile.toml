@@ -1,0 +1,32 @@
+name = "l292"
+version = "0.1.0"
+defaultTargets = ["L292"]
+# MovingSofa and Isoperimetric use pre-module Lean imports alongside mathlib.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "jordan_pick"
+git = "https://github.com/rkirov/jordan_pick.git"
+rev = "b3c9b7cf7358bf81a077d78ad67e6e8247869ddd"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "L292"
+
+# Only the two upstream libraries needed by L292. See setup.sh.
+[[lean_lib]]
+name = "Isoperimetric"
+srcDir = ".lake/packages/isoperimetric"
+leanOptions = { weak.linter.mathlibStandardSet = true }
+
+[[lean_lib]]
+name = "MovingSofa"
+srcDir = ".lake/packages/isoperimetric/vendor/moving-sofa"
+leanOptions = { autoImplicit = true }

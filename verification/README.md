@@ -31,4 +31,8 @@ Optional exploratory optimization uses SciPy. Some HTML rebuilds need Pandoc and
 
 ## Reviewing a lemma
 
-For independent review record the claim ID, exact source revision, assumptions checked, dependent results, remaining objections and reviewer. To record a formal proof, include the theorem statement, file, pinned versions, command and any assumptions or axioms used. A proof of a restricted case should be recorded as such. The current collection contains no proof-assistant formalizations.
+For independent review record the claim ID, exact source revision, assumptions checked, dependent results, remaining objections and reviewer. To record a formal proof, include the theorem statement, file, pinned versions, command and any assumptions or axioms used. A proof of a restricted case should be recorded as such.
+
+### L292 in Lean 4
+
+The [formal proof and build instructions](../lean/README.md) cover smooth Jordan curves at regular values of the chord length. The Lean build runs separately from the Python replay suites. Its axiom check includes the imported Jordan curve and area proofs.

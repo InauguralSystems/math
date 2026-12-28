@@ -12,6 +12,8 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 Every rectangle shape was already known to occur on every Jordan curve of finite length. The L292 proof draft gives **every side length** strictly between zero and the diameter. It starts with smooth curves, connects the argument to Holditch’s theorem and then treats curves of finite length.
 
+The [Lean 4 proof](lean/README.md) covers **smooth curves at regular lengths**. At such a length, every chord admits a first-order change in length when one of its endpoints moves along the curve. Critical lengths and the finite-length extension remain proof drafts.
+
 For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing-one-side-exactly) gives every sufficiently small positive length. The [switch test](conjectures/square-peg/README.md#can-the-selected-action-switch-between-side-orders) asks how the two side orders can exchange at a common action.
 
 ## Square peg problem
@@ -59,7 +61,7 @@ The [conformal clock study](experiments/square-peg/conformal/README.md) tests wh
 | Verified | An independent mathematical review is recorded against a specific revision. |
 | Formalized | A proof checks in a named proof assistant with a recorded toolchain, assumptions and command. |
 
-No entry currently carries the last two labels. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
+The [regular-length case of L292](lean/L292.lean) is formalized. No entry currently carries the Verified label. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
 
 ## Working in this repository
 
