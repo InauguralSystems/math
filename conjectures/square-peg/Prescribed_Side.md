@@ -98,25 +98,96 @@ If instead the loops meet at most once, their images meet at most once. Both enc
 
 At a regular value of $\rho$, the compact level $X_s$ is a finite union of smooth circles. For each pole one of these circles separates it from $c$. A single circle cannot do both jobs under the injectivity assumption of §2, since it separates the poles. This proves the regular case.
 
-**Remark (the Lean argument).** Traverse one such circle by solving $z'=(g_b,-g_a)$ for $g=\rho^2$. Since $g$ is symmetric, swapping endpoints by $S(a,b)=(b,a)$ reverses time. If $z(t)=Sz(u)$, uniqueness gives $z(t+r)=Sz(u-r)$. At $r=(u-t)/2$ the chord equals its reversal, impossible for $s>0$. Thus the circle and its image under $S$ are disjoint. Under injectivity their images would both enclose zero and have equal areas, contrary to §2.
+**Remark (the regular-length proof in Lean).** Traverse one such circle by solving $z'=(g_b,-g_a)$ for $g=\rho^2$. Since $g$ is symmetric, swapping endpoints by $S(a,b)=(b,a)$ reverses time. If $z(t)=Sz(u)$, uniqueness gives $z(t+r)=Sz(u-r)$. At $r=(u-t)/2$ the chord equals its reversal, impossible for $s>0$. Thus the circle and its image under $S$ are disjoint. Under injectivity their images would both enclose zero and have equal areas, contrary to §2.
 
-### The smooth level has finite length
+### A packing bound, including at critical lengths
 
-Use local coordinates $a,b$ and set $f=\tfrac12|R-V|^2$. At a critical point both velocities are perpendicular to $R-V$. They are parallel to each other and nonzero, so
+At a critical chord the flow stops. The [Lean proof for all lengths](../../lean/L292/Smooth.lean) finds a loop by minimizing a Lipschitz bound. First we bound the number of well-separated points on the level.
+
+Give the parameter torus the maximum of the two circle distances, each circle having circumference one. The swap $S$ is an isometry. Say a set has the **packing bound** if, for some $B$, every $N$ points in it at pairwise distances greater than $\delta$ satisfy
 $$
-                f_{ab}=-\gamma'(a)\cdot\gamma'(b)\ne0 .
+                         N\delta\le B\qquad(0<\delta\le1).
 $$
-The Hessian is nonzero, so its quadratic form vanishes on at most two lines through the origin. Choose perpendicular unit directions avoiding these lines. In a small box with these axes the second derivative along each axis keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
 
-The regular part is covered by countably many $C^1$ graphs. The critical part in the box lies on the $C^1$ graph $f_a=0$, after shrinking by the implicit function theorem. In box coordinates the length of this countably rectifiable level is bounded by the sum of the two integrated projection multiplicities. Indeed the absolute coordinate components of a unit tangent sum to at least one, so this follows by the one-dimensional area formula. Both integrals are finite by the two-point bound. Regular points have finite-length graph neighborhoods as well. Compactness gives $\mathcal H^1(X_s)<\infty$.
+We prove this for $X_s$. In lifted endpoint coordinates put $g=\rho^2$. At a critical chord both nonzero velocities are perpendicular to $R-V$, hence parallel to one another. Thus
+$$
+                g_{ab}=-2\gamma'(a)\cdot\gamma'(b)\ne0.
+$$
+For $v=(1,t)$ the second derivative $D_v^2g=g_{aa}+2t g_{ab}+t^2g_{bb}$ is then a nonzero polynomial in $t$. At a regular chord $D_vg$ is a nonzero polynomial instead. In either case choose a slope where the polynomial is nonzero. In a small convex box about the chord and an open interval of slopes about that slope, the chosen derivative keeps a strict sign.
 
-### A separation lemma
+A secant of the level in the box cannot have one of those slopes in the first-derivative case, by Rolle's theorem. In the second-derivative case, $D_vg$ is strictly monotone along such a secant and vanishes somewhere between its ends. Its endpoint values have opposite strict signs.
 
-If a compact set of finite $\mathcal H^1$ on a sphere separates two points, it contains a rectifiable Jordan curve separating them. Put the points at zero and infinity in smooth plane coordinates. By the definition of $\mathcal H^1$ and compactness we can cover the set by finitely many open disks centered on it, with arbitrarily small maximum radius and uniformly bounded sum of radii. Enlarge slightly to avoid tangencies and triple intersections. In the complement of the closed disks the component containing zero is bounded. Its oriented boundary loops consist of circular arcs, have total winding one about zero and have uniformly bounded total length.
+Split the slope interval into two open halves. At each point $D_vg$ is affine in $t$, so on at least one half it is everywhere nonnegative or everywhere nonpositive. Group the points by half and sign, allowing overlap. These four sets cover the level in the box. Within a set no secant has slope in its chosen half, say $(m-\eta,m+\eta)$. Hence
+$$
+                  |\Delta b-m\Delta a|\ge \eta|\Delta a|.
+$$
+Project onto the line by $p=b-ma$. The inverse on the image is Lipschitz, since
+$$
+     |\Delta a|\le |\Delta p|/\eta,\qquad
+     |\Delta b|\le (1+|m|/\eta)|\Delta p|.
+$$
+If the inverse has Lipschitz constant $K$ and the projection lies in an interval of length $J$, then $N$ points more than $\delta$ apart satisfy $(N-1)\delta\le KJ$. This gives the packing bound on each set. By compactness finitely many boxes cover the lifted level in $[0,1]^2$. Add their bounds and pass to the torus, where distances can only decrease.
 
-Take a nonzero-winding loop from each such cover as the maximum radius tends to zero. Constant-speed parametrizations have a common Lipschitz bound, so a subsequence converges uniformly to a rectifiable loop in the set. Winding persists since the set stays away from zero. The same compactness argument and lower semicontinuity of length give a minimizer among loops of nonzero winding in the set. A self-intersection would split a constant-speed minimizer into two shorter loops, one of nonzero winding. Thus the minimizer is simple.
+### A loop criterion for both parts
 
-Apply the lemma to $X_s$ for $c$ and each pole separately. As at a regular value, this contradicts §2 and proves part 1.
+A Lipschitz traversal as in §2 suffices. Let $r$ be continuous on the parameter torus, invariant under $S$, zero on the diagonal and greater than $s$ somewhere. Put
+$$
+                 W=\{r>s\},\qquad Y=\{r=s\}.
+$$
+**If $Y\subseteq X_s$ and $Y$ has the packing bound, there is a rectangle with side $s$.** For part 1 take $r=\rho$. Then $Y=X_s$ and $s<D$ gives a point in $W$. In §7 we will choose $r$ to isolate a boundary in $X_s$. In both cases $s>0$ keeps $Y$ and $\overline W$ away from the diagonal, and $\partial W\subseteq Y$.
+
+### A circle map that cannot be lifted
+
+Write $d=b-a\bmod 1$. Cut the torus along the diagonal, keeping both boundary circles $d=0,1$. In these coordinates $S(a,d)=(a+d,1-d)$. Choose a segment $\{z\}\times[l,u]$ inside $W$, with $0<l<u<1$. Write $[a-z]$ for the representative in $[0,1)$. Outside $W$ define, in turns modulo one,
+$$
+ T(a,d)=\min\left\{\max\left(0,\frac{d-l}{u-l}\right),[a-z]\right\}
+                  \pmod 1,\qquad \Phi=T-T\circ S.
+$$
+Below the segment $T=0$ and above it $T=a-z$ modulo one. The only possible jump from choosing a representative lies on the omitted segment. Thus $T$ is locally Lipschitz off $W$. On $Y$, compact and away from the diagonal, $\Phi$ is Lipschitz in the torus metric. Also $\Phi(Sx)=-\Phi(x)$.
+
+At $d=0$ and $d=1$ the maps $\Phi$ are respectively $-(a-z)$ and $a-z$, of degrees $-1$ and $1$. A continuous real lift of $\Phi$ on $Y$ would extend as a real function over the closed cylinder by Tietze's theorem. Use its reduction modulo one on $\overline W$ and $\Phi$ outside $W$. They agree on $\partial W$, giving a homotopy between maps of different degrees. Thus no such lift exists.
+
+### From short steps to a shortest loop
+
+Keep the lifted test angle as a real coordinate. Give
+$$
+       \widetilde Y=\{(x,q)\in Y\times\mathbb R:q\bmod 1=\Phi(x)\}
+$$
+the maximum metric. For every $0<\epsilon\le1$ there is a chain in $\widetilde Y$ with steps of size at most $\epsilon$ that returns to the same base point with a different real coordinate.
+
+Indeed, let $L\ge1$ be a Lipschitz constant for $\Phi$. Group points of $Y$ that can be joined by steps of size at most $\epsilon/L$. In each group pick one starting lift and propagate it along the steps, always taking a nearest lift. The lifted steps have size at most $\epsilon$. If no chain returned with a change of lift, all choices would give the same value at each point, since one could run one chain backwards and then follow the other. Nearby values would then differ in absolute value by the circle distance of their images. This would give a continuous real lift.
+
+Choose a returning chain $w_0,\ldots,w_n$ with nonzero change and the fewest steps. The base points of $w_{2i}$ for $0\le i<\lfloor n/2\rfloor$ are more than $\epsilon/L$ apart. Otherwise step from the later vertex to a nearest lift of the earlier base point. If we reach the earlier vertex, one step replaces the whole intervening chain. If it is a different lift, the intervening chain and this step give a shorter return with nonzero change. The index range ensures a strict saving in both cases. Packing gives $\lfloor n/2\rfloor\epsilon/L\le B$, so $n\epsilon\le M$ with $M=2BL+1$.
+
+### Minimizing the Lipschitz bound
+
+On $[0,1]$ put $w(t)=(x(t),q(t))=w_{\lfloor nt\rfloor}$. The step bound gives
+$$
+               \operatorname{dist}(w(t),w(t'))\le M|t-t'|+\epsilon.
+$$
+Translate the real coordinates by one common integer so $q(0)\in[0,1]$. Since $n\epsilon\le M$, all values lie in the compact set $\widetilde Y\cap(Y\times[-M,1+M])$. In the product of copies of this set, one for each time, the displayed inequalities and the conditions
+$$
+           x(0)=x(1),\qquad |q(1)-q(0)|\ge1,\qquad q(0)\in[0,1]
+$$
+are closed. By compactness of the product the nested sets of solutions have a common point as $\epsilon$ decreases to zero. Thus we obtain a Lipschitz path $w=(x,q)$. The same compactness, now varying the bound in $[0,M]$, gives one with least Lipschitz constant.
+
+Every minimizer projects to a simple loop. If $x(t)=x(t')$ with $0<t'-t<1$, keep the intervening arc when its lifts differ, or delete it when they agree. Either way the base path closes in less time with a nonzero change of lift. Shift all lifts by an integer to put the starting lift back in $[0,1]$. Rescaling time to $[0,1]$ strictly lowers the positive Lipschitz bound, a contradiction.
+
+### Reverse and swap one arc
+
+Suppose $F$ is injective on $X_s$. By §2 the record of every simple rectifiable loop in $Y$ winds $+1$ or $-1$ about zero. If $x$ meets $Sx$, choose $0\le a<b\le1$ with $x(a)=Sx(b)$. Equal times are impossible since $S$ has no fixed point in $C$. On $[a,b]$ replace $w(t)$ by
+$$
+           \big(Sx(a+b-t),\ q(a)+q(b)-q(a+b-t)\big).
+$$
+Since $\Phi(Sx)=-\Phi(x)$, the sum $q(a)+q(b)$ is an integer and the new arc lies in $\widetilde Y$. It agrees with the old arc at both ends. The replacement preserves the Lipschitz bound on the arc, hence on the whole path by the triangle inequality. The total change of lift is unchanged. We have another minimizer, so its projection is simple too.
+
+Now consider the **chord angle** $\theta$, in radians. Its increment on the original arc is $\Delta\theta=(2k+1)\pi$ because the two end chords are oppositely directed. Reversing time negates the increment, and swapping endpoints adds a constant $\pi$ to the direction. The rest of the loop is unchanged, so the record winding changes by
+$$
+                  \frac{-\Delta\theta-\Delta\theta}{2\pi}=-(2k+1).
+$$
+This is odd, whereas the difference between any two numbers in $\{-1,1\}$ is even.
+
+Thus $x$ and $Sx$ are disjoint. Under injectivity their record curves are disjoint as well. Both enclose zero and each has area $2\pi H$ by §2. One must lie strictly inside the other, contradicting equal areas. This proves the criterion and part 1.
 
 ## 4. Finite length and signed area on a domain
 
@@ -203,36 +274,41 @@ The projection of $G\cap(I\times J)$ onto $I$ consists of at most two intervals.
 
 ## 7. How many partners can accumulate?
 
-For almost every first parameter $a$, the compact set
-$$
-                  E_a=\{b:|\gamma(b)-\gamma(a)|=s\}
-$$
-has at most two accumulation points. We prove that each such point satisfies
+For almost every $a$, the set $E_a=\{b:|\gamma(b)-\gamma(a)|=s\}$ has at most two accumulation points. We show that each such point satisfies
 $$
                  (\gamma(b)-\gamma(a))\cdot\gamma'(a)=0.       \tag{5}
 $$
-The velocity exists and is nonzero almost everywhere in arclength. There are only two points on the circle of radius $s$ in the normal direction, and $\gamma$ is injective.
+The velocity exists and is nonzero almost everywhere in arclength. The normal line meets the circle of radius $s$ about $\gamma(a)$ in only two points, and $\gamma$ is injective.
 
 ### Transverse intersections
 
-For positive integers $k,l$, take those $(a,b)\in X_s$ for which
+For positive integers $k,l$, take the pairs $(a,b)\in X_s$ satisfying
 $$
          |\rho(a',b)-s|\ge |a'-a|/k \quad (|a'-a|<1/l)
 $$
-in local parameter intervals. Cover these incidences by countably many boxes of first width less than $1/l$ inside the coordinate charts. Within each piece $a$ is a Lipschitz function of $b$. Indeed for two incidences $(a,b),(a',b')$ in the piece,
+in local coordinates. Cover them by countably many open boxes of width less than $1/l$ in the first coordinate. In each box $a$ is a Lipschitz function of $b$, since for two such pairs $(a,b),(a',b')$,
 $$
        |a'-a|\le k|\rho(a',b)-\rho(a',b')|
                         \le k\operatorname{Lip}(\gamma)|b-b'|.
 $$
-Extend the function to the second interval. The one-dimensional area formula gives finite fibers for almost every $a$. Discard the exceptional null sets for all the pieces.
+Extend this function to the second interval. The one-dimensional area formula gives finite fibers for almost every $a$. Discard the exceptional null sets for all pieces.
 
-Fix a remaining differentiability point $a$. If (5) fails at an accumulation point $b$, the derivative $\partial_a\rho(a,b)$ is nonzero. The first-order expansion in $a$ is uniform for nearby second parameters, since $\gamma$ is differentiable at this fixed $a$ and the norm is smooth away from zero. Thus for some fixed $k,l$ all sufficiently close partners satisfy the displayed lower bound. Infinitely many lie in one box about $(a,b)$, a contradiction.
+At any remaining differentiability point $a$, failure of (5) at an accumulation point $b$ gives $\partial_a\rho(a,b)\ne0$. The expansion in $a$ is uniform for nearby second parameters, since $\gamma$ is differentiable at this fixed $a$ and the norm is smooth away from zero. Thus for some fixed $k,l$ all sufficiently close partners satisfy the lower bound. Infinitely many lie in one box about $(a,b)$, a contradiction.
 
-### Finishing the proof
+### Applying the loop criterion
 
-Combining §6 with (5), almost every vertical line meets $P$ in at most two points. The same holds horizontally. On the parameter torus translate a square mesh of side $1/N$ so every grid line meets $P$ at most twice. Almost every translation works. At most $4N$ points of $P$ lie on its lines. Since $P$ separates $O$ from the poles, it cannot be a singleton. For large $N$ no cell contains all of $P$. By connectedness each closed cell meeting $P$ then meets it on its perimeter. Each point of $P$ on a grid line belongs to at most four cells. Thus $16N$ cells of diameter $\sqrt2/N$ suffice to cover $P$, giving $\mathcal H^1(P)<\infty$.
+By §6 and (5), almost every vertical or horizontal line meets $P$ at most twice. Take $N=\lceil1/\delta\rceil$ for $0<\delta\le1$. Translate a square grid of mesh $1/N$ on the torus so all its lines have this property. Almost every translation works. At most $4N$ points of $P$ lie on grid lines, each in at most four closed cells.
 
-The boundary $P$ separates any point of $O$ from each pole. The separation lemma of §3 supplies a rectifiable Jordan loop in $P$ for each separation. By §2 each loop separates the poles, so they must be distinct, yet §2 permits at most one. This contradiction proves part 2.
+If one cell contains $P$, use that cell alone. Otherwise connectedness forces every cell meeting $P$ to meet it on its perimeter. Thus at most $16N$ cells cover $P$. Each has diameter at most $1/N\le\delta$ in the maximum metric, so at most $16N\le32/\delta$ points of $P$ can be pairwise more than $\delta$ apart.
+
+Put $W=O\cup S(O)$. Since $O$ is nonpolar, $\overline W$ misses the diagonal. Write $d_1(p)$ and $d_2(p)$ for the distances from $p$ to the diagonal and to $\partial W$, respectively. Set
+$$
+ r(p)=\begin{cases}
+     s+d_2(p) & p\in W,\\
+     s\,d_1(p)/(d_1(p)+d_2(p)) & p\notin W.
+ \end{cases}
+$$
+The two closed sets are disjoint, so $d_1+d_2>0$. The formulas agree on $\partial W$, giving continuity. The isometry $S$ preserves $W$ and both distances. Thus $r$ is symmetric, vanishes on the diagonal and exceeds $s$ exactly in $W$. It equals $s$ exactly where $d_2=0$. Hence $Y=\partial W\subseteq P\cup S(P)\subseteq X_s$, with packing constant $64$. The criterion of §3 contradicts injectivity and proves part 2.
 
 ## Scope and references
 
@@ -250,7 +326,7 @@ For smooth curves the proof uses the mixed derivative of the squared distance to
 
 [4] Arne Broman. [Holditch's theorem](https://doi.org/10.1080/0025570X.1981.11976908). *Mathematics Magazine* **54** (1981), 99–108.
 
-For the area formula used in §§3, 5 and 7, see Herbert Federer, *Geometric Measure Theory* (1969), §3.2. For Alexander duality on compact sets and the cohomology of closed covers in §§5–6, see Edwin H. Spanier, *Algebraic Topology* (1966), Chapter 6.
+For the area formula used in §§5 and 7, see Herbert Federer, *Geometric Measure Theory* (1969), §3.2. For Alexander duality on compact sets and the cohomology of closed covers in §§5–6, see Edwin H. Spanier, *Algebraic Topology* (1966), Chapter 6.
 
 ### Relation to the working notes
 
