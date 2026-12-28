@@ -10,8 +10,8 @@ and numbers of turns. It is possible to discard many pairs before
 trying to route anything. [A311](slidingcuts.md) gives a second
 method that works even with densely packed slots on certain models.
 
-Take a rectifiable model, regular $C^1$ off zero, with disjoint
-straight slots accumulating only at zero. In each slot put a
+Take a simple rectifiable two-arm model, regular $C^1$ off zero, with disjoint
+straight slots off zero accumulating only at zero. In each slot put a
 rounded [L72](interleaved.md) module as in [A307 §2](bridgeturns.md),
 with either handedness, center $c_i$, scale $\mu_i$ and $N_i$
 turns. Use slots with half-length between $1.1\mu_i$ and $2\mu_i$
@@ -65,7 +65,7 @@ $$
  \qquad \epsilon_W=\epsilon_Y=1,\quad\epsilon_X=\epsilon_Z=-1.
 $$
 Thus cancellations inside one coil are taken out first. Suppose
-the tail has length $O(r)$ and bounded lifted tangent oscillation,
+the tail is finite piecewise regular $C^1$ and has length $O(r)$ and bounded lifted tangent oscillation,
 with ordinary short turns including at both cuts. This covers the
 broken lines used below. Uniformly on new squares,
 $$
@@ -142,7 +142,14 @@ if one of its two disks misses **both** $D$ and the retained
 trace. Every new square in (4) has at least one new vertex in a
 remaining disk, by linearity and the depth choice. The other
 corner need not be old. In particular, discarding all placements
-with two possible new corners would lose cases.
+with two possible new corners would lose cases for adjacent pairs.
+
+For an opposite pair the second completion must be old on our
+strictly interior routes. The sum of squared moduli of the old
+diagonal is at least $2r^2$, and the diagonals have equal sums
+of squared moduli. Thus two interior vertices on the other
+diagonal are impossible. One can omit a possible new corner's
+disk if its opposite disk misses the retained trace.
 
 ## 4. Steering
 
@@ -181,7 +188,86 @@ length is at most $(2+2\pi)r$ and its lifted tangent oscillation
 is bounded. The same proof applies. In particular overlapping
 obstacles strictly inside the disk are harmless by this method.
 
-## 5. What is left
+## 5. An overlapping family of disks
+
+Here is a third option. Write $K$ for the number of remaining
+disks. Suppose $a,b$ can be joined in $D$ avoiding all these
+closed disks and
+$$
+                      K(r^2+m^2)\longrightarrow0.              \tag{8}
+$$
+Then turn-calm tails exist even if (7) and the boundary test
+both fail. We give the details because mere existence of a path
+does not bound its lifted turn.
+
+At a fixed stage slightly enlarge the obstacles, keeping a path
+by its compact clearance and choosing radii with transverse
+intersections and no triple intersections, including the outer
+circle. First remove concentric duplicates, retaining the largest.
+Minimize length in $D$ outside the **open** enlarged disks.
+There is a polygonal competitor by joining sufficiently close
+successive samples of the original path inside the convex disk.
+Compactness of bounded-length constant-speed curves and lower
+semicontinuity give a shortest path, simple after removing pauses.
+It still avoids all original obstacles.
+
+The exposed circular boundary inside $D$ has $O(1+K)$ pieces.
+For clarity, each point of a circle outside the other open disks
+belongs to its cell of minimum power
+$|x-z_l|^2-\widetilde\rho_l^2$, where tildes denote enlarged
+radii. After subtracting $|x|^2$ these are affine functions.
+The cells are convex polygons, possibly unbounded. Two cells
+share at most one edge, and the graph of edge adjacencies of
+full-dimensional cells is planar, by connecting cell interiors
+through points of the shared edges. This gives $O(1+K)$ edges.
+At an exposed meeting of two circles the other powers are positive,
+so both cells have interior and the meeting is on a shared edge.
+Each such edge gives at most two meetings. Intersections with
+$\partial D$ add at most $2K$ more. Split the resulting exposed arcs
+further into arcs of angular width at most $\pi/2$.
+
+The shortest path meets each such closed arc in a single interval
+or not at all. Between two hits on the arc the subarc itself is
+available and minimizes length even outside that one disk alone.
+Indeed radial projection onto the circle decreases length, strictly
+for a path making a positive excursion away from it (use polar
+coordinates on an arclength parametrization). Thus the minimizer
+follows the shorter arc between the hits. Between contacts the path
+is straight by local chord shortening in the convex outer disk.
+It cannot touch $\partial D$ in its interior away from obstacles
+for that reason. Nor can it run through an intersection of an
+obstacle and $\partial D$. The two transverse constraints leave
+an inward wedge of angle less than $\pi$. The same observation
+holds at any two-obstacle intersection.
+
+Here is the local shortening at such a wedge. The preceding count
+already gives one-sided regular germs (lines or circles). Their
+directions pointing away from the join lie in the closed tangent
+wedge. If distinct, points at distance $d$ on the two germs can
+be joined by a shorter chord for small $d$. For each active
+constraint at least one direction points strictly into its
+allowed half-plane, so the corresponding endpoint has clearance
+of order $d$. Along the chord linear interpolation of the
+signed defining function loses at most $O(d^2)t(1-t)$ at fraction
+$t$, which that clearance covers. If the two directions coincide,
+simplicity leaves only a tangent line and a circular piece along
+the same ray. Join points with the same small positive projection
+onto that ray. The short normal segment between them stays outside
+the circle and the other constraint has strict first-order
+clearance by transversality. This last argument excludes reversing
+joins at a single smooth obstacle as well.
+
+Consequently the path has $O(1+K)$ line and circular pieces with
+ordinary short turns. At its two ends it runs strictly into the disk
+viewed from the respective cuts, so the end joins are ordinary too.
+Each circular piece of width at most $\pi/2$ has length $O(r)$ by
+its chord. Hence the total length is $O((1+K)r)$ and the lifted
+turn oscillation is $O(1+K)$. In (2) the tail now costs
+$O((1+K)r^2)=o(1)$ in the primitive and $O(1+K)$ in the turn.
+Multiplication by $m^2$ in (3) absorbs the latter by (8). The
+same necessary pair and disk test proves the assertion.
+
+## 6. What is left
 
 For any sequence satisfying (1), failure of turn-calm tails forces
 the retained pairs above **both** to exhaust the waypoint choices

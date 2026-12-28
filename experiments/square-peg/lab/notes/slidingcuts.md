@@ -9,7 +9,10 @@ second deep coil altogether. No estimate on the combined shadows
 in [A310](steercoils.md) is needed. We allow either handedness,
 unrelated lap counts and slots that touch end to end.
 
-Use the square-free patch and separate coils of A310 §1. Give
+Use the simple square-free model, square-free patch and separate
+coils of A310 §1, with every slot strictly away from zero. We
+choose our own cuts here. Neither the first-hit requirement nor
+the background turn estimate of A310 is assumed. Give
 each model arm outward arclength $s$ starting at the tip zero.
 Write its position as $g_\nu(s)$, $\nu=1,2$. On this **model**
 the slot centered at parameter $s_i$ is the interval
@@ -39,7 +42,8 @@ $$
  g_\nu'(s)= e^{i\beta_\nu}P'(s/D)/D+o(1),\qquad
  P(x)=x\exp(i\omega\log x),                                   \tag{1}
 $$
-whenever the two full logarithmic arms are simple and square-free
+for distinct phases modulo $2\pi$ whenever the two full logarithmic
+arms are simple and square-free
 together with zero, as in [L332](skipreturns.md). Take a
 subsequence of the common rotations. Section 5 allows a fixed
 small relative error in (1) as well.
