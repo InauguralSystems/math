@@ -282,3 +282,143 @@ $2\kappa+\sqrt2 w<9\kappa$ of the chosen center. The protected
 ball and §4 exclude such a square. This proves square exclusion
 for every sufficiently small admissible $\kappa$, uniformly even
 if we omit any collection of modules.
+
+## 7. Why all closest bridges work
+
+Let $r$ be the larger of the two initial trim parameters in §5,
+without identifying parameters inside modules with actual radii.
+The points of parameters $r$ and $e^{\pi/\omega}r$ on opposite
+arms are both available for small $r$. Before modification they
+lie on one ray, at distance $(e^{\pi/\omega}-1)r<.43r$.
+Afterwards the distance changes by $O(\kappa r)$. Every minimizing
+pair has larger radius at least $(1-O(\kappa))r$, so satisfies (1).
+Its endpoints tend to the tip by compactness and injectivity. The
+open segment misses the retained pieces by minimality.
+
+Take any sufficiently small segment satisfying (1), naming the
+endpoint of smaller radius $A$. Negate everything if necessary
+so $A$ is on the positive arm. Write $b=B/A$, $m=|b|$,
+$\theta=\arg b$ in $(-\pi,\pi]$. The inequality $|1-1/b|\le .44$
+gives $1\le m\le 1/.56<1.79$ and $|\theta|\le\arcsin(.44)<.46$.
+By the endpoint phases, taking their errors below $.01$ each,
+$$
+         |\theta-\omega\log m+\pi|<.02 .
+$$
+Indeed this difference before adding $\pi$ is within $.02$ of an
+odd multiple of $\pi$, and lies between $-.46-9\log(1.79)$ and
+$.46$. Hence $m>\exp((\pi-.46-.02)/9)>1.34$ and
+$\Re b>1.19$. In particular there is no tie in endpoint radii.
+
+Along $A z(t)$, $z(t)=1+t(b-1)$, $0\le t\le1$, the modulus
+increases. The phase decreases strictly, since
+$$
+ \frac{d}{dt}F(Az(t))=
+ \frac{\Im b-\omega(\Re b-1+t|b-1|^2)}{|z(t)|^2}<- .2
+$$
+using $|b-1|\le .44m<.8$ and $8.9<\omega<9$. The log radius
+derivative has absolute value below $.8$. Choose the phase lift near
+zero at $A$, hence near $-\pi$ at $B$. The segment is therefore
+a graph of log radius $g$ over this phase interval, with Lipschitz
+constant at most four. For small enough $\kappa$, the interval
+contains all $H(y)$ of (4) in its interior by the fixed strict
+margins at $H(1)$.
+
+Choose $j$ by nearest spacing, so
+$$
+             |\log s_j+R(1)-g(H(1))|\le h/2 .
+$$
+For sufficiently small segments $j$ is positive and tends uniformly
+to infinity. In **each** preserved turn of module $j$, consider
+$$
+          \log s_j+R(y(t))-g(H(y(t))).
+$$
+The term $g$ changes from its central value by at most $.008h$.
+In the two directions of $v e^{it}$ parallel and antiparallel
+to the gradient of $R$ at $1$, Taylor expansion gives
+$$
+        R(y(t))-R(1)=\pm h |V(t)|+O(\kappa^2)
+$$
+with the respective signs. All constants are fixed after choosing
+the rate. Both strict signs thus occur on each turn, and continuity
+gives a zero $t_k$ in its open interior. Fix a single admissible
+$\kappa$ small enough for all the preceding estimates.
+
+At a zero, $P(s_j)W(y(t_k))$ is on the open segment by equality
+of phase and radius. Its radius is between $.08s_j$ and $.09s_j$,
+so $|B|<1.79\cdot .09s_j<.17s_j$. All three old radii exceed
+$.63s_j$, and their parameters are therefore strictly beyond the
+final trims by the uniform position estimate. Equations (4) ensure
+they are on actual retained portions. This gives the required
+squares, with side comparable to $s_j$ and hence to $|B-A|$.
+No cyclic traversal order is claimed.
+
+## 8. The primitive range
+
+On the capped local arc use the real primitive $f$ from §1.
+Evaluate $\Phi$ at one such hit per preserved turn, ordered by
+increasing $t$. The range of each of the $X,Z$ terms is $O(s_j^2)$
+because each moves within one unchanged gap, where the radial
+primitive differential is $(\omega/2)s\,ds$. The $W$ term varies
+by $O(s_j^2)$ along the straight bridge. The arms may have very
+large primitive increments elsewhere. They contribute the same
+constants at all these hits.
+
+On the preserved spiral, before any common negation,
+$Y=C_j+\mu_j v_j V(t)$. In the direction of increasing $t$,
+$$
+ d f(Y)=\tfrac12\mu_j^2|V(t)|^2\,dt+
+           \tfrac12 d\det(C_j,Y).
+$$
+The formula holds even for traversal in decreasing $t$ and is
+unchanged by common negation. The determinant term varies by
+$O(s_j^2)$. Successive hit times differ by at most $4\pi$.
+From first to last the increase in this term of the primitive
+$f(Y)$ is at least
+$$
+       \pi\mu_j^2(N_j-4)-O(s_j^2)\ \ge\ \pi j-O(s_j^2).
+$$
+Thus successive values of $\Phi$ differ by $O(s_j^2)$, with
+a net drop tending to infinity. The interval between first and
+last contains subintervals tending to infinity in length and
+distance from zero. Choose a representative of any prescribed
+residue there and take the first crossing by the sequence.
+This proves both assertions in §1, without monotonicity.
+It also works for the old primitive anchored around a fixed
+closing arc and a bridge prefix, since those choices only change
+constants common to all the hits on this bridge.
+
+## 9. The two sides and the calm choice
+
+For instance, make both initial trims at the same parameter
+$e^{-(j+1/2)h}$ between modules. All discarded points have
+strictly smaller radius than this parameter, by radial increase
+outside the modules and their radial bounds. All retained points
+have at least this radius. Thus any closest bridge also misses
+the initially discarded pieces by radial increase along the
+segment. Central symmetry gives a second closest bridge with
+the roles of the arms reversed. These are actual crosscuts on
+the two sides. To see the side distinction, one bridge has a
+point of phase $-\pi/2$ and its negative has one of phase $\pi/2$.
+The two constant-phase paths avoid the arms in the punctured
+disk since all phase errors are small. At any intermediate
+circle in an unchanged gap they are separated by the two
+transverse arm crossings, so they lie on different sides.
+
+One may close the arms beyond radius two by the counterclockwise
+semicircle from the positive to the negative arm with the outward
+unit-square detour of [L222 §4](doublefold.md). Smooth the finitely
+many joins in small disjoint graph charts, keeping the four vertices
+of that square. In each chart convolve locally as in §4 and add
+a smooth bump correcting the value at the marked abscissa. The
+graph stays simple and the changes can be arbitrarily small.
+Take the local tip arc inside radius one, away from these joins.
+
+Finally cut both arms between the $n$th and $(n+1)$st modules as
+above. Restore the flattened paths from those cuts to zero,
+omitting all subsequent modules. The new tail is inside the
+shrinking disk of the cut radius. It has finite length by the
+uniform speed bound on the flattened path. Section 6 shows that
+the capped **local arc** has no squares whatsoever. This is the
+same escape as in [L212 §6](localdefect.md). Uniformly large
+real sums on straight closest bridges, even with phase density
+and all three other corners retained, leave this choice available.
