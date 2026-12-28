@@ -388,9 +388,11 @@ $$
 $$
 As $(x,z)\to(a,b)$ the right side tends to the left side of (5) divided by $s$. If this were nonzero, the absolute value would be at least $1/k$ for some fixed $k$, for every sufficiently close $x$ and every sufficiently close partner $z$. Choosing a rational interval around $a$ inside that neighborhood puts all those partners on one transverse piece. A unit interval with $b$ in its interior would then contain infinitely many points in one fiber, a contradiction.
 
-The normal line at $\gamma(a)$ meets the circle of radius $s$ about $\gamma(a)$ in just two points. Injectivity in one period gives at most two accumulating partners modulo one. By §6 almost every vertical line therefore meets $P$ at most twice. Applying the same argument after swapping coordinates gives the horizontal bound.
+The normal line at $\gamma(a)$ meets the circle of radius $s$ about $\gamma(a)$ in just two points. Injectivity in one period gives at most two accumulating partners modulo one.
 
 ### A translated grid and the loop criterion
+
+By §6, outside a countable set of first parameters, each $(a,b)\in P$ is a limit of other points of $K$ on the same vertical line. Since $K\subseteq X_s$, each such $b$ is an accumulation point of $E_a$. The [normal chord bound](../../lean/L292/PartnerNormal.lean) therefore gives at most two points of $P$ on almost every vertical line. Swapping coordinates gives the horizontal bound.
 
 For each $N\ge 2$, [choose](../../lean/L292/MeshPacking.lean) a shift $\tau\in(0,1/N)$ so that all vertical and horizontal lines at $\tau+j/N$ for $0\le j<N$ satisfy these bounds. Only finitely many translates of null sets must be avoided. The $2N$ grid lines meet $P$ in at most $4N$ points altogether. Each point lies in at most four closed cells. If one cell contains $P$, use that cell. Otherwise every cell meeting $P$ meets it on its perimeter, since $P$ is connected. Thus at most $16N$ cells of diameter $1/N$ in the maximum metric cover $P$.
 
@@ -407,7 +409,7 @@ $$
  s\,d_1(p)/(d_1(p)+d_2(p)) & p\notin W .
  \end{cases}
 $$
-The denominator is positive and the formulas agree on $\partial W$. Thus $r$ is continuous, invariant under $S$, zero on the diagonal and greater than $s$ on the nonempty set $W$. Its level $r=s$ is exactly $\partial W$. The loop criterion of §3 now gives a rectangle of side $s$, contradicting our assumption.
+The denominator is positive and the formulas agree on $\partial W$. Thus $r$ is continuous, invariant under $S$, zero on the diagonal and greater than $s$ on the nonempty set $W$. Its [level $r=s$](../../lean/L292/BoundaryLevel.lean) is exactly $\partial W$. The loop criterion of §3 now gives a rectangle of side $s$, contradicting our assumption.
 
 The exceptional sets restrict the grid lines we may choose. The length $s$ was arbitrary in $(0,D)$. This proves [part 2](../../lean/L292.lean).
 
