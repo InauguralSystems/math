@@ -2,13 +2,13 @@
 
 Status: Proof draft
 
-Depends on: L72, L189, L334, L339, L340
+Depends on: L72, L189, L334, L339, L340, L343
 
 ## Statement
 
 In L340 replace the rescaled-limit hypothesis by convergence of both outward model tangents to a common direction. Measure horizontal coordinates along this direction. Write $g$ for the gap between the two model graphs and $p_i,\mu_i$ for the horizontal center and scale of each local coil.
 
-Turn-calm tails exist if $\liminf_{t\downarrow0} g(t)^{-2}\sum_{0<p_i\le2t}\mu_i^2=0$, or if $\mu_i=o(g(p_i)^2/p_i)$. If only one arm has coils near the tip, neither additional bound is needed. Either handedness, arbitrary lap counts and slots touching end to end are allowed.
+Turn-calm tails exist if $\liminf_{t\downarrow0} g(t)^{-2}\sum_{0<p_i\le2t}\mu_i^2=0$, or if $\mu_i=o(g(p_i)^2/p_i)$. If only one arm has coils near the tip, neither additional bound is needed. It even suffices to have one bank free of slot centers on a fixed relative interval at arbitrarily small scales, as in A315 §8. Either handedness, arbitrary lap counts and slots touching end to end are allowed.
 
 ## Argument
 

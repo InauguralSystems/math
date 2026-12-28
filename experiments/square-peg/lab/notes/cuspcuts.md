@@ -477,3 +477,54 @@ The same shear argument does not apply with coils on both
 banks. A match of two upper points under $S$ may then require
 a **deleted** lower model point. Disjointness from the first
 image, needed for (7), would no longer follow.
+
+## 8. A clean interval at selected scales suffices
+
+The preceding argument also works when **both** banks have
+infinitely many coils. It suffices that for some fixed
+$0<\alpha<1<\beta$ and arbitrarily small $t$ one bank has
+no slot centers in $[\alpha t,\beta t]$ in horizontal coordinates.
+Pass to a sequence with that bank lower. Since $\mu_i=o(p_i)$,
+on each strictly smaller relative interval the whole lower
+graph is unchanged eventually.
+
+We justify the localization of the free disk step. Use three
+nested closed relative intervals about $t$ with fixed endpoint
+ratios, each strictly inside the next and the largest strictly
+inside the clean interval. On the largest of the three, take
+the decorated upper arc in model order, extending the ends
+through any slot they meet. All those extra horizontal
+displacements are $o(t)$. The arc stays above the lower graph,
+by disjointness and its unchanged endpoints. Its heights above
+that graph are $o(t)$. In the test for $S\Gamma\cap\Gamma$
+both lower vertices therefore have abscissas inside the clean
+interval. The same application of the free disk lemma proves
+(7) for this arc. It is **not** necessary that all intermediate
+orbits remain over the clean graph. The homeomorphism uses the
+extended model on the entire half-plane.
+
+It follows that $\mu_i/g(p_i)\to0$ uniformly for centers in
+the middle interval. Otherwise scale around offending centers
+as in §7. The bound $\mu_i\le2g(p_i)$ uses only the clear
+lower graph near the given slot. Every fixed window of the
+rescaled crossing proof is in the largest interval eventually
+because $g(p_i)=o(t)$ and the offending centers have a fixed
+relative margin there. Thus the same iterate contradiction
+applies.
+
+Choose the upper cut $a\sim t$ by the localized strip selection
+of [A314 §4](weakdetour.md), using $s/x\to1$. The lower cut
+$a-L$ of §7 belongs to the innermost interval. Any new square
+lies entirely over that interval eventually. Indeed its vertices
+tend to the tip, and one has abscissa $\sim t$ on the bar.
+If the greatest vertex abscissa is $x_*$, all heights are
+$o(x_*)$ since the arms are tangential and the insertions
+have $\mu_i=o(p_i)$. Equality of the two widths forces every
+abscissa to be $\sim t$. The participating centers are also
+$\sim t$. Hence the tilted bar proof of §7 applies with exactly
+the clean and small-scale information just established.
+
+In particular, failure of turn-calm tails at a tangential cusp
+would require slot centers on **both** banks in every fixed
+relative interval about every sufficiently small scale. Even
+that density condition is only necessary.
