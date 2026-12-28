@@ -1,6 +1,10 @@
 # Inscribed squares and repeated visits to circles
 
-**Proof draft.** An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of a power of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
+**Proof draft · Inaugural Systems**
+
+[Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
+
+An arc can cross a circle many times while all its visits lie within a small range of the lifted angle. Our first criterion for inscribed squares controls that range and the variation of a power of the squared radius. It allows arbitrarily many short radial reversals. The general square peg problem remains open.
 
 We found L37 independently on [December 25, 2026](https://github.com/InauguralSystems/math/commit/42a693f5819d88ab5adfd0b8c5c7f2d7493da86c20d979da3c3c052a93c2bd0a). Hypothesis 1 allows arms outside the radial count criterion of OpenAI Codex and Cinna Davis [3], as the example below shows. Their criterion covers the visit bound in hypothesis 2 at the initial endpoint.
 

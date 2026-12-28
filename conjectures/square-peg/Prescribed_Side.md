@@ -4,6 +4,8 @@
 
 Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper.
 
+[Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
+
 **No mathematician has reviewed this draft.**
 
 **Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their results fix the aspect ratio. We show that **every side length strictly between zero and the diameter occurs**, with the other side unspecified.

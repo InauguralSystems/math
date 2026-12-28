@@ -2,6 +2,8 @@
 
 A working collection of mathematical arguments, experiments and counterexamples maintained by Inaugural Systems.
 
+[Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
+
 ## [L292 · Inscribed rectangles with a prescribed side](conjectures/square-peg/Prescribed_Side.md)
 
 Every rectangle shape was already known to occur on every Jordan curve of finite length. The L292 proof draft gives **every side length** strictly between zero and the diameter. It starts with smooth curves, connects the argument to Holditch’s theorem and then treats curves of finite length.
