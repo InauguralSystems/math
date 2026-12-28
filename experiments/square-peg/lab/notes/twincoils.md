@@ -7,8 +7,8 @@ Status: Proof draft
 There is a compact Jordan arc through zero, smooth and regular elsewhere,
 containing no positive square in any labeling. Trim each arm at any
 positive parameter, independently, discarding the part nearer zero in
-traversal order. Take **any** closest pair between the two retained
-pieces. Trim again to that pair and connect them by the straight segment.
+traversal order. Take **any** [closest pair](closestbridge.md) between the
+two retained pieces. Trim again to that pair and connect them by the straight segment.
 As both initial trims tend to zero, the supremum of
 $$
                  |\Phi|=|f(X)+f(Z)-f(Y)-f(W)|
@@ -29,8 +29,11 @@ concatenation use the indicated occurrences in the traversal.
 For each fixed period $a>0$, the values of $\Phi$ come within
 $O(|B-A|^2)$ of every residue modulo $a$. We may also ask that
 $|\Phi|$ tend to infinity in doing so. The local model can be closed to
-a Jordan loop smooth off zero, with a square on the closing arc. Both
-sides admit shortest bridges at arbitrarily small scales.
+a Jordan loop smooth off zero, with a square on the closing arc.
+For symmetric initial trims at **every** sufficiently small depth,
+two choices of closest bridge give loose corners on opposite sides
+of that loop. Both bridges are actual crosscuts along a sequence
+of depths.
 
 **Limitation.** The same tip has square-free finite-length truncations
 if we skip coils instead of bridging straight across. The example tests
@@ -372,8 +375,7 @@ $$
 The formula holds even for traversal in decreasing $t$ and is
 unchanged by common negation. The determinant term varies by
 $O(s_j^2)$. Successive hit times differ by at most $4\pi$.
-From first to last the increase in this term of the primitive
-$f(Y)$ is at least
+From first to last the increase in $f(Y)$ is at least
 $$
        \pi\mu_j^2(N_j-4)-O(s_j^2)\ \ge\ \pi j-O(s_j^2).
 $$
@@ -389,20 +391,25 @@ constants common to all the hits on this bridge.
 
 ## 9. The two sides and the calm choice
 
-For instance, make both initial trims at the same parameter
+At any equal initial trim parameters, central symmetry gives a second
+minimizer with the roles of the arms reversed. The pair is different
+since endpoint radii are unequal. The loose corners $W$ obtained
+above have phases in a fixed compact subset of $(-\pi,-\pi/2)$
+for one choice and in the translate by $\pi$ for the other. They
+lie on opposite sides. Indeed the constant-phase paths to a circle
+in an unchanged gap avoid the arms by the fixed phase margins.
+On that circle the two transverse arm crossings separate the two
+points. This comparison applies even if a bridge meets the portions
+discarded at the initial trims.
+
+Now make both initial trims at the same parameter
 $e^{-(j+1/2)h}$ between modules. All discarded points have
 strictly smaller radius than this parameter, by radial increase
 outside the modules and their radial bounds. All retained points
 have at least this radius. Thus any closest bridge also misses
 the initially discarded pieces by radial increase along the
-segment. Central symmetry gives a second closest bridge with
-the roles of the arms reversed. These are actual crosscuts on
-the two sides. To see the side distinction, one bridge has a
-point of phase $-\pi/2$ and its negative has one of phase $\pi/2$.
-The two constant-phase paths avoid the arms in the punctured
-disk since all phase errors are small. At any intermediate
-circle in an unchanged gap they are separated by the two
-transverse arm crossings, so they lie on different sides.
+segment. The two symmetric
+bridges are actual crosscuts on opposite sides.
 
 One may close the arms beyond radius two by the counterclockwise
 semicircle from the positive to the negative arm with the outward
@@ -422,3 +429,14 @@ the capped **local arc** has no squares whatsoever. This is the
 same escape as in [L212 §6](localdefect.md). Uniformly large
 real sums on straight closest bridges, even with phase density
 and all three other corners retained, leave this choice available.
+
+## 10. Exact checks and scope
+
+Run `python3 -B twincoils/check.py` from the lab directory.
+The [rational check](../twincoils/check.py) encloses the rate
+at the fold using Machin's identity and series bounds. It checks
+the radii, the phase sector, the limiting response ratios and the
+numerical bridge inequalities in §7. Square exclusion, the choice
+of a rate slightly above the fold and the sufficiently small
+spacing are existence arguments. The finite calculation gives no
+specific admissible rate or spacing.
