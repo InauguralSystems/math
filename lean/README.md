@@ -29,6 +29,10 @@ The [plan](AE_PLAN.md) and statement preceded the proof. Three steps let us reus
 
 **The hypothesis.** Fix a period-one simple Lipschitz traversal and a length $0<s<D$. On the ordered chord level $X_s$, record the chord vector $u$ and the scalar $m\cdot u$, where $m$ is the midpoint. This scales each part of the paper’s record by $s$, preserving exactly its collisions. If the record is injective on $X_s$, no compact $K\subseteq X_s$ has exactly one nonpolar complementary domain. Changing from arclength to another simple Lipschitz traversal just relabels the two parameters by the same circle homeomorphism. This preserves the record, compact sets and complementary components.
 
+**Why the hypothesis matters.** As stated, `DomainLemma` is logically equivalent to part 2. The Lean theorem gives one implication. Conversely, a rectangle with vertices $A,A+u,A+u+v,A+v$ gives two distinct oriented chords from $A$ to $A+u$ and from $A+v$ to $A+u+v$. Their vectors agree and their midpoint projections differ by $v\cdot u=0$. If part 2 holds, the record is never injective on a whole level in the range considered, so `DomainLemma` holds vacuously.
+
+**The local version.** The argument in §§4–5 uses injectivity only on $K$. [`LocalDomainLemma`](L292/LocalDomainStatement.lean) says that for each compact $K\subseteq X_s$, if the record is injective on $K$, its complement cannot have exactly one nonpolar component. A collision elsewhere on $X_s$ leaves this question open. Lean checks [`LocalDomainLemma.domainLemma`](L292/LocalDomainStatement.lean) by restricting whole-level injectivity to $K$.
+
 **The parameter space.** Cutting the torus along its diagonal gives the open cylinder of distinct ordered parameters. Compact $K$ misses a neighborhood of the diagonal. The paper caps the two ends separately. Gluing them along the diagonal instead joins the polar domains $A,B$ into one component $V$ if they were distinct. Its frontier is $\partial A\cup\partial B$. The nonpolar components are unchanged. In Lean these are the components disjoint from the diagonal.
 
 **The implication.** Fix $s$ and suppose there is no rectangle. Then the record is injective.

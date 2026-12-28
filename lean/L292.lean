@@ -7,6 +7,7 @@ import L292.ArcLength
 import L292.GridPacking
 import L292.ContinuousAction
 import L292.Domain
+import L292.LocalDomainStatement
 
 /-! # Inscribed rectangles with a prescribed side, L292
 
