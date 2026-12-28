@@ -19,7 +19,8 @@ One can have families of limit squares or isolated limit squares
 of local degree zero. The profiles can be arbitrarily close to
 the L72 profiles. The terminal angle can be exactly $2\pi N$
 if the graph roundings may extend over part of the terminal
-segment as in A334 §7.
+segment as in A334 §7. There is also a version with the maximum
+height tending to zero in slot units (A334 §8).
 
 ## Argument
 

@@ -400,3 +400,21 @@ gives a square on $M$. Constant triples are excluded by
 disjointness. This restores exactly the exclusion used in §4.
 Choosing $\epsilon_N$ sufficiently small for each $N$ gives
 both constructions of §§5–6 with the exact terminal angle.
+
+## 8. The same construction with vanishing mouth heights
+
+There is also a version with both mouth heights going to zero
+in slot units and every lap count tending to infinity, the
+extra hypotheses of [A333 §6](roundexits.md). In the line for
+stage $N$ take $f_N(t)=\exp(-(100+N)e^t)$ throughout §§2–3,
+including the upper bounds on the profile errors. The proof
+of [A49 §§1–5](interleaved.md) works for this choice. The
+identity $f_N(b)=f_N(a)^{\exp(b-a)}$ and derivative formula
+$-f'_N=f_N\log(1/f_N)$ are unchanged. The initial upper bound
+decreases and the terminal lower bound on $-\log f_N(T)$
+increases. The two-radian shift and every angular comparison
+are unchanged. Choose smoothings and the displacement separately
+at each finite $N$ as before. All angular and radial margins
+needed there are strictly positive at that $N$. This proves
+that even the additional hypothesis giving alignment leaves
+a connected aligned example.

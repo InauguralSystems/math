@@ -8,6 +8,7 @@ Depends on: L353, L354, L360
 
 Use the independent round profiles, scaling and slot assumptions
 of [A331 §1](../../experiments/square-peg/lab/notes/roundtails.md).
+The alternatives also apply with the oscillations allowed in A331 §7.
 If there are no turn-calm tails, some interval of limiting cap
 directions has at least one of the following descriptions in
 cap units.

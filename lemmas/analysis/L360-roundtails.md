@@ -25,6 +25,12 @@ to vary. The marked points approach a full circle in slot coordinates.
 There are only boundedly many possible neighborhoods for the other
 corners in these units.
 
+If heights oscillate within a turn but visits on each ray still
+interleave, use a second cut and restore the bare model on a
+much smaller inner interval. All new squares there have vanishing
+absolute primitive sums. The same necessary conclusions for
+passing squares bounded away from zero hold by A331 §7.
+
 ## Argument
 
 Interleaving bounds the difference between the two partial area

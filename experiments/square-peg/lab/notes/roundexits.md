@@ -296,3 +296,28 @@ slot density on these arms **if** the bounded parts of the
 limiting legs exclude the moving algebraic arc of A332 case 3.
 The test has no bearing on whether such an arc can obstruct
 all cap choices.
+
+## 6. When every slot becomes thin and long
+
+Here is a sufficient condition that allows arbitrary rates of
+tightening. Assume that **every** sequence of slots approaching
+the tip has both mouth heights tending to zero in slot units
+and lap counts tending to infinity. Then failure of turn-calm
+tails forces a four-slot match with radii proportional to the
+null speeds, on general limits as in §1. On the first opposite
+spirals there are turn-calm tails.
+
+Indeed by monotonicity every active point lies within $o(1)$
+of its circle in slot units, including the shrinking charts.
+In A332 even a moving point on a bounded part of a leg can now
+be constrained to its nominal circle. Apply the circle and
+line classification of A332 §2 to these tracks, with any
+fixed point treated as there. This works also if the limiting
+trace covers only part of the circle. A fixed fourth point is
+excluded by A332 §5. In the moving case all four slots have
+diverging counts by hypothesis, so each can serve as a deep
+helper regardless of which turn supplied the original hit.
+Section 3 gives proportionality and §5 excludes the match on
+the first opposite spirals. Without the count hypothesis a
+bounded turn might supply a circular arc without being
+available as a deep helper.

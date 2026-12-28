@@ -324,3 +324,72 @@ true lift region. This gives old points on the actual strands.
 The argument uses no continuous choice from a multivalued limiting
 graph. The sign and lift hypotheses still have to be checked on
 the running paths in any application.
+
+## 7. If the radius can oscillate on one lap
+
+The same necessary alternatives hold if a double spiral means
+two continuous polar graphs with the interleaving of §1, allowing
+arbitrary radial oscillation **between** successive visits to
+a ray. Retain the regularity, upper bounds, uniform depth decay,
+straight exits, graph charts and other assumptions. In this
+version the family of finite tails needs one modification.
+Every new square **relevant to the contradiction** still uses
+an open cap.
+
+Here is why uniform decay alone would leave a length issue.
+On a compact subinterval of a shallow turn, oscillations of
+fixed small amplitude and arbitrarily high frequency between
+two separated neighboring graphs can give unbounded prefix
+length in slot units. This observation concerns the length
+estimate alone. We have no square exclusion for such an example.
+
+At fixed $n$ choose the threshold $\lambda_n$ as before. On
+each arm, well inside all slots with $\mu_i>\lambda_n$, take
+a second cut at a slot boundary or off the slots, and restore
+the bare model from there to zero. Require the unsigned cut
+parameter to be at most $\lambda_n^2$ in fixed model units.
+Such cuts exist by local finiteness and $\mu_i=o(s_i)$. Between
+these cuts and the outer cuts use §2 on the finitely many
+eligible slots there. Thus we use only finitely many regular
+old pieces and the rectifiable inner model. Simplicity follows
+from the same projection bounds, since a restored portion is
+inside its straight slot. A new square has an open cap vertex
+or a vertex on a restored portion.
+
+The primitive estimates of §3 still hold. On a compact regular
+leg the angular coordinate is monotone and the centered area
+integral is the integral of the squared radius against that
+coordinate, regardless of the derivative of the radius.
+Interleaving still sandwiches the integrals on the two legs.
+In the rotating frame the tangent in increasing angle now
+stays in a closed half-plane, enough for the same lifted turn
+estimate. Net turns and the ordered-secant comparison are
+unchanged. Complete restored slots have exactly their model
+integrals and tangent changes.
+
+For fixed $n$ the localization as $\lambda_n\downarrow0$ is
+uniform over these choices too. A vertex on a restored portion
+tends to zero, and all modifications approach the original patch
+uniformly. The same positive-scale compactness argument of §4
+then gives $r\to0$ and comparability of all four parameters.
+A square touching a restored portion has $r=O(\lambda_n^2)$.
+No vertex can then be in a large slot, since its parameter
+would be at least the center parameter minus $2\mu_i$, hence
+larger than $\lambda_n$ for late stages. By the whole and
+bounded-depth partial estimates of §3 its absolute alternating
+primitive is $O((n+1)r^2)=o(1)$ with the same choice of
+thresholds. This disposes of all such squares **before** the
+argument requiring a marked cap.
+
+Consequently §§4–5 give exactly the same two deep slots and
+obstructed menus if turn-calm tails fail. In §6 use compact
+Hausdorff limits of bounded portions of the graphs. They need
+not have ordered fibers. [A332](roundtracks.md) uses only the
+closed limiting traces to obtain an algebraic arc in its third
+alternative. [A333](roundexits.md) uses uniform decay for angle
+lifts and deep helpers, and straight crossings or actual last
+hits for its tests. In A333 §6 replace vanishing mouth heights
+by vanishing **suprema** of the heights in slot units, since
+they are no longer attained necessarily at the mouths. The
+angle comparison of [A336](roundangles.md) separately requires
+continuous single-valued inverse readings as stated there.

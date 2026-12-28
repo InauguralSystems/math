@@ -13,7 +13,9 @@ four slots as in L354 can occur. Together with L361 this leaves
 only the moving algebraic arc on a bounded part of a leg as a
 possible obstruction to turn-calm tails. In particular such tails
 exist there if the limiting bounded parts of legs contain no such
-arc.
+arc. Another sufficient condition on these spirals is that all
+slot counts tend to infinity toward the tip and all height
+suprema in slot units tend to zero, by A333 §6.
 
 For general limits a matched group must satisfy the angle test
 of A333 §2 at every fixed positive squared radial excess with
@@ -37,5 +39,8 @@ The exclusion on these spirals only needs the uniform upper
 mouth bound of A331. It applies at arbitrary slot density, with
 either hand and independent profiles. The general alignment
 conclusion uses the extra vanishing mouth condition.
+The crossing and exclusion arguments also work with the
+oscillations allowed in A331 §7. [L364](L364-tiltedlock.md)
+shows why the mouth condition matters.
 
 [Proof, A333](../../experiments/square-peg/lab/notes/roundexits.md) · [Rational certificate](../../experiments/square-peg/lab/test_roundexits.py)
