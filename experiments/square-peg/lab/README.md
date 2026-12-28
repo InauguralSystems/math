@@ -577,6 +577,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L345](../../../lemmas/analysis/L345-criticalspiral.md) · Proof draft | [A316 · First spiral rates](notes/criticalspiral.md) | The opposite arms first carry a square at a rate between 4.90775668 and 4.90775669. A single arm first does so between 9.97260961 and 9.97260962. | These are limiting families. The phase tests impose additional hypotheses on the approximating patches. |
 | [L346](../../../lemmas/analysis/L346-spiraldetour.md) · Proof draft | [A317 · A detour on the first opposite spirals](notes/spiraldetour.md) | A displacement weighted toward the innermost corner dominates the conflicting roles. One decorated arm allows arbitrary density. | With two decorated arms, the projected intervals at the cuts may cover all choices. |
 | [L347](../../../lemmas/geometry/L347-sharedslot.md) · Proof draft | [A318 · Two families at one shared slot](notes/sharedslot.md) | Opposite demands on the same corner do not preclude a semicircular detour. | This is a local test with six retained coils. |
+| [L348](../../../lemmas/analysis/L348-strandcaps.md) · Proof draft | [A319 · Keeping the original strands](notes/strandcaps.md) | Shortening by radius gives finite tails. Every new square uses an open cap. | Two larger deep partners are necessary for large passing sums except at the tip or an exponentially smaller scale. |
+| [L349](../../../lemmas/topology/L349-capbarrier.md) · Proof draft | [A320 · A barrier in both gaps](notes/capbarrier.md) | Testing bent caps forces connected sets of limiting hits across arbitrary numbers of turns if no turn-calm sequence exists. | Hits need not come from a single moving triple. |
+| [L350](../../../lemmas/geometry/L350-matchedcaps.md) · Proof draft | [A321 · Four matched slots](notes/matchedcaps.md) | Extra turns force an old square. Equal counts can let both cap gaps be hit with two deep partners. | The lock uses separate slots. Extending three straight exits creates an old square. |
+| [L351](../../../lemmas/geometry/L351-fixedcornercaps.md) · Proof draft | [A322 · Turning about a fixed point](notes/fixedcornercaps.md) | Three coils in the ratio $1:\sqrt2:1$ produce old completions winding about the fourth site. | A fourth arc approaching the site must be exceptionally close to the tip. |
+| [L352](../../../lemmas/geometry/L352-mirrorcaps.md) · Proof draft | [A323 · A mirror with smaller coils](notes/mirrorcaps.md) | Tiny coils on both straight pieces can hit any prescribed finite mesh in a short interval with strict passing squares. | Another angle escapes. The attack keeps the tiny coils while shortening a larger one. |
+| [L353](../../../lemmas/geometry/L353-circlepackets.md) · Proof draft | [A324 · Circular tracks](notes/circlepackets.md) | A circle of completions on fixed tracks forces rotating offsets or a fixed point. | The collinear case can give two families. A single limiting triple is not assumed. |
+| [L354](../../../lemmas/analysis/L354-balancedcaps.md) · Proof draft | [A325 · Balancing four radii](notes/balancedcaps.md) | A failure with comparable radii on regular bands forces four centers near a square and equal limiting sums of squared radii on opposite pairs. | Under A325’s hypotheses this gives turn-calm tails for dense slots of scale $a s^p$, $p>1$, on both first opposite spirals. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
@@ -589,6 +596,7 @@ python3 -B closestbridge/check_spiral_bounds.py
 python3 -B twincoils/check.py
 python3 -B -m unittest test_turncalm -v
 python3 -B -m unittest test_coildetours test_criticalspiral test_sharedslot -v
+python3 -B -m unittest test_matchedcaps test_strandcaps -v
 ~~~
 
 The first checks six groups of bounds and identities for the [L70 return](notes/closestbridge.md). The second checks rational enclosures at the [opposite-arm fold](notes/twincoils.md) and inequalities for short bridges. Both use the standard library. Neither proves the infinite construction. [A302](notes/coilchain.md) gives the two-branch argument for arbitrary crosscuts, and [A303](notes/skipreturns.md) records the failure of the one-sided estimate as a necessary test.
@@ -596,6 +604,8 @@ The first checks six groups of bounds and identities for the [L70 return](notes/
 [The turn checks](test_turncalm.py) cover the one-depth inequality, reflected completion, bridge margins, signed lap arithmetic and cut spacing. They use the determinant and lifted angles from the [polygon test](graded.py). These finite checks do not establish existence on infinitely many laps.
 
 [The four-coil checks](test_coildetours.py) bound the support deficit, sample the target equations and signs at 27 radius triples and check the leading lap arithmetic. [The critical spiral checks](test_criticalspiral.py) enclose the first rates by rational intervals. [The shared-slot checks](test_sharedslot.py) classify the two limiting polygonal paths exactly. The infinite constructions and passage to limits are proof drafts.
+
+[The matched-slot checks](test_matchedcaps.py) test the angular estimates, retention margins and joint signs for A321. [The cap checks](test_strandcaps.py) test visit order, cell crossings through size three, the fixed-point identities, the two circular families and the squared-radius margin for A325. They cover finite calculations in the proof drafts.
 
 ## Build the review PDF
 

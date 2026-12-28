@@ -14,6 +14,6 @@ Use the sign of the uncoiled model's remaining scalar equation on each of the tw
 
 ## Scope
 
-Slot occupancy can also be tested by interval coverage instead of the sum. For dense slots on both arms the projected intervals might cover every available cut.
+Slot occupancy can also be tested by interval coverage instead of the sum. For dense slots on both arms the projected intervals might cover every available cut. [L354](L354-balancedcaps.md) uses strand caps instead and permits arbitrary density on both arms for the radius profiles and roundings there.
 
 [Construction and taper estimate, A317](../../experiments/square-peg/lab/notes/spiraldetour.md)
