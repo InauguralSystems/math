@@ -146,9 +146,14 @@ There are two different losses here.
    primitive *inside* the detour by an arbitrarily large amount.
    On the part kept outside the cuts those values have not changed.
    No estimate on the shortened arms alone bounds the $J$ terms.
-   Taking $b$ very close to a regular $R$ always makes the band
-   sum small, yet [A302](coilchain.md) rules out **every** such
-   shallow replacement for its example.
+   For a sharp example take $b$ close to a common regular $R$ and
+   join along the circle at $b$ instead of using its chord. The
+   shortened arms meet this circle only at the ends. The join costs
+   at most $\pi b^2$, and by regularity the band oscillations at
+   fixed $R$ tend to zero as $b$ increases to $R$. Yet
+   [A302](coilchain.md) defeats **every** such replacement with
+   $b>R/5$ for its example. A straight chord at $b$ can pass
+   through zero, so that comparison would fail for the chord.
 
 ## 4. A case where the cuts can be chosen independently
 
@@ -244,3 +249,39 @@ The remaining question is whether a square-free patch always
 allows a simple rectifiable replacement controlling internal and
 mixed sums at once. Neither the universal last-visit construction
 nor the two-sided obstruction in A302 settles it.
+
+## 6. A control for the one-sided estimate
+
+Even the fixed-arm obstruction after (4) can occur on **both**
+arms of a patch with calm tails. Take the two opposite real rays.
+In the coordinates of [A301 §4](twincoils.md) install its rounded
+modules centered at $s_n=1/n$ on the positive ray, at scale
+$\mu_n=10^{-5}n^{-3}$, and install their negatives on the other ray.
+Take $N_n=\lceil n/\mu_n^2\rceil+4$. The $10\mu_n$ disks are
+disjoint by $s_n-s_{n+1}=1/(n(n+1))$, and the modified parts lie
+within $2\mu_n$ of their centers. Use a regular parameter on each
+inserted piece, matching the straight ends. Only zero is exceptional.
+This is a two-sided variant of the spacing in
+[L219](crowdedwedge.md).
+
+The arc is square-free even after arbitrary omissions. A putative
+square has a vertex in a module of largest used scale $\mu$. The
+vertical width is at most $4\mu$, and the horizontal width is the
+same. Thus all four vertices lie in the $10\mu$ disk of that module
+where the module with its two straight rays excludes a square.
+Truncate between the $n$th and $(n+1)$st modules on both arms and
+restore the straight interval. These are calm tails.
+
+Condition (3) holds since $\mu_n/s_n\to0$. Fix $\delta>0$ small.
+For every sufficiently small regular $R$, the radial band from
+$(1+\delta/3)R$ to $(1+2\delta/3)R$ contains a whole module on
+each arm, since both the relative spacing and relative widths tend
+to zero. It lies **after** the last visit to $R$ in outward order.
+Indeed the line pieces and all later modules are at larger radii
+than $R$. On the preserved turns the primitive difference between
+the first and last is at least $\pi\mu_n^2(N_n-4)-O(s_n^2)$ in
+magnitude by A301 §8. Measured from any cut, at least one of those
+two values has magnitude at least half that much. This diverges
+even though the alternating sums on the straight truncations are
+vacuously zero. An estimate on all old points can therefore fail
+far more severely than the necessary test on actual square vertices.

@@ -204,11 +204,11 @@ geometrically. Constants may depend on the fixed model.
 ## 6. Selecting the primitive before joining the chain
 
 Use the primitive $f$ on the punctured example. For any target
-$\zeta$ modulo $A$ choose one turn at each sufficiently deep center
+$\zeta$ modulo $A$ and any real baseline $b_0$, choose one turn at each sufficiently deep center
 so that **throughout** its selected half-turn
 $$
       G=f(X)+f(Z)-f(Y)=\zeta+O(s_j^2)\pmod A,\qquad
-      |G|\longrightarrow\infty.                              \tag{4}
+      |G-b_0|\longrightarrow\infty.                              \tag{4}
 $$
 Here the first relation means distance to the target residue.
 As in A301 §8, $X,Z$ each remain in a single unchanged gap for that
@@ -217,11 +217,11 @@ Over a turn the same is true for $Y$, while over the preserved
 turns its net change has magnitude at least $\pi j-O(s_j^2)$.
 Sampling at the start of the selected half of every turn gives
 steps $O(s_j^2)$ spanning that range up to $O(s_j^2)$. One end of
-the range has magnitude at least half its length. Choose a target
+the range has distance from $b_0$ at least half its length. Choose a target
 representative within one period of that end inside the range
 and use the first step crossing it. This proves (4) independently
 for both branches and also on negating the construction. The depth
-required is uniform in the residue.
+required is uniform in the residue and the baseline.
 
 This is a chain of **missing points**. At intersections we can change
 triples. The proof makes no assertion of a connected family in
@@ -238,7 +238,7 @@ and final endpoints of the test back out to $c,d$ are available
 in both cases of §1. Indeed all points of radius at most $r$ are
 on the inner side of the clean cuts.
 
-Make the choices (4) with $\zeta=f(c)+\xi$ on both chains. For small
+Make the choices (4) with $b_0=f(c)$ and $\zeta=b_0+\xi$ on both chains. For small
 $r$ they both reach beyond $B$. Each contains a simple arc from
 zero to the circle of radius $B$ after including its limit zero,
 with interior in the disk and length $O(B)$. To see this, start at
@@ -297,10 +297,10 @@ comparison without integrating through zero.
 For an **arbitrary** period $A$ in §1 simply include this real
 constant in the turn selection. On each of the two chains the
 allocation of $X,Z$ to one arm and $Y$ to the other is fixed.
-Subtract from $\zeta$ the corresponding correction to $G$ before
+Subtract from both $b_0$ and $\zeta$ the corresponding correction to $G$ before
 applying (4) on that chain. This is known from the full test path
-before choosing a first hit. Its bounded size preserves the divergent
-absolute values. The prefix estimate now gives the second assertion
+before choosing a first hit. The distance from the corrected baseline in (4) controls the
+absolute alternating sum up to $O(r^2)$, even if the baseline varies. The prefix estimate now gives the second assertion
 with the capped primitive.
 
 At deeper penetrations the first hit can have all three partners
