@@ -561,13 +561,14 @@ In the records on nested bodies, a cyclic concatenation is always assumed to for
 
 ## Build the review PDF
 
-For the [radial manuscript](../../../conjectures/square-peg/Radial_Arms.md), run the following from the lab directory.
+From the lab directory, use the first command for the [radial manuscript](../../../conjectures/square-peg/Radial_Arms.md) or the second for [Inscribed rectangles with a prescribed side](../../../conjectures/square-peg/Prescribed_Side.md).
 
 ~~~sh
 python3 -B radialpaper.py Radial_Arms.pdf
+python3 -B radialpaper.py Prescribed_Side.pdf --source ../../../conjectures/square-peg/Prescribed_Side.md
 ~~~
 
-The builder uses Pandoc, pdfLaTeX, ReportLab and pypdf. It draws the five-crossing example, runs LaTeX twice for pagination and converts repository links to GitHub links. It needs the packages listed in [the template](radialpaper.py), including adjustbox, fancyhdr, lastpage and xurl.
+The builder uses Pandoc, pdfLaTeX, ReportLab and pypdf. It runs LaTeX twice for pagination and converts repository links to GitHub links. For the radial manuscript it also draws the five-crossing example. It needs the packages listed in [the template](radialpaper.py), including adjustbox, fancyhdr, lastpage and xurl.
 
 ### Earlier review volumes
 
