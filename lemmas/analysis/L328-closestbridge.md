@@ -18,6 +18,6 @@ Two vertices in the open bridge would have to be adjacent or opposite. In the op
 
 [L217](L217-tipcircle.md) tests crosscuts against triples from the whole trace. Here all three old points must survive the cut. A closest bridge may meet discarded pieces. No argument guarantees a successful cut for an arbitrary pair of arms.
 
-The controls in A299 give a square-free two-armed arc with a prescribed L70 approach and a specially designed return. One admissible sequence is square-free. Another has shrinking squares using both arms with arbitrarily large real alternating sums. The arc can be closed with exactly one square elsewhere.
+The controls in A299 give a square-free two-armed arc with an L70 approach and a specially designed return. One admissible sequence is square-free. Another has shrinking squares using both arms with arbitrarily large real alternating sums. The arc can be closed with exactly one square elsewhere.
 
 [Bridge proof and controls, A299](../../experiments/square-peg/lab/notes/closestbridge.md)
