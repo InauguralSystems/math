@@ -25,7 +25,7 @@ TEX = r"""
 \definecolor{ink}{HTML}{132F42}
 \definecolor{rulegray}{HTML}{B6CAC9}
 \usepackage[colorlinks,urlcolor=teal,linkcolor=teal,
-            pdfsubject={Square peg problem / Research draft}]{hyperref}
+            pdfsubject={Square peg problem / @STATUS@}]{hyperref}
 \usepackage{bookmark}
 \setcounter{secnumdepth}{-1}
 \titleformat{\section}{\sffamily\bfseries\LARGE\color{ink}}{}{0pt}{}
@@ -41,7 +41,7 @@ TEX = r"""
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\sffamily\bfseries\footnotesize\color{ink}SQUARE PEG}
-\fancyhead[R]{\sffamily\bfseries\footnotesize\color{teal}RESEARCH DRAFT}
+\fancyhead[R]{\sffamily\bfseries\footnotesize\color{teal}@HEADER@}
 \renewcommand{\headrule}{\color{rulegray}\hrule height .55pt width\headwidth}
 \fancyfoot[R]{\sffamily\small\color{ink}\thepage\enspace/\enspace\pageref*{LastPage}}
 \raggedbottom
@@ -175,7 +175,10 @@ def latex(source):
     blocks = []
     for block in tree["blocks"]:
         if block["t"] == "Header" and block["c"][0] == 2:
-            blocks.append({"t": "RawBlock", "c": ["latex", r"\clearpage"]})
+            # Leave short section endings on the same page as the next heading.
+            page_break = (r"\ifdim\pagetotal>.45\textheight\clearpage"
+                          r"\else\par\addvspace{14pt}\fi")
+            blocks.append({"t": "RawBlock", "c": ["latex", page_break]})
         edit(block)
         blocks.append(block)
     tree["blocks"] = blocks
@@ -201,7 +204,10 @@ def build(path, source=ARTICLE):
                                                 "--wrap=none"], input=title[1], text=True)
             body = r"\hypersetup{pdftitle={" + metadata.strip() + "}}\n" + body
         tex = work/"paper.tex"
-        tex.write_text(TEX + body + "\n" + r"\end{document}", encoding="utf8")
+        status = ("Formalized" if re.search(r"^\*\*Formalized · ", text, re.M)
+                  else "Research draft")
+        template = TEX.replace("@STATUS@", status).replace("@HEADER@", status.upper())
+        tex.write_text(template + body + "\n" + r"\end{document}", encoding="utf8")
         for _ in range(2):
             job = subprocess.run(["pdflatex", "-no-shell-escape", "-interaction=nonstopmode",
                                   "-halt-on-error", tex.name], cwd=work,
