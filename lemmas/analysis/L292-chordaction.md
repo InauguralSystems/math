@@ -2,7 +2,7 @@
 
 Status: Formalized
 
-Depends on: L174, L282
+Depends on: none
 
 ## Statement
 
@@ -17,6 +17,8 @@ Choose a minimal separator between a longer chord and the diagonal in the parame
 ## Formal proof
 
 Lean 4 checks [the full statement](../../lean/L292/PartTwoStatement.lean) as [`L292.rectifiable_prescribed_side`](../../lean/L292.lean). The proof has no domain hypothesis or exceptional lengths. The [build instructions](../../lean/README.md#check-the-proof) specify the pinned toolchain and the three standard axioms.
+
+[L174](../topology/L174-sidefan.md) and [L282](L282-chordcylinder.md) are used only in the [original argument](../../experiments/square-peg/lab/notes/chordaction.md), which hasn't been checked in Lean.
 
 ## Scope
 

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this as below. For one paper, use its own title."
 title: Math
-abstract: "On any simple closed plane curve of finite length, every length strictly between zero and the diameter occurs as a side of a rectangle with four distinct vertices on the curve. Lean 4 checks the whole theorem, including the local domain lemma. The other side is unspecified. The general square peg problem remains open. This collection also includes experiments and counterexamples. Jonathon McReynolds steered the work. OpenAI Codex, an AI agent, wrote the papers. No mathematician has reviewed the papers. The source code is licensed under MIT. The papers and original figures are licensed under CC BY 4.0."
+abstract: "On any simple closed plane curve of finite length, every length strictly between zero and the diameter occurs as a side of a rectangle with four distinct vertices on the curve. Lean 4 checks the whole theorem, including the local domain lemma. The other side is unspecified. The general square peg problem remains open. This collection also includes experiments and counterexamples. Jonathon McReynolds steered the work. OpenAI Codex, an AI agent, wrote the papers and the Lean proofs. No mathematician has reviewed the papers. The source code is licensed under MIT. The papers and original figures are licensed under CC BY 4.0."
 keywords:
   - inscribed rectangle
   - Jordan curve

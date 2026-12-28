@@ -6,6 +6,8 @@
 
 The proof combines [the local domain lemma](#the-local-domain-lemma) with [the implication in §§6–7](#every-length-assuming-the-domain-lemma). [L292](../lemmas/analysis/L292-chordaction.md) has status **Formalized**. No mathematician has reviewed the paper. The frozen plans below record the scope and status at the start of each stage.
 
+Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the Lean proofs. The parts that came from other projects are credited under [Reused proofs](#reused-proofs).
+
 ## Smooth curves
 
 Let $\gamma:\mathbb R\to\mathbb C$ be a $C^2$ map of period one, injective on $[0,1)$. Write $D=\operatorname{diam}(\gamma(\mathbb R))$ and fix $0<s<D$. Two different regularity conditions appear in the proofs.
