@@ -4,6 +4,8 @@ Status: Proof draft
 
 A side of a square determines two further corners. We seek a side on a Jordan curve for which one further corner lies on the boundary and the other lies **strictly inside**. Under the hypothesis of no square, [the depth argument](../../traversal/Depth_directions.md) already gives spanning families of such contacts. We separate the two possible positions of the third boundary point in traversal order, compute signed degrees and compare them to the six orders of small squares on smooth approximations.
 
+[A300](triplegate.md) uses this interior count and the [exterior count](outside.md) to obtain the [A184 barriers](completiongate.md) with connected families of triples.
+
 ## 1. The two orders
 
 Use a positive Jordan traversal $p$ of period one. Use geometric labels $A,B,C,D$ in counterclockwise order, so

@@ -2,6 +2,13 @@
 
 Status: Proof draft
 
+**Later proof of the barrier.** [A300](triplegate.md) combines the
+[interior degree](orders.md) with the [exterior comparison](outside.md).
+For any square-free Jordan curve this gives the barrier on each side
+with a connected family of triples. It also treats arbitrary small
+opposite-arm crosscuts at a lone tip. The separate two-crossing test
+below keeps its original hypotheses.
+
 ## 1. Moving just one corner
 
 Write $T$ for the possible missing corners of **nondegenerate**

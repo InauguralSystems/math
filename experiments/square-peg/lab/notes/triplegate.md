@@ -144,8 +144,9 @@ disk side, by the Jordan crosscut theorem.
 
 Take both connected ends of §3 with $b=1/3$. On each end choose one
 missing corner at its closed gap endpoint. In disk coordinates these
-two chosen points lie outside every sufficiently small cap. Each also accumulates at $\zeta$,
-so it enters the cap. By connectedness each meets the open
+two chosen points lie outside every sufficiently small cap. The
+image of each connected end also accumulates at $\zeta$, so it
+enters the cap. By connectedness each image meets the open
 crosscut. The two gap bands are disjoint. As the crosscut shrinks,
 hits cannot stay on a compact band, where $C$ stays a positive
 distance from $\Gamma$. Thus one gap tends to zero and the other
