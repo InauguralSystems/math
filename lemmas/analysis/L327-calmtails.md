@@ -19,3 +19,5 @@ For each fixed replacement pass to simple polygons with uniform convergence of p
 No uniform length bound is needed. A sequence with large sums gives no lower bound for other tails. The implication by itself supplies no calm sequence.
 
 [Definition and proof, A298](../../experiments/square-peg/lab/notes/calmtails.md)
+
+[L334](L334-turncalm.md) proves the implication with the supremum restricted to L247 candidates.

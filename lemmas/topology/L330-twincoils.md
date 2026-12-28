@@ -17,3 +17,5 @@ Use opposite logarithmic spirals, with rate just above the fold determined by $u
 Restoring the flattened arms below a cut gives square-free rectifiable tails on the same patch. Thus even failure of every closest bridge leaves calm tails possible. Only the local patch is square-free. The closing arc carries a square.
 
 [Construction, A301](../../experiments/square-peg/lab/notes/twincoils.md) · [Rational checks](../../experiments/square-peg/lab/twincoils/check.py)
+
+[L336](../analysis/L336-bridgeturns.md) chooses spacings for which every closest bridge passes the turn-calm test. [L338](L338-twopivots.md) rebuilds the tip to defeat that rule too.

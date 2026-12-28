@@ -333,8 +333,8 @@ turn. We explain how to choose the first hits in that proof so
 their large sums fail the turn test as well. Assume the test path is
 a regular smooth arc or a finite piecewise regular arc with ordinary
 short turns, including nonopposite one-sided directions at both
-joins with the retained arms. Bare rectifiability does not supply a continuous
-tangent lift. If a triple is discarded by trimming, the hit is
+joins with the retained arms. Bare rectifiability does not supply
+a continuous tangent lift. If a triple is discarded by trimming, the hit is
 only a test of an old triple with a passage prefix, and there is
 no square on the replacement to which L247 would apply.
 
@@ -406,3 +406,22 @@ hits selected for divergent absolute sums in A302 §8 fail the
 joint test. This argument does not exclude other hits on an
 arbitrary replacement. The all-squares argument in §6 used the
 straight bridge and its three retained vertices.
+
+**Endpoint cusps in the shallow case.** For A302 §8 we can also
+allow opposite one-sided directions where the passage joins an
+arm, keeping regular one-sided germs. All old vertices here are
+strictly beyond the cuts by the $1.4r$ bound, and the meeting $W$
+is interior to the test. No direction at such a cusp is being
+tested. In coordinates along the common ray pointing away from
+the cusp, the two germs are graphs over $x>0$ with a strict
+vertical ordering. All ordered secants near the join miss one
+fixed vertical ray. Indeed only pairs with equal abscissas could
+give a vertical direction, and their vertical differences have
+fixed sign. Thus the lift through this join costs at most $2\pi$.
+To see the same bound in the turning-theorem argument, truncate
+the two germs at the same small abscissa and join by a vertical
+segment. The segment is simple with the remaining arc for
+sufficiently small truncations by compact separation and the
+graph property. Its turns cost at most $2\pi$. Only two such
+joins are involved, so the bounds at the retained vertices
+and at the first hit are unchanged up to a bounded error.

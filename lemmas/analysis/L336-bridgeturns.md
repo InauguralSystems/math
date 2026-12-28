@@ -14,6 +14,6 @@ At depth $t$ in a coil of scale $\mu$, the lifted direction gains $t$ up to boun
 
 ## Scope
 
-The spacing is an additional choice in the original constructions. For general smooth or piecewise regular crosscuts, the first hits of a radially monotone version of the L331 barrier also fail at large sum when both joins use short turns and all three old vertices survive. This last assertion concerns the selected hits only. Neither control rules out a different example with cancellation between coils of unequal scale.
+The spacing is an additional choice in the original constructions. For general smooth or piecewise regular crosscuts, the first hits of a radially monotone version of the L331 barrier also fail at large sum when both joins use short turns and all three old vertices survive. The shallow case in A302 §8 also allows endpoint cusps with regular germs. This last assertion concerns the selected hits only. Neither control rules out a different example with cancellation between coils of unequal scale.
 
 [Proof, A307](../../experiments/square-peg/lab/notes/bridgeturns.md)

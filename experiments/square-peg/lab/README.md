@@ -563,6 +563,13 @@ An inconclusive result can occur even for paths with an exact square. For a cont
 | [L331](../../../lemmas/topology/L331-coilchain.md) · Proof draft | [A302 · Joining the two branches](notes/coilchain.md) | Every small opposite-arm crosscut can meet every phase test on a square-free patch. | The retained-triple proof for replacements uses a minimum radius at least one fifth of the maximum. |
 | [L332](../../../lemmas/analysis/L332-skipreturns.md) · Proof draft | [A303 · Skipping returns on both arms](notes/skipreturns.md) | Disjoint circular shortcuts give calm tails for square-free spiral or ray models with independent one-sided primitive control. | That sufficient condition can fail on both arms of a patch with calm tails. |
 | [L333](../../../lemmas/analysis/L333-tailroutes.md) · Proof draft | [A304 · Testing every route](notes/tailroutes.md) | Grid shortcuts make internal sums small even with uncontrolled winding about the tip. | New vertices in the retained test need only lie close to the chosen route. |
+| [L334](../../../lemmas/analysis/L334-turncalm.md) · Proof draft | [A305 · Turn-calm tails](notes/turncalm.md) | A single sequence controlling new squares that pass L247 gives a square on the loop. | The same integer and directions must work in all three tests. |
+| [L335](../../../lemmas/analysis/L335-returnturns.md) · Proof draft | [A306 · Two-armed return with turns](notes/returnturns.md) | In C43 the marked squares fail, and a choice of cutoff controls every passing square. | The leading lap area is common to both runs. |
+| [L336](../../../lemmas/analysis/L336-bridgeturns.md) · Proof draft | [A307 · Counting turns on opposite arms](notes/bridgeturns.md) | C44 and C45 admit spacings for which every closest bridge is turn-calm. | For general crosscuts the argument covers selected first hits with ordinary turns and surviving partners. |
+| [L337](../../../lemmas/geometry/L337-lockedpair.md) · Proof draft | [A308 · Two locked coils](notes/lockedpair.md) | Straightening one offset coil exposes every lap of the other. | The unfiltered sums diverge but the sequence is turn-calm. |
+| [L338](../../../lemmas/topology/L338-twopivots.md) · Proof draft | [A309 · Unequal lap areas](notes/twopivots.md) | Every deep closest bridge can carry strict L247 candidates on a square-free tip. | The model through zero gives square-free replacements. |
+| [L339](../../../lemmas/analysis/L339-steercoils.md) · Proof draft | [A310 · Steering around pairs of coils](notes/steercoils.md) | A large passing sum requires opposing depths with unequal lap areas under a model turn bound. | Completion disks give sufficient routing tests. They can overlap. |
+| [L340](../../../lemmas/analysis/L340-slidingcuts.md) · Proof draft | [A311 · Moving cuts past dense slots](notes/slidingcuts.md) | On models with simple square-free rescaled limits, independent cuts can keep two deep coils out of every new square. | The argument uses tangent control off zero and small relative coil sizes. |
 
 In the records on nested bodies, a cyclic concatenation is always assumed to form a Jordan curve. The A identifiers refer to the full arguments in this directory. Each L identifier links to its record in the lemma index. No priority or independent verification is claimed.
 
@@ -573,9 +580,12 @@ Run these from the lab directory.
 ~~~sh
 python3 -B closestbridge/check_spiral_bounds.py
 python3 -B twincoils/check.py
+python3 -B -m unittest test_turncalm -v
 ~~~
 
 The first checks six groups of bounds and identities for the [L70 return](notes/closestbridge.md). The second checks rational enclosures at the [opposite-arm fold](notes/twincoils.md) and inequalities for short bridges. Both use the standard library. Neither proves the infinite construction. [A302](notes/coilchain.md) gives the two-branch argument for arbitrary crosscuts, and [A303](notes/skipreturns.md) records the failure of the one-sided estimate as a necessary test.
+
+[The turn checks](test_turncalm.py) cover the one-depth inequality, reflected completion, bridge margins, signed lap arithmetic and cut spacing. They use the determinant and lifted angles from the [polygon test](graded.py). These finite checks do not establish existence on infinitely many laps.
 
 ## Build the review PDF
 

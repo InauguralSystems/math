@@ -19,3 +19,5 @@ The two solutions near the fold give opposite derivatives of the log radius and 
 Triples can change at a chain intersection. A deeper replacement can delete the partners. The very same patch admits square-free finite-length tails through zero. The example controls a local test and its closing curve contains a square.
 
 [Proof, A302](../../experiments/square-peg/lab/notes/coilchain.md)
+
+[L336](../analysis/L336-bridgeturns.md) distinguishes the first hits on general crosscuts from the all-squares conclusion on shortest bridges.

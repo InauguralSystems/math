@@ -19,3 +19,5 @@ Use last visits in the outward parametrization. Closing a skipped detour with wi
 Without calm tails in this model, some fixed arm has a large primitive increment on the kept side of every deep regular cut, reaching back arbitrarily close in relative radius. Even this obstruction on both arms is consistent with calm tails, as the last control shows. The general shortening construction does not by itself control the contributions of vertices left on the original curve.
 
 [Construction, estimates and failures, A303](../../experiments/square-peg/lab/notes/skipreturns.md)
+
+[L340](L340-slidingcuts.md) treats dense separate coils on models with tangent control, without the one-sided primitive bound.

@@ -21,3 +21,5 @@ Two vertices in the open bridge would have to be adjacent or opposite. In the op
 The controls in A299 give a square-free two-armed arc with an L70 approach and a specially designed return. One admissible sequence is square-free. Another has shrinking squares using both arms with arbitrarily large real alternating sums. The arc can be closed with exactly one square elsewhere.
 
 [Bridge proof and controls, A299](../../experiments/square-peg/lab/notes/closestbridge.md)
+
+[L335](L335-returnturns.md) computes the lifted turns on the shrinking-square control.

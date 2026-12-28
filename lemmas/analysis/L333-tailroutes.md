@@ -19,3 +19,5 @@ A nonrepeating chain of grid cells gives a simple polygonal tail within $d$ of a
 The new vertices need only be near the chosen set. A different square can serve each route. The result controls internal sums even for rapid winding, but finding a route controlling the retained terms simultaneously remains open.
 
 [Proof and quantitative route test, A304](../../experiments/square-peg/lab/notes/tailroutes.md)
+
+[L339](L339-steercoils.md) adds the turn restriction and routes around possible completions of two unequal coils.
