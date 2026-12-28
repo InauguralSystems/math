@@ -22,7 +22,7 @@ local notation "𝕋" => UnitAddCircle
 
 variable {γ : ℝ → ℂ} {s : ℝ}
 
-private theorem larger_chord (hp : Function.Periodic γ 1)
+theorem larger_chord (hp : Function.Periodic γ 1)
     (hD : s < Metric.diam (range γ)) :
     ∃ p, s < ‖torusChord γ p‖ := by
   by_contra! h
@@ -32,30 +32,30 @@ private theorem larger_chord (hp : Function.Periodic γ 1)
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
   simpa only [torusChord, torusEnds_coe hp, dist_eq_norm] using h (b,a)
 
-/-- The common geometric step. Only the action identity, local Lipschitz
-regularity and packing at arbitrarily fine scales are needed here. -/
+/-- Loop criterion of §3. The level of the auxiliary function only
+needs to be contained in the chord level. In §7 this allows us to use
+the boundary of the symmetric open set instead of all length-s chords. -/
 theorem rectangle_of_packing (hγ : LocallyLipschitz γ) (hact : ZeroChordAction γ)
-    (hp : Function.Periodic γ 1)
-    (hi : InjOn γ (Ico 0 1)) (hs : 0 < s) (hD : s < Metric.diam (range γ))
-    (hpack : FinePacking {p // ‖torusChord γ p‖ = s}) : Rectangle γ s := by
+    (hp : Function.Periodic γ 1) (hi : InjOn γ (Ico 0 1)) (hs : 0 < s)
+    {r : 𝕋 × 𝕋 → ℝ} (hr : Continuous r) (hswap : ∀ p, r p.swap = r p)
+    (hdiag : ∀ a, r (a,a) = 0) (hbig : ∃ p, s < r p)
+    (hlevel : {p | r p = s} ⊆ {p | ‖torusChord γ p‖ = s})
+    (hpack : FinePacking {p // r p = s}) : Rectangle γ s := by
   by_contra h
-  let r (p : 𝕋 × 𝕋) := ‖torusChord γ p‖
-  have hswap (p : 𝕋 × 𝕋) : r p.swap = r p := by
-    simp only [r, torusChord_swap, norm_neg]
-  have hdiag (a : 𝕋) : r (a,a) = 0 := by
-    simp only [r, torusChord_diag, norm_zero]
-  obtain ⟨p, hl, hreflect⟩ := Separator.stable_level_loop
-    (torusChord_continuous hγ.continuous hp).norm hswap hdiag hs (larger_chord hp hD) hpack
+  obtain ⟨p, hl, hreflect⟩ :=
+    Separator.stable_level_loop hr hswap hdiag hs hbig hpack
   obtain ⟨H, hH⟩ := exists_height hγ.continuous hp
   obtain ⟨hj, h0, harea, hw⟩ :=
-    torus_loop_area hγ hact hp hi hs hH h hl.lip hl.closed hl.simple hl.level
+    torus_loop_area hγ hact hp hi hs hH h hl.lip hl.closed hl.simple
+      (fun t => hlevel (hl.level t))
   -- The two ends of the arc point in opposite directions. Reversing it
   -- changes the winding by an odd number, whereas both windings are ±1.
   have noarc (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) (hb : b ≤ 1)
       (he : p a = (p b).swap) : False := by
     obtain ⟨q, hq, hout, hin⟩ := hreflect a b ha hab hb he
     obtain ⟨_, _, _, hw'⟩ :=
-      torus_loop_area hγ hact hp hi hs hH h hq.lip hq.closed hq.simple hq.level
+      torus_loop_area hγ hact hp hi hs hH h hq.lip hq.closed hq.simple
+        (fun t => hlevel (hq.level t))
     apply winding_parity (f := torusPlot H γ ∘ p) (g := torusPlot H γ ∘ q) hw hw' ha hab hb
     · intro t ht
       exact congrArg (torusPlot H γ) (hout t (ht.imp (fun h' => h'.2) (fun h' => h'.1)))
@@ -67,11 +67,12 @@ theorem rectangle_of_packing (hγ : LocallyLipschitz γ) (hact : ZeroChordAction
   -- curve of the same area enclosing the same point.
   have hl' := hl.swap hswap
   obtain ⟨hj', h0', harea', _⟩ :=
-    torus_loop_area hγ hact hp hi hs hH h hl'.lip hl'.closed hl'.simple hl'.level
+    torus_loop_area hγ hact hp hi hs hH h hl'.lip hl'.closed hl'.simple
+      (fun t => hlevel (hl'.level t))
   refine area_ne_of_disjoint hj hj' (disjoint_left.mpr ?_) h0 h0' (harea.trans harea'.symm)
   rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, he⟩
   have heq : p a = (p b).swap :=
-    torus_plot_injective hi hs hH h (hl.level a) (hl'.level b) he.symm
+    torus_plot_injective hi hs hH h (hlevel (hl.level a)) (hlevel (hl'.level b)) he.symm
   rcases lt_trichotomy a b with hab | rfl | hba
   · exact noarc a b ha.1 hab hb.2 heq
   · have hz := hl.level a
@@ -81,6 +82,18 @@ theorem rectangle_of_packing (hγ : LocallyLipschitz γ) (hact : ZeroChordAction
     exact hs.ne ((hdiag _).symm.trans hz)
   · exact noarc b a hb.1 hba ha.2 (congrArg Prod.swap heq.symm)
 
+/-- Specialize the loop criterion to the full chord level. -/
+theorem rectangle_of_chord_packing (hγ : LocallyLipschitz γ) (hact : ZeroChordAction γ)
+    (hp : Function.Periodic γ 1)
+    (hi : InjOn γ (Ico 0 1)) (hs : 0 < s) (hD : s < Metric.diam (range γ))
+    (hpack : FinePacking {p // ‖torusChord γ p‖ = s}) : Rectangle γ s := by
+  refine rectangle_of_packing hγ hact hp hi hs (torusChord_continuous hγ.continuous hp).norm
+    ?_ ?_ (larger_chord hp hD) Subset.rfl hpack
+  · intro p
+    simp only [torusChord_swap, norm_neg]
+  · intro a
+    simp only [torusChord_diag, norm_zero]
+
 /-- Every positive length strictly below the diameter occurs as a
 rectangle side on a regular simple closed C² plane curve. -/
 theorem smooth_prescribed_side : SmoothPrescribedSide := by
@@ -89,7 +102,7 @@ theorem smooth_prescribed_side : SmoothPrescribedSide := by
   have hact : ZeroChordAction γ := by
     intro a b ha hb n ha1 hb1
     exact chord_action_lip hγ₁ hp ha hb ha1 hb1
-  apply rectangle_of_packing hγ₁.locallyLipschitz hact hp hi hs hD
+  apply rectangle_of_chord_packing hγ₁.locallyLipschitz hact hp hi hs hD
   apply LinearPacking.fine
   apply level_packing hγ hv hs (fun p => ‖torusChord γ p‖)
   intro a b

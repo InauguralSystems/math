@@ -80,7 +80,7 @@ theorem rectifiable_ae_prescribed_side : RectifiableAEPrescribedSide := by
   rw [← he, ae_restrict_iff' measurableSet_Ioo]
   filter_upwards [ae_chord_packing hg hp] with s hpack hs
   obtain ⟨A, u, v, hA, hB, hC, hD, hu, hv, huv⟩ :=
-    rectangle_of_packing hg.locallyLipschitz (chord_action_lipschitz hg hp)
+    rectangle_of_chord_packing hg.locallyLipschitz (chord_action_lipschitz hg hp)
       hp hgi hs.1 hs.2 hpack
   exact ⟨A, u, v, hA, hB, hC, hD, vertices_distinct hs.1 hu hv huv, hu, hv, huv⟩
 
