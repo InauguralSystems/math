@@ -13,13 +13,13 @@ local notation "T" => 𝕋 × 𝕋
 
 def plane (F : T → ℂ) (p : ℝ × ℝ) := F (point p.1 p.2)
 
-def hor (F : T → ℂ) (z : ℂ) (y a b : ℝ) := ang (horizontal (plane F) y) a b z
-def ver (F : T → ℂ) (z : ℂ) (x a b : ℝ) := ang (vertical (plane F) x) a b z
+def angleH (F : T → ℂ) (z : ℂ) (y a b : ℝ) := ang (horizontal (plane F) y) a b z
+def angleV (F : T → ℂ) (z : ℂ) (x a b : ℝ) := ang (vertical (plane F) x) a b z
 
 variable {U K : Set T} {F : T → ℂ} {L : ℝ≥0} {z y : ℂ}
 
 theorem flux_turn (n : ℕ) (U : Set T) (F : T → ℂ) (z : ℂ) :
-    flux n U (hor F z) (ver F z) = turn n U (plane F) z := rfl
+    flux n U (angleH F z) (angleV F z) = turn n U (plane F) z := rfl
 
 private theorem ang_increment {f : ℝ → ℂ} {a b : ℝ} (hl : LipschitzWith L f)
     (hab : a ≤ b) (hn : ∀ t ∈ Icc a b, f t ≠ z) :
@@ -30,7 +30,7 @@ private theorem ang_increment {f : ℝ → ℂ} {a b : ℝ} (hl : LipschitzWith 
 
 theorem direction (hk : IsCompact K) (hu : frontier U ⊆ K) (hc : Continuous F)
     (hl : LipschitzWith L (plane F)) (hz : z ∉ F '' K) :
-    ∀ᶠ n : ℕ in atTop, Realizes U n (fun p => F p - z) (hor F z) (ver F z) := by
+    ∀ᶠ n : ℕ in atTop, Realizes U n (fun p => F p - z) (angleH F z) (angleV F z) := by
   have hs : K ⊆ interior {p | F p ≠ z} := by
     rw [(isOpen_ne_fun hc continuous_const).interior_eq]
     exact fun p hp e => hz ⟨p,hp,e⟩
@@ -43,12 +43,12 @@ theorem direction (hk : IsCompact K) (hu : frontier U ⊆ K) (hc : Continuous F)
     have : horizontal (plane F) (y+1) = horizontal (plane F) y := by
       funext t
       simp [horizontal, plane]
-    rw [hor, hor, this]
+    rw [angleH, angleH, this]
   · intro x a b
     have : vertical (plane F) (x+1) = vertical (plane F) x := by
       funext t
       simp [vertical, plane]
-    rw [ver, ver, this]
+    rw [angleV, angleV, this]
 
 theorem direction_eq (hk : IsCompact K) (hu : frontier U ⊆ K) (hc : Continuous F)
     (hl : LipschitzWith L (plane F)) (hz : z ∉ F '' K) (hy : y ∉ F '' K)
@@ -58,7 +58,7 @@ theorem direction_eq (hk : IsCompact K) (hu : frontier U ⊆ K) (hc : Continuous
     fun p hp => (hc.continuousAt.sub continuousAt_const).div
       (hc.continuousAt.sub continuousAt_const) (sub_ne_zero.mpr (fun e => hy ⟨p,hp,e⟩))
   filter_upwards [direction hk hu hc hl hz, direction hk hu hc hl hy,
-    log_flux_zero (h := hor F z - hor F y) (v := ver F z - ver F y) hk hu hd h] with n h₁ h₂ h₃
+    log_flux_zero (h := angleH F z - angleH F y) (v := angleV F z - angleV F y) hk hu hd h] with n h₁ h₂ h₃
   have := h₃ (h₁.div h₂)
   rwa [flux_sub, flux_turn, flux_turn, sub_eq_zero] at this
 
