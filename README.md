@@ -61,7 +61,7 @@ The [conformal clock study](experiments/square-peg/conformal/README.md) tests wh
 | Verified | An independent mathematical review is recorded against a specific revision. |
 | Formalized | A proof checks in a named proof assistant with a recorded toolchain, assumptions and command. |
 
-The [regular-length case of L292](lean/L292.lean) is formalized. No entry currently carries the Verified label. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
+The [full smooth case of L292](lean/L292/Smooth.lean) is formalized, including critical lengths. No entry currently carries the Verified label. Running a program checks the particular computation described in its documentation. It cannot promote a proof draft.
 
 ## Working in this repository
 
