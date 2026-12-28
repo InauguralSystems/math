@@ -116,7 +116,8 @@ If both rays have points of modulus at least $.001$, the
 first sum requires two adjacent indices on each ray,
 one of each sign, with weights $|p_j|^2|d_j|$ equal within
 $3\cdot10^{-6}$ on each pair. In cyclic order call these
-pairs $X,Y$ and $Z,W$. Replace the weights at $Y,W$ by
+pairs $X,Y$ and $Z,W$, taking the pair with a point of
+modulus one first. Replace the weights at $Y,W$ by
 those of $X,Z$ respectively. The second sum then has
 modulus below $12\cdot10^{-6}$ since $|R_j|\le1/.76$.
 But
@@ -352,7 +353,7 @@ contradiction.
 
 Suppose $p_j=1+i^j w$ up to common multiplication,
 $|w|=\rho<1$, and $\beta_j=\arg(p_{j+1}/p_j)$ satisfies
-$|\beta_j-\pi/4|\le\pi/2$. If the dual-pattern clock gaps
+$|\beta_j-\pi/4|\le\pi/2$. Assume exact limiting alignment with $p$. If the dual-pattern clock gaps
 are at most 2 then $|\pi/2-2\beta_j|\le2$, so
 $\beta_j\ge-(1-\pi/4)$. Put
 $L=|\Re w|+|\Im w|\ge\rho$. At an index minimizing

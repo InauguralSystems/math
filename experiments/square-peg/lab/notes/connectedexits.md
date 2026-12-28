@@ -205,13 +205,14 @@ Here we used $\cos\delta\ge0$ and the first margin in §1.
 $r_X\ge1/2$. We want an old straight point of $W$ at distance
 between $10^{-8}$ and $10^{-5}$ from its center and no later
 return inside radius $10^{-9}$. Start at model distance
-$10^{-7}$ along the selected side. If this is outside all
+$5\cdot10^{-8}$ along the selected side. If this is outside all
 slots we are done. Otherwise let $u$ be the scale of the
 slot there. If $u\le10^{-6}$, move to its far endpoint, at
-model distance at most $10^{-7}+4u$. If $u>10^{-6}$, stay
+model distance at most $5\cdot10^{-8}+4u$. If $u>10^{-6}$, stay
 at the proposed point. Measured along the model the center
 of this slot is at least $1.1u$ from the original center,
-so the point is still on the near straight exit. Every active
+so the point is at least $1.05u$ from the center and still
+on the near straight exit. Every active
 point there projects at least $(.09-o(1))u$ ahead of the
 original center. Subsequent slots obey the projection bound
 of §2. This proves the requested margins, even in the presence
@@ -278,6 +279,7 @@ old square. By A325 this proves the claim in §1.
 
 The method also applies to other models with the indicated
 angular margins. When no folding occurs and the two angle
-lists agree, (3) by itself gives no negative end. In
-particular the degree argument has not ruled out every
-possible L354 group.
+lists agree, (3) by itself gives no negative end. To handle those
+cases [A330](nomatchedgroups.md) also starts the two running
+corners on the old spiral strands and uses the simultaneous
+bend argument of [A329](alignedexits.md).

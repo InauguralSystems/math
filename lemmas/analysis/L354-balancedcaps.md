@@ -14,10 +14,10 @@ In particular, at the first opposite-spiral rate of L345 there are turn-calm tai
 
 ## Argument
 
-Fix the marked cap. The tangent condition confines the three other parameters to finitely many neighborhoods of bounded size in cap units. Classify the possible limiting tracks by L353 and exclude the fixed fourth point by L351. For the power law, strict convexity contradicts the required balance. For the logarithmic profile, use both rotating solutions and run one old strand against three deep turns to bound the error by the spiral height. An unequal-radius version of L350 handles a shorter fourth coil. Strict convexity then applies to the first correction to the limiting balance.
+Fix the marked cap. The tangent condition confines the three other parameters to finitely many neighborhoods of bounded size in cap units. Classify the possible limiting tracks by L353 and exclude the fixed fourth point by L351. For the power law, strict convexity contradicts the required balance. For the logarithmic profile the exit test of [L356](../geometry/L356-spiralclocks.md) applies because the four ratios of radius to center distance agree asymptotically after a common rescaling.
 
 ## Scope
 
-This allows continuous square families without a density hypothesis. It leaves arbitrary size ratios, balanced matches, limit squares through zero and stationary first-order motions open.
+This reduction allows continuous families without a density hypothesis. [L357](../geometry/L357-connectedexits.md) excludes every match on the first opposite spirals. [L359](../geometry/L359-nomatchedgroups.md) excludes them throughout the class in the statement. Limit squares through zero, stationary first-order motions and unbounded size ratios on comparable bands are outside this result.
 
 [Proof and application to opposite spirals, A325](../../experiments/square-peg/lab/notes/balancedcaps.md)
