@@ -98,7 +98,7 @@ If instead the loops meet at most once, their images meet at most once. Both enc
 
 At a regular value of $\rho$, the compact level $X_s$ is a finite union of smooth circles. For each pole one of these circles separates it from $c$. A single circle cannot do both jobs under the injectivity assumption of §2, since it separates the poles. This proves the regular case.
 
-**Remark (the Lean argument).** Traverse one such circle by solving $z'=(g_b,-g_a)$ for $g=\rho^2$. Since $g$ is symmetric, swapping endpoints by $S(a,b)=(b,a)$ reverses time. If $z(t)=Sz(u)$, uniqueness gives $z(t+r)=Sz(u-r)$. At $r=(u-t)/2$ the chord equals its reversal, impossible for $s>0$. Thus the two circles are disjoint. Under injectivity their images would both enclose zero and have equal areas, contrary to §2.
+**Remark (the Lean argument).** Traverse one such circle by solving $z'=(g_b,-g_a)$ for $g=\rho^2$. Since $g$ is symmetric, swapping endpoints by $S(a,b)=(b,a)$ reverses time. If $z(t)=Sz(u)$, uniqueness gives $z(t+r)=Sz(u-r)$. At $r=(u-t)/2$ the chord equals its reversal, impossible for $s>0$. Thus the circle and its image under $S$ are disjoint. Under injectivity their images would both enclose zero and have equal areas, contrary to §2.
 
 ### The smooth level has finite length
 
