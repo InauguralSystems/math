@@ -48,6 +48,10 @@ Each item tests a proposed shortcut or a stronger claim. **None is a counterexam
 | C40 · Proof draft | Odd count, large signed areas and two paths of missing corners at one tip force a square on the arc. | [L215](../lemmas/topology/L215-spiralgates.md) gives continuous triples on both sides, even with unbounded area on the paths. The closure has a square. |
 | C41 · Proof draft | Many nearby circle visits and two continuous paths of completions force a large phase on each small circle. | [L219](../lemmas/topology/L219-crowdedwedge.md) confines possible large phases from local triples to intervals occupying a vanishing fraction of the radii. The closure has a square. |
 | C42 · Proof draft | The circular tests of L217 on both sides at every small radius force a square on the arc. | [L222](../lemmas/topology/L222-doublefold.md) realizes even dense phases by two spiral branches. The closing arc has a unit square. |
+| C43 · Proof draft | Shrinking squares of large real action using both arms in traversal order obstruct calm tails. | [L328](../lemmas/analysis/L328-closestbridge.md) also has square-free truncations of the same two-armed patch. |
+| C44 · Proof draft | Failure of every closest bridge rules out calm tails. | [L330](../lemmas/topology/L330-twincoils.md) gives divergent sums with three retained vertices, yet removing inner coils works. |
+| C45 · Proof draft | Passing every rectifiable crosscut test in L217 forces a square on the local arc. | [L331](../lemmas/topology/L331-coilchain.md) links two branches into barriers on both sides. A deeper tail can discard the triples. |
+| C46 · Proof draft | Calm tails require the kept-arm primitive bound in A303 (4). | [L332](../experiments/square-peg/lab/notes/skipreturns.md#6-a-control-for-the-one-sided-estimate) places divergent turns in every fixed relative band on both sides, with straight square-free truncations. |
 
 ## Inconclusive or conditional results
 
