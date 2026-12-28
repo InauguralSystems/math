@@ -39,7 +39,7 @@ For $0\le t\le1$ set $P_t=V+tu$. The functional $A$ is quadratic, so the polynom
 $$
           A(P_t)=(1-t)A(V)+tA(R)-\pi n s^2t(1-t).            \tag{1}
 $$
-In the classical one-turn setting both ends traverse the same boundary once positively and the dividing point traces a positively oriented simple curve. The loss of enclosed area is then $\pi pq$ for $p=ts$ and $q=(1-t)s$. This is Holditch's theorem [1, 2]. For the midpoint it gives $\pi s^2/4$.
+In the classical setting $n=1$, both ends traverse the same boundary once positively and the dividing point traces a positively oriented simple curve. The loss of enclosed area is then $\pi pq$ for $p=ts$ and $q=(1-t)s$. This is Holditch's theorem [1, 2]. For the midpoint it gives $\pi s^2/4$.
 
 ### The area traced by a chord record
 
@@ -74,7 +74,7 @@ This argument also works for a Lipschitz arclength traversal.
 
 ### Suppose the records are all distinct
 
-Choose $H>\max_{\Gamma}|x|$ and draw the record cylinder on the relevant band in the plane by
+Choose $H>\max_{x\in\Gamma}|x|$ and draw the record cylinder on the relevant band in the plane by
 $$
                    (\theta,h)\longmapsto \sqrt{2(H+h)}\,e .
 $$
@@ -94,13 +94,13 @@ Use local coordinates $a,b$ and set $f=\tfrac12|R-V|^2$. At a critical point bot
 $$
                 f_{ab}=-\gamma'(a)\cdot\gamma'(b)\ne0 .
 $$
-The Hessian is nonzero. Choose two independent directions in which the second directional derivatives are nonzero. In a small box with these axes each derivative keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
+The Hessian is nonzero. Choose two perpendicular unit directions in which the second directional derivatives are nonzero. In a small box with these axes each derivative keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
 
 The regular part is covered by countably many $C^1$ graphs. The critical part in the box lies on the $C^1$ graph $f_a=0$, after shrinking by the implicit function theorem. In box coordinates the length of this countably rectifiable level is bounded by the sum of the two integrated projection multiplicities. Indeed the absolute coordinate components of a unit tangent sum to at least one, so this follows by the one-dimensional area formula. Both integrals are finite by the two-point bound. Regular points have finite-length graph neighborhoods as well. Compactness gives $\mathcal H^1(X_s)<\infty$.
 
 ### A separation lemma
 
-If a compact set of finite $\mathcal H^1$ on a sphere separates two points, it contains a rectifiable Jordan curve separating them. Put the points at zero and infinity in plane coordinates. Cover the compact set by finitely many open disks of arbitrarily small radii with uniformly bounded sum of radii, using the definition of $\mathcal H^1$. Enlarge slightly to avoid tangencies and triple intersections. The component outside the closed disks containing zero is bounded. Its oriented boundary circles made of circular arcs have total winding one about zero and uniformly bounded total length.
+If a compact set of finite $\mathcal H^1$ on a sphere separates two points, it contains a rectifiable Jordan curve separating them. Put the points at zero and infinity in plane coordinates. Cover the compact set by finitely many open disks centered on the set with arbitrarily small radii with uniformly bounded sum of radii, using the definition of $\mathcal H^1$. Enlarge slightly to avoid tangencies and triple intersections. The component outside the closed disks containing zero is bounded. Its oriented boundary circles made of circular arcs have total winding one about zero and uniformly bounded total length.
 
 Take a nonzero-winding loop from each such cover as the maximum radius tends to zero. Parametrizing at constant speed and taking a uniform limit gives a rectifiable loop in the set. Winding persists since the set stays away from zero. The same compactness argument minimizes length among loops of nonzero winding in the set. A self-intersection would split a constant-speed minimizer into two shorter loops, one of nonzero winding. Thus the minimizer is simple.
 
@@ -168,3 +168,72 @@ The resulting field has finitely many zeros. Its direction class on $K$ is the s
 The set $X_s$ is null in endpoint coordinates. Two distinct first parameters have at most two common partners, by intersection of two circles. The sections are therefore pairwise disjoint up to null sets, so only countably many have positive measure. Apply Fubini. Consequently $F(K)$ is null by Lipschitz continuity.
 
 The signed area formula identifies (4) with the integral of $\deg(F,U,\cdot)$ against $dh\,d\theta$. Indeed almost every target off $F(K)$ has finitely many preimages in $U$, all differentiability points with invertible derivative, by the area formula and the Lipschitz null-set property. Their signs sum to the degree. It vanishes on each polar domain by compactness of $F(\overline U)$, and is constant and nonzero on the open set $U'$. This contradicts (4) and proves the domain lemma.
+
+## 6. A minimal separator
+
+Continue to assume $F$ injective on $X_s$. Choose a compact $K\subset X_s$ minimal for separating a diameter chord $c$ from both poles. This is possible by Zorn's lemma. If a path from $c$ to a pole missed the intersection of a chain of compact separators, compactness of the path would make it miss one member of the chain.
+
+Let $U$ contain $c$ and let $A,B$ contain the two poles, respectively, among the complementary domains of $K$. We allow $A=B$. Both $\partial U$ and $\partial A\cup\partial B$ suffice to separate $c$ from both poles. Minimality gives
+$$
+                       K=\partial U=\partial A\cup\partial B.
+$$
+The domain lemma forces another domain $O$. Put $P=\partial O$. At each point of $P$ at least three distinct domains meet in their boundaries, namely $O,U$ and at least one of $A,B$.
+
+The set $P$ is connected. Indeed the complement of $O$ in the sphere is the union of $\overline U$ and the other domains apart from $O$, each with boundary in $K\subset\overline U$. It is therefore connected. It and $\overline O$ are compact connected sets covering the sphere. Their intersection $P$ is connected by unicoherence of the sphere, equivalently by the reduced Čech Mayer–Vietoris sequence since $H^1(S^2)=0$.
+
+### Why isolated visits rarely occur on this boundary
+
+We claim that for all but countably many $a$, every $(a,b)\in P$ is an accumulation point of $K$ on its vertical line. Work in local endpoint coordinates away from the diagonal. If $(a,b)$ is isolated on that line, choose a rational interval $J$ around $b$ with $\{a\}\times\overline J$ meeting $K$ only there.
+
+The two halves of the punctured segment lie in at most two domains. Some $G$ among $O,U,A,B$ has $(a,b)$ on its boundary and misses the whole segment. The segment ends lie outside $\overline G$. Take a rational interval $I$ around $a$ so that $I\times\partial J$ misses $\overline G$. Use boxes small enough that $G$ has points outside the closed box.
+
+The projection of $G\cap(I\times J)$ onto $I$ consists of at most two intervals. From any point in the intersection a path in $G$ to the exterior must first exit through a vertical side. Its projection fills the interval up to that side. But $a$ is missing from the projection and lies in its closure, so it is one of finitely many endpoints determined by the box and $G$. Countably many boxes in a countable atlas and at most four domains suffice. This proves the claim, and the same reasoning works horizontally.
+
+## 7. How many partners can accumulate?
+
+For almost every first parameter $a$, the compact set
+$$
+                  E_a=\{b:|\gamma(b)-\gamma(a)|=s\}
+$$
+has at most two accumulation points. We prove that each such point satisfies
+$$
+                 (\gamma(b)-\gamma(a))\cdot\gamma'(a)=0.       \tag{5}
+$$
+The velocity exists and is nonzero almost everywhere in arclength. There are only two points on the circle of radius $s$ in the normal direction, and $\gamma$ is injective.
+
+### Transverse intersections
+
+For positive integers $k,l$, take those $(a,b)\in X_s$ for which
+$$
+         |\rho(a',b)-s|\ge |a'-a|/k \quad (|a'-a|<1/l)
+$$
+in local parameter intervals. Cover these incidences by countably many boxes of first width less than $1/l$ inside the coordinate charts. Within each piece $a$ is a Lipschitz function of $b$. Indeed for two incidences $(a,b),(a',b')$ in the piece,
+$$
+       |a'-a|\le k|\rho(a',b)-\rho(a',b')|
+                        \le k\operatorname{Lip}(\gamma)|b-b'|.
+$$
+Extend the function to the second interval. The one-dimensional area formula gives finite fibers for almost every $a$. Discard the exceptional null sets for all the pieces.
+
+Fix a remaining differentiability point $a$. If (5) fails at an accumulation point $b$, the derivative $\partial_a\rho(a,b)$ is nonzero. The first-order expansion in $a$ is uniform for nearby second parameters, since $\gamma$ is differentiable at this fixed $a$ and the norm is smooth away from zero. Thus for some fixed $k,l$ all sufficiently close partners satisfy the displayed lower bound. Infinitely many lie in one box about $(a,b)$, a contradiction.
+
+### Finishing the proof
+
+By §6 almost every vertical line meets $P$ in at most two points. The same holds horizontally. On the parameter torus take a translated mesh of side $1/N$ with all grid lines good. At most $4N$ points of $P$ lie on its lines. For large $N$ each closed cell meeting $P$ meets it on its perimeter, by connectedness and the positive diameter of $P$. Hence at most $16N$ cells cover $P$, giving $\mathcal H^1(P)<\infty$.
+
+The boundary $P$ separates any point of $O$ from each pole. The separation lemma of §3 supplies a rectifiable Jordan loop in $P$ for each separation. By §2 each loop separates the poles, so they must be distinct, yet §2 permits at most one. This contradiction proves part 2.
+
+## Scope and references
+
+The conclusion prescribes one side exactly. The vertices need not occur in a specified order along the curve. The proof supplies no continuous choice of the other side as $s$ varies. In particular, comparing the two sides for different rectangles does not give an intermediate value argument for a square.
+
+For smooth curves the proof uses the mixed derivative of the squared distance to control the whole level. For finite length, only the boundary of a possible extra domain needs this control. Arclength enters twice, in the Lipschitz area calculation in §§4–5 and in the bound on accumulating partners in §7. The argument leaves open the full interval of side lengths for an arbitrary Jordan curve.
+
+### References
+
+[1] Hamnet Holditch. [Geometrical theorem](https://archive.org/details/quarterlyjourna45unkngoog/page/n53). *The Quarterly Journal of Pure and Applied Mathematics* **2** (1858), 38. See in particular equation (2).
+
+[2] Arne Broman. [Holditch's theorem](https://doi.org/10.1080/0025570X.1981.11976908). *Mathematics Magazine* **54** (1981), 99–108.
+
+### Relation to the working notes
+
+This paper develops the [L292 proof draft](../../lemmas/analysis/L292-chordaction.md). The original [finite-length argument](../../experiments/square-peg/lab/notes/chordaction.md) uses the determinant calculation of [L174](../../experiments/square-peg/lab/notes/sidefan.md) and the chord records of [L282](../../experiments/square-peg/lab/notes/chordcylinder.md). The latter gives a separate result for arbitrary Jordan curves at sufficiently small lengths.
