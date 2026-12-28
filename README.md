@@ -4,6 +4,8 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 [Contact: contact@inauguralsystems.com](mailto:contact@inauguralsystems.com) · [inauguralsystems.com](https://inauguralsystems.com)
 
+**DOI for all versions** [10.5281/zenodo.25703219](https://doi.org/10.5281/zenodo.25703219) · [Citation metadata](CITATION.cff)
+
 [Prescribed side (PDF)](conjectures/square-peg/Prescribed_Side.pdf) · [Radial arms (PDF)](conjectures/square-peg/Radial_Arms.pdf)
 
 ## [L292 · Inscribed rectangles with a prescribed side](conjectures/square-peg/Prescribed_Side.md)

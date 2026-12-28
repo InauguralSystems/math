@@ -8,6 +8,7 @@ authors:
     affiliation: Inaugural Systems
     email: contact@inauguralsystems.com
 url: "https://github.com/InauguralSystems/math"
+doi: "10.5281/zenodo.25703219"
 version: 1.0.0
 date-released: 2026-12-27
 preferred-citation:
@@ -20,4 +21,5 @@ preferred-citation:
     name: Inaugural Systems
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.25703219"
   url: "https://github.com/InauguralSystems/math"
