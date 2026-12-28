@@ -1,8 +1,10 @@
-# Inscribed rectangles with a prescribed side
+# L292 · Inscribed rectangles with a prescribed side
 
-**Proof draft · L292 · Inaugural Systems**
+**Proof draft · Inaugural Systems**
 
-**Abstract.** Which lengths occur as sides of rectangles inscribed in a plane curve? For a smooth Jordan curve we show that every positive length below the diameter occurs, including critical values of the chord length. The proof compares the areas traced by the two ends of a moving chord, as in Holditch's theorem. We then prove the same result for every Jordan curve of finite length. The second proof integrates over a region of endpoint pairs without assuming any regularity of its boundary.
+Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper. **No mathematician has reviewed it.**
+
+**Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their theorems prescribe the aspect ratio and leave the size free. Here we prescribe **one side length**. Every positive length below the diameter occurs. The companion side can vary.
 
 ### Theorem
 
@@ -11,19 +13,17 @@ Let $\Gamma$ be a Jordan curve in the plane with diameter $D$.
 1. If $\Gamma$ admits a regular $C^2$ parametrization, then for every $0<s<D$ there is a rectangle with four distinct vertices on $\Gamma$ and one side of length $s$.
 2. The conclusion holds whenever $\Gamma$ has finite length.
 
-The interval is exact. A rectangle with adjacent sides $s,t>0$ has diagonal $\sqrt{s^2+t^2}\le D$. On a circle, every $s$ in the interval occurs with $t=\sqrt{D^2-s^2}$.
+The interval is exact. With adjacent sides $s,t>0$, the diagonal satisfies $s<\sqrt{s^2+t^2}\le D$.
 
 ### How to recognize the rectangle
 
-Take two ordered points $V,R$ on $\Gamma$ at distance $s$. Put $e=(R-V)/s$, let $\theta$ be its direction modulo $2\pi$, and let $m$ be the midpoint. Record just
+Lay a stick of length $s$ with both ends $V,R$ on the loop. If a copy lies straight across from it, translated perpendicular to the stick with both ends again on the loop, the four endpoints form a rectangle.
+
+Write $e=(R-V)/s$, let $\theta$ be its direction and let $m$ be the midpoint. Record
 $$
                 F=(\theta,h), \qquad h=m\cdot e .
 $$
-The perpendicular bisector is the line $x\cdot e=h$. Two different chords with the same record have identical displacement vectors and distinct midpoints on this line. The translation from one to the other is perpendicular to both. Their four endpoints give precisely the rectangle we seek.
-
-For example, on a circle centered at zero both parallel chords of length $s$ oriented along $e$ have $h=0$. As $e$ turns, two different families draw the same circle in the cylinder of records. For a general smooth curve the families may be more complicated, but a repeated record is still inevitable.
-
-We first derive the area identity (§1) and use it for smooth curves (§§2–3). For finite length, §§4–5 replace a line integral by degree on an open set. Sections 6–7 explain how to find the region on which to use it.
+The line $x\cdot e=h$ is the perpendicular bisector. Two distinct length-$s$ chords with the same record have the same direction and their midpoints lie on this line. They are exactly the pair we seek.
 
 ## 1. Holditch's theorem and the chord integral
 
@@ -39,7 +39,7 @@ For $0\le t\le1$ set $P_t=V+tu$. The functional $A$ is quadratic, so the polynom
 $$
           A(P_t)=(1-t)A(V)+tA(R)-\pi n s^2t(1-t).            \tag{1}
 $$
-In the classical setting $n=1$, both ends traverse the same boundary once positively and the dividing point traces a positively oriented simple curve. The loss of enclosed area is then $\pi pq$ for $p=ts$ and $q=(1-t)s$. This is Holditch's theorem [1, 2]. For the midpoint it gives $\pi s^2/4$.
+In the classical setting $n=1$, both ends traverse the same boundary once positively and the dividing point traces a positively oriented simple curve. The loss of enclosed area is then $\pi pq$ for $p=ts$ and $q=(1-t)s$. This is Holditch's theorem [3, 4]. For the midpoint it gives $\pi s^2/4$.
 
 ### The area traced by a chord record
 
@@ -94,7 +94,7 @@ Use local coordinates $a,b$ and set $f=\tfrac12|R-V|^2$. At a critical point bot
 $$
                 f_{ab}=-\gamma'(a)\cdot\gamma'(b)\ne0 .
 $$
-The Hessian is nonzero, so its quadratic form vanishes on at most two lines through the origin. Choose perpendicular unit directions avoiding these lines. In a small box with these axes each derivative keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
+The Hessian is nonzero, so its quadratic form vanishes on at most two lines through the origin. Choose perpendicular unit directions avoiding these lines. In a small box with these axes the second derivative along each axis keeps its sign. Every line parallel to either axis therefore meets the level in at most two points, by Rolle's theorem.
 
 The regular part is covered by countably many $C^1$ graphs. The critical part in the box lies on the $C^1$ graph $f_a=0$, after shrinking by the implicit function theorem. In box coordinates the length of this countably rectifiable level is bounded by the sum of the two integrated projection multiplicities. Indeed the absolute coordinate components of a unit tangent sum to at least one, so this follows by the one-dimensional area formula. Both integrals are finite by the two-point bound. Regular points have finite-length graph neighborhoods as well. Compactness gives $\mathcal H^1(X_s)<\infty$.
 
@@ -230,9 +230,13 @@ For smooth curves the proof uses the mixed derivative of the squared distance to
 
 ### References
 
-[1] Hamnet Holditch. [Geometrical theorem](https://archive.org/details/quarterlyjourna45unkngoog/page/n53). *The Quarterly Journal of Pure and Applied Mathematics* **2** (1858), 38. See in particular equation (2).
+[1] Joshua Evan Greene and Andrew Lobb. [The rectangular peg problem](https://doi.org/10.4007/annals.2021.194.2.4). *Annals of Mathematics* **194** (2021), 509–517. [Theorem, p. 1 of the preprint](https://arxiv.org/pdf/2005.09193#page=1).
 
-[2] Arne Broman. [Holditch's theorem](https://doi.org/10.1080/0025570X.1981.11976908). *Mathematics Magazine* **54** (1981), 99–108.
+[2] Tomohiro Asano and Yuichi Ike. [The rectifiable rectangular peg problem](https://arxiv.org/pdf/2412.21057v5#page=2). Corollary 1.4.
+
+[3] Hamnet Holditch. [Geometrical theorem](https://archive.org/details/quarterlyjourna45unkngoog/page/n53). *The Quarterly Journal of Pure and Applied Mathematics* **2** (1858), 38. See in particular equation (2).
+
+[4] Arne Broman. [Holditch's theorem](https://doi.org/10.1080/0025570X.1981.11976908). *Mathematics Magazine* **54** (1981), 99–108.
 
 For the area formula used in §§3, 5 and 7, see Herbert Federer, *Geometric Measure Theory* (1969), §3.2. For Alexander duality on compact sets and the cohomology of closed covers in §§5–6, see Edwin H. Spanier, *Algebraic Topology* (1966), Chapter 6.
 
