@@ -1,7 +1,13 @@
 cff-version: 1.2.0
 message: "Please cite this as below. For one paper, use its own title."
-title: Math
+title: "Math: Inscribed Rectangles and the Square Peg Problem"
 abstract: "On a simple closed plane curve with a regular C² parametrization, every length strictly between zero and the diameter occurs as a side of an inscribed rectangle. Lean 4 checks this result, including critical lengths. The extension to all simple closed plane curves of finite length remains a proof draft. This collection also covers the square peg problem, experiments and counterexamples. Jonathon McReynolds steered the work. An AI agent wrote the papers. No mathematician has reviewed the drafts. The source code is licensed under MIT. The papers and original figures are licensed under CC BY 4.0."
+keywords:
+  - inscribed rectangle
+  - Jordan curve
+  - square peg problem
+  - Lean 4
+  - formal proof
 authors:
   - given-names: Jonathon
     family-names: McReynolds
@@ -13,7 +19,7 @@ version: 1.2.0
 date-released: 2026-12-28
 preferred-citation:
   type: report
-  title: Math
+  title: "Math: Inscribed Rectangles and the Square Peg Problem"
   authors:
     - given-names: Jonathon
       family-names: McReynolds
