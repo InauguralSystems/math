@@ -14,6 +14,14 @@ Use $\theta_j,\delta_j$ of that note. We show that the
 positive exits line up with one of the two offset squares.
 This will contradict [A329](alignedexits.md).
 
+The proof uses three comparisons. The first lets the starting
+height go to zero to bound the four angles. The second starts
+on the straight exits and uses the model tangent lines to
+restrict the possible reversals. The third uses a *fixed*
+positive height. This last comparison distinguishes radii
+that the zero-height test cannot distinguish. Only the final
+sign argument uses the bare slots as complete straight arcs.
+
 The two running corners in A328 started on straight pieces.
 We may also start them on **either original strand** at
 prescribed heights, then follow them all the way out.
@@ -144,7 +152,11 @@ and cannot be a regular zero even without isolation, by
 Thus its square residual has a nonzero kernel. By A325 §1
 fixing any corner kills this kernel, so it is one-dimensional
 and its nonzero motion is a square tuple $P$ with every entry
-nonzero on the respective tangent line. Write $\eta_j$ for
+nonzero on the respective tangent line. Indeed a kernel vector
+has velocities along those lines whose tuple lies in $S$,
+the kernel of the residual projection. Taking the velocity component at any one point gives
+an injective map from the kernel to a single real parameter,
+so the kernel has dimension at most one. Write $\eta_j$ for
 the angles defined like $\theta_j$ but using $P$. By A328 §6,
 $$
     \sum\theta_j=\sum\eta_j=\pi,\qquad
@@ -211,7 +223,8 @@ $1$ or $-1$ modulo $2\pi$. Let $s$ be the corresponding
 sign. Of the angles $\psi_j+\Delta$ and
 $\psi_j+\Delta-2s$, the nearer to zero has distance
 $1-|s(\psi_j+\Delta)-1|$ using the nearby real representative.
-Both are tested in (1). By (6) and $\sin t>.8$ for
+Both are tested in (1), since either order of the two
+strand choices is available even for reflected frames. By (6) and $\sin t>.8$ for
 $.99\le t\le1.01$, this implies $|\Delta|<10^{-23}$.
 Hence on both unreversed edges
 $$
@@ -258,6 +271,10 @@ Thus [A329](alignedexits.md) applies. Following both bends
 inward from the bare square-free segments forces opposite
 signs, which the old synchronized turns cannot maintain.
 This final contradiction excludes the four-slot sequence.
+
+The [finite checks](../test_exitangles.py) cover the bend
+identities and several angular margins. The sign, degree and
+limit arguments are on paper.
 
 The conclusion is for the full **L354** class. In particular
 both arms may carry arbitrarily dense coils. It does not
