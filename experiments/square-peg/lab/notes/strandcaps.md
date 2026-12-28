@@ -205,8 +205,8 @@ at least one of the following occurs.
    at least a third of its magnitude. In particular both depths
    tend to infinity. The two corners are adjacent for the same
    handedness and opposite for different handedness.
-2. $d=0$, or $d/r\le\exp(-c\eta/m^2)$ for an absolute-to-the-patch
-   constant $c>0$.
+2. $d=0$, or $d/r\le\exp(-c\eta/m^2)$ for a
+   constant $c>0$ depending only on the patch and the period lower bound.
 
 Indeed $m=0$ is impossible by the first line of (1). Outside
 case 2 choose $c$ small enough that the unmatched contribution
