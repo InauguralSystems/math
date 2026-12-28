@@ -251,3 +251,5 @@ For the area formula used in §§3, 5 and 7, see Herbert Federer, *Geometric Mea
 ### Relation to the working notes
 
 This paper develops the [L292 proof draft](../../lemmas/analysis/L292-chordaction.md). The original [finite-length argument](../../experiments/square-peg/lab/notes/chordaction.md) uses the determinant calculation of [L174](../../experiments/square-peg/lab/notes/sidefan.md) and the chord records of [L282](../../experiments/square-peg/lab/notes/chordcylinder.md). The latter gives a separate result for arbitrary Jordan curves at sufficiently small lengths.
+
+**Cite as** McReynolds, J. (2026). *L292 · Inscribed rectangles with a prescribed side*. Proof draft, Inaugural Systems. [PDF](Prescribed_Side.pdf)

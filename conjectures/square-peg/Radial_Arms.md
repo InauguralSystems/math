@@ -315,3 +315,5 @@ For instance, [an arm with many short reversals](../../experiments/square-peg/la
 [3] OpenAI Codex and Cinna Davis. [Inscribed squares on arms and spirals](https://github.com/1337isnot1337/solved-conjectures/tree/main/results/square-peg-arms). GitHub repository 1337isnot1337/solved-conjectures, directory results/square-peg-arms. See [Inscribed squares from near-quadratic radial counts](https://github.com/1337isnot1337/solved-conjectures/blob/main/results/square-peg-arms/return.md), theorem, equation (1) and §1.
 
 For background on single-visit arms see [Jandhyala, Proposition 1.12](https://hexagonmath.org/pdf/2612.02851v1). The [radial checks](../../experiments/square-peg/lab/RADIAL.md) cover finite examples.
+
+**Cite as** McReynolds, J. (2026). *Inscribed squares and repeated visits to circles*. Proof draft, Inaugural Systems. [PDF](Radial_Arms.pdf)
