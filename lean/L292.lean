@@ -1,10 +1,13 @@
 import L292.Regular
 import L292.Pair
+import L292.LineBound
+import L292.Smooth
 
 /-! # Inscribed rectangles with a prescribed side, L292
 
-`SmoothPrescribedSide` is the target from the first assertion of the paper.
-`smooth_regular` proves it at every regular value of the chord length map.
+`smooth_prescribed_side` proves the first assertion of the paper at all
+lengths strictly between zero and the diameter. The regular-length
+theorems below use the separate flow argument.
 -/
 
 namespace L292
