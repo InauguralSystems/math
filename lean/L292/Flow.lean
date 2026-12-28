@@ -1,6 +1,11 @@
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.FDeriv.Prod
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Normed.Operator.Banach
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 /-!
 # Integral curves of periodic vector fields
@@ -100,5 +105,60 @@ theorem exists_flow (X : ℝ × ℝ → ℝ × ℝ) (hX : ContDiff ℝ 1 X)
   have hc : Continuous w := continuous_iff_continuousAt.mpr fun t => (hw t).continuousAt
   rw [show deriv w = X ∘ w from funext fun t => (hw t).deriv]
   exact hX.continuous.comp hc
+
+/-- A nonzero covector and a coordinate nonzero along its kernel form a chart. -/
+private theorem prod_equiv (L P : ℝ × ℝ →L[ℝ] ℝ) (v : ℝ × ℝ)
+    (hL : L ≠ 0) (hv : L v = 0) (hP : P v ≠ 0) :
+    ∃ e : (ℝ × ℝ) ≃L[ℝ] (ℝ × ℝ), (e : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) = L.prod P := by
+  obtain ⟨u, hu⟩ : ∃ u, L u ≠ 0 := by
+    by_contra! h
+    exact hL (ContinuousLinearMap.ext h)
+  have hsurj : Function.Surjective (L.prod P).toLinearMap := by
+    rintro ⟨a, b⟩
+    let x := (a / L u) • u
+    have hx : L x = a := by simp [x, hu]
+    refine ⟨x + ((b - P x) / P v) • v, ?_⟩
+    change (L.prod P) _ = _
+    simp [ContinuousLinearMap.prod_apply, hx, hv, hP]
+  have hinj := LinearMap.injective_iff_surjective.mpr hsurj
+  exact ⟨ContinuousLinearEquiv.ofBijective (L.prod P) (LinearMap.ker_eq_bot.mpr hinj)
+    (LinearMap.range_eq_top.mpr hsurj), rfl⟩
+
+/-- A regular parametrized arc of a regular plane level covers the whole level
+locally. Pair the defining function with a coordinate that moves along the arc.
+The two-dimensional inverse function theorem gives local injectivity of this
+pair, and its one-dimensional counterpart gives coverage in the moving coordinate. -/
+theorem local_arc {f : ℝ × ℝ → ℝ} (hf : ContDiff ℝ 1 f)
+    {w : ℝ → ℝ × ℝ} (hw : ContDiff ℝ 1 w) (hreg : fderiv ℝ f (w 0) ≠ 0)
+    (hwreg : deriv w 0 ≠ 0) (hconst : ∀ t, f (w t) = f (w 0)) :
+    ∀ᶠ p in 𝓝 (w 0), f p = f (w 0) → ∃ t ∈ Ioo (-1/3 : ℝ) (1/3), w t = p := by
+  obtain ⟨P, hP⟩ : ∃ P : ℝ × ℝ →L[ℝ] ℝ, P (deriv w 0) ≠ 0 := by
+    by_cases h : (deriv w 0).1 = 0
+    · exact ⟨ContinuousLinearMap.snd ℝ ℝ ℝ, fun he => hwreg (Prod.ext h he)⟩
+    · exact ⟨ContinuousLinearMap.fst ℝ ℝ ℝ, h⟩
+  have hf' := (hf.contDiffAt (x := w 0)).hasStrictFDerivAt_fderiv one_ne_zero
+  have hw' := (hw.contDiffAt (x := 0)).hasStrictDerivAt_deriv one_ne_zero
+  have htangent : fderiv ℝ f (w 0) (deriv w 0) = 0 := by
+    have hd := (hf'.comp_hasStrictDerivAt 0 hw').hasDerivAt
+    rw [show f ∘ w = fun _ => f (w 0) from funext hconst] at hd
+    exact hd.unique (hasDerivAt_const _ _)
+  obtain ⟨e, he⟩ := prod_equiv _ P _ hreg htangent hP
+  let F (p : ℝ × ℝ) := (f p, P p)
+  have hF : HasStrictFDerivAt F (e : (ℝ × ℝ) →L[ℝ] (ℝ × ℝ)) (w 0) := by
+    rw [he]
+    exact hf'.prodMk P.hasStrictFDerivAt
+  let φ := hF.toOpenPartialHomeomorph F
+  have hU : φ.source ∈ 𝓝 (w 0) :=
+    φ.open_source.mem_nhds hF.mem_toOpenPartialHomeomorph_source
+  have hI : Ioo (-1/3 : ℝ) (1/3) ∩ w ⁻¹' φ.source ∈ 𝓝 (0 : ℝ) :=
+    inter_mem (Ioo_mem_nhds (by norm_num) (by norm_num))
+      (hw.continuous.continuousAt.preimage_mem_nhds hU)
+  have hV := image_mem_map (m := P ∘ w) hI
+  rw [(P.hasStrictFDerivAt.comp_hasStrictDerivAt 0 hw').map_nhds_eq hP] at hV
+  filter_upwards [hU, (P.continuous.continuousAt (x := w 0)).preimage_mem_nhds hV]
+    with p hp hp'
+  intro heq
+  obtain ⟨t, ⟨ht, hwt⟩, ht'⟩ := hp'
+  exact ⟨t, ht, φ.injOn hwt hp (Prod.ext ((hconst t).trans heq.symm) ht')⟩
 
 end L292
