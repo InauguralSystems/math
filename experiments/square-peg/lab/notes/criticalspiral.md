@@ -127,7 +127,7 @@ at $F(C)=T$. For $n=1$, if $A$ before normalization was on
 $P$, then $B,C$ were on $-P$ and $D$ on $P$. The radii at the
 two rates in §1 satisfy the following bounds.
 
-| Arms | $|B|$ | $|C|$ | $|D|$ |
+| Arms | $\lvert B\rvert$ | $\lvert C\rvert$ | $\lvert D\rvert$ |
 |---|---|---|---|
 | Opposite | $(.658,.659)$ | $(.300,.301)$ | $(.810,.811)$ |
 | Single | $(.600,.601)$ | $(.411,.412)$ | $(.899,.900)$ |

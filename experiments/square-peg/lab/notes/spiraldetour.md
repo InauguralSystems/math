@@ -207,3 +207,73 @@ intervals does not construct a square, much less a passing
 square on every route. The family at the critical quarter-turn
 pair has a stationary corner at zero, so the first step of this
 argument cannot be applied to it either.
+
+## 6. One decorated arm can be arbitrarily dense
+
+There is a simpler solution at the first opposite-arm rate
+if all sufficiently late slots are on one arm. No condition
+(1) and no phase drift estimate are needed. Even the two
+normal signs of §2 are unnecessary.
+
+Measure both arms by outward model arclength. On the decorated
+one take a cut $a$ given by A311 §2. On the clean one take the
+cut at $a/10$, restoring the model on both arms. Equivalently
+leave the clean arm alone. These restorations are simple for
+late cuts by the projection argument of A311 at a collapse
+and simplicity of the limits away from a collapse. Deal with
+collapsing mixed squares by A311 as well, including all the
+corners at the cuts.
+
+For a mixed square of positive limiting shape, a retained
+point has parameter at least $a/10$, a new one at most $a$.
+All four parameters are comparable to $a$ by A316 §3. Their
+largest to smallest ratio is eventually less than four. If a
+new point is on the clean arm, even the largest parameter is
+less than $4a/10$, so there is no retained active point. If
+a new point is on the decorated arm, there can be at most
+**one** active retained vertex, since the family has precisely
+two points on each arm. In both cases the part spanning the
+four vertices on the parameter interval might pass through
+zero. The latter detail matters for the real angle.
+
+To handle it, note that the uncoiled limiting spirals wind
+together. For two model points on opposite arms with comparable
+small parameters the ordered secant across zero has uniformly
+bounded argument variation after common rotation. Indeed allow
+the two parameters to range over $[\alpha a,\beta a]$ for
+fixed $0<\alpha<\beta$ containing the four parameters in its
+interior after scaling back. On the whole rectangle of pairs
+the normalized limiting differences are uniformly separated
+from zero. To compare with *tangent* lifts, move one endpoint
+at a time across zero while the other stays fixed on the clean
+part of its own arm. More precisely use points strictly inward
+of the two cuts, say at outward parameter $a/20$ on each.
+The two triangles of ordered pairs near those points are on the
+model. Connect a fixed pair on each triangle to the other by
+a compact path of strictly ordered parameters on the signed
+interval $[-a/10,a/10]$, after taking the decorated arm on
+the negative side. After rescaling, the limiting secants along
+that path stay nonzero by simplicity. Thus the change of argument
+along it is uniformly bounded, and the small local graph cones
+bound the differences to the two tangent lifts. This gives
+a common comparison across the tip without assigning a tangent
+there.
+
+From these two anchors to the vertices the bare model turn is
+bounded by the fixed ratio of scales. Complete coils have zero
+net turn by A310 §2. The bare model and full-slot area costs
+are $O(a^2)$ by length and disjointness. Thus with at most one
+active depth the last estimate of A311 §4 gives $|B|=O(a^2)$
+on all passing positive-shape squares. The nonregular tip cannot
+be a vertex since no positive limiting square uses zero and
+a collapse is at a cut. The all-new case is bounded by length.
+This proves turn-calmness.
+
+The same argument works if at some sequence of scales $r$
+one bank has no slots with centers between $r/100$ and $10r$.
+Choose $a/r\to1$ on the other bank by A314 §4. The positive
+limiting square has all parameters strictly in that band with
+room to spare, and both anchors are on restored pieces.
+Outside that band the nominally clean arm can have arbitrary
+slots. This gives a second way past a family even when (5)
+covers the symmetric cuts.
