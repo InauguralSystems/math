@@ -34,7 +34,7 @@ private theorem larger_chord (hp : Function.Periodic γ 1)
 
 private theorem rectangle_of_packing (hγ : ContDiff ℝ 2 γ) (hp : Function.Periodic γ 1)
     (hi : InjOn γ (Ico 0 1)) (hs : 0 < s) (hD : s < Metric.diam (range γ))
-    (hpack : LinearPacking {p // ‖torusChord γ p‖ = s}) : Rectangle γ s := by
+    (hpack : FinePacking {p // ‖torusChord γ p‖ = s}) : Rectangle γ s := by
   by_contra h
   let r (p : 𝕋 × 𝕋) := ‖torusChord γ p‖
   have hswap (p : 𝕋 × 𝕋) : r p.swap = r p := by
@@ -83,6 +83,7 @@ rectangle side on a regular simple closed C² plane curve. -/
 theorem smooth_prescribed_side : SmoothPrescribedSide := by
   intro γ hγ hv hp hi s hs hD
   apply rectangle_of_packing hγ hp hi hs hD
+  apply LinearPacking.fine
   apply level_packing hγ hv hs (fun p => ‖torusChord γ p‖)
   intro a b
   simp only [torusChord, torusEnds_coe hp, rho]

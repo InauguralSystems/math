@@ -36,7 +36,7 @@ namespace Separator
 theorem level_minimum (hr : Continuous r)
     (hswap : ∀ p, r p.swap = r p) (hdiag : ∀ x, r (x,x) = 0)
     (hs : 0 < s) (hbig : ∃ p, s < r p)
-    (hp : LinearPacking {p // r p = s}) :
+    (hp : FinePacking {p // r p = s}) :
     ∃ (F : {p // r p = s} → 𝕋) (D : ℝ) (w : ℝ → Cover F),
       (∀ p : {p // r p = s}, F ⟨p.val.swap, (hswap _).trans p.property⟩ = -F p) ∧
       0 < D ∧ point (w 0) = point (w 1) ∧ angle (w 0) ≠ angle (w 1) ∧
@@ -68,7 +68,7 @@ can reverse and swap the intervening arc. This keeps the lifted speed
 bound and the change of sheet, so the modified loop is also simple. -/
 theorem stable_level_loop (hr : Continuous r) (hswap : ∀ p, r p.swap = r p)
     (hdiag : ∀ x, r (x,x) = 0) (hs : 0 < s) (hbig : ∃ p, s < r p)
-    (hp : LinearPacking {p // r p = s}) :
+    (hp : FinePacking {p // r p = s}) :
     ∃ p, LevelLoop r s p ∧
       ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → p a = (p b).swap →
         ∃ q, LevelLoop r s q ∧ (∀ t, t ≤ a ∨ b ≤ t → q t = p t) ∧
