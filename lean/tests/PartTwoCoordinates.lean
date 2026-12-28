@@ -10,6 +10,9 @@ opposite edges equal and adjacent edges perpendicular, with AB = s.
 open Set
 namespace L292
 
+-- Removing the domain hypothesis leaves exactly the original conclusion.
+example : RectifiableSideOfDomainLemma = (DomainLemma → RectifiablePrescribedSide) := rfl
+
 theorem part_two_coordinates (γ : ℝ → ℂ)
     (hc : ContinuousOn γ (Icc 0 1)) (h01 : γ 0 = γ 1) (hi : InjOn γ (Ico 0 1))
     (hb : BoundedVariationOn γ (Icc 0 1)) (s : ℝ) (hs : 0 < s)
