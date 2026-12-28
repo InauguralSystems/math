@@ -120,7 +120,7 @@ image under the map to $C$. This compact connected set meets
 $\Gamma$ and contains a point at positive distance from $\Gamma$
 at gap $b$. Every limit off $\Gamma$ still comes from a triple in
 $F_J$, by compactness on compact bands. This proves the barrier
-claim even if the trace has positive area.
+claim without using any area estimate.
 
 Now suppose $q$ is the only possible failure of local regularity.
 All four corners converge to $q$ at either gap end. Indeed, near
