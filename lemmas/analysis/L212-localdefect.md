@@ -17,3 +17,5 @@ If every component failed, finitely many cuts outside the marked set would allow
 Admissibility controls shrinking primitive increments outside the marked set. The argument excludes a closed counterexample assembled from the spiral tips in L208 with locally rectifiable arcs elsewhere. It does not guarantee admissible approximations missing small errors for an arbitrary marked component.
 
 [Proof, approximation hypotheses and application, A183](../../experiments/square-peg/lab/notes/localdefect.md)
+
+[Finite-length tails and the zero-error bound, L327](L327-calmtails.md)

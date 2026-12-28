@@ -22,4 +22,6 @@ Forget $R$ to deform the bare triangle problem to a circle. For the exterior tra
 
 This calculation does not prove $S=D$. The formal tables address the equations in this argument only. Neither is asserted to describe an actual square-free curve.
 
+Retaining just the traversal order in the comparison and applying [L83](L83-orders.md) gives the [L213 barriers](../analysis/L213-completiongate.md) even without a graph patch. [L329](L329-triplegate.md) proves the constant-gap version and keeps the triples connected.
+
 [Full proof, A108](../../experiments/square-peg/lab/notes/outside.md) · [Signed comparison checker](../../experiments/square-peg/lab/OUTSIDE.md)

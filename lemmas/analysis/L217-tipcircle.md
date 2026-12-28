@@ -14,6 +14,6 @@ Extend a fixed crosscut by the two graph arms outside it. Approximate this simpl
 
 ## Scope
 
-The three old corners can have radii different from the tested circle. A primitive fiber at the tip can be multivalued.
+The three old corners can have radii different from the tested circle. A primitive fiber at the tip can be multivalued. [L328](L328-closestbridge.md) requires the old vertices to survive a closest-pair trim. The control in [L331](../topology/L331-coilchain.md) meets the full rectifiable crosscut test locally and still admits calm tails.
 
 [Full draft, A188](../../experiments/square-peg/lab/notes/tipcircle.md)

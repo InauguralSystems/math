@@ -6,6 +6,8 @@ Status: Proof draft
 
 **Later comparison.** [A110](splitpole.md) follows both windings through the mixed region. Its additional identity recovers $D$ and excludes the second formal table of §5.
 
+[A300](triplegate.md) combines (8) with [A60](orders.md) to obtain the [A184 barriers](completiongate.md) on every square-free Jordan curve.
+
 ## 1. Which counts survive the change of side?
 
 As in [L104](route.md), suppose a Jordan curve has no inscribed square in any order. A support point lies on the boundary of its convex hull. The traversal $p$ has period one and positive orientation. For three support times $s<t<w<s+1$, move the ordered chord in time coordinates along

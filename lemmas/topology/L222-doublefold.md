@@ -14,6 +14,6 @@ Two simultaneous folds for the same pair of spiral parameters give two branches 
 
 ## Scope
 
-This refutes a local shortcut involving circular gaps. It leaves the L217 condition for arbitrary crosscuts open. The triple hitting a target can change with the test and no global counterexample is claimed.
+This refutes a local shortcut involving circular gaps. The later [L331](L331-coilchain.md) uses both branches to meet the L217 condition on arbitrary small rectifiable crosscuts. The triple hitting a target can change with the test and no global counterexample is claimed.
 
 [Construction, A193](../../experiments/square-peg/lab/notes/doublefold.md) · [Exact starting bounds](../../experiments/square-peg/lab/DOUBLEFOLD.md)

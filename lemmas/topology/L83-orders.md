@@ -18,4 +18,6 @@ The two signed degrees sum to the negative of the winding of the signed-distance
 
 The fourth corner is in the actual open Jordan domain. A preferred lift of that interior as in L81 requires a separate test. On a polygon with squares, a comparison at one prescribed gap is still possible, and both orders can contribute odd degree there.
 
+The same order has odd exterior degree by [L131](L131-outside.md). Together the two counts give the [L213 barriers](../analysis/L213-completiongate.md) on any square-free Jordan curve, with connected families in triple space. See [L329](L329-triplegate.md).
+
 [Full argument, A60](../../experiments/square-peg/lab/notes/orders.md) · [Exact signed counts](../../experiments/square-peg/lab/ORDERS.md)
