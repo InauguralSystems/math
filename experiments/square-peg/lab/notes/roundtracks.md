@@ -149,3 +149,102 @@ $o(1)$ center error can be much larger. Also, monotone decay
 does not imply the small derivative errors used for the
 implicit function step on the helpers. This is a failure of
 that proof, without a conclusion on the fixed-point alternative.
+
+## 5. A connected exclusion for the fixed site
+
+Relabel case 2 so $W$ is fixed and $X,Z$ are its neighbors.
+Take unit directions $T_X,T_Z$ of the limiting model tangents.
+Either of the following conditions rules this case out.
+
+* $|T_X\cdot T_Z|>.32$.
+* The two mouth heights at each of $X,Z$ tend to zero.
+
+In particular all roles of the fixed point are excluded on
+the first opposite spirals. This test uses the connected arms
+and needs no winding estimate from A322.
+
+Subtract the approximating square in §1. Use the scale of
+$X$ as unit. The limiting circular radii in order $X,Y,Z$
+are $1,\sqrt2,1$ and their centers are $o(1)$. The old path
+near $W$ has a point at distance $o(1)$ from zero. We can
+continue it to radius 10 while keeping all four neighborhoods
+separate. Indeed the $W$ parameter is comparable to $s$, its
+scale of decoration is bounded in these units, and a long
+enough fixed window along the model has endpoint beyond
+radius 10 by the limiting tangent, extending past a slot if
+necessary. This is the window argument of
+[A328 §2](connectedexits.md).
+
+For a small constant $a>0$, take the part of this path from
+its **last** encounter with radius $a$ before its first hit
+of 10. Denote the initial unit direction by $d$ and pass to
+a subsequence on which it converges. At $X$ we can choose
+either exit. With reflection and reversal of cyclic order we
+can instead use $Z$. The best limiting cosine for the initial
+crossing in [A328 (2)](connectedexits.md) is
+$$
+ \max\left\{
+   |d\cdot(e^{-i\pi/4}T_X)|,\,
+   |d\cdot(e^{i\pi/4}T_Z)|
+ \right\}
+ \ \ge\ \sin\left(\tfrac12\arcsin |T_X\cdot T_Z|\right).
+$$
+Indeed the acute angle between the two displayed lines is
+$\arcsin |T_X\cdot T_Z|$, and at least one line is at half
+that angle or farther from the perpendicular to $d$. The
+absolute values come from the two exit signs.
+
+In the first test take $a=.15$. The lower bound exceeds $.16$
+by the double-angle formula. The radius $\sqrt{1+a^2}$ lies
+strictly between $1.01$ and $1.05$, so the selected runner,
+now called $X$, can start on its straight exit at a fixed
+intermediate radius between $1.01$ and $\sqrt{1+a^2}$. Follow
+the old path outward to the first $|x|^2-1=101$ as in A328 §2.
+It stays in a half-plane through zero, and the level
+$|x|^2-1=a^2$ occurs only on the straight exit. The slack
+past $1.01$ absorbs center and scale errors and the shrinking
+roundings.
+
+Use $h_X=|x|^2-1$, $h_W=|w|^2$, $h_Y=|y|^2-2$ and
+$h_Z=|z|^2-1$ for the required positions
+$y=(1+i)x-iw$, $z=ix+(1-i)w$. Then $h_Y-h_Z=h_X-h_W$.
+At equal excess $h_X=h_W=h$,
+$$
+ h_Y=3h-2\sqrt{2(1+h)h}\cos(\arg(w/x)+\pi/4).
+$$
+At the initial $W$ end this is strictly negative with uniform
+slack since $3a/(2\sqrt{2(1+a^2)})<.16$. At $h=100$ it is
+strictly positive in every direction. The two $X$ ends give
+opposite strict signs of $h_X-h_W$ throughout. Thus the
+rectangle has degree $\pm1$ by A328 §3. The lift argument of
+A328 §4 uses only the half-plane for $x$ and the strict
+inequality $|x|>|\sqrt2\sqrt2-1|=1$ with uniform margin.
+It makes no angular restriction at $W$. Transfer to the deep
+helpers $Y,Z$ by A331 §6 gives an old square, a contradiction.
+
+For the second test, $|T_X\cdot T_Z|$ cannot vanish. Indeed
+the limiting model square has a residual kernel moving all
+four sites. Independence when one is fixed gives rank at least
+three, and rank four would force nearby model squares by
+[A312](limitdegree.md). If $T_X\perp T_Z$, rotate so the
+velocities at those corners are $u,iv$ with $u,v$ real.
+The other velocities must be $(1+i)(u+v)/2$ at $Y$ and
+$(1-i)(u-v)/2$ at $W$. Both are nonzero, hence their lines
+are fixed by these formulas. Every $u,v$ would now give a
+tangent motion, contradicting rank three. Choose $a>0$ small
+so $3a/(2\sqrt{2(1+a^2)})$ is strictly below the cosine lower
+bound and $\sqrt{1+a^2}<1.05$. Start the selected runner
+strictly between 1 and $\sqrt{1+a^2}$, possible by the mouth
+hypothesis. The same proof applies.
+
+For the first opposite spirals the tangent lines are given by
+$1,B,C,D$ up to common rotation as in [A316](criticalspiral.md).
+The [angle enclosure of A328](../test_connectedexits.py) gives
+$1.03114178<\theta<1.031142$ at
+$4.90775668<\omega<4.90775669$. Substitution in
+$D=e^{-\theta/\omega-i\theta}$ and $C=i+(1-i)D$ gives
+$-.280<\Re C<-.278$ and $-.113<\Im C<-.111$.
+Thus $|C|<.31$. Both opposite dot products before normalization
+are $\Re C$ by the square equations, and
+$|B||D|\le(1+|C|^2)/2<.55$. Both normalized absolute values
+exceed $.49$.

@@ -23,6 +23,12 @@ In the first two alternatives the moving slots are distinct
 and the square at model scale is positive. The interval need
 only occur in the limit.
 
+The fixed-point alternative is impossible if the absolute dot
+product of unit model tangents at its two neighbors exceeds
+$.32$, or if all four mouth heights at those two slots tend
+to zero. This rules out that alternative on the first opposite
+spirals.
+
 ## Argument and scope
 
 The finite windows of L354 still work. Closed sets of limiting
@@ -31,6 +37,12 @@ other designated circles give an analytic branch by the formula
 for intersecting two circles. L353 classifies the line and
 circle cases. On a general leg the formula forces a polynomial
 relation on the moving track.
+
+For the fixed point, continue its old arm from a small radius
+outward. Choose one of the two neighboring slots and one of
+its two exits by a projection bound. The degree argument of
+[L357](L357-connectedexits.md) with zero radius at the fixed
+point forces an old square under either stated condition.
 
 A translated circular arc on a strictly decreasing leg defeats
 the exclusion of such tracks in L353. This is a local control.
