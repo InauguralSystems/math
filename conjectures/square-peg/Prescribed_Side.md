@@ -2,9 +2,11 @@
 
 **Proof draft · Inaugural Systems**
 
-Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper. **No mathematician has reviewed it.**
+Jonathon McReynolds steered this work. OpenAI Codex, an AI agent, wrote the paper.
 
-**Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their theorems prescribe the aspect ratio and leave the size free. Here we prescribe **one side length**. Every positive length below the diameter occurs. The companion side can vary.
+**No mathematician has reviewed this draft.**
+
+**Every rectangle shape was already known to occur.** Greene and Lobb [1] proved this for smooth Jordan curves, and Asano and Ike [2] for Jordan curves of finite length. Their results fix the aspect ratio. We show that **every side length strictly between zero and the diameter occurs**, with the other side unspecified.
 
 ### Theorem
 
@@ -17,13 +19,17 @@ The interval is exact. With adjacent sides $s,t>0$, the diagonal satisfies $s<\s
 
 ### How to recognize the rectangle
 
-Lay a stick of length $s$ with both ends $V,R$ on the loop. If a copy lies straight across from it, translated perpendicular to the stick with both ends again on the loop, the four endpoints form a rectangle.
+Lay a stick $VR$ of length $s$ with both ends on the loop. Slide it straight across, perpendicular to itself. If its twin $V'R'$ also has both ends on the loop, the four points form a rectangle.
 
-Write $e=(R-V)/s$, let $\theta$ be its direction and let $m$ be the midpoint. Record
+![The stick VR and its twin V′R′ have length s. The arrow shows the perpendicular translation between the opposite sides of the shaded rectangle.](Prescribed_Side.svg)
+
+Write $e=(R-V)/s$, let $\theta$ be its direction modulo $2\pi$ and let $m$ be the midpoint. Record
 $$
                 F=(\theta,h), \qquad h=m\cdot e .
 $$
 The line $x\cdot e=h$ is the perpendicular bisector. Two distinct length-$s$ chords with the same record have the same direction and their midpoints lie on this line. They are exactly the pair we seek.
+
+For smooth curves we use a chord integral from Holditch’s theorem (§§1–3). For curves of finite length we integrate over a region of endpoint pairs (§§4–7).
 
 ## 1. Holditch's theorem and the chord integral
 

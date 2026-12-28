@@ -568,7 +568,7 @@ python3 -B radialpaper.py Radial_Arms.pdf
 python3 -B radialpaper.py Prescribed_Side.pdf --source ../../../conjectures/square-peg/Prescribed_Side.md
 ~~~
 
-The builder uses Pandoc, pdfLaTeX, ReportLab and pypdf. It runs LaTeX twice for pagination and converts repository links to GitHub links. For the radial manuscript it also draws the five-crossing example. It needs the packages listed in [the template](radialpaper.py), including adjustbox, fancyhdr, lastpage and xurl.
+The builder uses Pandoc, pdfLaTeX, ReportLab and pypdf. It runs LaTeX twice for pagination and converts repository links to GitHub links. For the radial manuscript it draws the five-crossing example. For L292 it uses Inkscape 1.0 or later to typeset the [stick diagram](../../../conjectures/square-peg/Prescribed_Side.svg) as a vector graphic. It needs the packages listed in [the template](radialpaper.py), including adjustbox, fancyhdr, lastpage and xurl.
 
 ### Earlier review volumes
 

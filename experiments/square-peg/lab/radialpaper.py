@@ -1,4 +1,4 @@
-"""Typeset Radial_Arms.md with pandoc, pdflatex, reportlab and pypdf."""
+"""Typeset Radial_Arms.md or Prescribed_Side.md for review."""
 import argparse
 import json
 from pathlib import Path
@@ -152,7 +152,7 @@ def display(formula):
 def latex(source):
     """Edit the pandoc tree so links in lists and equations keep their context."""
     tree = json.loads(subprocess.check_output(
-        ["pandoc", "-f", "markdown+tex_math_dollars", "-t", "json"],
+        ["pandoc", "-f", "markdown+tex_math_dollars-implicit_figures", "-t", "json"],
         input=source, text=True))
 
     def edit(node):
@@ -163,6 +163,9 @@ def latex(source):
             kind, content = node.get("t"), node.get("c")
             if kind == "Link":
                 content[-1][0] = github_url(content[-1][0])
+            elif kind == "Image" and content[-1][0] == "Prescribed_Side.svg":
+                # Keep the diagram with its explanation on the first page.
+                node.update(t="RawInline", c=["latex", r"\includegraphics[width=\linewidth]{stick.pdf}"])
             elif kind == "Math" and content[0]["t"] == "DisplayMath":
                 content[1] = display(content[1])
             elif kind == "RawBlock" and content[1].strip() == "<!-- pairing-diagram -->":
@@ -189,6 +192,9 @@ def build(path, source=ARTICLE):
         body = latex(text)
         if "pairing.pdf" in body:
             pairing_diagram(work/"pairing.pdf")
+        if "stick.pdf" in body:
+            subprocess.run(["inkscape", str(source.with_name("Prescribed_Side.svg").resolve()),
+                            "--export-filename=stick.pdf"], cwd=work, check=True)
         title = re.search(r"^# (.+)$", text, re.M)
         if title:
             metadata = subprocess.check_output(["pandoc", "-f", "markdown", "-t", "latex",
