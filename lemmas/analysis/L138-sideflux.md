@@ -6,13 +6,13 @@ Depends on: L134, L137
 
 ## Statement
 
-Put $X,Y$ on a positively traversed Jordan curve. Compute $R=X+i(Y-X)$, $H=Y+i(Y-X)$ and $W=X+t(R-X)$, $0<t<1$. Take an interior observer region with compact closure inside and off the sides of inscribed squares. Select a fixed angle class of L134.
+Let $\gamma$ positively parametrize a Jordan curve with interior $\Omega$. Put $X=\gamma(x)$, $Y=\gamma(y)$ and compute $R=X+i(Y-X)$, $H=Y+i(Y-X)$ and $W=X+t(R-X)$, $0<t<1$. Choose a connected open set $U$ whose closure is compact in $\Omega$ and disjoint from every side of every inscribed square. Select a fixed angle class of L134.
 
-The signed count with $H$ on the curve, $R$ outside and $W$ at an observer equals minus the degree of
+For each interior point $O\in U$, the signed count with $H$ on the curve, $R$ outside and $W=O$ equals minus the degree of
 $$
   (x,y,t)\longmapsto\left(\frac{\delta(H)}{\delta(H)-\delta(R)},W\right)
 $$
-at **every** balance in $(0,1)$ and the same observer. Here $x,y$ are the boundary clocks and $\delta$ is signed distance positive inside. The latter degree uses $H$ strictly inside and $R$ strictly outside. A volume integral over two copies of the interior and the time interval computes it on arbitrarily narrow balance bands with the observer weight fixed.
+at $(\tau,O)$ for **every** balance $\tau\in(0,1)$. Here $x,y$ are boundary parameters and $\delta$ is signed distance positive inside. The latter degree uses $H$ strictly inside and $R$ strictly outside. A volume integral over two copies of the interior and the time interval computes it on arbitrarily narrow balance bands with the weight function on $U$ held fixed.
 
 ## Argument
 

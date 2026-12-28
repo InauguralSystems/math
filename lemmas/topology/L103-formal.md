@@ -6,7 +6,7 @@ Depends on: L83, L85, L88, L90, L91, L94, L95, L97, L99, L102
 
 ## Statement
 
-The signed rooted and insertion equations, angular support tests, side cuts and diagonal balances in A80 admit a formal solution in which the common-index side degrees vanish and the diagonal term in L97 is odd. A cyclic ordering of twelve entries respects the ordinary winding readings and the two-sheet bound of L102 on all four reduced observer lists.
+The signed rooted and insertion equations, angular support tests, side cuts and diagonal balances in A80 admit a formal solution in which the common-index side degrees vanish and the diagonal term in L97 is odd. A cyclic ordering of twelve entries respects the ordinary winding readings and the two-sheet bound of L102 on all four reduced lists of signed component labels, one for each of the two side and two diagonal projections.
 
 ## Argument
 
