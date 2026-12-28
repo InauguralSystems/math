@@ -64,7 +64,7 @@ displacements on the first three ideal circles.
 | $X$ | $c_X=y_0-h$ | $A n$ |
 | $Y$ | $c_Y=0$ | $-iB e^{i\theta}$ |
 | $Z$ | $c_Z=y_0+h$ | $iD n$ |
-| $W$ | $c_W=w_0+ih$, $w_0=y_0+(D-A)/\sqrt2$ | $0$ |
+| $W$ | $c_W=w_0+ih$, $w_0=y_0+(A-D)/\sqrt2$ | $0$ |
 
 These four targets satisfy (1) exactly. The first three points
 have heights $A/\sqrt2,-B\cos\theta,D/\sqrt2$ in their offset
