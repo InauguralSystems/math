@@ -10,6 +10,10 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 [**Math 1.3.0 release notes**](releases/1.3.0.md)
 
+## [What stays deterministic when both measurements vary?](notes/paired-observations.md)
+
+Two observers can report the same distribution of times and the same distribution of distances, yet disagree completely about which distance goes with each time. [Paired observations](notes/paired-observations.md) gives a criterion for what a report can certify, a four-outcome example and an exact check on 62 primes. [Vary the pairing offline](experiments/paired-observations/pairing.html) · [Replay the checks](notes/paired-observations.md#replay)
+
 ## [L292 · Inscribed rectangles with a prescribed side](conjectures/square-peg/Prescribed_Side.md)
 
 On **any simple closed plane curve of finite length**, every length strictly between zero and the diameter is a side of a rectangle with four distinct vertices on the curve. The side length can be chosen in advance. The other side is free, so the theorem gives no prescribed aspect ratio.
