@@ -25,7 +25,7 @@ The default runs the [catalog check](catalog.py) and 56 commands in [14 suites](
 
 ## Paired observations
 
-The [research note on paired observations](../notes/paired-observations.md) has a separate, standard-library replay. Run `python3 experiments/paired-observations/check.py` from the root for the probability table, prime pairs and shifted control. This experiment is independent of the square peg suites.
+The [research note on paired observations](../notes/paired-observations.md) has a separate, standard-library replay. Run `python3 experiments/paired-observations/check.py` from the root for the probability table, prime pairs, shifted control and matched versus swapped clock records. Run `./lean/check-paired.sh` for the [separate Lean results](../notes/paired-observations.md#what-lean-checks), including the kernel replay and Nanoda check. Both replays are independent of the square peg suites.
 
 ## Additional rebuilds
 

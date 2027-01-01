@@ -31,6 +31,37 @@ def check_couplings():
             raise ValueError(f"Incorrect independence verdict at {k}%")
 
 
+def check_reverse_mirror():
+    """Use square inputs to compare the matched and swapped synthetic runs exactly."""
+    signs = (1, -1)
+    for k in (1, 2, 10, 100, 1000):
+        d = k * k
+        x = 4 * d
+        curves = [4 * d + 2 * a * isqrt(d) + 1 for a in signs]
+        clocks = [Fraction(x, 4) - Fraction(a, 2) * isqrt(x // 4) for a in signs]
+
+        def residuals(column):
+            return [p + 4 * clock - 8 * d for p, clock in zip(curves, column)]
+
+        matched = residuals(clocks)
+        swapped = residuals(clocks[::-1])
+        if matched != [1, 1] or swapped != [1 + 4 * k, 1 - 4 * k]:
+            raise ValueError(f"Wrong mirror residuals at d={d}")
+        if sum(matched) != sum(swapped) or min(abs(r / k) for r in swapped) < 3:
+            raise ValueError(f"Swapped control lost its mean or separation at d={d}")
+
+        # Compare direct interval intersection to the residual criterion.
+        # At a = 1/2 and b = 1/8 the matched intervals just touch.
+        for p in curves:
+            for clock in clocks:
+                a = Fraction(1, 2)
+                for b in (Fraction(1, 16), Fraction(1, 8), Fraction(1, 4)):
+                    lo = max(p - 4*d - a, 4*(d - clock - b))
+                    hi = min(p - 4*d + a, 4*(d - clock + b))
+                    if (lo <= hi) != (abs(p + 4*clock - 8*d) <= a + 4*b):
+                        raise ValueError(f"Wrong compatibility boundary at d={d}, b={b}")
+
+
 def tau_pairs():
     """Compute tau from the defining product without the prime-power recurrence.
 
@@ -90,6 +121,7 @@ def main():
     parser.add_argument("--csv", action="store_true", help="emit the prime pairs and exact residuals")
     args = parser.parse_args()
     check_couplings()
+    check_reverse_mirror()
     rows = check_pairs()
     if args.csv:
         writer = csv.writer(sys.stdout, lineterminator="\n")
@@ -99,6 +131,7 @@ def main():
         return
     r = correlation([row[3] for row in rows], [float(row[4]) for row in rows])
     print("Couplings: 101/101 passed, uniform marginals and optimal accuracy checked")
+    print("Reverse mirror: 5 scales passed, swapped clocks preserve the mean but break cancellation")
     print(f"Primes below 300: {len(rows)}")
     print(f"Exact matches: {len(rows)}/{len(rows)} paired, 0/{len(rows)} shifted")
     print(f"Pearson r (paired): {r:.6f}")
