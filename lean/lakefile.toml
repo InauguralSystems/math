@@ -15,6 +15,10 @@ rev = "v4.37.1"
 [[lean_lib]]
 name = "L292"
 
+# Build with lake build PairedCuts using only mathlib.
+[[lean_lib]]
+name = "PairedCuts"
+
 # Build just the imported modules from the source checkouts in setup.sh.
 # The local library setting avoids Lake repeatedly copying a module-system
 # warning for every path through the Jordan and area imports.
