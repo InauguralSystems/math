@@ -611,6 +611,7 @@ python3 -B -m unittest test_coildetours test_criticalspiral test_sharedslot -v
 python3 -B -m unittest test_matchedcaps test_strandcaps -v
 python3 -B -m unittest test_exitclash test_spiralclocks test_connectedexits test_exitangles -v
 python3 -B -m unittest test_roundexits test_roundangles -v
+python3 -B -m unittest test_spiral_slots test_spiral_growth -v
 ~~~
 
 The first checks six groups of bounds and identities for the [L70 return](notes/closestbridge.md). The second checks rational enclosures at the [opposite-arm fold](notes/twincoils.md) and inequalities for short bridges. Both use the standard library. Neither proves the infinite construction. [A302](notes/coilchain.md) gives the two-branch argument for arbitrary crosscuts, and [A303](notes/skipreturns.md) records the failure of the one-sided estimate as a necessary test.
@@ -624,6 +625,10 @@ The first checks six groups of bounds and identities for the [L70 return](notes/
 [The exit checks](test_exitclash.py) test the near-singular example. [The spiral clock checks](test_spiralclocks.py) enclose the 25% region and the proportional hit. [The connected-exit checks](test_connectedexits.py) cover the tangent angles, completion equations and crossing margins. [The angle checks](test_exitangles.py) cover the bend identities, reversal arithmetic and coefficient bounds. The degree, limiting and analytic arguments remain proof drafts.
 
 [The independent-profile exit checks](test_roundexits.py) exclude 2,125 closed boxes of normalized squared radii by rational bounds, testing both neighbors from the same point. [The equal-height checks](test_roundangles.py) compare two inverse profiles at 1,800-digit precision. The connected constructions and passage to limiting profiles remain proof drafts.
+
+[Spiral slots and the choice of cuts](../../../conjectures/square-peg/Spiral_Slots.md) ([PDF](../../../conjectures/square-peg/Spiral_Slots.pdf)) proposes a fixed-role strengthening of L366 and two sufficient conditions for turn-calm tails. The [finite checks](test_spiral_slots.py) cover order, closure, the numerical margins and gaps between large lap counts. The limiting arguments remain proof drafts.
+
+[What quadratic lap growth can force](../../../conjectures/square-peg/Spiral_Growth.md) ([PDF](../../../conjectures/square-peg/Spiral_Growth.pdf)) uses A316 to show why large lap counts alone permit a square-free patch. The two proof drafts give a condition on pairs of slots and a separate test using the heights on fixed turns of one arm. The [regression tests](test_spiral_growth.py) check finite examples and numerical margins.
 
 ## Build the review PDF
 
