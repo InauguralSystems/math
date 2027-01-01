@@ -6,6 +6,12 @@ For a continuous one-to-one traversal of a circle in the plane, must some four i
 
 [Definitions](../../definitions/README.md) · [Lemma index](../../lemmas/README.md) · [Working inventory](Square_Peg_Lemmas.md) · [Experiments](../../experiments/square-peg/README.md) · [Counterexamples](../../counterexamples/README.md)
 
+## When a history of approximate squares suffices
+
+[What paired measurements certify about a square](Paired_Cuts_Lean.md) gives three ways to recover the largest inscribed square side on a fixed compact set. A finite batch can certify one candidate with small error and large size simultaneously. To conclude there is an exact square, the size must survive arbitrarily small errors. The [Lean proof](../../lean/PairedCuts/Robust.lean) permits the candidate points and their weights to change with every batch.
+
+[Paired observations and the square peg problem](Paired_Cuts.md) ([PDF](Paired_Cuts.pdf)) applies this distinction to independently chosen cuts on two spiral arms. At a common scale the two families can fail at different targets. The [formal deductions](../../lean/PairedCuts/Spiral.lean) assume geometric recurrence and analytic error estimates. Establishing these hypotheses remains part of the problem.
+
 ## Why four rotated copies lead to a test
 
 Hold a candidate center $M$ fixed. Rotate the curve about $M$ through zero, one, two and three quarter turns. A point in the intersection other than $M$ gives four distinct corners on the original curve by undoing the rotations. Conversely every inscribed square gives such an intersection at its center. The side is $\sqrt{2}$ times the distance from the intersection point to $M$.

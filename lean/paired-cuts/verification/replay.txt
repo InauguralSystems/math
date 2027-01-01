@@ -1,0 +1,142 @@
+✔ [4392/4449] Built PairedCuts.Cuts (2.0s)
+✔ [4393/4449] Built PairedCuts.Bounds (9.0s)
+✔ [4394/4449] Built PairedCuts.Geometry (12s)
+✔ [4404/4449] Built PairedCuts.Mixtures (12s)
+✔ [4411/4449] Built PairedCuts.Approx (2.7s)
+✔ [4421/4449] Built PairedCuts.Balance (3.1s)
+✔ [4423/4449] Built PairedCuts.Plane (2.9s)
+✔ [4427/4449] Built PairedCuts.Nearby (1.8s)
+✔ [4431/4449] Built PairedCuts.Sampling (2.5s)
+✔ [4437/4449] Built PairedCuts.Exponent (4.2s)
+✔ [4439/4449] Built PairedCuts.Escape (3.6s)
+✔ [4441/4449] Built PairedCuts.Chain (2.9s)
+✔ [4443/4449] Built PairedCuts.Spiral (3.3s)
+✔ [4445/4449] Built PairedCuts.Robust (3.3s)
+✔ [4447/4449] Built PairedCuts (2.4s)
+Build completed successfully (4449 jobs).
+Axiom audit matched.
+Controls passed.
+replaying PairedCuts.Geometry
+replaying PairedCuts.Balance
+replaying PairedCuts.Escape
+replaying PairedCuts.Chain
+replaying PairedCuts.Approx
+replaying PairedCuts.Exponent
+replaying PairedCuts.Plane
+replaying PairedCuts.Spiral
+replaying PairedCuts.Sampling
+replaying PairedCuts.Mixtures
+replaying PairedCuts.Nearby
+replaying PairedCuts.Robust
+replaying PairedCuts.Bounds
+replaying PairedCuts.Cuts
+replaying PairedCuts
+Lean kernel replay passed.
+theorem PairedCuts.three_limits :
+  forall {Γ : Set Complex},
+  IsCompact Γ → Set.Nonempty Γ → Exists
+    (fun (s : Real) =>
+    And (PairedCuts.SquareMaximum Γ s)
+      (And
+        (Filter.Tendsto (PairedCuts.score (PairedCuts.genuineSet Γ))
+          (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds s))
+        (And
+          (Filter.Tendsto (PairedCuts.score (PairedCuts.approxSet Γ))
+            (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds s))
+          (Filter.Tendsto (PairedCuts.score (PairedCuts.nearbySet Γ Set.univ))
+            (nhdsWithin (OfNat.ofNat 0) (Set.Ioi (OfNat.ofNat 0))) (nhds s))))) :=
+  _
+
+theorem PairedCuts.batch_criterion :
+  forall {Γ : Set Complex} {a : Real},
+  IsCompact Γ → Set.Nonempty Γ → LT.lt (OfNat.ofNat 0) a → Iff
+    (forall (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → Exists
+      (fun (b : PairedCuts.Batch) =>
+      And (LE.le (PairedCuts.Batch.errorMean b Γ) ε) (LE.le (HSub.hSub a ε) (PairedCuts.Batch.sizeMean b))))
+    (Exists (fun (t : Real) => And (LE.le a t) (PairedCuts.InscribedSquare Γ t))) :=
+  _
+
+theorem PairedCuts.batch_extract :
+  forall {Γ : Set Complex} {a : Real},
+  IsCompact Γ → Set.Nonempty Γ → (forall (b : PairedCuts.Batch) {τ δ : Real},
+  LT.lt (OfNat.ofNat 0) δ → LE.le τ a → LE.le a (PairedCuts.Batch.sizeMean b) → LT.lt
+      (HMul.hMul (HAdd.hAdd (Metric.diam Γ) δ) (PairedCuts.Batch.errorMean b Γ)) (HMul.hMul τ δ) →
+  Exists
+    (fun (i : Fin (PairedCuts.Batch.n b)) =>
+    And (LT.lt (OfNat.ofNat 0) (PairedCuts.Batch.w b i))
+      (And
+        (LT.lt (HSub.hSub a τ)
+          (PairedCuts.shortLength (PairedCuts.Batch.A b i) (PairedCuts.Batch.B b i) (PairedCuts.Batch.D b i)))
+        (LT.lt
+          (PairedCuts.nearbyError Γ (PairedCuts.Batch.A b i) (PairedCuts.Batch.B b i) (PairedCuts.Batch.C b i)
+            (PairedCuts.Batch.D b i)) δ)))) :=
+  _
+
+theorem PairedCuts.square_of_history :
+  forall {Γ : Set Complex} {a : Real},
+  IsCompact Γ → Set.Nonempty Γ → LT.lt (OfNat.ofNat 0) a → (forall (b : Nat → PairedCuts.Batch),
+  Filter.Tendsto (fun (i : Nat) => PairedCuts.Batch.errorMean (b i) Γ) Filter.atTop (nhds (OfNat.ofNat 0)) →
+  (forall (ε : Real),
+    LT.lt (OfNat.ofNat 0) ε → (forall (N : Nat),
+    Exists (fun (n : Nat) => And (GE.ge n N) (LE.le (HSub.hSub a ε) (PairedCuts.Batch.sizeMean (b n)))))) →
+  Exists (fun (t : Real) => And (LE.le a t) (PairedCuts.InscribedSquare Γ t))) :=
+  _
+
+theorem PairedCuts.calm_of_equal_drift :
+  forall {X Y : Type 0} {L : Real → X → Nat → Prop} {R : Real → Y → Nat → Prop} {Calm : Prop}
+    {A : Real → Real} {b c d ν a : Real},
+  PairedCuts.Relaxes L → PairedCuts.Relaxes R → (Not Calm → PairedCuts.Recurs PairedCuts.TipWindow L R) →
+  PairedCuts.RadiusBox b c d → Eq (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2)))
+      (HAdd.hAdd (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow d (OfNat.ofNat 2))) →
+  LT.lt (OfNat.ofNat 0) ν → Ne a (OfNat.ofNat 0) → (forall (k : Nat),
+    PairedCuts.DefectBound (PairedCuts.FullBand L k)
+      (HSub.hSub (HMul.hMul a (HSub.hSub (OfNat.ofNat 1) (HPow.hPow d (HAdd.hAdd (OfNat.ofNat 2) ν))))
+        (HMul.hMul a
+          (HSub.hSub (HPow.hPow b (HAdd.hAdd (OfNat.ofNat 2) ν)) (HPow.hPow c (HAdd.hAdd (OfNat.ofNat 2) ν))))) A) →
+  (forall (k : Nat),
+    PairedCuts.DefectBound (PairedCuts.FullBand R k)
+      (HSub.hSub (HMul.hMul a (HSub.hSub (OfNat.ofNat 1) (HPow.hPow d (HAdd.hAdd (OfNat.ofNat 2) ν))))
+        (HMul.hMul a
+          (HSub.hSub (HPow.hPow b (HAdd.hAdd (OfNat.ofNat 2) ν)) (HPow.hPow c (HAdd.hAdd (OfNat.ofNat 2) ν))))) A) →
+  (forall (ε : Real), LT.lt (OfNat.ofNat 0) ε → PairedCuts.NearTip (fun (r : Real) => LE.le (A r) ε)) → Calm :=
+  _
+
+theorem PairedCuts.spiral_lock :
+  forall {X Y : Type 0} {L : Real → X → Nat → Prop} {R : Real → Y → Nat → Prop} {Calm : Prop}
+    {A : Real → Real} {b c d ν a₁ a₂ : Real},
+  PairedCuts.Relaxes L → PairedCuts.Relaxes R → (Not Calm → PairedCuts.Recurs PairedCuts.TipWindow L R) →
+  PairedCuts.RadiusBox b c d → Eq (HAdd.hAdd (OfNat.ofNat 1) (HPow.hPow c (OfNat.ofNat 2)))
+      (HAdd.hAdd (HPow.hPow b (OfNat.ofNat 2)) (HPow.hPow d (OfNat.ofNat 2))) →
+  LT.lt (OfNat.ofNat 0) ν → Or (Ne a₁ (OfNat.ofNat 0)) (Ne a₂ (OfNat.ofNat 0)) → (forall (k : Nat),
+    PairedCuts.DefectBound (PairedCuts.FullBand L k)
+      (HSub.hSub (HMul.hMul a₂ (HSub.hSub (OfNat.ofNat 1) (HPow.hPow d (HAdd.hAdd (OfNat.ofNat 2) ν))))
+        (HMul.hMul a₁
+          (HSub.hSub (HPow.hPow b (HAdd.hAdd (OfNat.ofNat 2) ν)) (HPow.hPow c (HAdd.hAdd (OfNat.ofNat 2) ν))))) A) →
+  (forall (k : Nat),
+    PairedCuts.DefectBound (PairedCuts.FullBand R k)
+      (HSub.hSub (HMul.hMul a₁ (HSub.hSub (OfNat.ofNat 1) (HPow.hPow d (HAdd.hAdd (OfNat.ofNat 2) ν))))
+        (HMul.hMul a₂
+          (HSub.hSub (HPow.hPow b (HAdd.hAdd (OfNat.ofNat 2) ν)) (HPow.hPow c (HAdd.hAdd (OfNat.ofNat 2) ν))))) A) →
+  (forall (ε : Real), LT.lt (OfNat.ofNat 0) ε → PairedCuts.NearTip (fun (r : Real) => LE.le (A r) ε)) → (let U :
+    Real :=
+    HSub.hSub (OfNat.ofNat 1) (HPow.hPow d (HAdd.hAdd (OfNat.ofNat 2) ν));
+  let V : Real := HSub.hSub (HPow.hPow b (HAdd.hAdd (OfNat.ofNat 2) ν)) (HPow.hPow c (HAdd.hAdd (OfNat.ofNat 2) ν));
+  Not Calm → Exists
+    (fun (k : Nat) =>
+    And (Ne a₂ (OfNat.ofNat 0))
+      (Or
+        (And (Eq (HDiv.hDiv a₁ a₂) (HDiv.hDiv U V))
+          (PairedCuts.NearTip (fun (r : Real) => And (PairedCuts.FullBand L k r) (Not (PairedCuts.FullBand R k r)))))
+        (And (Eq (HDiv.hDiv a₁ a₂) (HDiv.hDiv V U))
+          (PairedCuts.NearTip
+            (fun (r : Real) => And (PairedCuts.FullBand R k r) (Not (PairedCuts.FullBand L k r)))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 20285 declarations with no errors

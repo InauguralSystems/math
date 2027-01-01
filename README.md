@@ -32,6 +32,8 @@ For arbitrary Jordan curves, [L282](conjectures/square-peg/README.md#prescribing
 
 [Read the problem map](conjectures/square-peg/README.md) · [Standard terminology](definitions/README.md#standard-terminology) · [Browse the 366 lemma records](lemmas/README.md) · [Find a failed argument](counterexamples/README.md) · [Replay the experiments](verification/README.md)
 
+**When do approximate measurements force a square?** The [Lean criterion](conjectures/square-peg/Paired_Cuts_Lean.md) applies to any nonempty compact plane set. If the average error tends to zero and the average size repeatedly stays above a fixed positive threshold, a square of at least that size exists. Each candidate supplies both readings, and both averages use the same weights. The [conditional spiral argument](conjectures/square-peg/Paired_Cuts.md) ([PDF](conjectures/square-peg/Paired_Cuts.pdf)) explains which geometric estimates remain open. [Replay the proofs](verification/README.md#paired-cuts-in-lean-4).
+
 **When does a chord length force a square?** The [L290 proof draft](conjectures/square-peg/README.md#testing-the-invariant-chord-length) gives a square when the invariant length is at least the diameter divided by $\sqrt2$. The [winding walk](experiments/square-peg/lab/HULLWALK.md) tests whole neighborhoods of parametrized curves using the positions of the two added corners.
 
 **How rough can an edge replacement be?** [L291](conjectures/square-peg/README.md#allowing-backtracking-near-a-polygon) gives an explicit tolerance for replacing every edge of a simple polygon by an arc that can double back arbitrarily. The marks stay near the vertices. The bound also gives a minimum size for a square on the new Jordan curve.

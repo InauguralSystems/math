@@ -8,6 +8,8 @@ Run a mile and record 7 minutes 2 seconds. Now run for 7 minutes 2 seconds and s
 
 [What can be certified?](#po1-what-a-report-can-certify) · [Vary the pairing](#po2-the-same-two-histograms-can-hide-opposite-rules) · [62 prime pairs](#po3-a-nonlinear-check) · [Physics examples](#po4-what-survives-a-change-of-observer) · [Replay](#replay)
 
+**Application to square peg.** The [Lean criterion](../conjectures/square-peg/Paired_Cuts_Lean.md) keeps the size and error of a candidate square on the same observation. The [spiral draft](../conjectures/square-peg/Paired_Cuts.md) asks which tests can be run at independent positions while retaining a common scale.
+
 ## PO1. What a report can certify
 
 **Elementary.** Fix a class of possible runs. Let $R(w)$ be the report retained from run $w$, and $Q(w)$ the question to be answered. The report determines the answer on that class exactly when

@@ -1,0 +1,17 @@
+test_first_rates (test_criticalspiral.FirstSpiralRate.test_first_rates) ... ok
+test_fold_and_ends (test_criticalspiral.FirstSpiralRate.test_fold_and_ends) ... ok
+test_asymmetric_drift (test_paired_cuts.PairedCuts.test_asymmetric_drift) ... ok
+test_balance_trimming (test_paired_cuts.PairedCuts.test_balance_trimming) ... ok
+test_cubic_ratio_with_linked_radii (test_paired_cuts.PairedCuts.test_cubic_ratio_with_linked_radii) ... ok
+test_distinct_projected_holes (test_paired_cuts.PairedCuts.test_distinct_projected_holes) ... ok
+test_drift_without_size (test_paired_cuts.PairedCuts.test_drift_without_size) ... ok
+test_equal_prefixes_do_not_settle_triples (test_paired_cuts.PairedCuts.test_equal_prefixes_do_not_settle_triples) ... ok
+test_independent_targets (test_paired_cuts.PairedCuts.test_independent_targets) ... ok
+test_projection_with_linked_radii (test_paired_cuts.PairedCuts.test_projection_with_linked_radii) ... ok
+test_residual_constants (test_paired_cuts.PairedCuts.test_residual_constants) ... ok
+test_scale_and_cut_margins (test_paired_cuts.PairedCuts.test_scale_and_cut_margins) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.437s
+
+OK
