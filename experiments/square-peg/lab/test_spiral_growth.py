@@ -55,6 +55,22 @@ class SpiralGrowth(unittest.TestCase):
         self.assertLess(F(1,10**7)/F(".34")**6, F(".00007"))
         self.assertGreater(1-3*F("3.4")/64, F(".8"))
 
+    def test_cut_slide_to_inner_endpoint(self):
+        # §3. Center an isolated slot at zero with b_i = 2 and mu_i/r = m.
+        m = F(1, 1000)
+        inner, outer = -2*m, 2*m
+        strip = (-F("3.1")*m, -F("1.1")*m)
+        for k in (2, 100, 10**6):
+            # At k = 2 the point is 1.5m outward. Later points approach
+            # the outer endpoint without ever landing on it.
+            point = outer - m/k
+            self.assertTrue(inner < point < outer)
+            self.assertFalse(strip[0] <= point <= strip[1])
+            slide = point - inner
+            self.assertEqual(slide, (4 - F(1, k))*m)
+            self.assertGreater(slide, 2*m)
+            self.assertLessEqual(slide, 4*m)
+
     def test_dyadic_coverage_with_zero_fraction_in_the_limit(self):
         # Arithmetic model s=2^-k, mu=s^3/100. Every a in [s/2,s]
         # has s inside I(a). At most four dyadic centers fit in I(a).

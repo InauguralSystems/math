@@ -102,13 +102,13 @@ Choose the cut $c_1$ on arm 1 within $\delta$ of $x$. Put $q_*=(u_D^{(2)})^{-1}(
 $$
  q_*-11\delta\le c_2\le q_*-9\delta. \tag{3}
 $$
-Both cuts are in scaled arclength. Each interval may expand by $2m$ at its lower end when we slide a cut to a slot boundary. Thus $c_1=x+O(\delta)$ and $c_2=q_0+O(\delta)$. Eventually $c_2>.36$.
+Both cuts are in scaled arclength. Each interval may expand by $4m$ at its lower end when we slide a cut to a slot boundary. Since $m=o(\delta)$, we still have $c_1=x+O(\delta)$ and $c_2=q_0+O(\delta)$. Eventually $c_2>.36$.
 
 Here is the local version of [L340, A311 §2](../../experiments/square-peg/lab/notes/slidingcuts.md) used for both cuts. In the target interval of length $2\delta$ exclude the strips at distances $[1.1,3.1]\mu_i/r$ inward of each center. Only slots in the band defining $m$ matter, by $\mu_i=o(s_i)$. The full intervals of the slots whose strips meet the target have disjoint interiors and lie in the target enlarged on both sides by $6m$. Thus the excluded length is at most
 $$
  (2/2.2)(2\delta+12m)<2\delta
 $$
-eventually. Choose a remaining point off endpoints, moving it to the inner end if it lies within a slot. Its slide is at most $2m$. For every retained slot on this arm except possibly the one adjoining the cut, the center is more than $3.1\mu_i/r$ beyond the cut. Indeed every other retained slot was entirely outward of the original point. Finish the slide of $c_1$ before computing $q_*$.
+eventually. Choose a remaining point off endpoints, moving it to the inner end if it lies within a slot. Its slide is at most $4m$ because the point can start on the outer half and the full slot length is $2b_i\mu_i/r\le 4m$. For every retained slot on this arm except possibly the one adjoining the cut, the center is more than $3.1\mu_i/r$ beyond the cut. Indeed every other retained slot was entirely outward of the original point. Finish the slide of $c_1$ before computing $q_*$.
 
 ### The replacement
 
