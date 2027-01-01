@@ -1,5 +1,7 @@
 # L292 in Lean 4
 
+For the separate [paired square measurements](../conjectures/square-peg/Paired_Cuts_Lean.md) target, use [the PairedCuts replay](../verification/README.md#paired-cuts-in-lean-4). The instructions below cover L292.
+
 [**`L292.smooth_prescribed_side`**](L292/Smooth.lean) proves the [original statement](L292/Statement.lean) of part 1 of [Inscribed rectangles with a prescribed side](../conjectures/square-peg/Prescribed_Side.md). Every length strictly between zero and the diameter occurs as a side of an inscribed rectangle on a regular $C^2$ Jordan curve. This includes the critical lengths.
 
 [**`L292.rectifiable_prescribed_side`**](L292.lean) proves [part 2](L292/PartTwoStatement.lean). On **any simple closed plane curve of finite length**, every length strictly between zero and the diameter is a side of an inscribed rectangle. The traversal need only be continuous and of bounded variation on $[0,1]$, with equal endpoints and injectivity on $[0,1)$. The theorem has no domain hypothesis.

@@ -630,6 +630,8 @@ The first checks six groups of bounds and identities for the [L70 return](notes/
 
 [What quadratic lap growth can force](../../../conjectures/square-peg/Spiral_Growth.md) ([PDF](../../../conjectures/square-peg/Spiral_Growth.pdf)) uses A316 to show why large lap counts alone permit a square-free patch. The two proof drafts give a condition on pairs of slots and a separate test using the heights on fixed turns of one arm. The [regression tests](test_spiral_growth.py) check finite examples and numerical margins.
 
+[Paired observations and the square peg problem](../../../conjectures/square-peg/Paired_Cuts.md) ([PDF](../../../conjectures/square-peg/Paired_Cuts.pdf)) tests the two cuts at different targets on the same scale. The [ten controls](test_paired_cuts.py) include disjoint missed intervals, balanced trimming, a collapsing history and rational checks of the [refined Lean bounds](../../../conjectures/square-peg/Paired_Cuts_Lean.md). Run `python3 -B -m unittest -v test_criticalspiral test_paired_cuts` here for these and the two template checks.
+
 ## Build the review PDF
 
 To rebuild the PDFs beside their sources, run these commands from the lab directory. The first builds the [radial manuscript](../../../conjectures/square-peg/Radial_Arms.md) and the second builds [Inscribed rectangles with a prescribed side](../../../conjectures/square-peg/Prescribed_Side.md).

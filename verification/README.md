@@ -42,3 +42,18 @@ For independent review record the claim ID, exact source revision, assumptions c
 [L292](../lemmas/analysis/L292-chordaction.md) is **Formalized**. Lean 4 checks both parts, including every prescribed length strictly between zero and the diameter for any rectifiable Jordan curve. The [coordinate test](../lean/tests/PartTwoCoordinates.lean) checks that the conclusion matches the earlier conditional theorem and recovers four distinct points on the original curve.
 
 Follow the [build and replay instructions](../lean/README.md#check-the-proof) separately from the Python suites. The [independent Nanoda check](../lean/README.md#second-check) includes the local domain lemma, the unconditional theorem and their dependencies. It permits only `propext`, `Classical.choice` and `Quot.sound`.
+
+### Paired cuts in Lean 4
+
+[PairedCuts](../lean/PairedCuts.lean) shares the Lean and mathlib 4.37.1 pins with L292. It has a separate build target. The [research note](../conjectures/square-peg/Paired_Cuts_Lean.md) distinguishes the compact-set criterion from the [conditional spiral deductions](../lean/PairedCuts/Spiral.lean).
+
+Run from the repository root with Bash 4 or later, Git, elan and Python 3.10 or later.
+
+```sh
+bash lean/check-paired-cuts.sh
+(cd experiments/square-peg/lab && python3 -B -m unittest -v test_criticalspiral test_paired_cuts)
+```
+
+The [script](../lean/check-paired-cuts.sh) builds only `PairedCuts`, checks the axiom list against the [93 exported declarations](../lean/paired-cuts/theorems.txt), runs [six controls](../lean/paired-cuts/Controls.lean), replays the modules with Lean's kernel and sends the proofs with their dependencies to Nanoda. It uses the same three permitted axioms as L292. The first run needs network access for mathlib. Use `--cached` when the required modules are already present.
+
+[Proof replay](../lean/paired-cuts/verification/replay.txt) · [Axiom lists](../lean/paired-cuts/verification/axioms.txt) · [Python controls](../lean/paired-cuts/verification/python-controls.txt) · [Checksums relative to the repository root](../lean/paired-cuts/verification/SHA256SUMS)
