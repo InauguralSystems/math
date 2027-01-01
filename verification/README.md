@@ -23,6 +23,10 @@ The default runs the [catalog check](catalog.py) and 56 commands in [14 suites](
 - The [traversal suite](../experiments/square-peg/traversal/README.md) replays the arrowhead samples, [four seeds of the ray-counting experiment](../experiments/square-peg/traversal/Ray_replay.md), nine original certificate scripts, two new rational controls and seven offline views. Several scripts share arithmetic primitives. The checks cover the stated inputs and bounds. The topological deductions remain subject to mathematical review.
 - An output match can share assumptions or code with the original computation. See the notes for individual checks. A replay does not supply peer review, a machine-checked proof or an independent new sample.
 
+## Paired observations
+
+The [research note on paired observations](../notes/paired-observations.md) has a separate, standard-library replay. Run `python3 experiments/paired-observations/check.py` from the root for the probability table, prime pairs and shifted control. This experiment is independent of the square peg suites.
+
 ## Additional rebuilds
 
 To regenerate the tracking and clock searches, use the two `run.sh` scripts in **disposable copies** of their directories. They overwrite generated files. They require Bash, g++ with C++17 support, Python, NumPy and Matplotlib. Elapsed times vary by machine. Compare mathematical fields separately. The [tracking](../experiments/square-peg/tracking/README.md) and [clocks](../experiments/square-peg/clocks/README.md) notes describe the inputs and outputs.

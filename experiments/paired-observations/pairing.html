@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paired observations · Time and distance</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#162f3a;background:#faf9f5;font:1rem/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(93%,40rem);margin:clamp(1rem,5vh,4rem) auto}
+small{color:#006865;letter-spacing:.08em;font-weight:650}
+h1{font:normal clamp(1.65rem,5vw,2.6rem)/1.12 Georgia,serif;margin:.45em 0}
+p{margin:.6em 0}table{width:100%;margin:1.5rem 0;border-spacing:.24rem;text-align:center;table-layout:fixed}
+th{font-weight:600}th span{display:block;font-size:.82rem;font-weight:400}td{height:3.7rem}
+tr:last-child td,tr:last-child th{height:2rem}
+td[data-pair]{font-weight:700;font-size:1.1rem;background-color:rgba(0,130,118,var(--mass,0))}
+label,.score,.row{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+input{margin:0;width:100%;accent-color:#006865;min-height:2.4rem}
+button{font:inherit;color:#005b57;padding:.5rem .6rem;border:1px solid #aabeba;border-radius:4px;background:transparent;cursor:pointer;min-height:2.75rem}
+button:hover{background:#e2eeea}
+.score{border-top:1px solid #c3cfce;margin-top:1.5rem;padding-top:1rem;font-weight:600}
+#hint{min-height:3rem}a{color:#005b57}footer{margin-top:1.6rem;font-size:.9rem}
+@media(max-width:410px){button{font-size:.85rem;padding:.4rem}.row{gap:.2rem}th span{font-size:.78rem}}
+</style>
+<main>
+<small>INAUGURAL SYSTEMS · PO2</small>
+<h1>What can time tell us about distance?</h1>
+<p>Time and distance each have two equally likely readings. Change which readings occur together. All four totals stay fixed.</p>
+<table aria-label="Joint probabilities for time and distance, in fixed units">
+<thead><tr><th scope="col">Time</th><th scope="col">Near<span>D = 1</span></th><th scope="col">Far<span>D = 2</span></th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">Early<span>T = 1</span></th><td data-pair>50%</td><td data-pair>0%</td><td>50%</td></tr>
+<tr><th scope="row">Late<span>T = 4</span></th><td data-pair>0%</td><td data-pair>50%</td><td>50%</td></tr>
+<tr><th scope="row">Total</th><td>50%</td><td>50%</td><td>100%</td></tr>
+</tbody>
+</table>
+<label for="dial">Early–near or late–far <output id="weight" for="dial">100%</output></label>
+<input id="dial" type="range" min="0" max="100" step="1" value="100">
+<div class="row">
+<button type="button" data-k="0">Reverse</button>
+<button type="button" data-k="50">Independent</button>
+<button type="button" data-k="100">Direct</button>
+</div>
+<section aria-live="polite">
+<div class="score">Best prediction accuracy <output id="accuracy">100%</output></div>
+<p id="hint">Every pair satisfies D² = T.</p>
+</section>
+<footer>This is a chosen probability model. <a href="../../notes/paired-observations.md">Research note and assumptions</a></footer>
+</main>
+<script>
+"use strict";
+const slider = document.getElementById("dial");
+const cells = document.querySelectorAll("[data-pair]");
+function draw() {
+  const k = Number(slider.value);
+  const counts = [k,100-k,100-k,k];
+  cells.forEach((cell,i) => {
+    cell.textContent = counts[i]/2 + "%";
+    cell.style.setProperty("--mass", 0.34 * counts[i]/100);
+  });
+  document.getElementById("weight").textContent = k + "%";
+  document.getElementById("accuracy").textContent = Math.max(k,100-k) + "%";
+  document.getElementById("hint").textContent =
+    k === 100 ? "Every pair satisfies D² = T." :
+    k === 0 ? "Every pair satisfies D²T = 4." :
+    k === 50 ? "Knowing the time leaves both distances equally likely." :
+    k > 50 ? "Predict near after an early reading and far after a late one." :
+    "Predict far after an early reading and near after a late one.";
+}
+slider.addEventListener("input", draw);
+document.querySelectorAll("[data-k]").forEach(button => {
+  button.addEventListener("click", () => { slider.value = button.dataset.k; draw(); });
+});
+draw();
+</script>
+</html>
