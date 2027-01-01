@@ -32,3 +32,7 @@ leanOptions = { weak.linter.mathlibStandardSet = true }
 name = "MovingSofa"
 srcDir = ".lake/packages/isoperimetric/vendor/moving-sofa"
 leanOptions = { autoImplicit = true }
+
+# The paired observation results need only Mathlib and are built independently.
+[[lean_lib]]
+name = "PairedObservations"

@@ -12,7 +12,11 @@ A working collection of mathematical arguments, experiments and counterexamples 
 
 ## [What stays deterministic when both measurements vary?](notes/paired-observations.md)
 
-Two observers can report the same distribution of times and the same distribution of distances, yet disagree completely about which distance goes with each time. [Paired observations](notes/paired-observations.md) gives a criterion for what a report can certify, a four-outcome example and an exact check on 62 primes. [Vary the pairing offline](experiments/paired-observations/pairing.html) · [Replay the checks](notes/paired-observations.md#replay)
+Two observers can report the same distribution of times and the same distribution of distances, yet disagree completely about which distance goes with each time. [Paired observations](notes/paired-observations.md) gives a criterion for what a report can certify, a four-outcome example and an exact check on 62 primes.
+
+The [reverse mirror example](notes/paired-observations.md#the-reverse-mirror-in-paper-vi) pairs a clock reading with visible curvature. [Lean proofs](notes/paired-observations.md#what-lean-checks) show exactly when their leading fluctuations cancel under the assumed expansions. They also cover finite histories, measurement error and detector limits.
+
+[Vary the pairing offline](experiments/paired-observations/pairing.html) · [Replay the checks](notes/paired-observations.md#replay)
 
 ## [L292 · Inscribed rectangles with a prescribed side](conjectures/square-peg/Prescribed_Side.md)
 
