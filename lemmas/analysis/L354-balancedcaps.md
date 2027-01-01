@@ -20,4 +20,6 @@ Fix the marked cap. The tangent condition confines the three other parameters to
 
 This reduction allows continuous families without a density hypothesis. [L357](../geometry/L357-connectedexits.md) excludes every match on the first opposite spirals. [L359](../geometry/L359-nomatchedgroups.md) excludes them throughout the class in the statement. Limit squares through zero, stationary first-order motions and unbounded size ratios on comparable bands are outside this result.
 
+[L361](../geometry/L361-roundtracks.md) gives the alternatives for independent profiles.
+
 [Proof and application to opposite spirals, A325](../../experiments/square-peg/lab/notes/balancedcaps.md)

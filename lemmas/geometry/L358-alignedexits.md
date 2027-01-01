@@ -18,4 +18,6 @@ Solving three of the four equations leaves a sign along a synchronized piece. De
 
 The final analytic argument only uses the formulas on intact turns. The proof accommodates different roundings at the four exits. Alignment concerns oriented positive rays, so reversing a ray requires a separate argument.
 
+[L363](L363-roundlock.md) exhibits the failure of this exclusion when the four profiles may vary.
+
 [Degree and the analytic sign test, A329](../../experiments/square-peg/lab/notes/alignedexits.md)

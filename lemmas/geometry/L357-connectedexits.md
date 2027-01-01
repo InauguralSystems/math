@@ -18,4 +18,6 @@ Follow the actual arm from each of two neighboring exits, including all later co
 
 The connected test can use slots beyond all four original exits. It imposes no 25% condition, no bound on turn counts and no nonsingularity of the rotating offsets. Other tangent patterns can give no angular loss.
 
+[L362](L362-roundexits.md) extends the matched-group exclusion on the first opposite spirals to independent profiles.
+
 [Proof and margins, A328](../../experiments/square-peg/lab/notes/connectedexits.md) · [Checks](../../experiments/square-peg/lab/test_connectedexits.py)

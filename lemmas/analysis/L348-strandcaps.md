@@ -18,4 +18,6 @@ The original strands and exits are unchanged. The bounded turn pieces have summa
 
 The exceptional scales and squares using two open caps need separate arguments. Finite length is required on each tail with no common bound across the sequence.
 
+[L360](L360-roundtails.md) gives the finite-tail argument with independent profiles under the other assumptions of L354.
+
 [Proof and quantitative alternative, A319](../../experiments/square-peg/lab/notes/strandcaps.md)
